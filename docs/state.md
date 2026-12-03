@@ -13,6 +13,11 @@ module gate reproduced all 31 modules and the pinned disc hash. The
 chunk ID and size accessors and the reader's open method are retained in
 `nonmatching/levels/` with their first differing bytes.
 
+The same December campaign proves 76 free-list specializations and 13
+unsigned map comparators. These 89 C sources cover 2,759 placements and
+125,984 bytes by placement. All placements were linked independently.
+The resulting 31 modules and the USA disc reproduce the pinned hashes.
+
 The S055–S062 wave now has 112 C sources at 2,030 level placements: 88 sources
 had already been staged, and 24 were integrated after this wave was resumed.
 Each final source was independently recompiled at every placement, with
