@@ -31,6 +31,12 @@ and the USA disc match their reference hashes. Seven more attempts are
 retained in `nonmatching/levels/`, including alternatives to earlier
 attempts.
 
+The reference-pointer and virtual-table batch proves 143 functions across
+4,433 placements, covering 329,220 bytes by placement. It includes
+reference assignments, free-list deletion, constructors and destructors.
+The gate recompiles the sources, links all placements and reproduces the
+31 affected modules and the USA disc hash.
+
 The S055–S062 wave now has 112 C sources at 2,030 level placements: 88 sources
 had already been staged, and 24 were integrated after this wave was resumed.
 Each final source was independently recompiled at every placement, with
