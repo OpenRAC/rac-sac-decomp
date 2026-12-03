@@ -17,14 +17,14 @@
     "units": 3833,
     "functions": 3819,
     "code_bytes": 644004,
-    "matched_functions": 798,
-    "matched_bytes": 62480,
+    "matched_functions": 838,
+    "matched_bytes": 67172,
     "zero_padding_bytes": 6928
   },
   "tables": {
     "config/levels/bodies.tsv": "5c2180303db48b9f8a836e9b8b43cb3dc65d874a30e6230691023c9786359267",
-    "config/boot/bodies.tsv": "f4990055da01eae1cc90406e58d30b13b0f44ec1548cc670c8c0d579164ff225",
+    "config/boot/bodies.tsv": "b962db87d4435247b78e706df293b11e0ff9c467a8c4b2721e92f562e0ffa891",
     "config/levels/units.tsv": "a1f6fa09fb075b8671d5ffeddca0e197450e077ca4cda524d9f76fbc225c4709",
-    "config/boot/units.tsv": "3545cc8db06c5c294d1d5e8d5f18a39eec2624795abb2105b45bf37a6d632fe6"
+    "config/boot/units.tsv": "b47c3791852fa400714a6aa4e88862acc4d8dbf93c3d7225a2e5330ec23d6a32"
   }
 }
