@@ -76,6 +76,12 @@ covering 32,988 bytes by placement. It includes per-module renderer
 layouts and shared getters for UI, sound, CRC and memory-card state.
 All affected USA modules and the reconstructed disc match retail.
 
+The delegation batch adds 184 function units at 2,289 exact placements
+and 112,764 bytes by placement. The C sources cover single-call wrappers,
+short sequences of typed calls and constructor initialization. Six
+constructor variants remain in `nonmatching/levels/`. The rebuilt USA
+modules and disc reproduce their retail hashes.
+
 The S055–S062 wave now has 112 C sources at 2,030 level placements: 88 sources
 had already been staged, and 24 were integrated after this wave was resumed.
 Each final source was independently recompiled at every placement, with
