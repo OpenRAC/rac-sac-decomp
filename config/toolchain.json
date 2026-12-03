@@ -74,8 +74,30 @@
       "verdict": "route measured per source."
     },
     {
+      "id": "gnu-ee-20261015-ee-sdk-as",
+      "scope": "the __pack_d routine in the USA level modules",
+      "provenance": "The gnu-ee-20261015 preprocessor and compiler with the ee-as-sdk assembler pinned by OpenRAC/rac5-sm-decomp. The same assembler is used by sdk991111-ee-sdk-as.",
+      "toolchain": {
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1_sha256": "9614eceecbcb1f7a64cf3a4ad3c827b3e257ab6b1f934e42fcbc4ded0f0584d6",
+        "as_sha256": "296af123052ee39d175e5b3254102aafca105d4f6e975b351a13867f59b04019"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0"
+        ],
+        "as": [
+          "-G0"
+        ]
+      },
+      "measured_cause": "The SDK assembler reproduces the linked 300-byte body at every recorded USA placement.",
+      "reproduce": "Point the private profile's as entry at the pinned ee-as-sdk wrapper with -G0."
+    },
+    {
       "id": "sdk991111-ee-sdk-as",
-      "scope": "the Size Matters libm routines found in the USA boot executable",
+      "scope": "the measured libm routines in the USA boot executable and level modules",
       "provenance": "Sony EE-GCC 2.9-ee-991111 with the ee-as-sdk assembler pinned by OpenRAC/rac5-sm-decomp as ee-sdk. Compiler and assembler are external binaries and remain outside the repository.",
       "toolchain": {
         "cpp_sha256": "e0ea7124f31ef407e73417ce545bec8d1ab961bdae61ae41e9483de5a52585f4",
