@@ -2894,7 +2894,7 @@ func_00176C20	function	0x00176C20	16	0
 func_00176C30	function	0x00176C30	884	0	
 func_00176FA8	function	0x00176FA8	188	0	
 sceGszbufaddr	function	0x00177068	200	1	src/boot/func_00177068.c
-func_00177130	function	0x00177130	484	0	
+func_00177130	function	0x00177130	484	1	src/boot/func_00177130.c
 func_00177318	function	0x00177318	260	0	
 sceGsPutDrawEnv	function	0x00177420	232	1	src/boot/func_00177420.c
 func_00177508	function	0x00177508	112	0	
@@ -3018,7 +3018,7 @@ func_0017A598	function	0x0017A598	172	0
 func_0017A648	function	0x0017A648	236	0	
 func_0017A738	function	0x0017A738	128	0	
 func_0017A7B8	function	0x0017A7B8	264	0	
-func_0017A8C0	function	0x0017A8C0	244	0	
+func_0017A8C0	function	0x0017A8C0	244	1	src/boot/func_0017A8C0.c
 cosf	function	0x0017A9B8	232	1	src/boot/func_0017A9B8.c
 sinf	function	0x0017AAA0	240	1	src/boot/func_0017AAA0.c
 tanf	function	0x0017AB90	136	1	src/boot/func_0017AB90.c
@@ -3519,7 +3519,7 @@ func_001911C0	function	0x001911C0	16	0
 func_001911D0	function	0x001911D0	16	0	
 func_001911E0	function	0x001911E0	12	1	src/boot/func_001911E0.c
 func_001911F0	function	0x001911F0	144	1	src/boot/func_001911F0.c
-func_00191280	function	0x00191280	164	0	
+func_00191280	function	0x00191280	164	1	src/boot/func_00191280.c
 func_00191328	function	0x00191328	124	0	
 func_001913A8	function	0x001913A8	116	0	
 func_00191420	function	0x00191420	40	0	
@@ -3823,7 +3823,7 @@ func_0019D040	function	0x0019D040	244	0
 func_0019D140	function	0x0019D140	284	0	
 func_0019D260	function	0x0019D260	1772	0	
 func_0019D950	function	0x0019D950	92	0	
-func_0019D9B0	function	0x0019D9B0	236	0	
+func_0019D9B0	function	0x0019D9B0	236	1	src/boot/func_0019D9B0.c
 func_0019DAA0	function	0x0019DAA0	244	0	
 __floatdidf	function	0x0019DB98	152	1	src/boot/func_0019DB98.c
 func_0019DC30	function	0x0019DC30	224	0	
