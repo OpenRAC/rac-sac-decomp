@@ -4,11 +4,11 @@
     "units": 25383,
     "functions": 25377,
     "code_bytes": 7358732,
-    "matched_functions": 8145,
-    "matched_bytes": 243248,
+    "matched_functions": 8202,
+    "matched_bytes": 246664,
     "partial_functions": 0,
     "placements": 366340,
-    "matched_placements": 144904,
+    "matched_placements": 145824,
     "shared_functions": 17853,
     "code_bytes_by_placement": 68944592,
     "zero_padding_bytes": 538928
@@ -22,9 +22,9 @@
     "zero_padding_bytes": 6928
   },
   "tables": {
-    "config/levels/bodies.tsv": "6a0133bce906b67511d39001b3d2c27d5e3fd0778653687b6565bd3ed6774764",
+    "config/levels/bodies.tsv": "8f94347036a1fa588404043efb8a25709a3dfd4ef1d10f3f2ebc68dd5934e645",
     "config/boot/bodies.tsv": "c08484844b65aca62d90a2d2c7865e1b483a322f29ca7b9643a64e0850c6d055",
-    "config/levels/units.tsv": "165b1b7643f8b50ffdca05cf721b79c56cb80682d103bb7ea59b2a41e41da175",
+    "config/levels/units.tsv": "eba3776198dd48ef9cd9b0f65692be8ed191f28283193ceec0e8d15439ca5b03",
     "config/boot/units.tsv": "68254301edc8171da742bca7339ef64481fdd619f3a4fc21785aaebac0800f9b"
   }
 }

@@ -1,0 +1,20 @@
+/* Resolve or initialize the links stored by this object. */
+
+struct Moby {
+    unsigned char prefix[0x54];
+    unsigned char *linkData;
+    unsigned char *runtimeData;
+};
+
+extern int MOBY_InitMobyLink__FP8MobyLinkb(void *, int);
+
+int Arena3DodgeballCourt_FixLinks__FP4Moby(struct Moby *object)
+{
+    unsigned char *linkAddress;
+    int linkResult;
+
+    linkAddress = object->linkData;
+    MOBY_InitMobyLink__FP8MobyLinkb(linkAddress,0);
+    linkResult = MOBY_InitMobyLink__FP8MobyLinkb(linkAddress + 4,0);
+    return linkResult;
+}

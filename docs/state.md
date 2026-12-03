@@ -49,6 +49,12 @@ cover 50,152 bytes. All affected modules and the disc reproduce the pinned
 bytes. The mesh accessor remains in `nonmatching/levels/` with its measured
 difference.
 
+The allocation and link batch adds 57 compiled functions at 920
+placements, covering 54,184 bytes by placement. It includes allocator
+callbacks, resource release, shader data access and link setup. All
+rebuilt USA modules and the disc reproduce their retail hashes. The
+aligned-word debug flag attempt is retained in `nonmatching/levels/alternatives/`.
+
 The S055–S062 wave now has 112 C sources at 2,030 level placements: 88 sources
 had already been staged, and 24 were integrated after this wave was resumed.
 Each final source was independently recompiled at every placement, with
