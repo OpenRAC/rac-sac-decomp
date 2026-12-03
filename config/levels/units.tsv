@@ -3449,7 +3449,7 @@ shared	FindNext__7ApeFileiPCcPcPb	FindNext__7ApeFileiPCcPcPb	function	28	31	31	3
 shared	Open__10ApeRamFilePvUiPCc	Open__10ApeRamFilePvUiPCc	function	120	31	0	31	FE.REL:0x0A22D8	
 shared	Close__10ApeRamFile	Close__10ApeRamFile	function	68	31	0	31	FE.REL:0x0A2350	
 shared	Read__10ApeRamFilePvUiP16ApeFileCompleted	Read__10ApeRamFilePvUiP16ApeFileCompleted	function	144	31	0	31	FE.REL:0x0A2398	
-shared	Seek__10ApeRamFileli	Seek__10ApeRamFileli	function	28	31	0	31	FE.REL:0x0A2428	
+shared	Seek__10ApeRamFileli	Seek__10ApeRamFileli	function	28	31	31	31	FE.REL:0x0A2428	src/levels/shared/Seek__10ApeRamFileli.c
 shared	MountDirectory__10ApeZipFilePCcT1Ui	MountDirectory__10ApeZipFilePCcT1Ui	function	148	31	0	31	FE.REL:0x0A2448	
 shared	UnmountDirectory__10ApeZipFileUs	UnmountDirectory__10ApeZipFileUs	function	124	31	0	31	FE.REL:0x0A24E0	
 shared	MakeDeviceName__10ApeZipFilePCc	MakeDeviceName__10ApeZipFilePCc	function	28	31	31	31	FE.REL:0x0A2560	src/levels/shared/MakeDeviceName__10ApeZipFilePCc.c
@@ -3478,17 +3478,17 @@ shared	CloseChunk__Q23IFF7CReader	CloseChunk__Q23IFF7CReader	function	212	31	0	3
 shared	GetBytesLeftInChunk__CQ23IFF7CReader	GetBytesLeftInChunk__CQ23IFF7CReader	function	80	31	0	31	FE.REL:0x0A31D0	
 shared	GetChunkSize__CQ23IFF7CReader	GetChunkSize__CQ23IFF7CReader	function	40	31	0	31	FE.REL:0x0A3220	
 shared	GetChunkID__CQ23IFF7CReader	GetChunkID__CQ23IFF7CReader	function	40	31	0	31	FE.REL:0x0A3248	
-shared	Read__Q23IFF7CReaderPvUi	Read__Q23IFF7CReaderPvUi	function	76	31	0	31	FE.REL:0x0A3270	
-shared	Read__Q23IFF7CReaderRfPCc	Read__Q23IFF7CReaderRfPCc	function	28	31	0	31	FE.REL:0x0A32C0	
-shared	Read__Q23IFF7CReaderRUiPCc	Read__Q23IFF7CReaderRUiPCc	function	28	31	0	31	FE.REL:0x0A32E0	
-shared	Read__Q23IFF7CReaderRUsPCc	Read__Q23IFF7CReaderRUsPCc	function	28	31	0	31	FE.REL:0x0A3300	
+shared	Read__Q23IFF7CReaderPvUi	Read__Q23IFF7CReaderPvUi	function	76	31	31	31	FE.REL:0x0A3270	src/levels/shared/Read__Q23IFF7CReaderPvUi.c
+shared	Read__Q23IFF7CReaderRfPCc	Read__Q23IFF7CReaderRfPCc	function	28	31	31	31	FE.REL:0x0A32C0	src/levels/shared/Read__Q23IFF7CReaderRfPCc.c
+shared	Read__Q23IFF7CReaderRUiPCc	Read__Q23IFF7CReaderRUiPCc	function	28	31	31	31	FE.REL:0x0A32E0	src/levels/shared/Read__Q23IFF7CReaderRUiPCc.c
+shared	Read__Q23IFF7CReaderRUsPCc	Read__Q23IFF7CReaderRUsPCc	function	28	31	31	31	FE.REL:0x0A3300	src/levels/shared/Read__Q23IFF7CReaderRUsPCc.c
 shared	Read__Q23IFF7CReaderRUcPCc	Read__Q23IFF7CReaderRUcPCc	function	28	31	31	31	FE.REL:0x0A3320	src/levels/shared/Read__Q23IFF7CReaderRUcPCc.c
 shared	Read__Q23IFF7CReaderRScPCc	Read__Q23IFF7CReaderRScPCc	function	28	31	31	31	FE.REL:0x0A3340	src/levels/shared/Read__Q23IFF7CReaderRScPCc.c
-shared	Read__Q23IFF7CReaderRQ23IFF6Float3PCc	Read__Q23IFF7CReaderRQ23IFF6Float3PCc	function	28	31	0	31	FE.REL:0x0A3360	
-shared	Read__Q23IFF7CReaderRQ23IFF6Float4PCc	Read__Q23IFF7CReaderRQ23IFF6Float4PCc	function	28	31	0	31	FE.REL:0x0A3380	
-shared	Read__Q23IFF7CReaderRA31_cPCc	Read__Q23IFF7CReaderRA31_cPCc	function	28	31	0	31	FE.REL:0x0A33A0	
-shared	Read__Q23IFF7CReaderRQ23IFF4RGBAPCc	Read__Q23IFF7CReaderRQ23IFF4RGBAPCc	function	28	31	0	31	FE.REL:0x0A33C0	
-shared	Read__Q23IFF7CReaderRQ23IFF8ChunkHdrPCc	Read__Q23IFF7CReaderRQ23IFF8ChunkHdrPCc	function	28	31	0	31	FE.REL:0x0A33E0	
+shared	Read__Q23IFF7CReaderRQ23IFF6Float3PCc	Read__Q23IFF7CReaderRQ23IFF6Float3PCc	function	28	31	31	31	FE.REL:0x0A3360	src/levels/shared/Read__Q23IFF7CReaderRQ23IFF6Float3PCc.c
+shared	Read__Q23IFF7CReaderRQ23IFF6Float4PCc	Read__Q23IFF7CReaderRQ23IFF6Float4PCc	function	28	31	31	31	FE.REL:0x0A3380	src/levels/shared/Read__Q23IFF7CReaderRQ23IFF6Float4PCc.c
+shared	Read__Q23IFF7CReaderRA31_cPCc	Read__Q23IFF7CReaderRA31_cPCc	function	28	31	31	31	FE.REL:0x0A33A0	src/levels/shared/Read__Q23IFF7CReaderRA31_cPCc.c
+shared	Read__Q23IFF7CReaderRQ23IFF4RGBAPCc	Read__Q23IFF7CReaderRQ23IFF4RGBAPCc	function	28	31	31	31	FE.REL:0x0A33C0	src/levels/shared/Read__Q23IFF7CReaderRQ23IFF4RGBAPCc.c
+shared	Read__Q23IFF7CReaderRQ23IFF8ChunkHdrPCc	Read__Q23IFF7CReaderRQ23IFF8ChunkHdrPCc	function	28	31	31	31	FE.REL:0x0A33E0	src/levels/shared/Read__Q23IFF7CReaderRQ23IFF8ChunkHdrPCc.c
 shared	RegisterChunk__3IFFUiPFRQ23IFF7CReaderPv_bPCcT3b	RegisterChunk__3IFFUiPFRQ23IFF7CReaderPv_bPCcT3b	function	724	31	0	31	FE.REL:0x0A3400	
 shared	SetSwapDataMode__3IFFb	SetSwapDataMode__3IFFb	function	12	31	31	31	FE.REL:0x0A36D8	src/levels/shared/SetSwapDataMode__3IFFb.c
 shared	Initialize__3IFFv	Initialize__3IFFv	function	96	31	0	31	FE.REL:0x0A36E8	

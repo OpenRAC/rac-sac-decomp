@@ -4,7 +4,14 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-11-27** (S055–S062 local integration and targeted gates).
+Last update: **2026-12-03** (IFF reader matching).
+
+Eight fixed-size IFF read overloads, the underlying byte reader and the
+RAM file's seek function now match in the USA release. The placement gate
+checks all 310 addresses, covering 10,168 bytes. The assembly-baseline
+module gate reproduced all 31 modules and the pinned disc hash. The
+chunk ID and size accessors and the reader's open method are retained in
+`nonmatching/levels/` with their first differing bytes.
 
 The S055–S062 wave now has 112 C sources at 2,030 level placements: 88 sources
 had already been staged, and 24 were integrated after this wave was resumed.
