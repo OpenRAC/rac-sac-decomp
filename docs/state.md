@@ -71,6 +71,11 @@ covering 53,944 bytes by placement. The matched C includes constructors,
 serialization diagnostics, direct forwarding and animation virtual calls.
 Every affected USA module and the rebuilt disc match their reference bytes.
 
+The renderer-data batch adds 74 function units at 769 placements,
+covering 32,988 bytes by placement. It includes per-module renderer
+layouts and shared getters for UI, sound, CRC and memory-card state.
+All affected USA modules and the reconstructed disc match retail.
+
 The S055–S062 wave now has 112 C sources at 2,030 level placements: 88 sources
 had already been staged, and 24 were integrated after this wave was resumed.
 Each final source was independently recompiled at every placement, with

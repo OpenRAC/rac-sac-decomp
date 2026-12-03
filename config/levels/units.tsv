@@ -246,7 +246,7 @@ shared	FastMemSet__FPvPCvUi	FastMemSet__FPvPCvUi	function	32	31	31	31	FE.REL:0x0
 shared	GLOBALVARS_IsWholeGameLifetimeInitialized__Fv	GLOBALVARS_IsWholeGameLifetimeInitialized__Fv	function	40	31	31	31	FE.REL:0x008BB0	src/levels/shared/GLOBALVARS_IsWholeGameLifetimeInitialized__Fv.c
 shared	GLOBALVARS_GetTranslatedSystemLanguageSetting__Fv	GLOBALVARS_GetTranslatedSystemLanguageSetting__Fv	function	36	31	31	31	FE.REL:0x008BD8	src/levels/shared/GLOBALVARS_GetTranslatedSystemLanguageSetting__Fv.c
 shared	GLOBALVARS_Init__FP15tGLOBALVARS_ALLb	GLOBALVARS_Init__FP15tGLOBALVARS_ALLb	function	608	31	0	31	FE.REL:0x008C00	
-shared	GLOBAL_GetFlag__FUiUc	GLOBAL_GetFlag__FUiUc	function	28	31	0	31	FE.REL:0x008E60	
+shared	GLOBAL_GetFlag__FUiUc	GLOBAL_GetFlag__FUiUc	function	28	31	31	31	FE.REL:0x008E60	src/levels/shared/GLOBAL_GetFlag__FUiUc.c
 shared	GLOBALVARS_CompressedFogInit__Fb	GLOBALVARS_CompressedFogInit__Fb	function	76	31	31	31	FE.REL:0x008E80	src/levels/shared/GLOBALVARS_CompressedFogInit__Fb.c
 shared	GLOBAL_SetFlag__FUiUcUc	GLOBAL_SetFlag__FUiUcUc	function	44	31	0	31	FE.REL:0x008ED0	
 shared	GLOBAL_GetFlagBit__FUiUc	GLOBAL_GetFlagBit__FUiUc	function	32	31	31	31	FE.REL:0x008F00	src/levels/shared/GLOBAL_GetFlagBit__FUiUc.c
@@ -321,7 +321,7 @@ shared	GLOBALVARS_GetCurrentLanguage__Fv	GLOBALVARS_GetCurrentLanguage__Fv	funct
 shared	GLOBALVARS_SetHardcore__Fb	GLOBALVARS_SetHardcore__Fb	function	356	31	0	31	FE.REL:0x009FB8	
 shared	GLOBALVARS_SetReplay__Fv	GLOBALVARS_SetReplay__Fv	function	2284	31	0	31	FE.REL:0x00A120	
 shared	GLOBALVARS_GetGlobalTimingDifficulty__Fv	GLOBALVARS_GetGlobalTimingDifficulty__Fv	function	16	31	31	31	FE.REL:0x00AA10	src/levels/shared/GLOBALVARS_GetGlobalTimingDifficulty__Fv.c
-shared	GLOBALVARS_IncrementGlobalTimingDifficulty__Fv	GLOBALVARS_IncrementGlobalTimingDifficulty__Fv	function	36	31	0	31	FE.REL:0x00AA20	
+shared	GLOBALVARS_IncrementGlobalTimingDifficulty__Fv	GLOBALVARS_IncrementGlobalTimingDifficulty__Fv	function	36	31	31	31	FE.REL:0x00AA20	src/levels/shared/GLOBALVARS_IncrementGlobalTimingDifficulty__Fv.c
 shared	GLOBALVARS_DecrementGlobalTimingDifficulty__Fv	GLOBALVARS_DecrementGlobalTimingDifficulty__Fv	function	32	31	0	31	FE.REL:0x00AA48	
 shared	GLOBALVARS_GetSectionTimingDifficulty__FUcUc	GLOBALVARS_GetSectionTimingDifficulty__FUcUc	function	40	31	0	31	FE.REL:0x00AA68	
 shared	GLOBALVARS_SetTimingSectionSeen__FUcUc	GLOBALVARS_SetTimingSectionSeen__FUcUc	function	104	31	0	31	FE.REL:0x00AA90	
@@ -534,7 +534,7 @@ shared	DRAW_GetRenderContext__Fb	DRAW_GetRenderContext__Fb	function	12	31	31	31	
 shared	DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi	DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi	function	108	31	0	31	FE.REL:0x00F380	
 shared	func_FE_00F3F0	func_FE_00F3F0	function	136	31	0	31	FE.REL:0x00F3F0	
 shared	DRAW_DrawCardWithNormalAndUp__FP4VEC3N20UiffUi_FE	DRAW_DrawCardWithNormalAndUp__FP4VEC3N20UiffUi	function	240	17	0	17	FE.REL:0x00F478	
-shared	DRAW_GetViewport__FPiN30	DRAW_GetViewport__FPiN30	function	96	31	0	31	FE.REL:0x00F568	
+shared	DRAW_GetViewport__FPiN30	DRAW_GetViewport__FPiN30	function	96	31	31	31	FE.REL:0x00F568	src/levels/shared/DRAW_GetViewport__FPiN30.c
 shared	_DRAW_AllocateMesh__FUiUi_FE	_DRAW_AllocateMesh__FUiUi	function	296	16	0	16	FE.REL:0x00F5C8	
 shared	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_FE	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial	function	384	16	0	16	FE.REL:0x00F6F0	
 shared	_DRAW_AllocateVertex__FUi15DRAW_VertFormat_FE	_DRAW_AllocateVertex__FUi15DRAW_VertFormat	function	168	16	0	16	FE.REL:0x00F870	
@@ -576,7 +576,7 @@ shared	DEBUGDRAW_PrintDropText__FiiUiUie	DEBUGDRAW_PrintDropText__FiiUiUie	funct
 shared	DEBUGDRAW_PrintOutlineText__FiiUiUie	DEBUGDRAW_PrintOutlineText__FiiUiUie	function	44	31	0	31	FE.REL:0x0104D8	
 shared	SOUND_SystemCreate__FRPQ24FMOD6SystemRPv	SOUND_SystemCreate__FRPQ24FMOD6SystemRPv	function	240	31	0	31	FE.REL:0x010508	
 shared	SOUND_SystemDestroy__FRPQ24FMOD6SystemRPv	SOUND_SystemDestroy__FRPQ24FMOD6SystemRPv	function	96	31	0	31	FE.REL:0x0105F8	
-shared	SOUND_GetSystem__Fv	SOUND_GetSystem__Fv	function	28	31	0	31	FE.REL:0x010658	
+shared	SOUND_GetSystem__Fv	SOUND_GetSystem__Fv	function	28	31	31	31	FE.REL:0x010658	src/levels/shared/SOUND_GetSystem__Fv.c
 shared	SOUND_GetMemBlockSize__Fv	SOUND_GetMemBlockSize__Fv	function	12	31	31	31	FE.REL:0x010678	src/levels/shared/SOUND_GetMemBlockSize__Fv.c
 shared	SOUND_Register__Fv	SOUND_Register__Fv	function	116	31	0	31	FE.REL:0x010688	
 frontend	SOUND_Init__Fv_FE	SOUND_Init__Fv	function	576	1	0	1	FE.REL:0x010700	
@@ -701,9 +701,9 @@ shared	DRAW_GetMaterialWithoutTxt__FUi	DRAW_GetMaterialWithoutTxt__FUi	function	
 shared	DRAW_GetTextureSize__FPiT0i	DRAW_GetTextureSize__FPiT0i	function	80	31	31	31	FE.REL:0x0144A8	src/levels/shared/DRAW_GetTextureSize__FPiT0i.c
 shared	DRAW_IsMaterialLorez__FUi	DRAW_IsMaterialLorez__FUi	function	8	31	31	31	FE.REL:0x0144F8	src/levels/shared/DRAW_IsMaterialLorez__FUi.c
 shared	DRAW_VerifyMaterial__FUii	DRAW_VerifyMaterial__FUii	function	8	31	31	31	FE.REL:0x014500	src/levels/shared/DRAW_VerifyMaterial__FUii.c
-shared	DRAW_GetVertexBuffer__Fv_FE	DRAW_GetVertexBuffer__Fv	function	28	16	0	16	FE.REL:0x014508	
-shared	DRAW_GetVertexBufferSpace__Fv_FE	DRAW_GetVertexBufferSpace__Fv	function	40	16	0	16	FE.REL:0x014528	
-shared	DRAW_GetVertexBufferEnd__Fv_FE	DRAW_GetVertexBufferEnd__Fv	function	28	16	0	16	FE.REL:0x014550	
+shared	DRAW_GetVertexBuffer__Fv_FE	DRAW_GetVertexBuffer__Fv	function	28	16	16	16	FE.REL:0x014508	src/levels/shared/DRAW_GetVertexBuffer__Fv_FE.c
+shared	DRAW_GetVertexBufferSpace__Fv_FE	DRAW_GetVertexBufferSpace__Fv	function	40	16	16	16	FE.REL:0x014528	src/levels/shared/DRAW_GetVertexBufferSpace__Fv_FE.c
+shared	DRAW_GetVertexBufferEnd__Fv_FE	DRAW_GetVertexBufferEnd__Fv	function	28	16	16	16	FE.REL:0x014550	src/levels/shared/DRAW_GetVertexBufferEnd__Fv_FE.c
 shared	DRAW_AlignVertexBuffer__F15DRAW_VertFormat	DRAW_AlignVertexBuffer__F15DRAW_VertFormat	function	72	31	0	31	FE.REL:0x014570	
 shared	DRAW_AlignVertexBuffer__Fi	DRAW_AlignVertexBuffer__Fi	function	72	31	0	31	FE.REL:0x0145B8	
 shared	DRAW_AlignVertexBufferEnd__Fi	DRAW_AlignVertexBufferEnd__Fi	function	72	31	0	31	FE.REL:0x014600	
@@ -776,7 +776,7 @@ shared	CreateMatrixFromFace__14DrawObjManagerRC5AVec3R4AMtx	CreateMatrixFromFace
 shared	GetDistSqFromLineToPos__14DrawObjManagerRC5AVec3N21Rf	GetDistSqFromLineToPos__14DrawObjManagerRC5AVec3N21Rf	function	88	31	0	31	FE.REL:0x01C140	
 shared	GetIconTextureID__14DrawObjManagerUi	GetIconTextureID__14DrawObjManagerUi	function	24	31	31	31	FE.REL:0x01C198	src/levels/shared/GetIconTextureID__14DrawObjManagerUi.c
 shared	GetFontTextureID__14DrawObjManagerUi_FE	GetFontTextureID__14DrawObjManagerUi	function	36	16	16	16	FE.REL:0x01C1B0	src/levels/shared/GetFontTextureID__14DrawObjManagerUi_FE.c
-shared	GetHUDMapTextureID__14DrawObjManager_FE	GetHUDMapTextureID__14DrawObjManager	function	48	16	0	16	FE.REL:0x01C1D8	
+shared	GetHUDMapTextureID__14DrawObjManager_FE	GetHUDMapTextureID__14DrawObjManager	function	48	16	16	16	FE.REL:0x01C1D8	src/levels/shared/GetHUDMapTextureID__14DrawObjManager_FE.c
 shared	GetTextureIDUseTxtName__14DrawObjManagerUi_FE	GetTextureIDUseTxtName__14DrawObjManagerUi	function	324	16	0	16	FE.REL:0x01C208	
 shared	GetParticelTextureID__14DrawObjManagerUi_FE	GetParticelTextureID__14DrawObjManagerUi	function	68	16	0	16	FE.REL:0x01C350	
 shared	GetTextureID__14DrawObjManagerUi_FE	GetTextureID__14DrawObjManagerUi	function	240	16	0	16	FE.REL:0x01C398	
@@ -1128,15 +1128,15 @@ shared	HUD_GetLocalizedStringParamOrder__FPcP22tHUD_StringOrderParams	HUD_GetLoc
 shared	HUD_SprintReorderTag__FPcUiUiT0N20	HUD_SprintReorderTag__FPcUiUiT0N20	function	332	31	0	31	FE.REL:0x028B98	
 shared	HUD_ResetHudRenderStates__Fv	HUD_ResetHudRenderStates__Fv	function	28	31	31	31	FE.REL:0x028CE8	src/levels/shared/HUD_ResetHudRenderStates__Fv.c
 shared	HUD_ExitHudRenderStates__Fv	HUD_ExitHudRenderStates__Fv	function	8	31	31	31	FE.REL:0x028D08	src/levels/shared/HUD_ExitHudRenderStates__Fv.c
-shared	HUD_EnableDithering__Fv	HUD_EnableDithering__Fv	function	64	31	0	31	FE.REL:0x028D10	
-shared	HUD_DisableDithering__Fv	HUD_DisableDithering__Fv	function	72	31	0	31	FE.REL:0x028D50	
-shared	HUD_EnableScissoring__Fv	HUD_EnableScissoring__Fv	function	36	31	0	31	FE.REL:0x028D98	
+shared	HUD_EnableDithering__Fv	HUD_EnableDithering__Fv	function	64	31	31	31	FE.REL:0x028D10	src/levels/shared/HUD_EnableDithering__Fv.c
+shared	HUD_DisableDithering__Fv	HUD_DisableDithering__Fv	function	72	31	31	31	FE.REL:0x028D50	src/levels/shared/HUD_DisableDithering__Fv.c
+shared	HUD_EnableScissoring__Fv	HUD_EnableScissoring__Fv	function	36	31	31	31	FE.REL:0x028D98	src/levels/shared/HUD_EnableScissoring__Fv.c
 shared	HUD_DisableScissoring__Fv_FE	HUD_DisableScissoring__Fv	function	104	16	0	16	FE.REL:0x028DC0	
 shared	HUD_SetScissoring__FUsUsUsUsb	HUD_SetScissoring__FUsUsUsUsb	function	40	31	31	31	FE.REL:0x028E28	src/levels/shared/HUD_SetScissoring__FUsUsUsUsb.c
 shared	HUD_SetScissoring__FP17HUD_BoundingBox16	HUD_SetScissoring__FP17HUD_BoundingBox16	function	48	31	31	31	FE.REL:0x028E50	src/levels/shared/HUD_SetScissoring__FP17HUD_BoundingBox16.c
 shared	HUD_SetScissoring__FUi	HUD_SetScissoring__FUi	function	40	31	0	31	FE.REL:0x028E80	
 shared	_Internal_setScissoring__FUsUsUsUs_FE	_Internal_setScissoring__FUsUsUsUs	function	184	16	0	16	FE.REL:0x028EA8	
-shared	HUD_SetGuWidgetRenderState__Fv_FE	HUD_SetGuWidgetRenderState__Fv	function	124	16	0	16	FE.REL:0x028F60	
+shared	HUD_SetGuWidgetRenderState__Fv_FE	HUD_SetGuWidgetRenderState__Fv	function	124	16	16	16	FE.REL:0x028F60	src/levels/shared/HUD_SetGuWidgetRenderState__Fv_FE.c
 shared	func_FE_028FE0	func_FE_028FE0	function	304	31	0	31	FE.REL:0x028FE0	
 shared	HUD_InitMaxCharDrop__Fv	HUD_InitMaxCharDrop__Fv	function	168	31	31	31	FE.REL:0x029110	src/levels/shared/HUD_InitMaxCharDrop__Fv.c
 shared	HUD_FontStringPixelLengthLimit__FPCcUiUi	HUD_FontStringPixelLengthLimit__FPCcUiUi	function	296	31	0	31	FE.REL:0x0291B8	
@@ -1654,7 +1654,7 @@ shared	HIT_fgetc__FPi	HIT_fgetc__FPi	function	8	31	31	31	FE.REL:0x044770	src/lev
 shared	HIT_exists__FPCc	HIT_exists__FPCc	function	60	31	0	31	FE.REL:0x044778	
 shared	HIT_size__FPCc	HIT_size__FPCc	function	108	31	0	31	FE.REL:0x0447B8	
 shared	DefaultProcessErrmsg__F10ErrmsgTypePCc	DefaultProcessErrmsg__F10ErrmsgTypePCc	function	8	31	31	31	FE.REL:0x044828	src/levels/shared/DefaultProcessErrmsg__F10ErrmsgTypePCc.c
-shared	_errmsg_setcontext___F10ErrmsgTypePCcT1iT1	_errmsg_setcontext___F10ErrmsgTypePCcT1iT1	function	44	31	0	31	FE.REL:0x044830	
+shared	_errmsg_setcontext___F10ErrmsgTypePCcT1iT1	_errmsg_setcontext___F10ErrmsgTypePCcT1iT1	function	44	31	31	31	FE.REL:0x044830	src/levels/shared/_errmsg_setcontext___F10ErrmsgTypePCcT1iT1.c
 shared	_errmsg_printf___FPCce	_errmsg_printf___FPCce	function	264	31	0	31	FE.REL:0x044860	
 shared	hig_printf__FPCce	hig_printf__FPCce	function	56	31	0	31	FE.REL:0x044968	
 shared	Log_setFileName__FPCc	Log_setFileName__FPCc	function	36	31	31	31	FE.REL:0x0449A0	src/levels/shared/Log_setFileName__FPCc.c
@@ -2199,7 +2199,7 @@ shared	MEMCARDCLIENT_RequestLoad__FUi	MEMCARDCLIENT_RequestLoad__FUi	function	14
 shared	MEMCARDCLIENT_RequestListLoad__FUi	MEMCARDCLIENT_RequestListLoad__FUi	function	144	31	0	31	FE.REL:0x066E10	
 shared	MEMCARDCLIENT_RequestListDelete__FUi	MEMCARDCLIENT_RequestListDelete__FUi	function	8	31	31	31	FE.REL:0x066EA0	src/levels/shared/MEMCARDCLIENT_RequestListDelete__FUi.c
 shared	MEMCARDCLIENT_GetLastEstimatedFileSize__Fv	MEMCARDCLIENT_GetLastEstimatedFileSize__Fv	function	36	31	0	31	FE.REL:0x066EA8	
-shared	MEMCARDCLIENT_Get_Trc_FileSaveSize__Fv	MEMCARDCLIENT_Get_Trc_FileSaveSize__Fv	function	28	31	0	31	FE.REL:0x066ED0	
+shared	MEMCARDCLIENT_Get_Trc_FileSaveSize__Fv	MEMCARDCLIENT_Get_Trc_FileSaveSize__Fv	function	28	31	31	31	FE.REL:0x066ED0	src/levels/shared/MEMCARDCLIENT_Get_Trc_FileSaveSize__Fv.c
 shared	MEMCARDCLIENT_GetFreeRam__Fv	MEMCARDCLIENT_GetFreeRam__Fv	function	36	31	0	31	FE.REL:0x066EF0	
 shared	MEMCARDCLIENT_HaveEnoughFreeRamToCreateSave__Fv	MEMCARDCLIENT_HaveEnoughFreeRamToCreateSave__Fv	function	116	31	0	31	FE.REL:0x066F18	
 shared	MEMCARDCLIENT_RequestDelete__FUi	MEMCARDCLIENT_RequestDelete__FUi	function	8	31	31	31	FE.REL:0x066F90	src/levels/shared/MEMCARDCLIENT_RequestDelete__FUi.c
@@ -2675,7 +2675,7 @@ shared	RenderBegin__19AglRenderTargetBase	RenderBegin__19AglRenderTargetBase	fun
 shared	RenderEnd__19AglRenderTargetBase	RenderEnd__19AglRenderTargetBase	function	124	31	0	31	FE.REL:0x07C028	
 shared	Initialize__25AglDeferredDestructionMgr	Initialize__25AglDeferredDestructionMgr	function	8	31	31	31	FE.REL:0x07C0A8	src/levels/shared/Initialize__25AglDeferredDestructionMgr.c
 shared	Shutdown__25AglDeferredDestructionMgr	Shutdown__25AglDeferredDestructionMgr	function	8	31	31	31	FE.REL:0x07C0B0	src/levels/shared/Shutdown__25AglDeferredDestructionMgr.c
-shared	UpdateTicker__25AglDeferredDestructionMgr	UpdateTicker__25AglDeferredDestructionMgr	function	20	31	0	31	FE.REL:0x07C0B8	
+shared	UpdateTicker__25AglDeferredDestructionMgr	UpdateTicker__25AglDeferredDestructionMgr	function	20	31	31	31	FE.REL:0x07C0B8	src/levels/shared/UpdateTicker__25AglDeferredDestructionMgr.c
 shared	Add__25AglDeferredDestructionMgrR10ApeBaseObjPFP10ApeBaseObj_v	Add__25AglDeferredDestructionMgrR10ApeBaseObjPFP10ApeBaseObj_v	function	268	31	0	31	FE.REL:0x07C0D0	
 shared	Flush__25AglDeferredDestructionMgr	Flush__25AglDeferredDestructionMgr	function	620	31	0	31	FE.REL:0x07C1E0	
 shared	_$_15AglShadowCaster	_$_15AglShadowCaster	function	104	31	0	31	FE.REL:0x07C450	
@@ -3197,7 +3197,7 @@ shared	Copy__10ApeBaseObjRC10ApeBaseObj	Copy__10ApeBaseObjRC10ApeBaseObj	functio
 shared	AddObject__11ApeResourceP10ApeBaseObj	AddObject__11ApeResourceP10ApeBaseObj	function	40	31	0	31	FE.REL:0x099D68	
 shared	Flush__11ApeResource	Flush__11ApeResource	function	124	31	0	31	FE.REL:0x099D90	
 shared	Push__9ApeAssertPCc	Push__9ApeAssertPCc	function	84	31	0	31	FE.REL:0x099E10	
-shared	Pop__9ApeAssertv	Pop__9ApeAssertv	function	28	31	0	31	FE.REL:0x099E68	
+shared	Pop__9ApeAssertv	Pop__9ApeAssertv	function	28	31	31	31	FE.REL:0x099E68	src/levels/shared/Pop__9ApeAssertv.c
 shared	Assert__9ApeAssertPCcUiT1UiUiiT1e	Assert__9ApeAssertPCcUiT1UiUiiT1e	function	428	31	0	31	FE.REL:0x099E88	
 shared	GetCurrentPC__9ApeAssertv	GetCurrentPC__9ApeAssertv	function	8	31	31	31	FE.REL:0x09A038	src/levels/shared/GetCurrentPC__9ApeAssertv.c
 shared	GetCurrentSP__9ApeAssertv	GetCurrentSP__9ApeAssertv	function	8	31	31	31	FE.REL:0x09A040	src/levels/shared/GetCurrentSP__9ApeAssertv.c
@@ -3342,7 +3342,7 @@ shared	GetFree__11ApeMemStack	GetFree__11ApeMemStack	function	64	31	0	31	FE.REL:
 shared	IsAllocated__11ApeMemStackPv	IsAllocated__11ApeMemStackPv	function	44	31	0	31	FE.REL:0x09E670	
 shared	BucketAlloc__6ApeMemUi	BucketAlloc__6ApeMemUi	function	424	31	0	31	FE.REL:0x09E6A0	
 shared	BucketFree__6ApeMemPvUi	BucketFree__6ApeMemPvUi	function	152	31	0	31	FE.REL:0x09E848	
-shared	Calc__8ApeCRC32UcUi	Calc__8ApeCRC32UcUi	function	40	31	0	31	FE.REL:0x09E8E0	
+shared	Calc__8ApeCRC32UcUi	Calc__8ApeCRC32UcUi	function	40	31	31	31	FE.REL:0x09E8E0	src/levels/shared/Calc__8ApeCRC32UcUi.c
 shared	Calc__8ApeCRC32PCvUi	Calc__8ApeCRC32PCvUi	function	108	31	0	31	FE.REL:0x09E908	
 shared	__8ApeAABoxRC9ApeSphere	__8ApeAABoxRC9ApeSphere	function	72	31	0	31	FE.REL:0x09E978	
 shared	Reset__8ApeAABoxRC5AVec3	Reset__8ApeAABoxRC5AVec3	function	20	31	31	31	FE.REL:0x09E9C0	src/levels/shared/Reset__8ApeAABoxRC5AVec3.c
@@ -4215,7 +4215,7 @@ shared	inflateCopy	inflateCopy	function	512	31	0	31	FE.REL:0x0C4C78
 shared	inflate_table	inflate_table	function	1464	31	0	31	FE.REL:0x0C4E78	
 shared	zlibVersion	zlibVersion	function	12	31	31	31	FE.REL:0x0C5430	src/levels/shared/zlibVersion.c
 shared	zlibCompileFlags	zlibCompileFlags	function	8	31	31	31	FE.REL:0x0C5440	src/levels/shared/zlibCompileFlags.c
-shared	zError	zError	function	32	31	0	31	FE.REL:0x0C5448	
+shared	zError	zError	function	32	31	31	31	FE.REL:0x0C5448	src/levels/shared/zError.c
 shared	zcalloc	zcalloc	function	28	31	31	31	FE.REL:0x0C5468	src/levels/shared/zcalloc.c
 shared	zcfree	zcfree	function	28	31	31	31	FE.REL:0x0C5488	src/levels/shared/zcfree.c
 shared	adler32	adler32	function	852	31	0	31	FE.REL:0x0C54A8	
@@ -4675,7 +4675,7 @@ shared	ToElement__12TiXmlElement	ToElement__12TiXmlElement	function	8	31	31	31	F
 shared	RootElement__C13TiXmlDocument	RootElement__C13TiXmlDocument	function	28	31	0	31	FE.REL:0x0D9048	
 shared	RootElement__13TiXmlDocument	RootElement__13TiXmlDocument	function	28	31	0	31	FE.REL:0x0D9068	
 shared	Error__C13TiXmlDocument	Error__C13TiXmlDocument	function	12	31	31	31	FE.REL:0x0D9088	src/levels/shared/Error__C13TiXmlDocument.c
-shared	ErrorDesc__C13TiXmlDocument	ErrorDesc__C13TiXmlDocument	function	28	31	0	31	FE.REL:0x0D9098	
+shared	ErrorDesc__C13TiXmlDocument	ErrorDesc__C13TiXmlDocument	function	28	31	31	31	FE.REL:0x0D9098	src/levels/shared/ErrorDesc__C13TiXmlDocument.c
 shared	ErrorId__C13TiXmlDocument	ErrorId__C13TiXmlDocument	function	16	31	31	31	FE.REL:0x0D90B8	src/levels/shared/ErrorId__C13TiXmlDocument.c
 shared	ErrorRow__C13TiXmlDocument	ErrorRow__C13TiXmlDocument	function	12	31	31	31	FE.REL:0x0D90C8	src/levels/shared/ErrorRow__C13TiXmlDocument.c
 shared	ErrorCol__C13TiXmlDocument	ErrorCol__C13TiXmlDocument	function	12	31	31	31	FE.REL:0x0D90D8	src/levels/shared/ErrorCol__C13TiXmlDocument.c
@@ -5316,7 +5316,7 @@ shared	Dirty__19AglRenderTargetBase	Dirty__19AglRenderTargetBase	function	20	31	
 shared	ClearDirty__19AglRenderTargetBase	ClearDirty__19AglRenderTargetBase	function	24	31	31	31	FE.REL:0x0E4B88	src/levels/shared/ClearDirty__19AglRenderTargetBase.c
 shared	IsDirty__C19AglRenderTargetBase	IsDirty__C19AglRenderTargetBase	function	20	31	31	31	FE.REL:0x0E4BA0	src/levels/shared/IsDirty__C19AglRenderTargetBase.c
 shared	GetSurface__19AglRenderTargetBase	GetSurface__19AglRenderTargetBase	function	8	31	31	31	FE.REL:0x0E4BB8	src/levels/shared/GetSurface__19AglRenderTargetBase.c
-shared	UsesPrimarySurface__19AglRenderTargetBase	UsesPrimarySurface__19AglRenderTargetBase	function	40	31	0	31	FE.REL:0x0E4BC0	
+shared	UsesPrimarySurface__19AglRenderTargetBase	UsesPrimarySurface__19AglRenderTargetBase	function	40	31	31	31	FE.REL:0x0E4BC0	src/levels/shared/UsesPrimarySurface__19AglRenderTargetBase.c
 shared	GetOverrideShader__19AglRenderTargetBase	GetOverrideShader__19AglRenderTargetBase	function	8	31	31	31	FE.REL:0x0E4BE8	src/levels/shared/GetOverrideShader__19AglRenderTargetBase.c
 shared	SetOverrideShader__19AglRenderTargetBaseP9AglShader	SetOverrideShader__19AglRenderTargetBaseP9AglShader	function	8	31	31	31	FE.REL:0x0E4BF0	src/levels/shared/SetOverrideShader__19AglRenderTargetBaseP9AglShader.c
 shared	SetName__19AglRenderTargetBasePc	SetName__19AglRenderTargetBasePc	function	32	31	31	31	FE.REL:0x0E4BF8	src/levels/shared/SetName__19AglRenderTargetBasePc.c
@@ -5453,7 +5453,7 @@ shared	SetDisableWrite__14ApeAnimChannelb	SetDisableWrite__14ApeAnimChannelb	fun
 shared	Initialize__14ApeAnimChannel	Initialize__14ApeAnimChannel	function	8	31	31	31	FE.REL:0x0E7650	src/levels/shared/Initialize__14ApeAnimChannel.c
 shared	GetProfileBar__15ApeAnimTreeNode	GetProfileBar__15ApeAnimTreeNode	function	24	31	31	31	FE.REL:0x0E7658	src/levels/shared/GetProfileBar__15ApeAnimTreeNode.c
 shared	ProfileBegin__15ApeAnimTreeNode	ProfileBegin__15ApeAnimTreeNode	function	24	31	31	31	FE.REL:0x0E7670	src/levels/shared/ProfileBegin__15ApeAnimTreeNode.c
-shared	ProfileEnd__15ApeAnimTreeNode	ProfileEnd__15ApeAnimTreeNode	function	24	31	0	31	FE.REL:0x0E7688	
+shared	ProfileEnd__15ApeAnimTreeNode	ProfileEnd__15ApeAnimTreeNode	function	24	31	31	31	FE.REL:0x0E7688	src/levels/shared/ProfileEnd__15ApeAnimTreeNode.c
 shared	__15ApeAnimTreeNode	__15ApeAnimTreeNode	function	116	31	0	31	FE.REL:0x0E76A0	
 shared	GetNodeName__C15ApeAnimTreeNode	GetNodeName__C15ApeAnimTreeNode	function	12	31	31	31	FE.REL:0x0E7718	src/levels/shared/GetNodeName__C15ApeAnimTreeNode.c
 shared	GetNodeNameHash__C15ApeAnimTreeNode	GetNodeNameHash__C15ApeAnimTreeNode	function	48	31	0	31	FE.REL:0x0E7728	
@@ -6272,7 +6272,7 @@ shared	CAMDEBUG_Init__Fv	CAMDEBUG_Init__Fv	function	72	30	0	30	LEVEL1.REL:0x0173
 shared	CAMDEBUG_StartFly__Fv	CAMDEBUG_StartFly__Fv	function	28	30	30	30	LEVEL1.REL:0x017378	src/levels/shared/CAMDEBUG_StartFly__Fv.c
 shared	CAMDEBUG_StartHeroFly__Fv	CAMDEBUG_StartHeroFly__Fv	function	28	30	30	30	LEVEL1.REL:0x017398	src/levels/shared/CAMDEBUG_StartHeroFly__Fv.c
 shared	CAMDEBUG_StopDebug__Fv	CAMDEBUG_StopDebug__Fv	function	8	30	30	30	LEVEL1.REL:0x0173B8	src/levels/shared/CAMDEBUG_StopDebug__Fv.c
-shared	CAMDEBUG_InFlight__Fv	CAMDEBUG_InFlight__Fv	function	20	30	0	30	LEVEL1.REL:0x0173C0	
+shared	CAMDEBUG_InFlight__Fv	CAMDEBUG_InFlight__Fv	function	20	30	30	30	LEVEL1.REL:0x0173C0	src/levels/shared/CAMDEBUG_InFlight__Fv.c
 shared	CAMDEBUG_PauseUpdate__Fv	CAMDEBUG_PauseUpdate__Fv	function	40	30	0	30	LEVEL1.REL:0x0173D8	
 shared	CAMDEBUG_SetHeroPosCallback__FPFPC4VEC4_v	CAMDEBUG_SetHeroPosCallback__FPFPC4VEC4_v	function	8	30	30	30	LEVEL1.REL:0x017400	src/levels/shared/CAMDEBUG_SetHeroPosCallback__FPFPC4VEC4_v.c
 shared	CAMDEBUG_StartMixedFly__Fv	CAMDEBUG_StartMixedFly__Fv	function	8	30	30	30	LEVEL1.REL:0x017408	src/levels/shared/CAMDEBUG_StartMixedFly__Fv.c
@@ -6402,7 +6402,7 @@ shared	LEVEL_UnInit__Fv	LEVEL_UnInit__Fv	function	36	30	30	30	LEVEL1.REL:0x01EB6
 shared	LEVEL_InitEffects__Fv	LEVEL_InitEffects__Fv	function	36	30	30	30	LEVEL1.REL:0x01EB88	src/levels/shared/LEVEL_InitEffects__Fv.c
 shared	LEVEL_LoadLevel__FPCc	LEVEL_LoadLevel__FPCc	function	964	30	0	30	LEVEL1.REL:0x01EBB0	
 shared	LEVEL_RequestRestart__Fv	LEVEL_RequestRestart__Fv	function	32	30	30	30	LEVEL1.REL:0x01EF78	src/levels/shared/LEVEL_RequestRestart__Fv.c
-shared	LEVEL_RequestReset__Fv	LEVEL_RequestReset__Fv	function	32	30	0	30	LEVEL1.REL:0x01EF98	
+shared	LEVEL_RequestReset__Fv	LEVEL_RequestReset__Fv	function	32	30	30	30	LEVEL1.REL:0x01EF98	src/levels/shared/LEVEL_RequestReset__Fv.c
 shared	LEVEL_Restart__Fv_L01	LEVEL_Restart__Fv	function	368	29	0	29	LEVEL1.REL:0x01EFB8	
 shared	LEVEL_Reset__Fv	LEVEL_Reset__Fv	function	60	30	0	30	LEVEL1.REL:0x01F128	
 shared	LEVEL_Render__Fv	LEVEL_Render__Fv	function	320	30	0	30	LEVEL1.REL:0x01F168	
@@ -7123,7 +7123,7 @@ shared	FOG_SetProperties__FffUif	FOG_SetProperties__FffUif	function	8	30	30	30	L
 shared	FOG_PreUpdate__Fv	FOG_PreUpdate__Fv	function	8	30	30	30	LEVEL1.REL:0x056238	src/levels/shared/FOG_PreUpdate__Fv.c
 shared	FOG_Update__Fv	FOG_Update__Fv	function	8	30	30	30	LEVEL1.REL:0x056240	src/levels/shared/FOG_Update__Fv.c
 shared	FX_ComputeTriangleCenters__FP4VEC4P22GDE_PSP_ALPHA_TRIANGLEi	FX_ComputeTriangleCenters__FP4VEC4P22GDE_PSP_ALPHA_TRIANGLEi	function	144	30	0	30	LEVEL1.REL:0x056248	
-shared	GDEMESH_FindMesh__FUi	GDEMESH_FindMesh__FUi	function	84	30	0	30	LEVEL1.REL:0x0562D8	
+shared	GDEMESH_FindMesh__FUi	GDEMESH_FindMesh__FUi	function	84	30	30	30	LEVEL1.REL:0x0562D8	src/levels/shared/GDEMESH_FindMesh__FUi.c
 shared	GDEMESH_GetFreeMeshResourceHandle__Fv	GDEMESH_GetFreeMeshResourceHandle__Fv	function	24	30	30	30	LEVEL1.REL:0x056330	src/levels/shared/GDEMESH_GetFreeMeshResourceHandle__Fv.c
 shared	GDEMESH_GetMesh__Fi	GDEMESH_GetMesh__Fi	function	24	30	30	30	LEVEL1.REL:0x056348	src/levels/shared/GDEMESH_GetMesh__Fi.c
 shared	GDEMESH_RenderStaticMesh__FP7MATRIX4UiUlbN23	GDEMESH_RenderStaticMesh__FP7MATRIX4UiUlbN23	function	8	30	30	30	LEVEL1.REL:0x056360	src/levels/shared/GDEMESH_RenderStaticMesh__FP7MATRIX4UiUlbN23.c
@@ -7315,7 +7315,7 @@ shared	PAR_EmitReserve__FPiP9PAR_Group	PAR_EmitReserve__FPiP9PAR_Group	function	
 shared	PAR_GetSystemGroup__Fi	PAR_GetSystemGroup__Fi	function	28	30	0	30	LEVEL1.REL:0x0605E8	
 shared	PAR_UnitEmit__Fi	PAR_UnitEmit__Fi	function	264	30	0	30	LEVEL1.REL:0x060608	
 shared	PAR_UnitDestroy__FPv	PAR_UnitDestroy__FPv	function	104	30	30	30	LEVEL1.REL:0x060710	src/levels/shared/PAR_UnitDestroy__FPv.c
-shared	PAR_GetSystemMaterial__Fi	PAR_GetSystemMaterial__Fi	function	28	30	0	30	LEVEL1.REL:0x060778	
+shared	PAR_GetSystemMaterial__Fi	PAR_GetSystemMaterial__Fi	function	28	30	30	30	LEVEL1.REL:0x060778	src/levels/shared/PAR_GetSystemMaterial__Fi.c
 shared	PAR_GetSystemMaterialFormat__Fi	PAR_GetSystemMaterialFormat__Fi	function	24	30	30	30	LEVEL1.REL:0x060798	src/levels/shared/PAR_GetSystemMaterialFormat__Fi.c
 shared	PAR_SetGroupCenter__FPC9PAR_GroupPC4VEC3PC18DRAW_RenderContext	PAR_SetGroupCenter__FPC9PAR_GroupPC4VEC3PC18DRAW_RenderContext	function	40	30	30	30	LEVEL1.REL:0x0607B0	src/levels/shared/PAR_SetGroupCenter__FPC9PAR_GroupPC4VEC3PC18DRAW_RenderContext.c
 shared	PAR_TranslateAllSystems__FPC4VEC3	PAR_TranslateAllSystems__FPC4VEC3	function	220	30	0	30	LEVEL1.REL:0x0607D8	
@@ -12752,9 +12752,9 @@ shared	PAR_Translate__H1Z14BLAST_Particle_P9PAR_GroupPC4VEC3_v	PAR_Translate__H1
 02_timing	_DRAW_AllocateMesh__FUiUi_L02	_DRAW_AllocateMesh__FUiUi	function	292	1	0	1	LEVEL2.REL:0x04FC38	
 02_timing	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L02	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial	function	376	1	0	1	LEVEL2.REL:0x04FD60	
 02_timing	_DRAW_AllocateVertex__FUi15DRAW_VertFormat_L02	_DRAW_AllocateVertex__FUi15DRAW_VertFormat	function	164	1	0	1	LEVEL2.REL:0x04FED8	
-02_timing	DRAW_GetVertexBuffer__Fv_L02	DRAW_GetVertexBuffer__Fv	function	24	1	0	1	LEVEL2.REL:0x050198	
-02_timing	DRAW_GetVertexBufferSpace__Fv_L02	DRAW_GetVertexBufferSpace__Fv	function	36	1	0	1	LEVEL2.REL:0x0501B0	
-02_timing	DRAW_GetVertexBufferEnd__Fv_L02	DRAW_GetVertexBufferEnd__Fv	function	24	1	0	1	LEVEL2.REL:0x0501D8	
+02_timing	DRAW_GetVertexBuffer__Fv_L02	DRAW_GetVertexBuffer__Fv	function	24	1	1	1	LEVEL2.REL:0x050198	src/levels/02_timing/DRAW_GetVertexBuffer__Fv_L02.c
+02_timing	DRAW_GetVertexBufferSpace__Fv_L02	DRAW_GetVertexBufferSpace__Fv	function	36	1	1	1	LEVEL2.REL:0x0501B0	src/levels/02_timing/DRAW_GetVertexBufferSpace__Fv_L02.c
+02_timing	DRAW_GetVertexBufferEnd__Fv_L02	DRAW_GetVertexBufferEnd__Fv	function	24	1	1	1	LEVEL2.REL:0x0501D8	src/levels/02_timing/DRAW_GetVertexBufferEnd__Fv_L02.c
 02_timing	DRAW_PushMesh__FiUii_L02	DRAW_PushMesh__FiUii	function	288	1	0	1	LEVEL2.REL:0x0502C8	
 02_timing	DRAW_PushMeshEnd__FiUii_L02	DRAW_PushMeshEnd__FiUii	function	316	1	0	1	LEVEL2.REL:0x0503E8	
 02_timing	DRAW_DrawRing__FiPC4VEC3ffP2UVPC2UVUiUiUi_L02	DRAW_DrawRing__FiPC4VEC3ffP2UVPC2UVUiUiUi	function	868	1	0	1	LEVEL2.REL:0x050988	
@@ -12789,7 +12789,7 @@ shared	PAR_Translate__H1Z14BLAST_Particle_P9PAR_GroupPC4VEC3_v	PAR_Translate__H1
 02_timing	Allocate2DDrawObj__14DrawObjManagerRiPC21DrawObj2DCreateParams_L02	Allocate2DDrawObj__14DrawObjManagerRiPC21DrawObj2DCreateParams	function	844	1	0	1	LEVEL2.REL:0x06CFE0	
 02_timing	AllocateNVert__14DrawObjManagerib_L02	AllocateNVert__14DrawObjManagerib	function	100	1	0	1	LEVEL2.REL:0x06D368	
 02_timing	GetFontTextureID__14DrawObjManagerUi_L02	GetFontTextureID__14DrawObjManagerUi	function	36	1	1	1	LEVEL2.REL:0x06D6B0	src/levels/02_timing/GetFontTextureID__14DrawObjManagerUi_L02.c
-02_timing	GetHUDMapTextureID__14DrawObjManager_L02	GetHUDMapTextureID__14DrawObjManager	function	44	1	0	1	LEVEL2.REL:0x06D6D8	
+02_timing	GetHUDMapTextureID__14DrawObjManager_L02	GetHUDMapTextureID__14DrawObjManager	function	44	1	1	1	LEVEL2.REL:0x06D6D8	src/levels/02_timing/GetHUDMapTextureID__14DrawObjManager_L02.c
 02_timing	GetTextureIDUseTxtName__14DrawObjManagerUi_L02	GetTextureIDUseTxtName__14DrawObjManagerUi	function	320	1	0	1	LEVEL2.REL:0x06D708	
 02_timing	GetParticelTextureID__14DrawObjManagerUi_L02	GetParticelTextureID__14DrawObjManagerUi	function	64	1	0	1	LEVEL2.REL:0x06D848	
 02_timing	GetTextureID__14DrawObjManagerUi_L02	GetTextureID__14DrawObjManagerUi	function	216	1	0	1	LEVEL2.REL:0x06D888	
@@ -12842,7 +12842,7 @@ shared	func_L02_07AC88	func_L02_07AC88	function	104	6	0	6	LEVEL2.REL:0x07AC88
 02_timing	FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY_L02	FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY	function	172	1	0	1	LEVEL2.REL:0x07D560	
 02_timing	HUD_DisableScissoring__Fv_L02	HUD_DisableScissoring__Fv	function	96	1	0	1	LEVEL2.REL:0x080658	
 02_timing	_Internal_setScissoring__FUsUsUsUs_L02	_Internal_setScissoring__FUsUsUsUs	function	180	1	0	1	LEVEL2.REL:0x080738	
-02_timing	HUD_SetGuWidgetRenderState__Fv_L02	HUD_SetGuWidgetRenderState__Fv	function	120	1	0	1	LEVEL2.REL:0x0807F0	
+02_timing	HUD_SetGuWidgetRenderState__Fv_L02	HUD_SetGuWidgetRenderState__Fv	function	120	1	1	1	LEVEL2.REL:0x0807F0	src/levels/02_timing/HUD_SetGuWidgetRenderState__Fv_L02.c
 02_timing	HUD_DrawRectangleSimpleArea__FssssUi_L02	HUD_DrawRectangleSimpleArea__FssssUi	function	664	1	0	1	LEVEL2.REL:0x083F30	
 02_timing	HUD_DrawRectangle__FssssffUiUiUiUif_L02	HUD_DrawRectangle__FssssffUiUiUiUif	function	1608	1	0	1	LEVEL2.REL:0x0843A0	
 02_timing	HUD_DrawParallelogram__FssssssffUiUiUiUif_L02	HUD_DrawParallelogram__FssssssffUiUiUiUif	function	1544	1	0	1	LEVEL2.REL:0x084D30	
@@ -13236,9 +13236,9 @@ shared	DRAW_DrawCardWithNormalAndUp__FP4VEC3N20UiffUi_L03	DRAW_DrawCardWithNorma
 shared	_DRAW_AllocateMesh__FUiUi_L03	_DRAW_AllocateMesh__FUiUi	function	296	4	0	4	LEVEL3.REL:0x04FD38	
 shared	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L03	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial	function	384	4	0	4	LEVEL3.REL:0x04FE60	
 shared	_DRAW_AllocateVertex__FUi15DRAW_VertFormat_L03	_DRAW_AllocateVertex__FUi15DRAW_VertFormat	function	168	4	0	4	LEVEL3.REL:0x04FFE0	
-shared	DRAW_GetVertexBuffer__Fv_L03	DRAW_GetVertexBuffer__Fv	function	28	4	0	4	LEVEL3.REL:0x0502A0	
-shared	DRAW_GetVertexBufferSpace__Fv_L03	DRAW_GetVertexBufferSpace__Fv	function	40	4	0	4	LEVEL3.REL:0x0502C0	
-shared	DRAW_GetVertexBufferEnd__Fv_L03	DRAW_GetVertexBufferEnd__Fv	function	28	4	0	4	LEVEL3.REL:0x0502E8	
+shared	DRAW_GetVertexBuffer__Fv_L03	DRAW_GetVertexBuffer__Fv	function	28	4	4	4	LEVEL3.REL:0x0502A0	src/levels/shared/DRAW_GetVertexBuffer__Fv_L03.c
+shared	DRAW_GetVertexBufferSpace__Fv_L03	DRAW_GetVertexBufferSpace__Fv	function	40	4	4	4	LEVEL3.REL:0x0502C0	src/levels/shared/DRAW_GetVertexBufferSpace__Fv_L03.c
+shared	DRAW_GetVertexBufferEnd__Fv_L03	DRAW_GetVertexBufferEnd__Fv	function	28	4	4	4	LEVEL3.REL:0x0502E8	src/levels/shared/DRAW_GetVertexBufferEnd__Fv_L03.c
 shared	DRAW_PushMesh__FiUii_L03	DRAW_PushMesh__FiUii	function	292	4	0	4	LEVEL3.REL:0x0503E0	
 shared	DRAW_PushMeshEnd__FiUii_L03	DRAW_PushMeshEnd__FiUii	function	320	4	0	4	LEVEL3.REL:0x050508	
 shared	DRAW_DrawRing__FiPC4VEC3ffP2UVPC2UVUiUiUi_L03	DRAW_DrawRing__FiPC4VEC3ffP2UVPC2UVUiUiUi	function	868	5	0	5	LEVEL3.REL:0x050AA8	
@@ -13278,7 +13278,7 @@ shared	AllocateFXObj__14DrawObjManagerPC21DrawObjFXCreateParams_L03	AllocateFXOb
 shared	Get2DDrawObj__14DrawObjManageri_L03	Get2DDrawObj__14DrawObjManageri	function	20	8	8	8	LEVEL3.REL:0x06E660	src/levels/shared/Get2DDrawObj__14DrawObjManageri_L03.c
 shared	AllocateNVert__14DrawObjManagerib_L03	AllocateNVert__14DrawObjManagerib	function	336	4	0	4	LEVEL3.REL:0x06E678	
 shared	GetFontTextureID__14DrawObjManagerUi_L03	GetFontTextureID__14DrawObjManagerUi	function	36	4	4	4	LEVEL3.REL:0x06EAA8	src/levels/shared/GetFontTextureID__14DrawObjManagerUi_L03.c
-shared	GetHUDMapTextureID__14DrawObjManager_L03	GetHUDMapTextureID__14DrawObjManager	function	48	4	0	4	LEVEL3.REL:0x06EAD0	
+shared	GetHUDMapTextureID__14DrawObjManager_L03	GetHUDMapTextureID__14DrawObjManager	function	48	4	4	4	LEVEL3.REL:0x06EAD0	src/levels/shared/GetHUDMapTextureID__14DrawObjManager_L03.c
 shared	GetTextureIDUseTxtName__14DrawObjManagerUi_L03	GetTextureIDUseTxtName__14DrawObjManagerUi	function	324	4	0	4	LEVEL3.REL:0x06EB00	
 shared	GetParticelTextureID__14DrawObjManagerUi_L03	GetParticelTextureID__14DrawObjManagerUi	function	68	4	0	4	LEVEL3.REL:0x06EC48	
 shared	GetTextureID__14DrawObjManagerUi_L03	GetTextureID__14DrawObjManagerUi	function	240	4	0	4	LEVEL3.REL:0x06EC90	
@@ -13329,7 +13329,7 @@ shared	FADEOVERLAY_ForceBlackScreen__Fv_L03	FADEOVERLAY_ForceBlackScreen__Fv	fun
 shared	FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY_L03	FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY	function	172	5	0	5	LEVEL3.REL:0x07EA30	
 shared	HUD_DisableScissoring__Fv_L03	HUD_DisableScissoring__Fv	function	104	4	0	4	LEVEL3.REL:0x081B28	
 shared	_Internal_setScissoring__FUsUsUsUs_L03	_Internal_setScissoring__FUsUsUsUs	function	184	4	0	4	LEVEL3.REL:0x081C10	
-shared	HUD_SetGuWidgetRenderState__Fv_L03	HUD_SetGuWidgetRenderState__Fv	function	124	4	0	4	LEVEL3.REL:0x081CC8	
+shared	HUD_SetGuWidgetRenderState__Fv_L03	HUD_SetGuWidgetRenderState__Fv	function	124	4	4	4	LEVEL3.REL:0x081CC8	src/levels/shared/HUD_SetGuWidgetRenderState__Fv_L03.c
 shared	HUD_DrawRectangleSimpleArea__FssssUi_L03	HUD_DrawRectangleSimpleArea__FssssUi	function	668	4	0	4	LEVEL3.REL:0x085410	
 shared	HUD_DrawRectangle__FssssffUiUiUiUif_L03	HUD_DrawRectangle__FssssffUiUiUiUif	function	1616	4	0	4	LEVEL3.REL:0x085888	
 shared	HUD_DrawParallelogram__FssssssffUiUiUiUif_L03	HUD_DrawParallelogram__FssssssffUiUiUiUif	function	1552	4	0	4	LEVEL3.REL:0x086220	
@@ -15365,9 +15365,9 @@ shared	Reset__16WalloperBurnType	Reset__16WalloperBurnType	function	8	5	5	5	LEVE
 04_skyscrapers	_DRAW_AllocateMesh__FUiUi_L04	_DRAW_AllocateMesh__FUiUi	function	292	1	0	1	LEVEL4.REL:0x04FD68	
 04_skyscrapers	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L04	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial	function	376	1	0	1	LEVEL4.REL:0x04FE90	
 04_skyscrapers	_DRAW_AllocateVertex__FUi15DRAW_VertFormat_L04	_DRAW_AllocateVertex__FUi15DRAW_VertFormat	function	164	1	0	1	LEVEL4.REL:0x050008	
-04_skyscrapers	DRAW_GetVertexBuffer__Fv_L04	DRAW_GetVertexBuffer__Fv	function	24	1	0	1	LEVEL4.REL:0x0502C8	
-04_skyscrapers	DRAW_GetVertexBufferSpace__Fv_L04	DRAW_GetVertexBufferSpace__Fv	function	36	1	0	1	LEVEL4.REL:0x0502E0	
-04_skyscrapers	DRAW_GetVertexBufferEnd__Fv_L04	DRAW_GetVertexBufferEnd__Fv	function	24	1	0	1	LEVEL4.REL:0x050308	
+04_skyscrapers	DRAW_GetVertexBuffer__Fv_L04	DRAW_GetVertexBuffer__Fv	function	24	1	1	1	LEVEL4.REL:0x0502C8	src/levels/04_skyscrapers/DRAW_GetVertexBuffer__Fv_L04.c
+04_skyscrapers	DRAW_GetVertexBufferSpace__Fv_L04	DRAW_GetVertexBufferSpace__Fv	function	36	1	1	1	LEVEL4.REL:0x0502E0	src/levels/04_skyscrapers/DRAW_GetVertexBufferSpace__Fv_L04.c
+04_skyscrapers	DRAW_GetVertexBufferEnd__Fv_L04	DRAW_GetVertexBufferEnd__Fv	function	24	1	1	1	LEVEL4.REL:0x050308	src/levels/04_skyscrapers/DRAW_GetVertexBufferEnd__Fv_L04.c
 04_skyscrapers	DRAW_PushMesh__FiUii_L04	DRAW_PushMesh__FiUii	function	288	1	0	1	LEVEL4.REL:0x0503F8	
 04_skyscrapers	DRAW_PushMeshEnd__FiUii_L04	DRAW_PushMeshEnd__FiUii	function	316	1	0	1	LEVEL4.REL:0x050518	
 04_skyscrapers	DRAW_DrawQuad__FP21DRAW_VertexUVColorPosPC8MATRIX43Ui_L04	DRAW_DrawQuad__FP21DRAW_VertexUVColorPosPC8MATRIX43Ui	function	1568	1	0	1	LEVEL4.REL:0x053EB8	
@@ -15388,7 +15388,7 @@ shared	Reset__16WalloperBurnType	Reset__16WalloperBurnType	function	8	5	5	5	LEVE
 04_skyscrapers	Allocate2DDrawObj__14DrawObjManagerRiPC21DrawObj2DCreateParams_L04	Allocate2DDrawObj__14DrawObjManagerRiPC21DrawObj2DCreateParams	function	844	1	0	1	LEVEL4.REL:0x06D110	
 04_skyscrapers	AllocateNVert__14DrawObjManagerib_L04	AllocateNVert__14DrawObjManagerib	function	152	1	0	1	LEVEL4.REL:0x06D498	
 04_skyscrapers	GetFontTextureID__14DrawObjManagerUi_L04	GetFontTextureID__14DrawObjManagerUi	function	36	1	1	1	LEVEL4.REL:0x06D810	src/levels/04_skyscrapers/GetFontTextureID__14DrawObjManagerUi_L04.c
-04_skyscrapers	GetHUDMapTextureID__14DrawObjManager_L04	GetHUDMapTextureID__14DrawObjManager	function	44	1	0	1	LEVEL4.REL:0x06D838	
+04_skyscrapers	GetHUDMapTextureID__14DrawObjManager_L04	GetHUDMapTextureID__14DrawObjManager	function	44	1	1	1	LEVEL4.REL:0x06D838	src/levels/04_skyscrapers/GetHUDMapTextureID__14DrawObjManager_L04.c
 04_skyscrapers	GetTextureIDUseTxtName__14DrawObjManagerUi_L04	GetTextureIDUseTxtName__14DrawObjManagerUi	function	320	1	0	1	LEVEL4.REL:0x06D868	
 04_skyscrapers	GetParticelTextureID__14DrawObjManagerUi_L04	GetParticelTextureID__14DrawObjManagerUi	function	64	1	0	1	LEVEL4.REL:0x06D9A8	
 04_skyscrapers	GetTextureID__14DrawObjManagerUi_L04	GetTextureID__14DrawObjManagerUi	function	216	1	0	1	LEVEL4.REL:0x06D9E8	
@@ -15436,7 +15436,7 @@ shared	func_L04_06FA9C	func_L04_06FA9C	function	24	3	0	3	LEVEL4.REL:0x06FA9C
 04_skyscrapers	_GLOBAL_$I$c__dev_projects_SAC_Src_Engine__All_Engine_cppFJaaaa	_GLOBAL_$I$c__dev_projects_SAC_Src_Engine__All_Engine.cppFJaaaa	function	32	1	1	1	LEVEL4.REL:0x07D250	src/levels/04_skyscrapers/_GLOBAL_$I$c__dev_projects_SAC_Src_Engine__All_Engine_cppFJaaaa.c
 04_skyscrapers	HUD_DisableScissoring__Fv_L04	HUD_DisableScissoring__Fv	function	96	1	0	1	LEVEL4.REL:0x0807B8	
 04_skyscrapers	_Internal_setScissoring__FUsUsUsUs_L04	_Internal_setScissoring__FUsUsUsUs	function	180	1	0	1	LEVEL4.REL:0x080898	
-04_skyscrapers	HUD_SetGuWidgetRenderState__Fv_L04	HUD_SetGuWidgetRenderState__Fv	function	120	1	0	1	LEVEL4.REL:0x080950	
+04_skyscrapers	HUD_SetGuWidgetRenderState__Fv_L04	HUD_SetGuWidgetRenderState__Fv	function	120	1	1	1	LEVEL4.REL:0x080950	src/levels/04_skyscrapers/HUD_SetGuWidgetRenderState__Fv_L04.c
 04_skyscrapers	HUD_DrawRectangleSimpleArea__FssssUi_L04	HUD_DrawRectangleSimpleArea__FssssUi	function	664	1	0	1	LEVEL4.REL:0x084090	
 04_skyscrapers	HUD_DrawRectangle__FssssffUiUiUiUif_L04	HUD_DrawRectangle__FssssffUiUiUiUif	function	1608	1	0	1	LEVEL4.REL:0x084500	
 04_skyscrapers	HUD_DrawParallelogram__FssssssffUiUiUiUif_L04	HUD_DrawParallelogram__FssssssffUiUiUiUif	function	1544	1	0	1	LEVEL4.REL:0x084E90	
@@ -16420,9 +16420,9 @@ shared	PlayerCanSwitch__18GadgetBotCelebrate	PlayerCanSwitch__18GadgetBotCelebra
 05_giant	_DRAW_AllocateMesh__FUiUi_L05	_DRAW_AllocateMesh__FUiUi	function	300	1	0	1	LEVEL5.REL:0x04FC88	
 05_giant	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L05	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial	function	388	1	0	1	LEVEL5.REL:0x04FDB8	
 05_giant	_DRAW_AllocateVertex__FUi15DRAW_VertFormat_L05	_DRAW_AllocateVertex__FUi15DRAW_VertFormat	function	168	1	0	1	LEVEL5.REL:0x04FF40	
-05_giant	DRAW_GetVertexBuffer__Fv_L05	DRAW_GetVertexBuffer__Fv	function	28	1	0	1	LEVEL5.REL:0x050200	
-05_giant	DRAW_GetVertexBufferSpace__Fv_L05	DRAW_GetVertexBufferSpace__Fv	function	40	1	0	1	LEVEL5.REL:0x050220	
-05_giant	DRAW_GetVertexBufferEnd__Fv_L05	DRAW_GetVertexBufferEnd__Fv	function	28	1	0	1	LEVEL5.REL:0x050248	
+05_giant	DRAW_GetVertexBuffer__Fv_L05	DRAW_GetVertexBuffer__Fv	function	28	1	1	1	LEVEL5.REL:0x050200	src/levels/05_giant/DRAW_GetVertexBuffer__Fv_L05.c
+05_giant	DRAW_GetVertexBufferSpace__Fv_L05	DRAW_GetVertexBufferSpace__Fv	function	40	1	1	1	LEVEL5.REL:0x050220	src/levels/05_giant/DRAW_GetVertexBufferSpace__Fv_L05.c
+05_giant	DRAW_GetVertexBufferEnd__Fv_L05	DRAW_GetVertexBufferEnd__Fv	function	28	1	1	1	LEVEL5.REL:0x050248	src/levels/05_giant/DRAW_GetVertexBufferEnd__Fv_L05.c
 05_giant	DRAW_PushMesh__FiUii_L05	DRAW_PushMesh__FiUii	function	296	1	0	1	LEVEL5.REL:0x050340	
 05_giant	DRAW_PushMeshEnd__FiUii_L05	DRAW_PushMeshEnd__FiUii	function	324	1	0	1	LEVEL5.REL:0x050468	
 05_giant	DRAW_DrawRing__FiPC4VEC3ffP2UVPC2UVUiUiUi_L05	DRAW_DrawRing__FiPC4VEC3ffP2UVPC2UVUiUiUi	function	868	1	0	1	LEVEL5.REL:0x050A10	
@@ -16458,7 +16458,7 @@ shared	PlayerCanSwitch__18GadgetBotCelebrate	PlayerCanSwitch__18GadgetBotCelebra
 05_giant	Get2DDrawObj__14DrawObjManageri_L05	Get2DDrawObj__14DrawObjManageri	function	24	1	0	1	LEVEL5.REL:0x06D4B0	
 05_giant	AllocateNVert__14DrawObjManagerib_L05	AllocateNVert__14DrawObjManagerib	function	204	1	0	1	LEVEL5.REL:0x06D4C8	
 05_giant	GetFontTextureID__14DrawObjManagerUi_L05	GetFontTextureID__14DrawObjManagerUi	function	36	1	1	1	LEVEL5.REL:0x06D878	src/levels/05_giant/GetFontTextureID__14DrawObjManagerUi_L05.c
-05_giant	GetHUDMapTextureID__14DrawObjManager_L05	GetHUDMapTextureID__14DrawObjManager	function	48	1	0	1	LEVEL5.REL:0x06D8A0	
+05_giant	GetHUDMapTextureID__14DrawObjManager_L05	GetHUDMapTextureID__14DrawObjManager	function	48	1	1	1	LEVEL5.REL:0x06D8A0	src/levels/05_giant/GetHUDMapTextureID__14DrawObjManager_L05.c
 05_giant	GetTextureIDUseTxtName__14DrawObjManagerUi_L05	GetTextureIDUseTxtName__14DrawObjManagerUi	function	324	1	0	1	LEVEL5.REL:0x06D8D0	
 05_giant	GetParticelTextureID__14DrawObjManagerUi_L05	GetParticelTextureID__14DrawObjManagerUi	function	68	1	0	1	LEVEL5.REL:0x06DA18	
 05_giant	GetTextureID__14DrawObjManagerUi_L05	GetTextureID__14DrawObjManagerUi	function	240	1	0	1	LEVEL5.REL:0x06DA60	
@@ -16511,7 +16511,7 @@ shared	func_L05_06FBA8	func_L05_06FBA8	function	28	4	0	4	LEVEL5.REL:0x06FBA8
 05_giant	FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY_L05	FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY	function	180	1	0	1	LEVEL5.REL:0x07D818	
 05_giant	HUD_DisableScissoring__Fv_L05	HUD_DisableScissoring__Fv	function	112	1	0	1	LEVEL5.REL:0x080918	
 05_giant	_Internal_setScissoring__FUsUsUsUs_L05	_Internal_setScissoring__FUsUsUsUs	function	184	1	0	1	LEVEL5.REL:0x080A08	
-05_giant	HUD_SetGuWidgetRenderState__Fv_L05	HUD_SetGuWidgetRenderState__Fv	function	124	1	0	1	LEVEL5.REL:0x080AC0	
+05_giant	HUD_SetGuWidgetRenderState__Fv_L05	HUD_SetGuWidgetRenderState__Fv	function	124	1	1	1	LEVEL5.REL:0x080AC0	src/levels/05_giant/HUD_SetGuWidgetRenderState__Fv_L05.c
 05_giant	HUD_DrawRectangleSimpleArea__FssssUi_L05	HUD_DrawRectangleSimpleArea__FssssUi	function	668	1	0	1	LEVEL5.REL:0x084208	
 05_giant	HUD_DrawRectangle__FssssffUiUiUiUif_L05	HUD_DrawRectangle__FssssffUiUiUiUif	function	1616	1	0	1	LEVEL5.REL:0x084680	
 05_giant	HUD_DrawParallelogram__FssssssffUiUiUiUif_L05	HUD_DrawParallelogram__FssssssffUiUiUiUif	function	1552	1	0	1	LEVEL5.REL:0x085018	
@@ -17576,9 +17576,9 @@ shared	SetApeGlobals__Fv_L09	SetApeGlobals__Fv	function	488	6	0	6	LEVEL9.REL:0x0
 09_cafeteria	_DRAW_AllocateMesh__FUiUi_L09	_DRAW_AllocateMesh__FUiUi	function	292	1	0	1	LEVEL9.REL:0x04FD28	
 09_cafeteria	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L09	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial	function	376	1	0	1	LEVEL9.REL:0x04FE50	
 09_cafeteria	_DRAW_AllocateVertex__FUi15DRAW_VertFormat_L09	_DRAW_AllocateVertex__FUi15DRAW_VertFormat	function	164	1	0	1	LEVEL9.REL:0x04FFC8	
-09_cafeteria	DRAW_GetVertexBuffer__Fv_L09	DRAW_GetVertexBuffer__Fv	function	24	1	0	1	LEVEL9.REL:0x050288	
-09_cafeteria	DRAW_GetVertexBufferSpace__Fv_L09	DRAW_GetVertexBufferSpace__Fv	function	36	1	0	1	LEVEL9.REL:0x0502A0	
-09_cafeteria	DRAW_GetVertexBufferEnd__Fv_L09	DRAW_GetVertexBufferEnd__Fv	function	24	1	0	1	LEVEL9.REL:0x0502C8	
+09_cafeteria	DRAW_GetVertexBuffer__Fv_L09	DRAW_GetVertexBuffer__Fv	function	24	1	1	1	LEVEL9.REL:0x050288	src/levels/09_cafeteria/DRAW_GetVertexBuffer__Fv_L09.c
+09_cafeteria	DRAW_GetVertexBufferSpace__Fv_L09	DRAW_GetVertexBufferSpace__Fv	function	36	1	1	1	LEVEL9.REL:0x0502A0	src/levels/09_cafeteria/DRAW_GetVertexBufferSpace__Fv_L09.c
+09_cafeteria	DRAW_GetVertexBufferEnd__Fv_L09	DRAW_GetVertexBufferEnd__Fv	function	24	1	1	1	LEVEL9.REL:0x0502C8	src/levels/09_cafeteria/DRAW_GetVertexBufferEnd__Fv_L09.c
 09_cafeteria	DRAW_PushMesh__FiUii_L09	DRAW_PushMesh__FiUii	function	288	1	0	1	LEVEL9.REL:0x0503B8	
 09_cafeteria	DRAW_PushMeshEnd__FiUii_L09	DRAW_PushMeshEnd__FiUii	function	316	1	0	1	LEVEL9.REL:0x0504D8	
 09_cafeteria	DRAW_DrawQuad__FP21DRAW_VertexUVColorPosPC8MATRIX43Ui_L09	DRAW_DrawQuad__FP21DRAW_VertexUVColorPosPC8MATRIX43Ui	function	1568	1	0	1	LEVEL9.REL:0x053E78	
@@ -17603,7 +17603,7 @@ shared	SetApeGlobals__Fv_L09	SetApeGlobals__Fv	function	488	6	0	6	LEVEL9.REL:0x0
 09_cafeteria	AllocateFXObj__14DrawObjManagerPC21DrawObjFXCreateParams_L09	AllocateFXObj__14DrawObjManagerPC21DrawObjFXCreateParams	function	756	1	0	1	LEVEL9.REL:0x06E298	
 09_cafeteria	AllocateNVert__14DrawObjManagerib_L09	AllocateNVert__14DrawObjManagerib	function	284	1	0	1	LEVEL9.REL:0x06E5C0	
 09_cafeteria	GetFontTextureID__14DrawObjManagerUi_L09	GetFontTextureID__14DrawObjManagerUi	function	36	1	1	1	LEVEL9.REL:0x06E9C0	src/levels/09_cafeteria/GetFontTextureID__14DrawObjManagerUi_L09.c
-09_cafeteria	GetHUDMapTextureID__14DrawObjManager_L09	GetHUDMapTextureID__14DrawObjManager	function	44	1	0	1	LEVEL9.REL:0x06E9E8	
+09_cafeteria	GetHUDMapTextureID__14DrawObjManager_L09	GetHUDMapTextureID__14DrawObjManager	function	44	1	1	1	LEVEL9.REL:0x06E9E8	src/levels/09_cafeteria/GetHUDMapTextureID__14DrawObjManager_L09.c
 09_cafeteria	GetTextureIDUseTxtName__14DrawObjManagerUi_L09	GetTextureIDUseTxtName__14DrawObjManagerUi	function	320	1	0	1	LEVEL9.REL:0x06EA18	
 09_cafeteria	GetParticelTextureID__14DrawObjManagerUi_L09	GetParticelTextureID__14DrawObjManagerUi	function	64	1	0	1	LEVEL9.REL:0x06EB58	
 09_cafeteria	GetTextureID__14DrawObjManagerUi_L09	GetTextureID__14DrawObjManagerUi	function	216	1	0	1	LEVEL9.REL:0x06EB98	
@@ -17651,7 +17651,7 @@ shared	SetApeGlobals__Fv_L09	SetApeGlobals__Fv	function	488	6	0	6	LEVEL9.REL:0x0
 09_cafeteria	_GLOBAL_$I$c__dev_projects_SAC_Src_Engine__All_Engine_cppHJaaaa	_GLOBAL_$I$c__dev_projects_SAC_Src_Engine__All_Engine.cppHJaaaa	function	32	1	1	1	LEVEL9.REL:0x07E400	src/levels/09_cafeteria/_GLOBAL_$I$c__dev_projects_SAC_Src_Engine__All_Engine_cppHJaaaa.c
 09_cafeteria	HUD_DisableScissoring__Fv_L09	HUD_DisableScissoring__Fv	function	96	1	0	1	LEVEL9.REL:0x081968	
 09_cafeteria	_Internal_setScissoring__FUsUsUsUs_L09	_Internal_setScissoring__FUsUsUsUs	function	180	1	0	1	LEVEL9.REL:0x081A48	
-09_cafeteria	HUD_SetGuWidgetRenderState__Fv_L09	HUD_SetGuWidgetRenderState__Fv	function	120	1	0	1	LEVEL9.REL:0x081B00	
+09_cafeteria	HUD_SetGuWidgetRenderState__Fv_L09	HUD_SetGuWidgetRenderState__Fv	function	120	1	1	1	LEVEL9.REL:0x081B00	src/levels/09_cafeteria/HUD_SetGuWidgetRenderState__Fv_L09.c
 09_cafeteria	HUD_DrawRectangleSimpleArea__FssssUi_L09	HUD_DrawRectangleSimpleArea__FssssUi	function	664	1	0	1	LEVEL9.REL:0x085240	
 09_cafeteria	HUD_DrawRectangle__FssssffUiUiUiUif_L09	HUD_DrawRectangle__FssssffUiUiUiUif	function	1608	1	0	1	LEVEL9.REL:0x0856B0	
 09_cafeteria	HUD_DrawParallelogram__FssssssffUiUiUiUif_L09	HUD_DrawParallelogram__FssssssffUiUiUiUif	function	1544	1	0	1	LEVEL9.REL:0x086040	
@@ -18435,7 +18435,7 @@ shared	_DRAW_AllocateMesh__FUiUi_L11	_DRAW_AllocateMesh__FUiUi	function	292	2	0	
 shared	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L11	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial	function	376	2	0	2	LEVEL11.REL:0x04FE90	
 shared	_DRAW_AllocateVertex__FUi15DRAW_VertFormat_L11	_DRAW_AllocateVertex__FUi15DRAW_VertFormat	function	164	2	0	2	LEVEL11.REL:0x050008	
 shared	DRAW_GetVertexBuffer__Fv_L11	DRAW_GetVertexBuffer__Fv	function	24	2	2	2	LEVEL11.REL:0x0502C8	src/levels/shared/DRAW_GetVertexBuffer__Fv_L11.c
-shared	DRAW_GetVertexBufferSpace__Fv_L11	DRAW_GetVertexBufferSpace__Fv	function	36	2	0	2	LEVEL11.REL:0x0502E0	
+shared	DRAW_GetVertexBufferSpace__Fv_L11	DRAW_GetVertexBufferSpace__Fv	function	36	2	2	2	LEVEL11.REL:0x0502E0	src/levels/shared/DRAW_GetVertexBufferSpace__Fv_L11.c
 shared	DRAW_GetVertexBufferEnd__Fv_L11	DRAW_GetVertexBufferEnd__Fv	function	24	2	2	2	LEVEL11.REL:0x050308	src/levels/shared/DRAW_GetVertexBufferEnd__Fv_L11.c
 shared	DRAW_PushMesh__FiUii_L11	DRAW_PushMesh__FiUii	function	288	2	0	2	LEVEL11.REL:0x0503F8	
 shared	DRAW_PushMeshEnd__FiUii_L11	DRAW_PushMeshEnd__FiUii	function	316	2	0	2	LEVEL11.REL:0x050518	
@@ -18472,7 +18472,7 @@ shared	Allocate3DDrawObj__14DrawObjManagerRiPC21DrawObj3DCreateParams_L11	Alloca
 shared	Allocate2DDrawObj__14DrawObjManagerRiPC21DrawObj2DCreateParams_L11	Allocate2DDrawObj__14DrawObjManagerRiPC21DrawObj2DCreateParams	function	844	2	0	2	LEVEL11.REL:0x06D140	
 shared	AllocateNVert__14DrawObjManagerib_L11	AllocateNVert__14DrawObjManagerib	function	156	2	0	2	LEVEL11.REL:0x06D4C8	
 shared	GetFontTextureID__14DrawObjManagerUi_L11	GetFontTextureID__14DrawObjManagerUi	function	36	2	2	2	LEVEL11.REL:0x06D848	src/levels/shared/GetFontTextureID__14DrawObjManagerUi_L11.c
-shared	GetHUDMapTextureID__14DrawObjManager_L11	GetHUDMapTextureID__14DrawObjManager	function	44	2	0	2	LEVEL11.REL:0x06D870	
+shared	GetHUDMapTextureID__14DrawObjManager_L11	GetHUDMapTextureID__14DrawObjManager	function	44	2	2	2	LEVEL11.REL:0x06D870	src/levels/shared/GetHUDMapTextureID__14DrawObjManager_L11.c
 shared	GetTextureIDUseTxtName__14DrawObjManagerUi_L11	GetTextureIDUseTxtName__14DrawObjManagerUi	function	320	2	0	2	LEVEL11.REL:0x06D8A0	
 shared	GetParticelTextureID__14DrawObjManagerUi_L11	GetParticelTextureID__14DrawObjManagerUi	function	64	2	0	2	LEVEL11.REL:0x06D9E0	
 shared	GetTextureID__14DrawObjManagerUi_L11	GetTextureID__14DrawObjManagerUi	function	216	2	0	2	LEVEL11.REL:0x06DA20	
@@ -18515,7 +18515,7 @@ shared	FADEOVERLAY_ForceBlackScreen__Fv_L11	FADEOVERLAY_ForceBlackScreen__Fv	fun
 shared	FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY_L11	FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY	function	172	3	0	3	LEVEL11.REL:0x07D6F8	
 shared	HUD_DisableScissoring__Fv_L11	HUD_DisableScissoring__Fv	function	96	2	0	2	LEVEL11.REL:0x0807F0	
 shared	_Internal_setScissoring__FUsUsUsUs_L11	_Internal_setScissoring__FUsUsUsUs	function	180	2	0	2	LEVEL11.REL:0x0808D0	
-shared	HUD_SetGuWidgetRenderState__Fv_L11	HUD_SetGuWidgetRenderState__Fv	function	120	2	0	2	LEVEL11.REL:0x080988	
+shared	HUD_SetGuWidgetRenderState__Fv_L11	HUD_SetGuWidgetRenderState__Fv	function	120	2	2	2	LEVEL11.REL:0x080988	src/levels/shared/HUD_SetGuWidgetRenderState__Fv_L11.c
 shared	HUD_DrawRectangleSimpleArea__FssssUi_L11	HUD_DrawRectangleSimpleArea__FssssUi	function	664	2	0	2	LEVEL11.REL:0x0840C8	
 shared	HUD_DrawRectangle__FssssffUiUiUiUif_L11	HUD_DrawRectangle__FssssffUiUiUiUif	function	1608	2	0	2	LEVEL11.REL:0x084538	
 shared	HUD_DrawParallelogram__FssssssffUiUiUiUif_L11	HUD_DrawParallelogram__FssssssffUiUiUiUif	function	1544	2	0	2	LEVEL11.REL:0x084EC8	
@@ -20593,9 +20593,9 @@ shared	Vaporize__20BoltThiefBombContentP4Moby	Vaporize__20BoltThiefBombContentP4
 17_race	_DRAW_AllocateMesh__FUiUi_L17	_DRAW_AllocateMesh__FUiUi	function	292	1	0	1	LEVEL17.REL:0x04FC70	
 17_race	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L17	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial	function	376	1	0	1	LEVEL17.REL:0x04FD98	
 17_race	_DRAW_AllocateVertex__FUi15DRAW_VertFormat_L17	_DRAW_AllocateVertex__FUi15DRAW_VertFormat	function	164	1	0	1	LEVEL17.REL:0x04FF10	
-17_race	DRAW_GetVertexBuffer__Fv_L17	DRAW_GetVertexBuffer__Fv	function	24	1	0	1	LEVEL17.REL:0x0501D0	
-17_race	DRAW_GetVertexBufferSpace__Fv_L17	DRAW_GetVertexBufferSpace__Fv	function	36	1	0	1	LEVEL17.REL:0x0501E8	
-17_race	DRAW_GetVertexBufferEnd__Fv_L17	DRAW_GetVertexBufferEnd__Fv	function	24	1	0	1	LEVEL17.REL:0x050210	
+17_race	DRAW_GetVertexBuffer__Fv_L17	DRAW_GetVertexBuffer__Fv	function	24	1	1	1	LEVEL17.REL:0x0501D0	src/levels/17_race/DRAW_GetVertexBuffer__Fv_L17.c
+17_race	DRAW_GetVertexBufferSpace__Fv_L17	DRAW_GetVertexBufferSpace__Fv	function	36	1	1	1	LEVEL17.REL:0x0501E8	src/levels/17_race/DRAW_GetVertexBufferSpace__Fv_L17.c
+17_race	DRAW_GetVertexBufferEnd__Fv_L17	DRAW_GetVertexBufferEnd__Fv	function	24	1	1	1	LEVEL17.REL:0x050210	src/levels/17_race/DRAW_GetVertexBufferEnd__Fv_L17.c
 17_race	DRAW_PushMesh__FiUii_L17	DRAW_PushMesh__FiUii	function	288	1	0	1	LEVEL17.REL:0x050300	
 17_race	DRAW_PushMeshEnd__FiUii_L17	DRAW_PushMeshEnd__FiUii	function	316	1	0	1	LEVEL17.REL:0x050420	
 17_race	DRAW_DrawQuad__FP21DRAW_VertexUVColorPosPC8MATRIX43Ui_L17	DRAW_DrawQuad__FP21DRAW_VertexUVColorPosPC8MATRIX43Ui	function	1568	1	0	1	LEVEL17.REL:0x053DC0	
@@ -20616,7 +20616,7 @@ shared	Vaporize__20BoltThiefBombContentP4Moby	Vaporize__20BoltThiefBombContentP4
 17_race	Allocate2DDrawObj__14DrawObjManagerRiPC21DrawObj2DCreateParams_L17	Allocate2DDrawObj__14DrawObjManagerRiPC21DrawObj2DCreateParams	function	844	1	0	1	LEVEL17.REL:0x06D030	
 17_race	AllocateNVert__14DrawObjManagerib_L17	AllocateNVert__14DrawObjManagerib	function	156	1	0	1	LEVEL17.REL:0x06D3B8	
 17_race	GetFontTextureID__14DrawObjManagerUi_L17	GetFontTextureID__14DrawObjManagerUi	function	36	1	1	1	LEVEL17.REL:0x06D738	src/levels/17_race/GetFontTextureID__14DrawObjManagerUi_L17.c
-17_race	GetHUDMapTextureID__14DrawObjManager_L17	GetHUDMapTextureID__14DrawObjManager	function	44	1	0	1	LEVEL17.REL:0x06D760	
+17_race	GetHUDMapTextureID__14DrawObjManager_L17	GetHUDMapTextureID__14DrawObjManager	function	44	1	1	1	LEVEL17.REL:0x06D760	src/levels/17_race/GetHUDMapTextureID__14DrawObjManager_L17.c
 17_race	GetTextureIDUseTxtName__14DrawObjManagerUi_L17	GetTextureIDUseTxtName__14DrawObjManagerUi	function	320	1	0	1	LEVEL17.REL:0x06D790	
 17_race	GetParticelTextureID__14DrawObjManagerUi_L17	GetParticelTextureID__14DrawObjManagerUi	function	64	1	0	1	LEVEL17.REL:0x06D8D0	
 17_race	GetTextureID__14DrawObjManagerUi_L17	GetTextureID__14DrawObjManagerUi	function	216	1	0	1	LEVEL17.REL:0x06D910	
@@ -20656,7 +20656,7 @@ shared	Vaporize__20BoltThiefBombContentP4Moby	Vaporize__20BoltThiefBombContentP4
 17_race	_GLOBAL_$I$c__dev_projects_SAC_Src_Engine__All_Engine_cppKtaaaa	_GLOBAL_$I$c__dev_projects_SAC_Src_Engine__All_Engine.cppKtaaaa	function	32	1	1	1	LEVEL17.REL:0x07D178	src/levels/17_race/_GLOBAL_$I$c__dev_projects_SAC_Src_Engine__All_Engine_cppKtaaaa.c
 17_race	HUD_DisableScissoring__Fv_L17	HUD_DisableScissoring__Fv	function	96	1	0	1	LEVEL17.REL:0x0806E0	
 17_race	_Internal_setScissoring__FUsUsUsUs_L17	_Internal_setScissoring__FUsUsUsUs	function	180	1	0	1	LEVEL17.REL:0x0807C0	
-17_race	HUD_SetGuWidgetRenderState__Fv_L17	HUD_SetGuWidgetRenderState__Fv	function	120	1	0	1	LEVEL17.REL:0x080878	
+17_race	HUD_SetGuWidgetRenderState__Fv_L17	HUD_SetGuWidgetRenderState__Fv	function	120	1	1	1	LEVEL17.REL:0x080878	src/levels/17_race/HUD_SetGuWidgetRenderState__Fv_L17.c
 17_race	HUD_DrawRectangleSimpleArea__FssssUi_L17	HUD_DrawRectangleSimpleArea__FssssUi	function	664	1	0	1	LEVEL17.REL:0x083FB8	
 17_race	HUD_DrawRectangle__FssssffUiUiUiUif_L17	HUD_DrawRectangle__FssssffUiUiUiUif	function	1608	1	0	1	LEVEL17.REL:0x084428	
 17_race	HUD_DrawParallelogram__FssssssffUiUiUiUif_L17	HUD_DrawParallelogram__FssssssffUiUiUiUif	function	1544	1	0	1	LEVEL17.REL:0x084DB8	
@@ -22590,9 +22590,9 @@ shared	DRAW_DrawCardWithNormalAndUp__FP4VEC3N20UiffUi_L24	DRAW_DrawCardWithNorma
 shared	_DRAW_AllocateMesh__FUiUi_L24	_DRAW_AllocateMesh__FUiUi	function	300	2	0	2	LEVEL24.REL:0x04FC80	
 shared	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L24	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial	function	388	2	0	2	LEVEL24.REL:0x04FDB0	
 shared	_DRAW_AllocateVertex__FUi15DRAW_VertFormat_L24	_DRAW_AllocateVertex__FUi15DRAW_VertFormat	function	168	2	0	2	LEVEL24.REL:0x04FF38	
-shared	DRAW_GetVertexBuffer__Fv_L24	DRAW_GetVertexBuffer__Fv	function	28	2	0	2	LEVEL24.REL:0x0501F8	
-shared	DRAW_GetVertexBufferSpace__Fv_L24	DRAW_GetVertexBufferSpace__Fv	function	40	2	0	2	LEVEL24.REL:0x050218	
-shared	DRAW_GetVertexBufferEnd__Fv_L24	DRAW_GetVertexBufferEnd__Fv	function	28	2	0	2	LEVEL24.REL:0x050240	
+shared	DRAW_GetVertexBuffer__Fv_L24	DRAW_GetVertexBuffer__Fv	function	28	2	2	2	LEVEL24.REL:0x0501F8	src/levels/shared/DRAW_GetVertexBuffer__Fv_L24.c
+shared	DRAW_GetVertexBufferSpace__Fv_L24	DRAW_GetVertexBufferSpace__Fv	function	40	2	2	2	LEVEL24.REL:0x050218	src/levels/shared/DRAW_GetVertexBufferSpace__Fv_L24.c
+shared	DRAW_GetVertexBufferEnd__Fv_L24	DRAW_GetVertexBufferEnd__Fv	function	28	2	2	2	LEVEL24.REL:0x050240	src/levels/shared/DRAW_GetVertexBufferEnd__Fv_L24.c
 shared	DRAW_PushMesh__FiUii_L24	DRAW_PushMesh__FiUii	function	296	2	0	2	LEVEL24.REL:0x050338	
 shared	DRAW_PushMeshEnd__FiUii_L24	DRAW_PushMeshEnd__FiUii	function	324	2	0	2	LEVEL24.REL:0x050460	
 shared	DRAW_DrawRing__FiPC4VEC3ffP2UVPC2UVUiUiUi_L24	DRAW_DrawRing__FiPC4VEC3ffP2UVPC2UVUiUiUi	function	868	2	0	2	LEVEL24.REL:0x050A08	
@@ -22628,7 +22628,7 @@ shared	Allocate2DDrawObj__14DrawObjManagerRiPC21DrawObj2DCreateParams_L24	Alloca
 shared	Get2DDrawObj__14DrawObjManageri_L24	Get2DDrawObj__14DrawObjManageri	function	20	2	2	2	LEVEL24.REL:0x06D470	src/levels/shared/Get2DDrawObj__14DrawObjManageri_L24.c
 shared	AllocateNVert__14DrawObjManagerib_L24	AllocateNVert__14DrawObjManagerib	function	204	2	0	2	LEVEL24.REL:0x06D488	
 shared	GetFontTextureID__14DrawObjManagerUi_L24	GetFontTextureID__14DrawObjManagerUi	function	36	2	2	2	LEVEL24.REL:0x06D838	src/levels/shared/GetFontTextureID__14DrawObjManagerUi_L24.c
-shared	GetHUDMapTextureID__14DrawObjManager_L24	GetHUDMapTextureID__14DrawObjManager	function	48	2	0	2	LEVEL24.REL:0x06D860	
+shared	GetHUDMapTextureID__14DrawObjManager_L24	GetHUDMapTextureID__14DrawObjManager	function	48	2	2	2	LEVEL24.REL:0x06D860	src/levels/shared/GetHUDMapTextureID__14DrawObjManager_L24.c
 shared	GetTextureIDUseTxtName__14DrawObjManagerUi_L24	GetTextureIDUseTxtName__14DrawObjManagerUi	function	324	2	0	2	LEVEL24.REL:0x06D890	
 shared	GetParticelTextureID__14DrawObjManagerUi_L24	GetParticelTextureID__14DrawObjManagerUi	function	68	2	0	2	LEVEL24.REL:0x06D9D8	
 shared	GetTextureID__14DrawObjManagerUi_L24	GetTextureID__14DrawObjManagerUi	function	240	2	0	2	LEVEL24.REL:0x06DA20	
@@ -22672,7 +22672,7 @@ shared	FADEOVERLAY_ForceBlackScreen__Fv_L24	FADEOVERLAY_ForceBlackScreen__Fv	fun
 shared	FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY_L24	FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY	function	176	2	0	2	LEVEL24.REL:0x07D7C8	
 shared	HUD_DisableScissoring__Fv_L24	HUD_DisableScissoring__Fv	function	108	2	0	2	LEVEL24.REL:0x0808C0	
 shared	_Internal_setScissoring__FUsUsUsUs_L24	_Internal_setScissoring__FUsUsUsUs	function	184	2	0	2	LEVEL24.REL:0x0809B0	
-shared	HUD_SetGuWidgetRenderState__Fv_L24	HUD_SetGuWidgetRenderState__Fv	function	124	2	0	2	LEVEL24.REL:0x080A68	
+shared	HUD_SetGuWidgetRenderState__Fv_L24	HUD_SetGuWidgetRenderState__Fv	function	124	2	2	2	LEVEL24.REL:0x080A68	src/levels/shared/HUD_SetGuWidgetRenderState__Fv_L24.c
 shared	HUD_DrawRectangleSimpleArea__FssssUi_L24	HUD_DrawRectangleSimpleArea__FssssUi	function	668	2	0	2	LEVEL24.REL:0x0841B0	
 shared	HUD_DrawRectangle__FssssffUiUiUiUif_L24	HUD_DrawRectangle__FssssffUiUiUiUif	function	1616	2	0	2	LEVEL24.REL:0x084628	
 shared	HUD_DrawParallelogram__FssssssffUiUiUiUif_L24	HUD_DrawParallelogram__FssssssffUiUiUiUif	function	1552	2	0	2	LEVEL24.REL:0x084FC0	
@@ -23363,7 +23363,7 @@ shared	GCSSOUND_Update__Fv	GCSSOUND_Update__Fv	function	28	2	2	2	LEVEL24.REL:0x0
 shared	GCSSOUND_PlayInternal__F17GCSSOUND_SourceIDPC4VEC3P15GCSSOUND_Handleffff	GCSSOUND_PlayInternal__F17GCSSOUND_SourceIDPC4VEC3P15GCSSOUND_Handleffff	function	512	2	0	2	LEVEL24.REL:0x0F0FE8	
 shared	GCSSOUND_PlayInternal__F17GCSSOUND_SourceIDPC4VEC3P15GCSSOUND_Handle	GCSSOUND_PlayInternal__F17GCSSOUND_SourceIDPC4VEC3P15GCSSOUND_Handle	function	60	2	0	2	LEVEL24.REL:0x0F11E8	
 shared	GCSSOUND_CreateHandle__FP15GCSSOUND_Handle	GCSSOUND_CreateHandle__FP15GCSSOUND_Handle	function	16	2	2	2	LEVEL24.REL:0x0F1228	src/levels/shared/GCSSOUND_CreateHandle__FP15GCSSOUND_Handle.c
-shared	GCSSOUND_DestroyHandle__FP15GCSSOUND_Handle	GCSSOUND_DestroyHandle__FP15GCSSOUND_Handle	function	16	2	0	2	LEVEL24.REL:0x0F1238	
+shared	GCSSOUND_DestroyHandle__FP15GCSSOUND_Handle	GCSSOUND_DestroyHandle__FP15GCSSOUND_Handle	function	16	2	2	2	LEVEL24.REL:0x0F1238	src/levels/shared/GCSSOUND_DestroyHandle__FP15GCSSOUND_Handle.c
 shared	GCSSOUND_ResetHandle__FP15GCSSOUND_Handle	GCSSOUND_ResetHandle__FP15GCSSOUND_Handle	function	28	2	2	2	LEVEL24.REL:0x0F1248	src/levels/shared/GCSSOUND_ResetHandle__FP15GCSSOUND_Handle.c
 shared	GCSSOUND_EmitterResetAll__Fv	GCSSOUND_EmitterResetAll__Fv	function	12	2	2	2	LEVEL24.REL:0x0F1268	src/levels/shared/GCSSOUND_EmitterResetAll__Fv.c
 shared	GCSSOUND_Emit__FPC22GCSSOUND_EmitterConfigPC4VEC3	GCSSOUND_Emit__FPC22GCSSOUND_EmitterConfigPC4VEC3	function	96	2	0	2	LEVEL24.REL:0x0F1278	
@@ -24325,9 +24325,9 @@ shared	WaterSpout_EmitQuad__FP24WaterSpoutCirclesEmitterPC20WaterSpoutQuadConfig
 29_base	_DRAW_AllocateMesh__FUiUi_L29	_DRAW_AllocateMesh__FUiUi	function	296	1	0	1	LEVEL29.REL:0x04FD80	
 29_base	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L29	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial	function	384	1	0	1	LEVEL29.REL:0x04FEA8	
 29_base	_DRAW_AllocateVertex__FUi15DRAW_VertFormat_L29	_DRAW_AllocateVertex__FUi15DRAW_VertFormat	function	168	1	0	1	LEVEL29.REL:0x050028	
-29_base	DRAW_GetVertexBuffer__Fv_L29	DRAW_GetVertexBuffer__Fv	function	28	1	0	1	LEVEL29.REL:0x0502E8	
-29_base	DRAW_GetVertexBufferSpace__Fv_L29	DRAW_GetVertexBufferSpace__Fv	function	40	1	0	1	LEVEL29.REL:0x050308	
-29_base	DRAW_GetVertexBufferEnd__Fv_L29	DRAW_GetVertexBufferEnd__Fv	function	28	1	0	1	LEVEL29.REL:0x050330	
+29_base	DRAW_GetVertexBuffer__Fv_L29	DRAW_GetVertexBuffer__Fv	function	28	1	1	1	LEVEL29.REL:0x0502E8	src/levels/29_base/DRAW_GetVertexBuffer__Fv_L29.c
+29_base	DRAW_GetVertexBufferSpace__Fv_L29	DRAW_GetVertexBufferSpace__Fv	function	40	1	1	1	LEVEL29.REL:0x050308	src/levels/29_base/DRAW_GetVertexBufferSpace__Fv_L29.c
+29_base	DRAW_GetVertexBufferEnd__Fv_L29	DRAW_GetVertexBufferEnd__Fv	function	28	1	1	1	LEVEL29.REL:0x050330	src/levels/29_base/DRAW_GetVertexBufferEnd__Fv_L29.c
 29_base	DRAW_PushMesh__FiUii_L29	DRAW_PushMesh__FiUii	function	292	1	0	1	LEVEL29.REL:0x050428	
 29_base	DRAW_PushMeshEnd__FiUii_L29	DRAW_PushMeshEnd__FiUii	function	320	1	0	1	LEVEL29.REL:0x050550	
 29_base	DRAW_DrawRing__FiPC4VEC3ffP2UVPC2UVUiUiUi_L29	DRAW_DrawRing__FiPC4VEC3ffP2UVPC2UVUiUiUi	function	868	1	0	1	LEVEL29.REL:0x050AF0	
@@ -24363,7 +24363,7 @@ shared	WaterSpout_EmitQuad__FP24WaterSpoutCirclesEmitterPC20WaterSpoutQuadConfig
 29_base	Get2DDrawObj__14DrawObjManageri_L29	Get2DDrawObj__14DrawObjManageri	function	20	1	1	1	LEVEL29.REL:0x06D518	src/levels/29_base/Get2DDrawObj__14DrawObjManageri_L29.c
 29_base	AllocateNVert__14DrawObjManagerib_L29	AllocateNVert__14DrawObjManagerib	function	184	1	0	1	LEVEL29.REL:0x06D530	
 29_base	GetFontTextureID__14DrawObjManagerUi_L29	GetFontTextureID__14DrawObjManagerUi	function	36	1	1	1	LEVEL29.REL:0x06D8C8	src/levels/29_base/GetFontTextureID__14DrawObjManagerUi_L29.c
-29_base	GetHUDMapTextureID__14DrawObjManager_L29	GetHUDMapTextureID__14DrawObjManager	function	48	1	0	1	LEVEL29.REL:0x06D8F0	
+29_base	GetHUDMapTextureID__14DrawObjManager_L29	GetHUDMapTextureID__14DrawObjManager	function	48	1	1	1	LEVEL29.REL:0x06D8F0	src/levels/29_base/GetHUDMapTextureID__14DrawObjManager_L29.c
 29_base	GetTextureIDUseTxtName__14DrawObjManagerUi_L29	GetTextureIDUseTxtName__14DrawObjManagerUi	function	324	1	0	1	LEVEL29.REL:0x06D920	
 29_base	GetParticelTextureID__14DrawObjManagerUi_L29	GetParticelTextureID__14DrawObjManagerUi	function	68	1	0	1	LEVEL29.REL:0x06DA68	
 29_base	GetTextureID__14DrawObjManagerUi_L29	GetTextureID__14DrawObjManagerUi	function	240	1	0	1	LEVEL29.REL:0x06DAB0	
@@ -24408,7 +24408,7 @@ shared	WaterSpout_EmitQuad__FP24WaterSpoutCirclesEmitterPC20WaterSpoutQuadConfig
 29_base	FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY_L29	FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY	function	172	1	0	1	LEVEL29.REL:0x07D8D8	
 29_base	HUD_DisableScissoring__Fv_L29	HUD_DisableScissoring__Fv	function	104	1	0	1	LEVEL29.REL:0x0809D0	
 29_base	_Internal_setScissoring__FUsUsUsUs_L29	_Internal_setScissoring__FUsUsUsUs	function	184	1	0	1	LEVEL29.REL:0x080AB8	
-29_base	HUD_SetGuWidgetRenderState__Fv_L29	HUD_SetGuWidgetRenderState__Fv	function	124	1	0	1	LEVEL29.REL:0x080B70	
+29_base	HUD_SetGuWidgetRenderState__Fv_L29	HUD_SetGuWidgetRenderState__Fv	function	124	1	1	1	LEVEL29.REL:0x080B70	src/levels/29_base/HUD_SetGuWidgetRenderState__Fv_L29.c
 29_base	HUD_DrawRectangleSimpleArea__FssssUi_L29	HUD_DrawRectangleSimpleArea__FssssUi	function	668	1	0	1	LEVEL29.REL:0x0842B8	
 29_base	HUD_DrawRectangle__FssssffUiUiUiUif_L29	HUD_DrawRectangle__FssssffUiUiUiUif	function	1616	1	0	1	LEVEL29.REL:0x084730	
 29_base	HUD_DrawParallelogram__FssssssffUiUiUiUif_L29	HUD_DrawParallelogram__FssssssffUiUiUiUif	function	1552	1	0	1	LEVEL29.REL:0x0850C8	
@@ -24698,9 +24698,9 @@ shared	WaterSpout_EmitQuad__FP24WaterSpoutCirclesEmitterPC20WaterSpoutQuadConfig
 30_boss	_DRAW_AllocateMesh__FUiUi_L30	_DRAW_AllocateMesh__FUiUi	function	292	1	0	1	LEVEL30.REL:0x04FC78	
 30_boss	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L30	_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial	function	380	1	0	1	LEVEL30.REL:0x04FDA0	
 30_boss	_DRAW_AllocateVertex__FUi15DRAW_VertFormat_L30	_DRAW_AllocateVertex__FUi15DRAW_VertFormat	function	164	1	0	1	LEVEL30.REL:0x04FF20	
-30_boss	DRAW_GetVertexBuffer__Fv_L30	DRAW_GetVertexBuffer__Fv	function	24	1	0	1	LEVEL30.REL:0x0501E0	
-30_boss	DRAW_GetVertexBufferSpace__Fv_L30	DRAW_GetVertexBufferSpace__Fv	function	36	1	0	1	LEVEL30.REL:0x0501F8	
-30_boss	DRAW_GetVertexBufferEnd__Fv_L30	DRAW_GetVertexBufferEnd__Fv	function	24	1	0	1	LEVEL30.REL:0x050220	
+30_boss	DRAW_GetVertexBuffer__Fv_L30	DRAW_GetVertexBuffer__Fv	function	24	1	1	1	LEVEL30.REL:0x0501E0	src/levels/30_boss/DRAW_GetVertexBuffer__Fv_L30.c
+30_boss	DRAW_GetVertexBufferSpace__Fv_L30	DRAW_GetVertexBufferSpace__Fv	function	36	1	1	1	LEVEL30.REL:0x0501F8	src/levels/30_boss/DRAW_GetVertexBufferSpace__Fv_L30.c
+30_boss	DRAW_GetVertexBufferEnd__Fv_L30	DRAW_GetVertexBufferEnd__Fv	function	24	1	1	1	LEVEL30.REL:0x050220	src/levels/30_boss/DRAW_GetVertexBufferEnd__Fv_L30.c
 30_boss	DRAW_PushMesh__FiUii_L30	DRAW_PushMesh__FiUii	function	288	1	0	1	LEVEL30.REL:0x050310	
 30_boss	DRAW_PushMeshEnd__FiUii_L30	DRAW_PushMeshEnd__FiUii	function	316	1	0	1	LEVEL30.REL:0x050430	
 30_boss	DRAW_DrawRing__FiPC4VEC3ffP2UVPC2UVUiUiUi_L30	DRAW_DrawRing__FiPC4VEC3ffP2UVPC2UVUiUiUi	function	876	1	0	1	LEVEL30.REL:0x0509D0	
@@ -24736,7 +24736,7 @@ shared	WaterSpout_EmitQuad__FP24WaterSpoutCirclesEmitterPC20WaterSpoutQuadConfig
 30_boss	Get2DDrawObj__14DrawObjManageri_L30	Get2DDrawObj__14DrawObjManageri	function	24	1	1	1	LEVEL30.REL:0x06D418	src/levels/30_boss/Get2DDrawObj__14DrawObjManageri_L30.c
 30_boss	AllocateNVert__14DrawObjManagerib_L30	AllocateNVert__14DrawObjManagerib	function	156	1	0	1	LEVEL30.REL:0x06D430	
 30_boss	GetFontTextureID__14DrawObjManagerUi_L30	GetFontTextureID__14DrawObjManagerUi	function	36	1	1	1	LEVEL30.REL:0x06D7B0	src/levels/30_boss/GetFontTextureID__14DrawObjManagerUi_L30.c
-30_boss	GetHUDMapTextureID__14DrawObjManager_L30	GetHUDMapTextureID__14DrawObjManager	function	44	1	0	1	LEVEL30.REL:0x06D7D8	
+30_boss	GetHUDMapTextureID__14DrawObjManager_L30	GetHUDMapTextureID__14DrawObjManager	function	44	1	1	1	LEVEL30.REL:0x06D7D8	src/levels/30_boss/GetHUDMapTextureID__14DrawObjManager_L30.c
 30_boss	GetTextureIDUseTxtName__14DrawObjManagerUi_L30	GetTextureIDUseTxtName__14DrawObjManagerUi	function	320	1	0	1	LEVEL30.REL:0x06D808	
 30_boss	GetParticelTextureID__14DrawObjManagerUi_L30	GetParticelTextureID__14DrawObjManagerUi	function	64	1	0	1	LEVEL30.REL:0x06D948	
 30_boss	GetTextureID__14DrawObjManagerUi_L30	GetTextureID__14DrawObjManagerUi	function	216	1	0	1	LEVEL30.REL:0x06D988	
@@ -24789,7 +24789,7 @@ shared	WaterSpout_EmitQuad__FP24WaterSpoutCirclesEmitterPC20WaterSpoutQuadConfig
 30_boss	FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY_L30	FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY	function	176	1	0	1	LEVEL30.REL:0x07D660	
 30_boss	HUD_DisableScissoring__Fv_L30	HUD_DisableScissoring__Fv	function	100	1	0	1	LEVEL30.REL:0x080758	
 30_boss	_Internal_setScissoring__FUsUsUsUs_L30	_Internal_setScissoring__FUsUsUsUs	function	180	1	0	1	LEVEL30.REL:0x080840	
-30_boss	HUD_SetGuWidgetRenderState__Fv_L30	HUD_SetGuWidgetRenderState__Fv	function	120	1	0	1	LEVEL30.REL:0x0808F8	
+30_boss	HUD_SetGuWidgetRenderState__Fv_L30	HUD_SetGuWidgetRenderState__Fv	function	120	1	1	1	LEVEL30.REL:0x0808F8	src/levels/30_boss/HUD_SetGuWidgetRenderState__Fv_L30.c
 30_boss	HUD_DrawRectangleSimpleArea__FssssUi_L30	HUD_DrawRectangleSimpleArea__FssssUi	function	664	1	0	1	LEVEL30.REL:0x084038	
 30_boss	HUD_DrawRectangle__FssssffUiUiUiUif_L30	HUD_DrawRectangle__FssssffUiUiUiUif	function	1608	1	0	1	LEVEL30.REL:0x0844A8	
 30_boss	HUD_DrawParallelogram__FssssssffUiUiUiUif_L30	HUD_DrawParallelogram__FssssssffUiUiUiUif	function	1544	1	0	1	LEVEL30.REL:0x084E38	
