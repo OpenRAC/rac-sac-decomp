@@ -41,7 +41,7 @@ shared	Load__12ApeLevelInstP11ApeLevelDefP15AglRenderTarget	Load__12ApeLevelInst
 shared	SetCamera__12ApeLevelInstP11ApeLevelDefP15AglRenderTargetb	SetCamera__12ApeLevelInstP11ApeLevelDefP15AglRenderTargetb	function	116	31	0	31	FE.REL:0x003018	
 shared	LoadSceneFiles__12ApeLevelInstP11ApeLevelDef	LoadSceneFiles__12ApeLevelInstP11ApeLevelDef	function	216	31	0	31	FE.REL:0x003090	
 shared	ApplyAtmospherics__12ApeLevelInstP11ApeLevelDefP15AglRenderTargetbT3	ApplyAtmospherics__12ApeLevelInstP11ApeLevelDefP15AglRenderTargetbT3	function	1120	31	0	31	FE.REL:0x003168	
-shared	EndLoad__12ApeLevelInst	EndLoad__12ApeLevelInst	function	28	31	0	31	FE.REL:0x0035C8	
+shared	EndLoad__12ApeLevelInst	EndLoad__12ApeLevelInst	function	28	31	31	31	FE.REL:0x0035C8	src/levels/shared/EndLoad__12ApeLevelInst.c
 shared	Unload__12ApeLevelInst	Unload__12ApeLevelInst	function	128	31	0	31	FE.REL:0x0035E8	
 shared	Load__12ApeLevelInstUiP15AglRenderTarget	Load__12ApeLevelInstUiP15AglRenderTarget	function	192	31	0	31	FE.REL:0x003668	
 shared	Render__12ApeLevelInstP15AglRenderTarget	Render__12ApeLevelInstP15AglRenderTarget	function	40	31	31	31	FE.REL:0x003728	src/levels/shared/Render__12ApeLevelInstP15AglRenderTarget.c
@@ -53,12 +53,12 @@ shared	Open__12AglMovieBasePCcUi	Open__12AglMovieBasePCcUi	function	136	31	0	31	
 shared	Close__12AglMovieBase	Close__12AglMovieBase	function	64	31	31	31	FE.REL:0x003CB8	src/levels/shared/Close__12AglMovieBase.c
 shared	GetCurrentFrameNumber__C12AglMovieBase	GetCurrentFrameNumber__C12AglMovieBase	function	28	31	0	31	FE.REL:0x003CF8	
 shared	Play__12AglMovieBase	Play__12AglMovieBase	function	8	31	31	31	FE.REL:0x003D18	src/levels/shared/Play__12AglMovieBase.c
-shared	aglPs2MovieMalloc__FUi	aglPs2MovieMalloc__FUi	function	80	31	0	31	FE.REL:0x003D20	
+shared	aglPs2MovieMalloc__FUi	aglPs2MovieMalloc__FUi	function	80	31	31	31	FE.REL:0x003D20	src/levels/shared/aglPs2MovieMalloc__FUi.c
 shared	aglPs2MovieFree__FPv	aglPs2MovieFree__FPv	function	80	31	0	31	FE.REL:0x003D70	
 shared	Ps2BinkInit__8AglMovie	Ps2BinkInit__8AglMovie	function	248	31	0	31	FE.REL:0x003DC0	
 shared	Ps2BinkRelease__8AglMovie	Ps2BinkRelease__8AglMovie	function	80	31	0	31	FE.REL:0x003EB8	
 shared	Ps2BinkBufferOpen__8AglMovieR13PS2BINKBUFFERUiUiUi	Ps2BinkBufferOpen__8AglMovieR13PS2BINKBUFFERUiUiUi	function	152	31	0	31	FE.REL:0x003F08	
-shared	Ps2BinkBufferClose__8AglMovieP13PS2BINKBUFFER	Ps2BinkBufferClose__8AglMovieP13PS2BINKBUFFER	function	28	31	0	31	FE.REL:0x003FA0	
+shared	Ps2BinkBufferClose__8AglMovieP13PS2BINKBUFFER	Ps2BinkBufferClose__8AglMovieP13PS2BINKBUFFER	function	28	31	31	31	FE.REL:0x003FA0	src/levels/shared/Ps2BinkBufferClose__8AglMovieP13PS2BINKBUFFER.c
 shared	Ps2BinkBufferSetOffset__8AglMovieP13PS2BINKBUFFERii	Ps2BinkBufferSetOffset__8AglMovieP13PS2BINKBUFFERii	function	24	31	0	31	FE.REL:0x003FC0	
 shared	Ps2BinkBufferLock__8AglMovieP13PS2BINKBUFFER	Ps2BinkBufferLock__8AglMovieP13PS2BINKBUFFER	function	8	31	31	31	FE.REL:0x003FD8	src/levels/shared/Ps2BinkBufferLock__8AglMovieP13PS2BINKBUFFER.c
 shared	Ps2BinkBufferUnlock__8AglMovieP13PS2BINKBUFFER	Ps2BinkBufferUnlock__8AglMovieP13PS2BINKBUFFER	function	8	31	31	31	FE.REL:0x003FE0	src/levels/shared/Ps2BinkBufferUnlock__8AglMovieP13PS2BINKBUFFER.c
@@ -698,7 +698,7 @@ shared	DRAW_SetMaterialVertFormat__FUi15DRAW_VertFormat	DRAW_SetMaterialVertForm
 shared	DRAW_SetMaterialPrimType__FUi13DRAW_PrimType	DRAW_SetMaterialPrimType__FUi13DRAW_PrimType	function	28	31	31	31	FE.REL:0x014460	src/levels/shared/DRAW_SetMaterialPrimType__FUi13DRAW_PrimType.c
 shared	DRAW_SetMaterialZWriteMode__FUi15DRAW_ZWriteMode	DRAW_SetMaterialZWriteMode__FUi15DRAW_ZWriteMode	function	24	31	31	31	FE.REL:0x014480	src/levels/shared/DRAW_SetMaterialZWriteMode__FUi15DRAW_ZWriteMode.c
 shared	DRAW_GetMaterialWithoutTxt__FUi	DRAW_GetMaterialWithoutTxt__FUi	function	16	31	31	31	FE.REL:0x014498	src/levels/shared/DRAW_GetMaterialWithoutTxt__FUi.c
-shared	DRAW_GetTextureSize__FPiT0i	DRAW_GetTextureSize__FPiT0i	function	80	31	0	31	FE.REL:0x0144A8	
+shared	DRAW_GetTextureSize__FPiT0i	DRAW_GetTextureSize__FPiT0i	function	80	31	31	31	FE.REL:0x0144A8	src/levels/shared/DRAW_GetTextureSize__FPiT0i.c
 shared	DRAW_IsMaterialLorez__FUi	DRAW_IsMaterialLorez__FUi	function	8	31	31	31	FE.REL:0x0144F8	src/levels/shared/DRAW_IsMaterialLorez__FUi.c
 shared	DRAW_VerifyMaterial__FUii	DRAW_VerifyMaterial__FUii	function	8	31	31	31	FE.REL:0x014500	src/levels/shared/DRAW_VerifyMaterial__FUii.c
 shared	DRAW_GetVertexBuffer__Fv_FE	DRAW_GetVertexBuffer__Fv	function	28	16	0	16	FE.REL:0x014508	
@@ -1799,7 +1799,7 @@ shared	MU_EstParabolaInterpolatorReset__FP26MU_EstParabolaInterpolator	MU_EstPar
 shared	MU_EstParabolaInterpolatorUpdate__FP26MU_EstParabolaInterpolatorfPC4VEC3T2fff	MU_EstParabolaInterpolatorUpdate__FP26MU_EstParabolaInterpolatorfPC4VEC3T2fff	function	524	31	0	31	FE.REL:0x053B38	
 shared	MU_CalcHermiteCubic__FP7Cubic2DPC4VEC2N31	MU_CalcHermiteCubic__FP7Cubic2DPC4VEC2N31	function	300	31	0	31	FE.REL:0x053D48	
 shared	MU_DifferentiateCubic__FP4VEC4PC4VEC4	MU_DifferentiateCubic__FP4VEC4PC4VEC4	function	48	31	0	31	FE.REL:0x053E78	
-shared	MU_DifferentiateCubic__FP7Cubic3DPC7Cubic3D	MU_DifferentiateCubic__FP7Cubic3DPC7Cubic3D	function	72	31	0	31	FE.REL:0x053EA8	
+shared	MU_DifferentiateCubic__FP7Cubic3DPC7Cubic3D	MU_DifferentiateCubic__FP7Cubic3DPC7Cubic3D	function	72	31	31	31	FE.REL:0x053EA8	src/levels/shared/MU_DifferentiateCubic__FP7Cubic3DPC7Cubic3D.c
 shared	MU_CalcHermiteCubic__FP7Cubic3DPC4VEC3N31	MU_CalcHermiteCubic__FP7Cubic3DPC4VEC3N31	function	408	31	0	31	FE.REL:0x053EF0	
 shared	MU_EvaluateCubic__FPC4VEC4f	MU_EvaluateCubic__FPC4VEC4f	function	52	31	0	31	FE.REL:0x054088	
 shared	MU_EvaluateCubic__FP4VEC2PC7Cubic2Df	MU_EvaluateCubic__FP4VEC2PC7Cubic2Df	function	84	31	0	31	FE.REL:0x0540C0	
@@ -1860,10 +1860,10 @@ shared	VEC_rotateMatrix4AroundX__FP7MATRIX4f	VEC_rotateMatrix4AroundX__FP7MATRIX
 shared	VEC_rotateMatrix4AroundY__FP7MATRIX4f	VEC_rotateMatrix4AroundY__FP7MATRIX4f	function	56	31	0	31	FE.REL:0x056798	
 shared	VEC_rotateMatrix4AroundZ__FP7MATRIX4f	VEC_rotateMatrix4AroundZ__FP7MATRIX4f	function	56	31	0	31	FE.REL:0x0567D0	
 shared	VEC_rotateMatrix4AroundAxis__FP7MATRIX4ffff	VEC_rotateMatrix4AroundAxis__FP7MATRIX4ffff	function	56	31	0	31	FE.REL:0x056808	
-shared	VEC_rotateMatrix4AroundXNoTranslate__FP7MATRIX4f	VEC_rotateMatrix4AroundXNoTranslate__FP7MATRIX4f	function	56	31	0	31	FE.REL:0x056840	
-shared	VEC_rotateMatrix4AroundYNoTranslate__FP7MATRIX4f	VEC_rotateMatrix4AroundYNoTranslate__FP7MATRIX4f	function	56	31	0	31	FE.REL:0x056878	
+shared	VEC_rotateMatrix4AroundXNoTranslate__FP7MATRIX4f	VEC_rotateMatrix4AroundXNoTranslate__FP7MATRIX4f	function	56	31	31	31	FE.REL:0x056840	src/levels/shared/VEC_rotateMatrix4AroundXNoTranslate__FP7MATRIX4f.c
+shared	VEC_rotateMatrix4AroundYNoTranslate__FP7MATRIX4f	VEC_rotateMatrix4AroundYNoTranslate__FP7MATRIX4f	function	56	31	31	31	FE.REL:0x056878	src/levels/shared/VEC_rotateMatrix4AroundYNoTranslate__FP7MATRIX4f.c
 shared	VEC_rotateMatrix4AroundZNoTranslate__FP7MATRIX4f	VEC_rotateMatrix4AroundZNoTranslate__FP7MATRIX4f	function	112	31	0	31	FE.REL:0x0568B0	
-shared	VEC_rotateMatrix4AroundAxisNoTranslate__FP7MATRIX4ffff	VEC_rotateMatrix4AroundAxisNoTranslate__FP7MATRIX4ffff	function	56	31	0	31	FE.REL:0x056920	
+shared	VEC_rotateMatrix4AroundAxisNoTranslate__FP7MATRIX4ffff	VEC_rotateMatrix4AroundAxisNoTranslate__FP7MATRIX4ffff	function	56	31	31	31	FE.REL:0x056920	src/levels/shared/VEC_rotateMatrix4AroundAxisNoTranslate__FP7MATRIX4ffff.c
 shared	VEC_MultiplyMatrix3__FP7MATRIX3PC7MATRIX3T1	VEC_MultiplyMatrix3__FP7MATRIX3PC7MATRIX3T1	function	348	31	31	31	FE.REL:0x056958	src/levels/shared/VEC_MultiplyMatrix3__FP7MATRIX3PC7MATRIX3T1.c
 shared	VEC_MultiplyMatrix3__FP7MATRIX3PC7MATRIX3PC7MATRIX4	VEC_MultiplyMatrix3__FP7MATRIX3PC7MATRIX3PC7MATRIX4	function	348	31	0	31	FE.REL:0x056AB8	
 shared	VEC_MultiplyMatrix3__FP7MATRIX3PC7MATRIX4PC7MATRIX3	VEC_MultiplyMatrix3__FP7MATRIX3PC7MATRIX4PC7MATRIX3	function	348	31	31	31	FE.REL:0x056C18	src/levels/shared/VEC_MultiplyMatrix3__FP7MATRIX3PC7MATRIX4PC7MATRIX3.c
@@ -2079,7 +2079,7 @@ shared	LOAD_CHARACTER_SkinGdeFile__FP15WAD_FILE_HEADERPP10ApeGeomDef	LOAD_CHARAC
 frontend	LOAD_CHARACTER_SkinGdeFile__FPCcP10ApeGeomDefiP15SkinTextureInfobN24_FE	LOAD_CHARACTER_SkinGdeFile__FPCcP10ApeGeomDefiP15SkinTextureInfobN24	function	8	1	1	1	FE.REL:0x063E28	src/levels/frontend/LOAD_CHARACTER_SkinGdeFile__FPCcP10ApeGeomDefiP15SkinTextureInfobN24_FE.c
 frontend	LOAD_CHARACTER_Anim__FPCc_FE	LOAD_CHARACTER_Anim__FPCc	function	8	1	1	1	FE.REL:0x063E30	src/levels/frontend/LOAD_CHARACTER_Anim__FPCc_FE.c
 frontend	LOAD_CHARACTER_Anim__FP15WAD_FILE_HEADER_FE	LOAD_CHARACTER_Anim__FP15WAD_FILE_HEADER	function	8	1	1	1	FE.REL:0x063E38	src/levels/frontend/LOAD_CHARACTER_Anim__FP15WAD_FILE_HEADER_FE.c
-shared	GLOBALWAD_FindAssetsByType__F14WAD_ASSET_TYPE	GLOBALWAD_FindAssetsByType__F14WAD_ASSET_TYPE	function	108	31	0	31	FE.REL:0x063E40	
+shared	GLOBALWAD_FindAssetsByType__F14WAD_ASSET_TYPE	GLOBALWAD_FindAssetsByType__F14WAD_ASSET_TYPE	function	108	31	31	31	FE.REL:0x063E40	src/levels/shared/GLOBALWAD_FindAssetsByType__F14WAD_ASSET_TYPE.c
 shared	GLOBALWAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPE	GLOBALWAD_FindAssetsBySignature__FUi14WAD_ASSET_TYPE	function	124	31	0	31	FE.REL:0x063EB0	
 shared	GLOBALWAD_FindAssetsInWadBySignature__FP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID	GLOBALWAD_FindAssetsInWadBySignature__FP13WadLocationIDUi14WAD_ASSET_TYPE13WadLocationID	function	172	31	0	31	FE.REL:0x063F30	
 shared	GLOBALWAD_FindAssetsByName__FPCc14WAD_ASSET_TYPE	GLOBALWAD_FindAssetsByName__FPCc14WAD_ASSET_TYPE	function	124	31	0	31	FE.REL:0x063FE0	
@@ -2130,7 +2130,7 @@ shared	LOCDBASE_IsFormatValid__FPCUc	LOCDBASE_IsFormatValid__FPCUc	function	76	3
 shared	LOCDBASE_IsFormatUserData__FPCUc	LOCDBASE_IsFormatUserData__FPCUc	function	60	31	0	31	FE.REL:0x065D50	
 shared	LOCDBASE_IsFormatInvertedIds__FPCUc	LOCDBASE_IsFormatInvertedIds__FPCUc	function	60	31	0	31	FE.REL:0x065D90	
 shared	LOCDBASE_CopyColorTable__FP14tLOCDBASE_DATAPUi	LOCDBASE_CopyColorTable__FP14tLOCDBASE_DATAPUi	function	60	31	31	31	FE.REL:0x065DD0	src/levels/shared/LOCDBASE_CopyColorTable__FP14tLOCDBASE_DATAPUi.c
-shared	LOCDBASE_IsFormatUserData__FP14tLOCDBASE_DATA	LOCDBASE_IsFormatUserData__FP14tLOCDBASE_DATA	function	28	31	0	31	FE.REL:0x065E10	
+shared	LOCDBASE_IsFormatUserData__FP14tLOCDBASE_DATA	LOCDBASE_IsFormatUserData__FP14tLOCDBASE_DATA	function	28	31	31	31	FE.REL:0x065E10	src/levels/shared/LOCDBASE_IsFormatUserData__FP14tLOCDBASE_DATA.c
 shared	LOCDBASE_IsThisLanguageInitialized__FP14tLOCDBASE_DATAUc	LOCDBASE_IsThisLanguageInitialized__FP14tLOCDBASE_DATAUc	function	24	31	31	31	FE.REL:0x065E30	src/levels/shared/LOCDBASE_IsThisLanguageInitialized__FP14tLOCDBASE_DATAUc.c
 shared	LOCDBASE_SetLanguageInitializedFlag__FP14tLOCDBASE_DATAUcb	LOCDBASE_SetLanguageInitializedFlag__FP14tLOCDBASE_DATAUcb	function	56	31	31	31	FE.REL:0x065E48	src/levels/shared/LOCDBASE_SetLanguageInitializedFlag__FP14tLOCDBASE_DATAUcb.c
 shared	LOCDBASE_DEBUG_pThisToString__FPcP14tLOCDBASE_DATA	LOCDBASE_DEBUG_pThisToString__FPcP14tLOCDBASE_DATA	function	8	31	31	31	FE.REL:0x065E80	src/levels/shared/LOCDBASE_DEBUG_pThisToString__FPcP14tLOCDBASE_DATA.c
@@ -2185,7 +2185,7 @@ shared	MEMCARDCLIENT_IsAutoSaveQueued__Fv	MEMCARDCLIENT_IsAutoSaveQueued__Fv	fun
 shared	MEMCARDCLIENT_SetOverwriteOnNextAutoSave__Fv	MEMCARDCLIENT_SetOverwriteOnNextAutoSave__Fv	function	84	31	0	31	FE.REL:0x066928	
 shared	MEMCARDCLIENT_SetQueuedAutoSave__Fb	MEMCARDCLIENT_SetQueuedAutoSave__Fb	function	12	31	31	31	FE.REL:0x066980	src/levels/shared/MEMCARDCLIENT_SetQueuedAutoSave__Fb.c
 shared	MEMCARDCLIENT_MemcardToGameOkToProceed__Fv	MEMCARDCLIENT_MemcardToGameOkToProceed__Fv	function	92	31	0	31	FE.REL:0x066990	
-shared	MEMCARDCLIENT_GameToMemcardOkToUpdate__Fv	MEMCARDCLIENT_GameToMemcardOkToUpdate__Fv	function	68	31	0	31	FE.REL:0x0669F0	
+shared	MEMCARDCLIENT_GameToMemcardOkToUpdate__Fv	MEMCARDCLIENT_GameToMemcardOkToUpdate__Fv	function	68	31	31	31	FE.REL:0x0669F0	src/levels/shared/MEMCARDCLIENT_GameToMemcardOkToUpdate__Fv.c
 shared	MEMCARDCLIENT_FlushQueuedAutoSaveIfAny__Fv	MEMCARDCLIENT_FlushQueuedAutoSaveIfAny__Fv	function	76	31	0	31	FE.REL:0x066A38	
 shared	MEMCARDCLIENT_CopyToSaveBuffer__Fv	MEMCARDCLIENT_CopyToSaveBuffer__Fv	function	112	31	0	31	FE.REL:0x066A88	
 shared	MEMCARDCLIENT_RestoreFromSaveBuffer__Fv	MEMCARDCLIENT_RestoreFromSaveBuffer__Fv	function	120	31	0	31	FE.REL:0x066AF8	
@@ -2238,7 +2238,7 @@ shared	ONSCREENKEYBOARD_Init__Fv	ONSCREENKEYBOARD_Init__Fv	function	20	31	31	31	
 shared	ONSCREENKEYBOARD_SetCommonAndSpecificParams__FUiPUs28eONSCREENKEYBOARD_PromptTypeUi	ONSCREENKEYBOARD_SetCommonAndSpecificParams__FUiPUs28eONSCREENKEYBOARD_PromptTypeUi	function	8	31	31	31	FE.REL:0x0683E0	src/levels/shared/ONSCREENKEYBOARD_SetCommonAndSpecificParams__FUiPUs28eONSCREENKEYBOARD_PromptTypeUi.c
 shared	ONSCREENKEYBOARD_IsIdle__Fv	ONSCREENKEYBOARD_IsIdle__Fv	function	16	31	31	31	FE.REL:0x0683E8	src/levels/shared/ONSCREENKEYBOARD_IsIdle__Fv.c
 shared	ONSCREENKEYBOARD_Update__Fv	ONSCREENKEYBOARD_Update__Fv	function	100	31	0	31	FE.REL:0x0683F8	
-shared	ONSCREENKEYBOARD_Abort__Fv	ONSCREENKEYBOARD_Abort__Fv	function	44	31	0	31	FE.REL:0x068460	
+shared	ONSCREENKEYBOARD_Abort__Fv	ONSCREENKEYBOARD_Abort__Fv	function	44	31	31	31	FE.REL:0x068460	src/levels/shared/ONSCREENKEYBOARD_Abort__Fv.c
 shared	ONSCREENKEYBOARD_ClearErrorBit__Fv	ONSCREENKEYBOARD_ClearErrorBit__Fv	function	12	31	31	31	FE.REL:0x068490	src/levels/shared/ONSCREENKEYBOARD_ClearErrorBit__Fv.c
 shared	ONSCREENKEYBOARD_IsInError__Fv	ONSCREENKEYBOARD_IsInError__Fv	function	12	31	31	31	FE.REL:0x0684A0	src/levels/shared/ONSCREENKEYBOARD_IsInError__Fv.c
 shared	InitMutex__12MutexTrackeri	InitMutex__12MutexTrackeri	function	8	31	31	31	FE.REL:0x0684B0	src/levels/shared/InitMutex__12MutexTrackeri.c
@@ -2327,7 +2327,7 @@ shared	Update__3Agl	Update__3Agl	function	48	31	0	31	FE.REL:0x06ABC0
 shared	BeginRender__3Agl	BeginRender__3Agl	function	104	31	0	31	FE.REL:0x06ABF0	
 shared	Render__3Agl	Render__3Agl	function	28	31	31	31	FE.REL:0x06AC58	src/levels/shared/Render__3Agl.c
 shared	EndRender__3Agl	EndRender__3Agl	function	144	31	0	31	FE.REL:0x06AC78	
-shared	Flush__3Agl	Flush__3Agl	function	48	31	0	31	FE.REL:0x06AD08	
+shared	Flush__3Agl	Flush__3Agl	function	48	31	31	31	FE.REL:0x06AD08	src/levels/shared/Flush__3Agl.c
 shared	WaitVSync__3Agl	WaitVSync__3Agl	function	28	31	31	31	FE.REL:0x06AD38	src/levels/shared/WaitVSync__3Agl.c
 shared	SetAspectRatio__3Aglf	SetAspectRatio__3Aglf	function	52	31	0	31	FE.REL:0x06AD58	
 shared	CopyFBForFX__3Agl	CopyFBForFX__3Agl	function	44	31	0	31	FE.REL:0x06AD90	
@@ -2542,7 +2542,7 @@ shared	PeekCommand__14AglPrimCmndBuf	PeekCommand__14AglPrimCmndBuf	function	60	3
 shared	GetCommand__14AglPrimCmndBuf	GetCommand__14AglPrimCmndBuf	function	76	31	0	31	FE.REL:0x077B28	
 shared	ResetCache__14AglPrimCmndBuf	ResetCache__14AglPrimCmndBuf	function	52	31	0	31	FE.REL:0x077B78	
 shared	Reset__14AglPrimCmndBuf	Reset__14AglPrimCmndBuf	function	28	31	31	31	FE.REL:0x077BB0	src/levels/shared/Reset__14AglPrimCmndBuf.c
-shared	EndList__14AglPrimCmndBuf	EndList__14AglPrimCmndBuf	function	40	31	0	31	FE.REL:0x077BD0	
+shared	EndList__14AglPrimCmndBuf	EndList__14AglPrimCmndBuf	function	40	31	31	31	FE.REL:0x077BD0	src/levels/shared/EndList__14AglPrimCmndBuf.c
 shared	BeginRenderTarget__14AglPrimCmndBuf	BeginRenderTarget__14AglPrimCmndBuf	function	184	31	0	31	FE.REL:0x077BF8	
 shared	EndRenderTarget__14AglPrimCmndBuf	EndRenderTarget__14AglPrimCmndBuf	function	100	31	0	31	FE.REL:0x077CB0	
 shared	BeginRender__14AglPrimCmndBuf	BeginRender__14AglPrimCmndBuf	function	8	31	31	31	FE.REL:0x077D18	src/levels/shared/BeginRender__14AglPrimCmndBuf.c
@@ -2872,8 +2872,8 @@ shared	SetRenderState__15AglRenderTarget	SetRenderState__15AglRenderTarget	funct
 shared	CalcGsZ__C15AglRenderTargetf	CalcGsZ__C15AglRenderTargetf	function	88	31	0	31	FE.REL:0x086A18	
 shared	__10AglTexture	__10AglTexture	function	108	31	0	31	FE.REL:0x086A70	
 shared	_$_10AglTexture	_$_10AglTexture	function	120	31	0	31	FE.REL:0x086AE0	
-shared	GetImagePtr__10AglTextureUc	GetImagePtr__10AglTextureUc	function	32	31	0	31	FE.REL:0x086B58	
-shared	GetPalettePtr__10AglTexture	GetPalettePtr__10AglTexture	function	28	31	0	31	FE.REL:0x086B78	
+shared	GetImagePtr__10AglTextureUc	GetImagePtr__10AglTextureUc	function	32	31	31	31	FE.REL:0x086B58	src/levels/shared/GetImagePtr__10AglTextureUc.c
+shared	GetPalettePtr__10AglTexture	GetPalettePtr__10AglTexture	function	28	31	31	31	FE.REL:0x086B78	src/levels/shared/GetPalettePtr__10AglTexture.c
 shared	aglPs2CheckTIMHeader__FPC15TIM2_FILEHEADER	aglPs2CheckTIMHeader__FPC15TIM2_FILEHEADER	function	292	31	0	31	FE.REL:0x086B98	
 shared	CreateFromARGB__10AglTextureR19AglTextureImageAttrPCc	CreateFromARGB__10AglTextureR19AglTextureImageAttrPCc	function	244	31	0	31	FE.REL:0x086CC0	
 shared	_LoadFromMem__10AglTexturePCUcUiPCcT3	_LoadFromMem__10AglTexturePCUcUiPCcT3	function	272	31	0	31	FE.REL:0x086DB8	
@@ -2964,7 +2964,7 @@ shared	__10AglSubMesh	__10AglSubMesh	function	64	31	0	31	FE.REL:0x089D90
 shared	_$_10AglSubMesh	_$_10AglSubMesh	function	120	31	0	31	FE.REL:0x089DD0	
 shared	DrawPrimitive__10AglSubMesh	DrawPrimitive__10AglSubMesh	function	132	31	0	31	FE.REL:0x089E48	
 shared	DrawMesh__10AglSubMeshR22AglSubMeshRenderParams	DrawMesh__10AglSubMeshR22AglSubMeshRenderParams	function	128	31	0	31	FE.REL:0x089ED0	
-shared	SetDisplayList__10AglSubMeshUiUi	SetDisplayList__10AglSubMeshUiUi	function	84	31	0	31	FE.REL:0x089F50	
+shared	SetDisplayList__10AglSubMeshUiUi	SetDisplayList__10AglSubMeshUiUi	function	84	31	31	31	FE.REL:0x089F50	src/levels/shared/SetDisplayList__10AglSubMeshUiUi.c
 shared	BuildDisplayList__10AglSubMesh	BuildDisplayList__10AglSubMesh	function	360	31	0	31	FE.REL:0x089FA8	
 shared	IsTriMesh__C18AglPs2BuildMeshInf	IsTriMesh__C18AglPs2BuildMeshInf	function	16	31	31	31	FE.REL:0x08A110	src/levels/shared/IsTriMesh__C18AglPs2BuildMeshInf.c
 shared	StripDegenerateJoins__18AglPs2BuildMeshInf	StripDegenerateJoins__18AglPs2BuildMeshInf	function	280	31	0	31	FE.REL:0x08A120	
@@ -3205,7 +3205,7 @@ shared	GetUserData__C15ApeFreeListNodeUi	GetUserData__C15ApeFreeListNodeUi	funct
 shared	SetUserData__15ApeFreeListNodeUiUi	SetUserData__15ApeFreeListNodeUiUi	function	16	31	31	31	FE.REL:0x09A058	src/levels/shared/SetUserData__15ApeFreeListNodeUiUi.c
 shared	Create__11ApeFreeListUiUiP12ApeAllocatorb	Create__11ApeFreeListUiUiP12ApeAllocatorb	function	208	31	0	31	FE.REL:0x09A068	
 shared	Destroy__11ApeFreeList	Destroy__11ApeFreeList	function	256	31	0	31	FE.REL:0x09A138	
-shared	GetAlignedBlockSize__C11ApeFreeList	GetAlignedBlockSize__C11ApeFreeList	function	36	31	0	31	FE.REL:0x09A238	
+shared	GetAlignedBlockSize__C11ApeFreeList	GetAlignedBlockSize__C11ApeFreeList	function	36	31	31	31	FE.REL:0x09A238	src/levels/shared/GetAlignedBlockSize__C11ApeFreeList.c
 shared	GetChunkAllocSize__C11ApeFreeList	GetChunkAllocSize__C11ApeFreeList	function	48	31	0	31	FE.REL:0x09A260	
 shared	SetChunkGrowSize__11ApeFreeListUi	SetChunkGrowSize__11ApeFreeListUi	function	8	31	31	31	FE.REL:0x09A290	src/levels/shared/SetChunkGrowSize__11ApeFreeListUi.c
 shared	AddChunk__11ApeFreeListUi	AddChunk__11ApeFreeListUi	function	252	31	0	31	FE.REL:0x09A298	
@@ -3213,8 +3213,8 @@ shared	SetAllocator__11ApeFreeListP12ApeAllocator	SetAllocator__11ApeFreeListP12
 shared	Alloc__11ApeFreeList	Alloc__11ApeFreeList	function	148	31	0	31	FE.REL:0x09A3A0	
 shared	Free__11ApeFreeListPv	Free__11ApeFreeListPv	function	64	31	0	31	FE.REL:0x09A438	
 shared	FreeAll__11ApeFreeList	FreeAll__11ApeFreeList	function	80	31	0	31	FE.REL:0x09A478	
-shared	SetUserData__11ApeFreeListPvUiUi	SetUserData__11ApeFreeListPvUiUi	function	40	31	0	31	FE.REL:0x09A4C8	
-shared	GetUserData__11ApeFreeListPvUi	GetUserData__11ApeFreeListPvUi	function	28	31	0	31	FE.REL:0x09A4F0	
+shared	SetUserData__11ApeFreeListPvUiUi	SetUserData__11ApeFreeListPvUiUi	function	40	31	31	31	FE.REL:0x09A4C8	src/levels/shared/SetUserData__11ApeFreeListPvUiUi.c
+shared	GetUserData__11ApeFreeListPvUi	GetUserData__11ApeFreeListPvUi	function	28	31	31	31	FE.REL:0x09A4F0	src/levels/shared/GetUserData__11ApeFreeListPvUi.c
 shared	IsAllocated__C11ApeFreeListPv	IsAllocated__C11ApeFreeListPv	function	28	31	0	31	FE.REL:0x09A510	
 shared	GetNumFree__C11ApeFreeList	GetNumFree__C11ApeFreeList	function	8	31	31	31	FE.REL:0x09A530	src/levels/shared/GetNumFree__C11ApeFreeList.c
 shared	GetAllocSize__C11ApeFreeList	GetAllocSize__C11ApeFreeList	function	8	31	31	31	FE.REL:0x09A538	src/levels/shared/GetAllocSize__C11ApeFreeList.c
@@ -3332,7 +3332,7 @@ shared	FreeStack__11ApeMemStack	FreeStack__11ApeMemStack	function	68	31	0	31	FE.
 shared	VolatileCB__11ApeMemStackPv14ApeMemCBReason	VolatileCB__11ApeMemStackPv14ApeMemCBReason	function	68	31	0	31	FE.REL:0x09E3A0	
 shared	__11ApeMemStackUi10ApeMemPool	__11ApeMemStackUi10ApeMemPool	function	112	31	0	31	FE.REL:0x09E3E8	
 shared	_$_11ApeMemStack	_$_11ApeMemStack	function	68	31	0	31	FE.REL:0x09E458	
-shared	SetBase__11ApeMemStackPv	SetBase__11ApeMemStackPv	function	64	31	0	31	FE.REL:0x09E4A0	
+shared	SetBase__11ApeMemStackPv	SetBase__11ApeMemStackPv	function	64	31	31	31	FE.REL:0x09E4A0	src/levels/shared/SetBase__11ApeMemStackPv.c
 shared	Alloc__11ApeMemStackUi	Alloc__11ApeMemStackUi	function	188	31	0	31	FE.REL:0x09E4E0	
 shared	Free__11ApeMemStackPv	Free__11ApeMemStackPv	function	96	31	0	31	FE.REL:0x09E5A0	
 shared	Clear__11ApeMemStack	Clear__11ApeMemStack	function	32	31	0	31	FE.REL:0x09E600	
@@ -5221,8 +5221,8 @@ shared	GetName__C14AglIRenderList	GetName__C14AglIRenderList	function	8	31	31	31
 shared	__14AglIRenderListPCc	__14AglIRenderListPCc	function	100	31	0	31	FE.REL:0x0E2908	
 shared	_$_14AglIRenderList	_$_14AglIRenderList	function	96	31	0	31	FE.REL:0x0E2970	
 shared	SetSize__14AglIRenderListUi	SetSize__14AglIRenderListUi	function	68	31	0	31	FE.REL:0x0E29D0	
-shared	SetPreRenderCB__14AglIRenderListPFPv_vPv20AglRenderTargetEType	SetPreRenderCB__14AglIRenderListPFPv_vPv20AglRenderTargetEType	function	28	31	0	31	FE.REL:0x0E2A18	
-shared	SetPostRenderCB__14AglIRenderListPFPv_vPv20AglRenderTargetEType	SetPostRenderCB__14AglIRenderListPFPv_vPv20AglRenderTargetEType	function	28	31	0	31	FE.REL:0x0E2A38	
+shared	SetPreRenderCB__14AglIRenderListPFPv_vPv20AglRenderTargetEType	SetPreRenderCB__14AglIRenderListPFPv_vPv20AglRenderTargetEType	function	28	31	31	31	FE.REL:0x0E2A18	src/levels/shared/SetPreRenderCB__14AglIRenderListPFPv_vPv20AglRenderTargetEType.c
+shared	SetPostRenderCB__14AglIRenderListPFPv_vPv20AglRenderTargetEType	SetPostRenderCB__14AglIRenderListPFPv_vPv20AglRenderTargetEType	function	28	31	31	31	FE.REL:0x0E2A38	src/levels/shared/SetPostRenderCB__14AglIRenderListPFPv_vPv20AglRenderTargetEType.c
 shared	PreRenderCB__14AglIRenderList	PreRenderCB__14AglIRenderList	function	28	31	0	31	FE.REL:0x0E2A58	
 shared	PostRenderCB__14AglIRenderList	PostRenderCB__14AglIRenderList	function	28	31	0	31	FE.REL:0x0E2A78	
 shared	_$_15AglRenderListUI	_$_15AglRenderListUI	function	96	31	0	31	FE.REL:0x0E2A98	
@@ -5476,7 +5476,7 @@ shared	GetParent__15ApeAnimTreeNode	GetParent__15ApeAnimTreeNode	function	8	31	3
 shared	__19ApeAnimPlayAnimNode	__19ApeAnimPlayAnimNode	function	236	31	0	31	FE.REL:0x0E7A98	
 shared	SetTime__19ApeAnimPlayAnimNodef	SetTime__19ApeAnimPlayAnimNodef	function	8	31	31	31	FE.REL:0x0E7B88	src/levels/shared/SetTime__19ApeAnimPlayAnimNodef.c
 shared	SetTimeScale__19ApeAnimPlayAnimNodef	SetTimeScale__19ApeAnimPlayAnimNodef	function	8	31	31	31	FE.REL:0x0E7B90	src/levels/shared/SetTimeScale__19ApeAnimPlayAnimNodef.c
-shared	SetPercentage__19ApeAnimPlayAnimNodef	SetPercentage__19ApeAnimPlayAnimNodef	function	56	31	0	31	FE.REL:0x0E7B98	
+shared	SetPercentage__19ApeAnimPlayAnimNodef	SetPercentage__19ApeAnimPlayAnimNodef	function	56	31	31	31	FE.REL:0x0E7B98	src/levels/shared/SetPercentage__19ApeAnimPlayAnimNodef.c
 shared	SetEndState__19ApeAnimPlayAnimNodei	SetEndState__19ApeAnimPlayAnimNodei	function	8	31	31	31	FE.REL:0x0E7BD0	src/levels/shared/SetEndState__19ApeAnimPlayAnimNodei.c
 shared	GetEndState__C19ApeAnimPlayAnimNode	GetEndState__C19ApeAnimPlayAnimNode	function	8	31	31	31	FE.REL:0x0E7BD8	src/levels/shared/GetEndState__C19ApeAnimPlayAnimNode.c
 shared	IsDone__19ApeAnimPlayAnimNode	IsDone__19ApeAnimPlayAnimNode	function	8	31	31	31	FE.REL:0x0E7BE0	src/levels/shared/IsDone__19ApeAnimPlayAnimNode.c
@@ -5651,7 +5651,7 @@ shared	GetWorldResourceID__C10ApeBaseObj	GetWorldResourceID__C10ApeBaseObj	funct
 shared	GetUniqueID__C10ApeBaseObj	GetUniqueID__C10ApeBaseObj	function	20	31	31	31	FE.REL:0x0EA6B0	src/levels/shared/GetUniqueID__C10ApeBaseObj.c
 shared	__10ApeBaseObj15ApeEBaseObjType	__10ApeBaseObj15ApeEBaseObjType	function	160	31	0	31	FE.REL:0x0EA6C8	
 shared	GetTagData__10ApeBaseObj	GetTagData__10ApeBaseObj	function	8	31	31	31	FE.REL:0x0EA768	src/levels/shared/GetTagData__10ApeBaseObj.c
-shared	SetTagData__10ApeBaseObjP6ApeTag	SetTagData__10ApeBaseObjP6ApeTag	function	28	31	0	31	FE.REL:0x0EA770	
+shared	SetTagData__10ApeBaseObjP6ApeTag	SetTagData__10ApeBaseObjP6ApeTag	function	28	31	31	31	FE.REL:0x0EA770	src/levels/shared/SetTagData__10ApeBaseObjP6ApeTag.c
 shared	GetName__C10ApeBaseObj	GetName__C10ApeBaseObj	function	12	31	31	31	FE.REL:0x0EA790	src/levels/shared/GetName__C10ApeBaseObj.c
 shared	GetRTTI__C10ApeBaseObj	GetRTTI__C10ApeBaseObj	function	12	31	31	31	FE.REL:0x0EA7A0	src/levels/shared/GetRTTI__C10ApeBaseObj.c
 shared	GetFileName__C7ApeFile	GetFileName__C7ApeFile	function	8	31	31	31	FE.REL:0x0EA7B0	src/levels/shared/GetFileName__C7ApeFile.c
@@ -5852,7 +5852,7 @@ shared	GetPhysics__C11ApeIDefBase	GetPhysics__C11ApeIDefBase	function	8	31	31	31
 shared	Reset__10ApeGeomDef	Reset__10ApeGeomDef	function	148	31	0	31	FE.REL:0x0EC328	
 shared	__10ApeGeomDef	__10ApeGeomDef	function	472	31	0	31	FE.REL:0x0EC3C0	
 shared	AddLOD__10ApeGeomDefP11AglTopologyf	AddLOD__10ApeGeomDefP11AglTopologyf	function	40	31	0	31	FE.REL:0x0EC598	
-shared	SetSkeleton__10ApeGeomDefP14ApeSkeletonDef	SetSkeleton__10ApeGeomDefP14ApeSkeletonDef	function	28	31	0	31	FE.REL:0x0EC5C0	
+shared	SetSkeleton__10ApeGeomDefP14ApeSkeletonDef	SetSkeleton__10ApeGeomDefP14ApeSkeletonDef	function	28	31	31	31	FE.REL:0x0EC5C0	src/levels/shared/SetSkeleton__10ApeGeomDefP14ApeSkeletonDef.c
 shared	GetSkeleton__10ApeGeomDef	GetSkeleton__10ApeGeomDef	function	8	31	31	31	FE.REL:0x0EC5E0	src/levels/shared/GetSkeleton__10ApeGeomDef.c
 shared	GetNumLOD__10ApeGeomDef	GetNumLOD__10ApeGeomDef	function	8	31	31	31	FE.REL:0x0EC5E8	src/levels/shared/GetNumLOD__10ApeGeomDef.c
 shared	GetLOD__10ApeGeomDefUi	GetLOD__10ApeGeomDefUi	function	16	31	31	31	FE.REL:0x0EC5F0	src/levels/shared/GetLOD__10ApeGeomDefUi.c
@@ -7985,7 +7985,7 @@ shared	SCRNHELPCONTROLS_Render__Fv_L01	SCRNHELPCONTROLS_Render__Fv	function	276	
 shared	SCRNHELPCONTROLS_Init__Fv	SCRNHELPCONTROLS_Init__Fv	function	68	30	0	30	LEVEL1.REL:0x09C388	
 shared	SCRNHELPCONTROLS_Exit__Fv	SCRNHELPCONTROLS_Exit__Fv	function	36	30	30	30	LEVEL1.REL:0x09C3D0	src/levels/shared/SCRNHELPCONTROLS_Exit__Fv.c
 shared	GetPAKFile__Fv	GetPAKFile__Fv	function	52	30	0	30	LEVEL1.REL:0x09C3F8	
-shared	func_L01_09C42C	func_L01_09C42C	function	8	30	0	30	LEVEL1.REL:0x09C42C	
+shared	func_L01_09C42C	func_L01_09C42C	function	8	30	30	30	LEVEL1.REL:0x09C42C	src/levels/shared/func_L01_09C42C.c
 shared	func_L01_09C434	func_L01_09C434	function	8	30	30	30	LEVEL1.REL:0x09C434	src/levels/shared/func_L01_09C434.c
 shared	func_L01_09C43C	func_L01_09C43C	function	28	30	0	30	LEVEL1.REL:0x09C43C	
 shared	func_L01_09C458	func_L01_09C458	function	52	30	0	30	LEVEL1.REL:0x09C458	
@@ -17481,7 +17481,7 @@ shared	VehicleTunnel_TypePostReset__FP8MobyType	VehicleTunnel_TypePostReset__FP8
 08_snowboard	FakeShadow_Render__FP10ApeGeomDefP7MATRIX4Ui	FakeShadow_Render__FP10ApeGeomDefP7MATRIX4Ui	function	292	1	0	1	LEVEL8.REL:0x0D7378	
 08_snowboard	SnowEffects_Init__Fv	SnowEffects_Init__Fv	function	272	1	0	1	LEVEL8.REL:0x0D8BC0	
 08_snowboard	SnowEffects_UpdateSnow__FPC4VEC3	SnowEffects_UpdateSnow__FPC4VEC3	function	648	1	0	1	LEVEL8.REL:0x0D8CD0	
-08_snowboard	SnowTrail_Init__FP9SnowTrailPC15SnowTrailConfig	SnowTrail_Init__FP9SnowTrailPC15SnowTrailConfig	function	40	1	0	1	LEVEL8.REL:0x0D8F58	
+08_snowboard	SnowTrail_Init__FP9SnowTrailPC15SnowTrailConfig	SnowTrail_Init__FP9SnowTrailPC15SnowTrailConfig	function	40	1	1	1	LEVEL8.REL:0x0D8F58	src/levels/08_snowboard/SnowTrail_Init__FP9SnowTrailPC15SnowTrailConfig.c
 08_snowboard	SnowTrail_Update__FP9SnowTrailPC4VEC3N21PC15SnowTrailConfigfb	SnowTrail_Update__FP9SnowTrailPC4VEC3N21PC15SnowTrailConfigfb	function	204	1	0	1	LEVEL8.REL:0x0D8F80	
 08_snowboard	SnowTrail_IsEmpty__FP9SnowTraili	SnowTrail_IsEmpty__FP9SnowTraili	function	48	1	1	1	LEVEL8.REL:0x0D9050	src/levels/08_snowboard/SnowTrail_IsEmpty__FP9SnowTraili.c
 08_snowboard	SnowTrail_Translate__FP9SnowTrailPC4VEC3	SnowTrail_Translate__FP9SnowTrailPC4VEC3	function	28	1	1	1	LEVEL8.REL:0x0D9080	src/levels/08_snowboard/SnowTrail_Translate__FP9SnowTrailPC4VEC3.c
@@ -20848,7 +20848,7 @@ shared	StickyBomb_GetVehicle__FP4Moby	StickyBomb_GetVehicle__FP4Moby	function	21
 17_race	BoatSpray_Reset__FP9BoatSpray	BoatSpray_Reset__FP9BoatSpray	function	8	1	1	1	LEVEL17.REL:0x0E0A58	src/levels/17_race/BoatSpray_Reset__FP9BoatSpray.c
 17_race	BoatSpray_Update__FP9BoatSprayPC7MATRIX4PC4VEC3fT2PC15BoatSprayConfig	BoatSpray_Update__FP9BoatSprayPC7MATRIX4PC4VEC3fT2PC15BoatSprayConfig	function	1120	1	0	1	LEVEL17.REL:0x0E0A60	
 17_race	BoatSpray_RefreshConfig__FP15BoatSprayConfig	BoatSpray_RefreshConfig__FP15BoatSprayConfig	function	36	1	0	1	LEVEL17.REL:0x0E0EC0	
-17_race	BoatTrail_Init__FP9BoatTrailPC15BoatTrailConfig	BoatTrail_Init__FP9BoatTrailPC15BoatTrailConfig	function	40	1	0	1	LEVEL17.REL:0x0E0EE8	
+17_race	BoatTrail_Init__FP9BoatTrailPC15BoatTrailConfig	BoatTrail_Init__FP9BoatTrailPC15BoatTrailConfig	function	40	1	1	1	LEVEL17.REL:0x0E0EE8	src/levels/17_race/BoatTrail_Init__FP9BoatTrailPC15BoatTrailConfig.c
 17_race	BoatTrail_Update__FP9BoatTrailPC4VEC3N21PC15BoatTrailConfigfb	BoatTrail_Update__FP9BoatTrailPC4VEC3N21PC15BoatTrailConfigfb	function	256	1	0	1	LEVEL17.REL:0x0E0F10	
 17_race	BoatTrail_IsEmpty__FP9BoatTraili	BoatTrail_IsEmpty__FP9BoatTraili	function	48	1	1	1	LEVEL17.REL:0x0E1010	src/levels/17_race/BoatTrail_IsEmpty__FP9BoatTraili.c
 shared	ClankVehicleHover_Init__FP4MobyPC23ClankVehicleHoverConfig	ClankVehicleHover_Init__FP4MobyPC23ClankVehicleHoverConfig	function	236	2	0	2	LEVEL17.REL:0x0E4980	

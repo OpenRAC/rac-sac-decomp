@@ -55,6 +55,11 @@ callbacks, resource release, shader data access and link setup. All
 rebuilt USA modules and the disc reproduce their retail hashes. The
 aligned-word debug flag attempt is retained in `nonmatching/levels/alternatives/`.
 
+The engine-utility batch adds 29 function units at 838 exact placements
+and 39,752 bytes by placement. The newly proved short return routine
+uses the previously qualified four-byte alignment profile at all 30
+placements. The rebuilt USA modules and disc match their reference hashes.
+
 The S055–S062 wave now has 112 C sources at 2,030 level placements: 88 sources
 had already been staged, and 24 were integrated after this wave was resumed.
 Each final source was independently recompiled at every placement, with
