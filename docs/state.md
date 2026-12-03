@@ -37,6 +37,12 @@ reference assignments, free-list deletion, constructors and destructors.
 The gate recompiles the sources, links all placements and reproduces the
 31 affected modules and the USA disc hash.
 
+The shader and renderer batch adds 54 compiled function units at 1,054
+placements, covering 117,304 bytes by placement. This includes shader
+profile constructors, shader loading, texture table access and reference
+pointer destructors. All 31 rebuilt modules and the pinned USA disc
+match. The renderer and IFF alternatives remain in `nonmatching/levels/`.
+
 The S055–S062 wave now has 112 C sources at 2,030 level placements: 88 sources
 had already been staged, and 24 were integrated after this wave was resumed.
 Each final source was independently recompiled at every placement, with
