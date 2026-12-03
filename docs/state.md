@@ -18,6 +18,12 @@ unsigned map comparators. These 89 C sources cover 2,759 placements and
 125,984 bytes by placement. All placements were linked independently.
 The resulting 31 modules and the USA disc reproduce the pinned hashes.
 
+The next group adds 33 constructors, nine destructors, 22 array append
+methods and 13 map sort methods. The 77 sources reproduce 1,717 placements
+and 133,036 bytes by placement. The 31 rebuilt modules and the USA disc
+match their references. Two constructor attempts are retained in
+`nonmatching/levels/`.
+
 The S055–S062 wave now has 112 C sources at 2,030 level placements: 88 sources
 had already been staged, and 24 were integrated after this wave was resumed.
 Each final source was independently recompiled at every placement, with
