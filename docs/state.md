@@ -60,6 +60,12 @@ and 39,752 bytes by placement. The newly proved short return routine
 uses the previously qualified four-byte alignment profile at all 30
 placements. The rebuilt USA modules and disc match their reference hashes.
 
+The callback and relocation batch adds 70 function units at 942
+placements, covering 44,700 bytes by placement. The lot includes
+reference setup, release callbacks, render-list forwarding and
+specializations of authored utility functions. The 31 USA modules and
+the reconstructed disc match their retail hashes.
+
 The S055–S062 wave now has 112 C sources at 2,030 level placements: 88 sources
 had already been staged, and 24 were integrated after this wave was resumed.
 Each final source was independently recompiled at every placement, with
