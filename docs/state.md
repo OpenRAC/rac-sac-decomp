@@ -43,6 +43,12 @@ profile constructors, shader loading, texture table access and reference
 pointer destructors. All 31 rebuilt modules and the pinned USA disc
 match. The renderer and IFF alternatives remain in `nonmatching/levels/`.
 
+A further 41 bounded leaf functions cover lists, input, color interpolation,
+geometry, texture flags and byte comparisons. Their 876 USA placements
+cover 50,152 bytes. All affected modules and the disc reproduce the pinned
+bytes. The mesh accessor remains in `nonmatching/levels/` with its measured
+difference.
+
 The S055–S062 wave now has 112 C sources at 2,030 level placements: 88 sources
 had already been staged, and 24 were integrated after this wave was resumed.
 Each final source was independently recompiled at every placement, with
