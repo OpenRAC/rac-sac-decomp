@@ -79,7 +79,7 @@
       "provenance": "The same reconstructed EE tree as the pinned chain, with the division padding of the sibling project (two nops before every single-precision division, and no division left in a branch delay slot).  External binary: pinned by hash, never rebuilt here and never committed.",
       "toolchain": {
         "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
-        "cc1_sha256": "9614eceecbcb1f7a64cf3a4ad3c827b3e257ab6b1f934e42fcbc4ded0f0584d6",
+        "cc1_sha256": "d7f3fb64a496b231c0539d26666b90fb1916f6f4da1432bb649f0646fb758186",
         "as_sha256": "c71a15dba889fc273b0b699986de7316d056b94ae2155ad2c2573eaa62b8d902"
       },
       "flags": {
