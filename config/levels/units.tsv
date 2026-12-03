@@ -4258,7 +4258,7 @@ shared	func_FE_0C7EE8	func_FE_0C7EE8	function	112	31	0	31	FE.REL:0x0C7EE8
 shared	func_FE_0C7F58	func_FE_0C7F58	function	132	31	0	31	FE.REL:0x0C7F58	
 shared	func_FE_0C7FE0	func_FE_0C7FE0	function	40	31	0	31	FE.REL:0x0C7FE0	
 shared	func_FE_0C8008	func_FE_0C8008	function	52	31	0	31	FE.REL:0x0C8008	
-shared	sceDmaGetChan	sceDmaGetChan	function	40	31	0	31	FE.REL:0x0C8040	
+shared	sceDmaGetChan	sceDmaGetChan	function	40	31	31	31	FE.REL:0x0C8040	src/levels/shared/sceDmaGetChan.c
 shared	sceDmaReset	sceDmaReset	function	220	31	0	31	FE.REL:0x0C8068	
 shared	sceDmaPutEnv	sceDmaPutEnv	function	472	31	0	31	FE.REL:0x0C8148	
 shared	sceDmaGetEnv	sceDmaGetEnv	function	56	31	0	31	FE.REL:0x0C8320	
@@ -4924,7 +4924,7 @@ shared	Grow__t10ApeTBinMap2ZUiZP11AglMaterialUs	Grow__t10ApeTBinMap2ZUiZP11AglMa
 shared	Add__t10ApeTBinMap2ZUiZP11AglMaterialRCUiP11AglMaterial	Add__t10ApeTBinMap2ZUiZP11AglMaterialRCUiP11AglMaterial	function	152	31	31	31	FE.REL:0x0DD4E8	src/levels/shared/Add__t10ApeTBinMap2ZUiZP11AglMaterialRCUiP11AglMaterial.c
 shared	InitialList__t12ApeFixedList1Z10MCMgrState	InitialList__t12ApeFixedList1Z10MCMgrState	function	192	31	0	31	FE.REL:0x0DD580	
 shared	__t12ApeFixedList1Z10MCMgrStatei	__t12ApeFixedList1Z10MCMgrStatei	function	132	31	0	31	FE.REL:0x0DD640	
-shared	_$_t12ApeFixedList1Z10MCMgrState	_$_t12ApeFixedList1Z10MCMgrState	function	84	31	0	31	FE.REL:0x0DD6C8	
+shared	_$_t12ApeFixedList1Z10MCMgrState	_$_t12ApeFixedList1Z10MCMgrState	function	84	31	31	31	FE.REL:0x0DD6C8	src/levels/shared/_$_t12ApeFixedList1Z10MCMgrState.c
 shared	Expand__t12ApeFixedList1Z10MCMgrStatei	Expand__t12ApeFixedList1Z10MCMgrStatei	function	392	31	0	31	FE.REL:0x0DD720	
 shared	AddElement__t12ApeFixedList1Z10MCMgrStateRC10MCMgrState	AddElement__t12ApeFixedList1Z10MCMgrStateRC10MCMgrState	function	848	31	0	31	FE.REL:0x0DD8A8	
 shared	RemoveFirstElement__t12ApeFixedList1Z10MCMgrState	RemoveFirstElement__t12ApeFixedList1Z10MCMgrState	function	648	31	0	31	FE.REL:0x0DDBF8	
@@ -6069,7 +6069,7 @@ shared	func_FE_0EF610	func_FE_0EF610	function	8	31	0	31	FE.REL:0x0EF610
 shared	func_FE_0EF618	func_FE_0EF618	function	8	31	0	31	FE.REL:0x0EF618	
 shared	func_FE_0EF620	func_FE_0EF620	function	72	31	0	31	FE.REL:0x0EF620	
 shared	__Q217Shader_SAC_EnvMap27AglShaderProfile_SAC_EnvMap	__Q217Shader_SAC_EnvMap27AglShaderProfile_SAC_EnvMap	function	136	31	31	31	FE.REL:0x0EF668	src/levels/shared/__Q217Shader_SAC_EnvMap27AglShaderProfile_SAC_EnvMap.c
-shared	_$_16AglShaderProfile	_$_16AglShaderProfile	function	84	31	0	31	FE.REL:0x0EF6F0	
+shared	_$_16AglShaderProfile	_$_16AglShaderProfile	function	84	31	31	31	FE.REL:0x0EF6F0	src/levels/shared/_$_16AglShaderProfile.c
 shared	SelectShader__16AglShaderProfileP11AglMaterialR22AglSubMeshRenderParams	SelectShader__16AglShaderProfileP11AglMaterialR22AglSubMeshRenderParams	function	12	31	31	31	FE.REL:0x0EF748	src/levels/shared/SelectShader__16AglShaderProfileP11AglMaterialR22AglSubMeshRenderParams.c
 shared	_$_Q216Shader_Primitive24AglShaderProfile_PrimTxr	_$_Q216Shader_Primitive24AglShaderProfile_PrimTxr	function	84	31	31	31	FE.REL:0x0EF758	src/levels/shared/_$_Q216Shader_Primitive24AglShaderProfile_PrimTxr.c
 shared	Load__Q216Shader_Primitive24AglShaderProfile_PrimTxr	Load__Q216Shader_Primitive24AglShaderProfile_PrimTxr	function	132	31	0	31	FE.REL:0x0EF7B0	
@@ -8793,7 +8793,7 @@ shared	CrateAmmo_GetNeededAmmo__FP4MobyP6PLAYERPUcUc	CrateAmmo_GetNeededAmmo__FP
 shared	CrateChunk_Init__FP4Moby	CrateChunk_Init__FP4Moby	function	8	19	19	19	LEVEL1.REL:0x0CA938	src/levels/shared/CrateChunk_Init__FP4Moby.c
 shared	CrateChunk_Term__FP4Moby	CrateChunk_Term__FP4Moby	function	8	19	19	19	LEVEL1.REL:0x0CA940	src/levels/shared/CrateChunk_Term__FP4Moby.c
 shared	CrateChunkController_SoundInit__Fv	CrateChunkController_SoundInit__Fv	function	28	18	0	18	LEVEL1.REL:0x0CA948	
-shared	CrateChunkController_SoundUpdate__Fv	CrateChunkController_SoundUpdate__Fv	function	48	18	0	18	LEVEL1.REL:0x0CA968	
+shared	CrateChunkController_SoundUpdate__Fv	CrateChunkController_SoundUpdate__Fv	function	48	18	18	18	LEVEL1.REL:0x0CA968	src/levels/shared/CrateChunkController_SoundUpdate__Fv.c
 shared	CrateChunkController_OnBounceCallback__FP17LWSHRAPNEL_TroupePC4VEC3T1	CrateChunkController_OnBounceCallback__FP17LWSHRAPNEL_TroupePC4VEC3T1	function	68	18	0	18	LEVEL1.REL:0x0CA998	
 shared	CrateChunkController_ShrapnelInit__Fv	CrateChunkController_ShrapnelInit__Fv	function	352	18	0	18	LEVEL1.REL:0x0CA9E0	
 shared	CrateChunkController_EmitChunks__FPC7MATRIX49CrateType_L01	CrateChunkController_EmitChunks__FPC7MATRIX49CrateType	function	700	18	0	18	LEVEL1.REL:0x0CAB40	
@@ -12914,7 +12914,7 @@ shared	func_L02_07AC88	func_L02_07AC88	function	104	6	0	6	LEVEL2.REL:0x07AC88
 02_timing	Lvl01Timing03_SetCamPos__FP4Moby	Lvl01Timing03_SetCamPos__FP4Moby	function	644	1	0	1	LEVEL2.REL:0x0CCEA0	
 02_timing	Lvl01Timing03_DrawBursts__FPC18DRAW_RenderContextPv	Lvl01Timing03_DrawBursts__FPC18DRAW_RenderContextPv	function	692	1	0	1	LEVEL2.REL:0x0CD128	
 02_timing	Lvl01Timing04_Init__FP4Moby	Lvl01Timing04_Init__FP4Moby	function	144	1	0	1	LEVEL2.REL:0x0CD3E0	
-02_timing	Lvl01Timing04_Term__FP4Moby	Lvl01Timing04_Term__FP4Moby	function	48	1	0	1	LEVEL2.REL:0x0CD470	
+02_timing	Lvl01Timing04_Term__FP4Moby	Lvl01Timing04_Term__FP4Moby	function	48	1	1	1	LEVEL2.REL:0x0CD470	src/levels/02_timing/Lvl01Timing04_Term__FP4Moby.c
 02_timing	Lvl01Timing04_Update__FP4Mobyf	Lvl01Timing04_Update__FP4Mobyf	function	2620	1	0	1	LEVEL2.REL:0x0CD4A0	
 02_timing	Lvl01Timing05_Init__FP4Moby	Lvl01Timing05_Init__FP4Moby	function	104	1	0	1	LEVEL2.REL:0x0CDEE0	
 02_timing	Lvl01Timing05_Term__FP4Moby	Lvl01Timing05_Term__FP4Moby	function	76	1	0	1	LEVEL2.REL:0x0CDF48	
@@ -14157,7 +14157,7 @@ shared	PlasmaWhip_ModifyJointsCB__FP4Moby	PlasmaWhip_ModifyJointsCB__FP4Moby	fun
 shared	PlasmaWhipOscillator_Reset__FP20PlasmaWhipOscillator	PlasmaWhipOscillator_Reset__FP20PlasmaWhipOscillator	function	660	5	0	5	LEVEL3.REL:0x1066F8	
 shared	PlasmaWhipOscillator_Update__FP20PlasmaWhipOscillatorP12WhipNodeDataPC4VEC3	PlasmaWhipOscillator_Update__FP20PlasmaWhipOscillatorP12WhipNodeDataPC4VEC3	function	232	5	0	5	LEVEL3.REL:0x106990	
 shared	PlasmaWhipWave_Init__FP4Moby	PlasmaWhipWave_Init__FP4Moby	function	8	5	5	5	LEVEL3.REL:0x106A78	src/levels/shared/PlasmaWhipWave_Init__FP4Moby.c
-shared	PlasmaWhipWave_Term__FP4Moby	PlasmaWhipWave_Term__FP4Moby	function	48	5	0	5	LEVEL3.REL:0x106A80	
+shared	PlasmaWhipWave_Term__FP4Moby	PlasmaWhipWave_Term__FP4Moby	function	48	5	5	5	LEVEL3.REL:0x106A80	src/levels/shared/PlasmaWhipWave_Term__FP4Moby.c
 shared	PlasmaWhipWave_Update__FP4Mobyf	PlasmaWhipWave_Update__FP4Mobyf	function	316	5	0	5	LEVEL3.REL:0x106AB0	
 shared	PlasmaWhipWave_Spawn__FP6PLAYERRC18SOUND_ASSET_HANDLE_L03	PlasmaWhipWave_Spawn__FP6PLAYERRC18SOUND_ASSET_HANDLE	function	280	5	0	5	LEVEL3.REL:0x106BF0	
 shared	PlasmaWhipWave_GetPosArray__FP4Moby_L03	PlasmaWhipWave_GetPosArray__FP4Moby	function	12	5	5	5	LEVEL3.REL:0x106D08	src/levels/shared/PlasmaWhipWave_GetPosArray__FP4Moby_L03.c
@@ -17372,7 +17372,7 @@ shared	VehicleMine_Explode__FP4Moby	VehicleMine_Explode__FP4Moby	function	160	3	
 shared	VehicleMine_ShouldExplode__FP4MobyP15CollSurfaceInfo	VehicleMine_ShouldExplode__FP4MobyP15CollSurfaceInfo	function	152	3	0	3	LEVEL8.REL:0x0CA718	
 shared	VehicleMine_DealDamage__FP4Moby	VehicleMine_DealDamage__FP4Moby	function	72	3	0	3	LEVEL8.REL:0x0CA7B0	
 shared	VehicleObstacle_Init__FP4Moby	VehicleObstacle_Init__FP4Moby	function	904	3	0	3	LEVEL8.REL:0x0CA7F8	
-shared	VehicleObstacle_Term__FP4Moby	VehicleObstacle_Term__FP4Moby	function	92	3	0	3	LEVEL8.REL:0x0CAB80	
+shared	VehicleObstacle_Term__FP4Moby	VehicleObstacle_Term__FP4Moby	function	92	3	3	3	LEVEL8.REL:0x0CAB80	src/levels/shared/VehicleObstacle_Term__FP4Moby.c
 shared	VehicleObstacle_Update__FP4Mobyf	VehicleObstacle_Update__FP4Mobyf	function	288	3	0	3	LEVEL8.REL:0x0CABE0	
 shared	VehicleObstacle_MakeValidPos__FP4VEC3i_L08	VehicleObstacle_MakeValidPos__FP4VEC3i	function	216	3	0	3	LEVEL8.REL:0x0CAD00	
 shared	VehicleObstacle_ReactToObstaclesCollisionPos__FP4VEC3PPC4MobyPC4VEC3Uii_L08	VehicleObstacle_ReactToObstaclesCollisionPos__FP4VEC3PPC4MobyPC4VEC3Uii	function	436	3	0	3	LEVEL8.REL:0x0CADD8	
@@ -22406,7 +22406,7 @@ shared	Level08Turret_BurnWithinSphere__FPC4VEC3P4MobyUiUiUi	Level08Turret_BurnWi
 23_qwark	SpikeActor_StartLowering__FP10SpikeActorP16SpikeActorTroupe	SpikeActor_StartLowering__FP10SpikeActorP16SpikeActorTroupe	function	120	1	0	1	LEVEL23.REL:0x0CD390	
 23_qwark	SpikeActor_UpdateLowering__FP10SpikeActorP16SpikeActorTroupe	SpikeActor_UpdateLowering__FP10SpikeActorP16SpikeActorTroupe	function	524	1	0	1	LEVEL23.REL:0x0CD408	
 23_qwark	Lvl08Thorns_Init__FP4Moby	Lvl08Thorns_Init__FP4Moby	function	32	1	1	1	LEVEL23.REL:0x0CD618	src/levels/23_qwark/Lvl08Thorns_Init__FP4Moby.c
-23_qwark	Lvl08Thorns_Term__FP4Moby	Lvl08Thorns_Term__FP4Moby	function	48	1	0	1	LEVEL23.REL:0x0CD638	
+23_qwark	Lvl08Thorns_Term__FP4Moby	Lvl08Thorns_Term__FP4Moby	function	48	1	1	1	LEVEL23.REL:0x0CD638	src/levels/23_qwark/Lvl08Thorns_Term__FP4Moby.c
 23_qwark	Lvl08Thorns_Update__FP4Mobyf	Lvl08Thorns_Update__FP4Mobyf	function	3892	1	0	1	LEVEL23.REL:0x0CD668	
 23_qwark	Lvl08Thorns_Spawn__FPC4VEC3T0_L23	Lvl08Thorns_Spawn__FPC4VEC3T0	function	1252	1	0	1	LEVEL23.REL:0x0CE5A0	
 23_qwark	Lvl08Thorns_InitType__FP8MobyType	Lvl08Thorns_InitType__FP8MobyType	function	104	1	0	1	LEVEL23.REL:0x0CEA88	
@@ -23132,7 +23132,7 @@ shared	GCSMINI_FleeStateEnter__FPv	GCSMINI_FleeStateEnter__FPv	function	448	2	2	
 shared	GCSMINI_FleeStateUpdate__FPv	GCSMINI_FleeStateUpdate__FPv	function	656	2	0	2	LEVEL24.REL:0x0DA4E8	
 shared	GCSMINI_IdleStateEnter__FPv	GCSMINI_IdleStateEnter__FPv	function	224	2	0	2	LEVEL24.REL:0x0DA778	
 shared	GCSMINI_IdleStateUpdate__FPv	GCSMINI_IdleStateUpdate__FPv	function	352	2	0	2	LEVEL24.REL:0x0DA858	
-shared	GCSMINI_IdleStatePostAnimate__FPv	GCSMINI_IdleStatePostAnimate__FPv	function	116	2	0	2	LEVEL24.REL:0x0DA9B8	
+shared	GCSMINI_IdleStatePostAnimate__FPv	GCSMINI_IdleStatePostAnimate__FPv	function	116	2	2	2	LEVEL24.REL:0x0DA9B8	src/levels/shared/GCSMINI_IdleStatePostAnimate__FPv.c
 shared	GCSMINI_EvadeRefreshConfig__FP24GCSMINI_EvadeStateConfig	GCSMINI_EvadeRefreshConfig__FP24GCSMINI_EvadeStateConfig	function	308	2	0	2	LEVEL24.REL:0x0DAA30	
 shared	GCSMINI_EvadeStateCreate__FPv	GCSMINI_EvadeStateCreate__FPv	function	56	2	2	2	LEVEL24.REL:0x0DAB68	src/levels/shared/GCSMINI_EvadeStateCreate__FPv.c
 shared	GCSMINI_EvadeStateEnter__FPv	GCSMINI_EvadeStateEnter__FPv	function	116	2	2	2	LEVEL24.REL:0x0DABA0	src/levels/shared/GCSMINI_EvadeStateEnter__FPv.c
@@ -23162,7 +23162,7 @@ shared	GCSPOPPLER_FleeStateEnter__FPv	GCSPOPPLER_FleeStateEnter__FPv	function	44
 shared	GCSPOPPLER_FleeStateUpdate__FPv	GCSPOPPLER_FleeStateUpdate__FPv	function	656	2	0	2	LEVEL24.REL:0x0DD898	
 shared	GCSPOPPLER_IdleStateEnter__FPv	GCSPOPPLER_IdleStateEnter__FPv	function	224	2	0	2	LEVEL24.REL:0x0DDB28	
 shared	GCSPOPPLER_IdleStateUpdate__FPv	GCSPOPPLER_IdleStateUpdate__FPv	function	352	2	0	2	LEVEL24.REL:0x0DDC08	
-shared	GCSPOPPLER_IdleStatePostAnimate__FPv	GCSPOPPLER_IdleStatePostAnimate__FPv	function	116	2	0	2	LEVEL24.REL:0x0DDD68	
+shared	GCSPOPPLER_IdleStatePostAnimate__FPv	GCSPOPPLER_IdleStatePostAnimate__FPv	function	116	2	2	2	LEVEL24.REL:0x0DDD68	src/levels/shared/GCSPOPPLER_IdleStatePostAnimate__FPv.c
 shared	GCSPOPPLER_EvadeRefreshConfig__FP27GCSPOPPLER_EvadeStateConfig	GCSPOPPLER_EvadeRefreshConfig__FP27GCSPOPPLER_EvadeStateConfig	function	308	2	0	2	LEVEL24.REL:0x0DDDE0	
 shared	GCSPOPPLER_EvadeStateCreate__FPv	GCSPOPPLER_EvadeStateCreate__FPv	function	56	2	2	2	LEVEL24.REL:0x0DDF18	src/levels/shared/GCSPOPPLER_EvadeStateCreate__FPv.c
 shared	GCSPOPPLER_EvadeStateEnter__FPv	GCSPOPPLER_EvadeStateEnter__FPv	function	116	2	2	2	LEVEL24.REL:0x0DDF50	src/levels/shared/GCSPOPPLER_EvadeStateEnter__FPv.c
@@ -24475,7 +24475,7 @@ shared	WaterSpout_EmitQuad__FP24WaterSpoutCirclesEmitterPC20WaterSpoutQuadConfig
 29_base	ElectricFloorSwitch_Push__FP4Moby	ElectricFloorSwitch_Push__FP4Moby	function	220	1	0	1	LEVEL29.REL:0x0D8E40	
 29_base	ElectricFloorSwitch_TurnOff__FP4Moby	ElectricFloorSwitch_TurnOff__FP4Moby	function	444	1	0	1	LEVEL29.REL:0x0D8F20	
 29_base	ElectricFloorSwitch_DefaultCamera__FP4MobyPC4VEC3b	ElectricFloorSwitch_DefaultCamera__FP4MobyPC4VEC3b	function	280	1	0	1	LEVEL29.REL:0x0D90E0	
-29_base	Begin__10Expat_Idle	Begin__10Expat_Idle	function	44	1	0	1	LEVEL29.REL:0x0DD0E0	
+29_base	Begin__10Expat_Idle	Begin__10Expat_Idle	function	44	1	1	1	LEVEL29.REL:0x0DD0E0	src/levels/29_base/Begin__10Expat_Idle.c
 29_base	Update__10Expat_Idlef	Update__10Expat_Idlef	function	80	1	0	1	LEVEL29.REL:0x0DD110	
 29_base	Expat_Init__FP4Moby	Expat_Init__FP4Moby	function	1600	1	0	1	LEVEL29.REL:0x0DD160	
 29_base	Expat_Term__FP4Moby	Expat_Term__FP4Moby	function	304	1	0	1	LEVEL29.REL:0x0DD7A0	
