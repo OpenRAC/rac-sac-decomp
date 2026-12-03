@@ -505,6 +505,30 @@
       "regression_control": "The same sources differ from the retail bytes under sdk991111, the nearest profile of this project (first difference in the first words, or a literal relocation that does not fit). The profile is chosen per source, so no accepted body changes.",
       "verdict": "route accepted for the ported boot sources that need it.",
       "reproduce": "the private profile table, work/E0/profiles.json"
+    },
+    {
+      "id": "rac5-prodg2953-span5b",
+      "scope": "USA boot software-double remainder at 0x0018E2E8",
+      "provenance": "The pinned SN ProDG 3.01 GCC 2.95.3 preprocessor and compiler of rac5-prodg2953-span5. OpenRAC/rac5-sm-decomp builds the assembler with tools/compiler/build_gnu_ee.sh span5b, from the public GNU EE binutils archive and 0006-rac5-gas-span5b.patch.",
+      "toolchain": {
+        "cpp_sha256": "b9c50aa66f9cf5dbd80b2affe9874ec7674b7328965c629476f6ad7c77943154",
+        "cc1_sha256": "0393bcd31f91a6b9f0255db97f1cc99eba78ee8fc003e9a04dfabed1ae1d522e",
+        "as_sha256": "b00631d636de62b572fbc371a823be4faf28d74fa3239825ea57fc83b105072c"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0"
+        ],
+        "as": [
+          "-G0"
+        ]
+      },
+      "measured_cause": "At 0x0018E648 the original expands dli 0xffffffff as addiu $zero,-1 followed by dsrl32. span5 first differs at 0x0018E64B. span5b reproduces the 1092-byte body with the emitted read-only data section at 0x00205320, which matches the original payload.",
+      "regression_control": "The previous span5 profile remains selected by its accepted sources. The full-ELF and disc proofs replay the new source at its native extent.",
+      "verdict": "accepted for the source at 0x0018E2E8",
+      "reproduce": "Pinned ProDG 2.95.3 front end, span5b assembler with -G0, and the original ELF data placements."
     }
   ],
   "trials": [
