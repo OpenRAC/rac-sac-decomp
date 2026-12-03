@@ -3022,34 +3022,34 @@ func_0017A8C0	function	0x0017A8C0	244	1	src/boot/func_0017A8C0.c
 cosf	function	0x0017A9B8	232	1	src/boot/func_0017A9B8.c
 sinf	function	0x0017AAA0	240	1	src/boot/func_0017AAA0.c
 tanf	function	0x0017AB90	136	1	src/boot/func_0017AB90.c
-func_0017AC18	function	0x0017AC18	252	0	
-func_0017AD18	function	0x0017AD18	252	0	
-func_0017AE18	function	0x0017AE18	296	0	
+func_0017AC18	function	0x0017AC18	252	1	src/boot/func_0017AC18.c
+func_0017AD18	function	0x0017AD18	252	1	src/boot/func_0017AD18.c
+func_0017AE18	function	0x0017AE18	296	1	src/boot/func_0017AE18.c
 func_0017AF40	function	0x0017AF40	372	0	
 func_0017B0B8	function	0x0017B0B8	328	0	
 func_0017B200	function	0x0017B200	500	0	
 func_0017B3F4	function	0x0017B3F4	788	0	
 func_0017B708	function	0x0017B708	276	0	
-func_0017B820	function	0x0017B820	1308	0	
+func_0017B820	function	0x0017B820	1308	1	src/boot/func_0017B820.c
 __ieee754_acosf	function	0x0017BD40	1072	1	src/boot/func_0017BD40.c
 func_0017C170	function	0x0017C170	924	0	
 __ieee754_atan2f	function	0x0017C510	744	1	src/boot/func_0017C510.c
 func_0017C7F8	function	0x0017C7F8	692	0	
 func_0017CAB0	function	0x0017CAB0	804	0	
 func_0017CDD8	function	0x0017CDD8	2188	0	
-func_0017D668	function	0x0017D668	992	0	
+func_0017D668	function	0x0017D668	992	1	src/boot/func_0017D668.c
 __ieee754_sqrtf	function	0x0017DA48	312	1	src/boot/func_0017DA48.c
-func_0017DB80	function	0x0017DB80	588	0	
+func_0017DB80	function	0x0017DB80	588	1	src/boot/func_0017DB80.c
 func_0017DDD0	function	0x0017DDD0	2920	0	
-func_0017E938	function	0x0017E938	468	0	
+func_0017E938	function	0x0017E938	468	1	src/boot/func_0017E938.c
 __kernel_cosf	function	0x0017EB10	344	1	src/boot/func_0017EB10.c
-func_0017EC68	function	0x0017EC68	2380	0	
+func_0017EC68	function	0x0017EC68	2380	1	src/boot/func_0017EC68.c
 func_0017F5B8	function	0x0017F5B8	260	1	src/boot/func_0017F5B8.c
-func_0017F6C0	function	0x0017F6C0	660	0	
+func_0017F6C0	function	0x0017F6C0	660	1	src/boot/func_0017F6C0.c
 func_0017F958	function	0x0017F958	52	1	src/boot/func_0017F958.c
 floor	function	0x0017F990	472	1	src/boot/func_0017F990.c
 func_0017FB68	function	0x0017FB68	36	1	src/boot/func_0017FB68.c
-func_0017FB90	function	0x0017FB90	508	0	
+func_0017FB90	function	0x0017FB90	508	1	src/boot/func_0017FB90.c
 func_0017FD90	function	0x0017FD90	436	0	
 func_0017FF48	function	0x0017FF48	184	0	
 func_00180000	function	0x00180000	496	0	
@@ -3127,7 +3127,7 @@ func_00183528	function	0x00183528	28	1	src/boot/func_00183528.c
 _sceCd_ncmd_prechk	function	0x00183548	344	1	src/boot/func_00183548.c
 func_001836A0	function	0x001836A0	152	0	
 sceCdSync	function	0x00183738	160	1	src/boot/func_00183738.c
-func_001837D8	function	0x001837D8	108	0	
+func_001837D8	function	0x001837D8	108	1	src/boot/func_001837D8.c
 func_00183848	function	0x00183848	344	0	
 func_001839A0	function	0x001839A0	176	0	
 func_00183A50	function	0x00183A50	744	0	
@@ -3344,7 +3344,7 @@ _tolower	function	0x0018DDB0	32	1	src/boot/func_0018DDB0.c
 func_0018DDD0	function	0x0018DDD0	464	0	
 func_0018DFA0	function	0x0018DFA0	12	1	src/boot/func_0018DFA0.c
 func_0018DFB0	function	0x0018DFB0	44	1	src/boot/func_0018DFB0.c
-func_0018DFE0	function	0x0018DFE0	36	0	
+func_0018DFE0	function	0x0018DFE0	36	1	src/boot/func_0018DFE0.c
 func_0018E008	function	0x0018E008	236	0	
 func_0018E0F8	function	0x0018E0F8	492	0	
 func_0018E2E8	function	0x0018E2E8	1092	0	
@@ -3599,7 +3599,7 @@ func_00193988	function	0x00193988	200	0
 sceSifSetDma	function	0x00193A50	136	1	src/boot/func_00193A50.c
 isceSifSetDma	function	0x00193AD8	56	1	src/boot/func_00193AD8.c
 func_00193B10	function	0x00193B10	640	0	
-func_00193D90	function	0x00193D90	52	0	
+func_00193D90	function	0x00193D90	52	1	src/boot/func_00193D90.c
 sceSifSetCmdBuffer	function	0x00193DC8	24	1	src/boot/func_00193DC8.c
 func_00193DE0	function	0x00193DE0	24	1	src/boot/func_00193DE0.c
 func_00193DF8	function	0x00193DF8	120	0	
