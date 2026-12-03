@@ -24,6 +24,13 @@ and 133,036 bytes by placement. The 31 rebuilt modules and the USA disc
 match their references. Two constructor attempts are retained in
 `nonmatching/levels/`.
 
+Another 102 functions cover array deletion, map insertion, base
+destructors, field updates and forwarding methods. The gate links 2,013
+placements and covers 129,068 bytes by placement. All affected modules
+and the USA disc match their reference hashes. Seven more attempts are
+retained in `nonmatching/levels/`, including alternatives to earlier
+attempts.
+
 The S055–S062 wave now has 112 C sources at 2,030 level placements: 88 sources
 had already been staged, and 24 were integrated after this wave was resumed.
 Each final source was independently recompiled at every placement, with
