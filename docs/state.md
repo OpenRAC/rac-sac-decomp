@@ -66,6 +66,11 @@ reference setup, release callbacks, render-list forwarding and
 specializations of authored utility functions. The 31 USA modules and
 the reconstructed disc match their retail hashes.
 
+The virtual-dispatch batch adds 45 function units at 1,222 placements,
+covering 53,944 bytes by placement. The matched C includes constructors,
+serialization diagnostics, direct forwarding and animation virtual calls.
+Every affected USA module and the rebuilt disc match their reference bytes.
+
 The S055–S062 wave now has 112 C sources at 2,030 level placements: 88 sources
 had already been staged, and 24 were integrated after this wave was resumed.
 Each final source was independently recompiled at every placement, with
