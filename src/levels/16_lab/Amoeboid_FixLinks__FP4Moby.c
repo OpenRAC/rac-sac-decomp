@@ -1,0 +1,28 @@
+/* Resolve this object's links in their original order. */
+
+struct CurveLink;
+struct MobyLink;
+struct TriggerLink;
+struct Navigate;
+
+extern unsigned int MOBY_InitCurveLink__FP9CurveLink(struct CurveLink *link);
+extern unsigned int MOBY_InitMobyLink__FP8MobyLinkb(struct MobyLink *link, int allow_missing);
+extern unsigned int MOBY_InitTriggerLink__FP11TriggerLink(struct TriggerLink *link);
+extern void Navigate_FixLinks__FP8Navigate(struct Navigate *link);
+
+struct Moby {
+    unsigned char reserved[0x54];
+    unsigned char *link_data;
+};
+
+void Amoeboid_FixLinks__FP4Moby(struct Moby *object)
+{
+    unsigned char *links = object->link_data;
+
+    Navigate_FixLinks__FP8Navigate((struct Navigate *)links);
+    MOBY_InitMobyLink__FP8MobyLinkb((struct MobyLink *)(links + 0x48), 0);
+    MOBY_InitMobyLink__FP8MobyLinkb((struct MobyLink *)(links + 0x4C), 0);
+    MOBY_InitMobyLink__FP8MobyLinkb((struct MobyLink *)(links + 0x54), 0);
+    MOBY_InitCurveLink__FP9CurveLink((struct CurveLink *)(links + 0x58));
+    MOBY_InitTriggerLink__FP11TriggerLink((struct TriggerLink *)(links + 0x60));
+}

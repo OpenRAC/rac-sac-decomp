@@ -291,19 +291,19 @@ shared	GLOBALVARS_TransferMemcardDataToGadgetData__Fv	GLOBALVARS_TransferMemcard
 frontend	GLOBALVARS_RecordPlayerDeathPosition__FP7MATRIX4P4VEC4s_FE	GLOBALVARS_RecordPlayerDeathPosition__FP7MATRIX4P4VEC4s	function	8	1	1	1	FE.REL:0x0098D0	src/levels/frontend/GLOBALVARS_RecordPlayerDeathPosition__FP7MATRIX4P4VEC4s_FE.c
 shared	GLOBALVARS_PlayerHasWonGame__Fv	GLOBALVARS_PlayerHasWonGame__Fv	function	24	31	31	31	FE.REL:0x0098D8	src/levels/shared/GLOBALVARS_PlayerHasWonGame__Fv.c
 shared	GLOBALVARS_IsInReplayMode__Fv	GLOBALVARS_IsInReplayMode__Fv	function	68	31	0	31	FE.REL:0x0098F0	
-shared	GLOBALVARS_IsInHardcoreMode__Fv	GLOBALVARS_IsInHardcoreMode__Fv	function	36	31	0	31	FE.REL:0x009938	
+shared	GLOBALVARS_IsInHardcoreMode__Fv	GLOBALVARS_IsInHardcoreMode__Fv	function	36	31	31	31	FE.REL:0x009938	src/levels/shared/GLOBALVARS_IsInHardcoreMode__Fv.c
 shared	GLOBALVARS_GetReplayCount__Fv	GLOBALVARS_GetReplayCount__Fv	function	48	31	31	31	FE.REL:0x009960	src/levels/shared/GLOBALVARS_GetReplayCount__Fv.c
 shared	GLOBALVARS_GetTotalTitaniumBoltCount__FUi	GLOBALVARS_GetTotalTitaniumBoltCount__FUi	function	28	31	31	31	FE.REL:0x009990	src/levels/shared/GLOBALVARS_GetTotalTitaniumBoltCount__FUi.c
 shared	GLOBALVARS_GetFoundTitaniumBoltCount__FUi	GLOBALVARS_GetFoundTitaniumBoltCount__FUi	function	152	31	0	31	FE.REL:0x0099B0	
-shared	GLOBALVARS_SetTitaniumBoltAsFound__FUiUi	GLOBALVARS_SetTitaniumBoltAsFound__FUiUi	function	92	31	0	31	FE.REL:0x009A48	
+shared	GLOBALVARS_SetTitaniumBoltAsFound__FUiUi	GLOBALVARS_SetTitaniumBoltAsFound__FUiUi	function	92	31	31	31	FE.REL:0x009A48	src/levels/shared/GLOBALVARS_SetTitaniumBoltAsFound__FUiUi.c
 shared	GLOBALVARS_HasTitaniumBoltBeenFound__FUiUi	GLOBALVARS_HasTitaniumBoltBeenFound__FUiUi	function	72	31	0	31	FE.REL:0x009AA8	
 shared	GLOBALVARS_GetPlayerTitaniumBoltCount__Fv	GLOBALVARS_GetPlayerTitaniumBoltCount__Fv	function	32	31	31	31	FE.REL:0x009AF0	src/levels/shared/GLOBALVARS_GetPlayerTitaniumBoltCount__Fv.c
 shared	GLOBALVARS_SpendTitaniumBolts__FUi	GLOBALVARS_SpendTitaniumBolts__FUi	function	84	31	0	31	FE.REL:0x009B10	
-shared	GLOBALVARS_ResetBoltMultiplier__Fv	GLOBALVARS_ResetBoltMultiplier__Fv	function	52	31	0	31	FE.REL:0x009B68	
+shared	GLOBALVARS_ResetBoltMultiplier__Fv	GLOBALVARS_ResetBoltMultiplier__Fv	function	52	31	31	31	FE.REL:0x009B68	src/levels/shared/GLOBALVARS_ResetBoltMultiplier__Fv.c
 shared	GLOBALVARS_BoltMultiplierEnemyWasKilled__Fv	GLOBALVARS_BoltMultiplierEnemyWasKilled__Fv	function	172	31	0	31	FE.REL:0x009BA0	
 shared	GLOBALVARS_GetTotalAlienCodeCount__FUi	GLOBALVARS_GetTotalAlienCodeCount__FUi	function	28	31	31	31	FE.REL:0x009C50	src/levels/shared/GLOBALVARS_GetTotalAlienCodeCount__FUi.c
 shared	GLOBALVARS_GetFoundAlienCodeCount__FUi	GLOBALVARS_GetFoundAlienCodeCount__FUi	function	152	31	0	31	FE.REL:0x009C70	
-shared	GLOBALVARS_SetAlienCodeAsFound__FUiUi	GLOBALVARS_SetAlienCodeAsFound__FUiUi	function	60	31	0	31	FE.REL:0x009D08	
+shared	GLOBALVARS_SetAlienCodeAsFound__FUiUi	GLOBALVARS_SetAlienCodeAsFound__FUiUi	function	60	31	31	31	FE.REL:0x009D08	src/levels/shared/GLOBALVARS_SetAlienCodeAsFound__FUiUi.c
 shared	GLOBALVARS_HasAlienCodeBeenFound__FUiUi	GLOBALVARS_HasAlienCodeBeenFound__FUiUi	function	72	31	0	31	FE.REL:0x009D48	
 shared	GLOBALVARS_CheckAllAlienCodeBeenFound__Fv	GLOBALVARS_CheckAllAlienCodeBeenFound__Fv	function	88	31	0	31	FE.REL:0x009D90	
 shared	GLOBALVARS_GetBoltMultiplier__Fv	GLOBALVARS_GetBoltMultiplier__Fv	function	56	31	0	31	FE.REL:0x009DE8	
@@ -327,10 +327,10 @@ shared	GLOBALVARS_GetSectionTimingDifficulty__FUcUc	GLOBALVARS_GetSectionTimingD
 shared	GLOBALVARS_SetTimingSectionSeen__FUcUc	GLOBALVARS_SetTimingSectionSeen__FUcUc	function	104	31	0	31	FE.REL:0x00AA90	
 shared	GLOBALVARS_GetTimingLosses__Fv	GLOBALVARS_GetTimingLosses__Fv	function	16	31	31	31	FE.REL:0x00AAF8	src/levels/shared/GLOBALVARS_GetTimingLosses__Fv.c
 shared	GLOBALVARS_SetTimingLosses__FUc	GLOBALVARS_SetTimingLosses__FUc	function	16	31	31	31	FE.REL:0x00AB08	src/levels/shared/GLOBALVARS_SetTimingLosses__FUc.c
-shared	GLOBALVARS_IncrementTimingLosses__Fv	GLOBALVARS_IncrementTimingLosses__Fv	function	48	31	0	31	FE.REL:0x00AB18	
+shared	GLOBALVARS_IncrementTimingLosses__Fv	GLOBALVARS_IncrementTimingLosses__Fv	function	48	31	31	31	FE.REL:0x00AB18	src/levels/shared/GLOBALVARS_IncrementTimingLosses__Fv.c
 shared	GLOBALVARS_GetTimingAces__Fv	GLOBALVARS_GetTimingAces__Fv	function	16	31	31	31	FE.REL:0x00AB48	src/levels/shared/GLOBALVARS_GetTimingAces__Fv.c
 shared	GLOBALVARS_SetTimingAces__FUc	GLOBALVARS_SetTimingAces__FUc	function	16	31	31	31	FE.REL:0x00AB58	src/levels/shared/GLOBALVARS_SetTimingAces__FUc.c
-shared	GLOBALVARS_IncrementTimingAces__Fv	GLOBALVARS_IncrementTimingAces__Fv	function	48	31	0	31	FE.REL:0x00AB68	
+shared	GLOBALVARS_IncrementTimingAces__Fv	GLOBALVARS_IncrementTimingAces__Fv	function	48	31	31	31	FE.REL:0x00AB68	src/levels/shared/GLOBALVARS_IncrementTimingAces__Fv.c
 frontend	GLOBALVARS_AddClankExperience__Fi_FE	GLOBALVARS_AddClankExperience__Fi	function	8	1	1	1	FE.REL:0x00AB98	src/levels/frontend/GLOBALVARS_AddClankExperience__Fi_FE.c
 shared	GLOBALVARS_UpdateCurrentLanguage__Fv	GLOBALVARS_UpdateCurrentLanguage__Fv	function	72	31	0	31	FE.REL:0x00ABA0	
 shared	CMD_ParseCommandLine__FiPPcPi	CMD_ParseCommandLine__FiPPcPi	function	284	31	0	31	FE.REL:0x00ABE8	
@@ -372,7 +372,7 @@ shared	MCPI_PowerLock__Fv	MCPI_PowerLock__Fv	function	8	31	31	31	FE.REL:0x00B2A0
 shared	MCPI_PowerUnlock__Fv	MCPI_PowerUnlock__Fv	function	8	31	31	31	FE.REL:0x00B2A8	src/levels/shared/MCPI_PowerUnlock__Fv.c
 shared	__26MCPI_MutexIsPowerUpTracker	__26MCPI_MutexIsPowerUpTracker	function	12	31	31	31	FE.REL:0x00B2B0	src/levels/shared/__26MCPI_MutexIsPowerUpTracker.c
 shared	_$_26MCPI_MutexIsPowerUpTracker	_$_26MCPI_MutexIsPowerUpTracker	function	36	31	31	31	FE.REL:0x00B2C0	src/levels/shared/_$_26MCPI_MutexIsPowerUpTracker.c
-shared	GADGET_ResetAllWeaponAmmoToRespectiveMax__Fb	GADGET_ResetAllWeaponAmmoToRespectiveMax__Fb	function	52	31	0	31	FE.REL:0x00B2E8	
+shared	GADGET_ResetAllWeaponAmmoToRespectiveMax__Fb	GADGET_ResetAllWeaponAmmoToRespectiveMax__Fb	function	52	31	31	31	FE.REL:0x00B2E8	src/levels/shared/GADGET_ResetAllWeaponAmmoToRespectiveMax__Fb.c
 shared	GADGET_ResetAllRatchetWeaponAmmoToRespectiveMax__Fv	GADGET_ResetAllRatchetWeaponAmmoToRespectiveMax__Fv	function	100	31	0	31	FE.REL:0x00B320	
 shared	GADGET_ResetAllClankWeaponAmmoToRespectiveMax__Fb	GADGET_ResetAllClankWeaponAmmoToRespectiveMax__Fb	function	140	31	0	31	FE.REL:0x00B388	
 shared	GADGET_ResetAllQwarkWeaponAmmoToRespectiveMax__Fb	GADGET_ResetAllQwarkWeaponAmmoToRespectiveMax__Fb	function	148	31	0	31	FE.REL:0x00B418	
@@ -393,7 +393,7 @@ shared	GADGET_IsItem__FUi	GADGET_IsItem__FUi	function	60	31	0	31	FE.REL:0x00B910
 shared	GADGET_GetData__FUi	GADGET_GetData__FUi	function	40	31	0	31	FE.REL:0x00B950	
 shared	GADGET_GetDataDef__FUi	GADGET_GetDataDef__FUi	function	64	31	31	31	FE.REL:0x00B978	src/levels/shared/GADGET_GetDataDef__FUi.c
 shared	GADGET_GetDefAtLevel__FUiUi	GADGET_GetDefAtLevel__FUiUi	function	56	31	0	31	FE.REL:0x00B9B8	
-shared	GADGET_GadgetHasLevel__FUiUi	GADGET_GadgetHasLevel__FUiUi	function	32	31	0	31	FE.REL:0x00B9F0	
+shared	GADGET_GadgetHasLevel__FUiUi	GADGET_GadgetHasLevel__FUiUi	function	32	31	31	31	FE.REL:0x00B9F0	src/levels/shared/GADGET_GadgetHasLevel__FUiUi.c
 shared	GADGET_CanGainLevel__FUi	GADGET_CanGainLevel__FUi	function	96	31	0	31	FE.REL:0x00BA10	
 frontend	GADGET_GetsXP__FUiUib_FE	GADGET_GetsXP__FUiUib	function	148	1	0	1	FE.REL:0x00BA70	
 shared	GADGET_GetParametricXPToNextLevel__FUi	GADGET_GetParametricXPToNextLevel__FUi	function	256	31	31	31	FE.REL:0x00BB08	src/levels/shared/GADGET_GetParametricXPToNextLevel__FUi.c
@@ -410,20 +410,20 @@ shared	GADGET_IsModAvailableForGadget__FUiUi	GADGET_IsModAvailableForGadget__FUi
 shared	GADGET_IsModSellable__FUi	GADGET_IsModSellable__FUi	function	172	31	0	31	FE.REL:0x00C080	
 shared	GADGET_SetModSellableStatus__FUiUib	GADGET_SetModSellableStatus__FUiUib	function	156	31	0	31	FE.REL:0x00C130	
 shared	GADGET_IsTransformed__FUi	GADGET_IsTransformed__FUi	function	36	31	31	31	FE.REL:0x00C1D0	src/levels/shared/GADGET_IsTransformed__FUi.c
-shared	GADGET_PlayerHasGadget__FUi	GADGET_PlayerHasGadget__FUi	function	36	31	0	31	FE.REL:0x00C1F8	
-shared	GADGET_PlayerHasButItIsHidden__FUi	GADGET_PlayerHasButItIsHidden__FUi	function	40	31	0	31	FE.REL:0x00C220	
-shared	GADGET_SetSellableStatus__FUib	GADGET_SetSellableStatus__FUib	function	72	31	0	31	FE.REL:0x00C248	
+shared	GADGET_PlayerHasGadget__FUi	GADGET_PlayerHasGadget__FUi	function	36	31	31	31	FE.REL:0x00C1F8	src/levels/shared/GADGET_PlayerHasGadget__FUi.c
+shared	GADGET_PlayerHasButItIsHidden__FUi	GADGET_PlayerHasButItIsHidden__FUi	function	40	31	31	31	FE.REL:0x00C220	src/levels/shared/GADGET_PlayerHasButItIsHidden__FUi.c
+shared	GADGET_SetSellableStatus__FUib	GADGET_SetSellableStatus__FUib	function	72	31	31	31	FE.REL:0x00C248	src/levels/shared/GADGET_SetSellableStatus__FUib.c
 shared	GADGET_IsSellable__FUi	GADGET_IsSellable__FUi	function	124	31	0	31	FE.REL:0x00C290	
 shared	GADGET_HasAmmoForSale__FUi	GADGET_HasAmmoForSale__FUi	function	52	31	0	31	FE.REL:0x00C310	
 shared	GADGET_DropsAmmo__FUi	GADGET_DropsAmmo__FUi	function	88	31	0	31	FE.REL:0x00C348	
 shared	GADGET_FillAmmo__FUi	GADGET_FillAmmo__FUi	function	64	31	31	31	FE.REL:0x00C3A0	src/levels/shared/GADGET_FillAmmo__FUi.c
 shared	GADGET_CanRunOutOfAmmo__FUi	GADGET_CanRunOutOfAmmo__FUi	function	52	31	0	31	FE.REL:0x00C3E0	
 shared	GADGET_SetGadgetOwnershipStatus__FUi24eGADGET_OWNERSHIP_STATUSb	GADGET_SetGadgetOwnershipStatus__FUi24eGADGET_OWNERSHIP_STATUSb	function	176	31	0	31	FE.REL:0x00C418	
-shared	GADGET_SetPowerLevel__FUiUib	GADGET_SetPowerLevel__FUiUib	function	112	31	0	31	FE.REL:0x00C4C8	
+shared	GADGET_SetPowerLevel__FUiUib	GADGET_SetPowerLevel__FUiUib	function	112	31	31	31	FE.REL:0x00C4C8	src/levels/shared/GADGET_SetPowerLevel__FUiUib.c
 shared	GADGET_GetCurrentPowerLevel__FUi	GADGET_GetCurrentPowerLevel__FUi	function	48	31	0	31	FE.REL:0x00C538	
 shared	GADGET_IsGadgetOfChar__F8PLR_TYPE7eGADGET	GADGET_IsGadgetOfChar__F8PLR_TYPE7eGADGET	function	256	31	0	31	FE.REL:0x00C568	
 shared	GADGET_IsGadgetOfCharAndOfType__F8PLR_TYPE7eGADGET12eGADGET_TYPE	GADGET_IsGadgetOfCharAndOfType__F8PLR_TYPE7eGADGET12eGADGET_TYPE	function	132	31	0	31	FE.REL:0x00C668	
-shared	GADGET_IsGadgetOfType__F7eGADGET12eGADGET_TYPE	GADGET_IsGadgetOfType__F7eGADGET12eGADGET_TYPE	function	60	31	0	31	FE.REL:0x00C6F0	
+shared	GADGET_IsGadgetOfType__F7eGADGET12eGADGET_TYPE	GADGET_IsGadgetOfType__F7eGADGET12eGADGET_TYPE	function	60	31	31	31	FE.REL:0x00C6F0	src/levels/shared/GADGET_IsGadgetOfType__F7eGADGET12eGADGET_TYPE.c
 shared	GADGET_GetCharOfGadget__F7eGADGET	GADGET_GetCharOfGadget__F7eGADGET	function	224	31	0	31	FE.REL:0x00C730	
 shared	GADGET_GetGadgetNameInfo__FUiUi	GADGET_GetGadgetNameInfo__FUiUi	function	32	31	31	31	FE.REL:0x00C810	src/levels/shared/GADGET_GetGadgetNameInfo__FUiUi.c
 shared	HEROSKIN_Init__Fv	HEROSKIN_Init__Fv	function	20	31	31	31	FE.REL:0x00C830	src/levels/shared/HEROSKIN_Init__Fv.c
@@ -1292,7 +1292,7 @@ shared	PAUSEMODE_ResetScaleFX__FUcff	PAUSEMODE_ResetScaleFX__FUcff	function	40	3
 shared	PAUSEMODE_UpdateScaleFX__Fv	PAUSEMODE_UpdateScaleFX__Fv	function	60	31	31	31	FE.REL:0x037150	src/levels/shared/PAUSEMODE_UpdateScaleFX__Fv.c
 shared	PAUSEMODE_GetScaleFX__Fv	PAUSEMODE_GetScaleFX__Fv	function	36	31	31	31	FE.REL:0x037190	src/levels/shared/PAUSEMODE_GetScaleFX__Fv.c
 shared	SCRNDEFAULT_Render__FPc	SCRNDEFAULT_Render__FPc	function	196	31	0	31	FE.REL:0x0371B8	
-shared	SCRNDEFAULT_Update__Fv	SCRNDEFAULT_Update__Fv	function	48	31	0	31	FE.REL:0x037280	
+shared	SCRNDEFAULT_Update__Fv	SCRNDEFAULT_Update__Fv	function	48	31	31	31	FE.REL:0x037280	src/levels/shared/SCRNDEFAULT_Update__Fv.c
 shared	PAUSEMODE_GetGameModeOnPauseModeEntrance__Fv	PAUSEMODE_GetGameModeOnPauseModeEntrance__Fv	function	12	31	31	31	FE.REL:0x0372B0	src/levels/shared/PAUSEMODE_GetGameModeOnPauseModeEntrance__Fv.c
 shared	PAUSEMODE_SetGameModeOnPauseModeEntrance__F14GAME_MODE_LIST	PAUSEMODE_SetGameModeOnPauseModeEntrance__F14GAME_MODE_LIST	function	12	31	31	31	FE.REL:0x0372C0	src/levels/shared/PAUSEMODE_SetGameModeOnPauseModeEntrance__F14GAME_MODE_LIST.c
 shared	PAUSEMODE_InitAtGameResetData__Fv	PAUSEMODE_InitAtGameResetData__Fv	function	76	31	0	31	FE.REL:0x0372D0	
@@ -3698,7 +3698,7 @@ shared	Delete__10ApePs2FilePCc	Delete__10ApePs2FilePCc	function	148	31	0	31	FE.R
 shared	FindFirst__10ApePs2FilePCcT1PcPb	FindFirst__10ApePs2FilePCcT1PcPb	function	32	31	0	31	FE.REL:0x0AD308	
 shared	FindNext__10ApePs2FileiPCcPcPb	FindNext__10ApePs2FileiPCcPcPb	function	8	31	31	31	FE.REL:0x0AD328	src/levels/shared/FindNext__10ApePs2FileiPCcPcPb.c
 shared	Mul__4AMtxRC4AMtxT1	Mul__4AMtxRC4AMtxT1	function	112	31	0	31	FE.REL:0x0AD330	
-shared	Mul__4AMtxRC4AMtx	Mul__4AMtxRC4AMtx	function	48	31	0	31	FE.REL:0x0AD3A0	
+shared	Mul__4AMtxRC4AMtx	Mul__4AMtxRC4AMtx	function	48	31	31	31	FE.REL:0x0AD3A0	src/levels/shared/Mul__4AMtxRC4AMtx.c
 shared	Mul__5AVec3RC5AVec3RC4AMtx	Mul__5AVec3RC5AVec3RC4AMtx	function	60	31	0	31	FE.REL:0x0AD3D0	
 shared	Mul__5AVec3RC4AMtx	Mul__5AVec3RC4AMtx	function	32	31	0	31	FE.REL:0x0AD410	
 shared	Mul33__5AVec3RC5AVec3RC4AMtx	Mul33__5AVec3RC5AVec3RC4AMtx	function	52	31	0	31	FE.REL:0x0AD430	
@@ -3949,7 +3949,7 @@ shared	FindFixedGlobals__19ApeLightInstanceMgr	FindFixedGlobals__19ApeLightInsta
 shared	DrawAll__19ApeLightInstanceMgr	DrawAll__19ApeLightInstanceMgr	function	252	31	0	31	FE.REL:0x0BAAB0	
 shared	__11ApeLightSet	__11ApeLightSet	function	136	31	0	31	FE.REL:0x0BABB0	
 shared	_$_11ApeLightSet	_$_11ApeLightSet	function	148	31	0	31	FE.REL:0x0BAC38	
-shared	Release__11ApeLightSet	Release__11ApeLightSet	function	32	31	0	31	FE.REL:0x0BACD0	
+shared	Release__11ApeLightSet	Release__11ApeLightSet	function	32	31	31	31	FE.REL:0x0BACD0	src/levels/shared/Release__11ApeLightSet.c
 shared	Add__11ApeLightSetP16ApeLightInstance	Add__11ApeLightSetP16ApeLightInstance	function	56	31	0	31	FE.REL:0x0BACF0	
 shared	Remove__11ApeLightSetP16ApeLightInstance	Remove__11ApeLightSetP16ApeLightInstance	function	116	31	0	31	FE.REL:0x0BAD28	
 shared	Initialize__14ApeLightSetMgr	Initialize__14ApeLightSetMgr	function	28	31	31	31	FE.REL:0x0BADA0	src/levels/shared/Initialize__14ApeLightSetMgr.c
@@ -4016,7 +4016,7 @@ shared	Shutdown__11ApeSkeleton	Shutdown__11ApeSkeleton	function	28	31	31	31	FE.R
 shared	__11ApeSkeletonRC14ApeSkeletonDef	__11ApeSkeletonRC14ApeSkeletonDef	function	712	31	0	31	FE.REL:0x0BD3C8	
 shared	_$_11ApeSkeleton	_$_11ApeSkeleton	function	108	31	0	31	FE.REL:0x0BD690	
 shared	Create__11ApeSkeletonRC14ApeSkeletonDef	Create__11ApeSkeletonRC14ApeSkeletonDef	function	268	31	0	31	FE.REL:0x0BD700	
-shared	Release__11ApeSkeleton	Release__11ApeSkeleton	function	32	31	0	31	FE.REL:0x0BD810	
+shared	Release__11ApeSkeleton	Release__11ApeSkeleton	function	32	31	31	31	FE.REL:0x0BD810	src/levels/shared/Release__11ApeSkeleton.c
 shared	Clone__11ApeSkeleton	Clone__11ApeSkeleton	function	68	31	0	31	FE.REL:0x0BD830	
 shared	Copy__11ApeSkeletonRC11ApeSkeleton	Copy__11ApeSkeletonRC11ApeSkeleton	function	192	31	0	31	FE.REL:0x0BD878	
 shared	FindBone__C11ApeSkeletonRC10ApeHashStr	FindBone__C11ApeSkeletonRC10ApeHashStr	function	68	31	0	31	FE.REL:0x0BD938	
@@ -7197,7 +7197,7 @@ shared	MOBY_GetType__FUi	MOBY_GetType__FUi	function	64	30	0	30	LEVEL1.REL:0x05A5
 shared	MOBY_GetOwner__FPC4Moby	MOBY_GetOwner__FPC4Moby	function	12	30	30	30	LEVEL1.REL:0x05A540	src/levels/shared/MOBY_GetOwner__FPC4Moby.c
 shared	MOBY_SetOwner__FP4MobyP6PLAYER	MOBY_SetOwner__FP4MobyP6PLAYER	function	12	30	30	30	LEVEL1.REL:0x05A550	src/levels/shared/MOBY_SetOwner__FP4MobyP6PLAYER.c
 shared	MOBY_GetMeshGroupVisibility__FPC4MobyUc	MOBY_GetMeshGroupVisibility__FPC4MobyUc	function	20	30	30	30	LEVEL1.REL:0x05A560	src/levels/shared/MOBY_GetMeshGroupVisibility__FPC4MobyUc.c
-shared	MOBY_SetMeshGroupVisibility__FP4MobyUcb	MOBY_SetMeshGroupVisibility__FP4MobyUcb	function	32	30	0	30	LEVEL1.REL:0x05A578	
+shared	MOBY_SetMeshGroupVisibility__FP4MobyUcb	MOBY_SetMeshGroupVisibility__FP4MobyUcb	function	32	30	30	30	LEVEL1.REL:0x05A578	src/levels/shared/MOBY_SetMeshGroupVisibility__FP4MobyUcb.c
 shared	MOBY_InitializeAnimSet__FP4MobyP19GDE_AnimationHeader	MOBY_InitializeAnimSet__FP4MobyP19GDE_AnimationHeader	function	328	30	0	30	LEVEL1.REL:0x05A598	
 shared	MOBY_GetNumMobyAnimations__FPC4Moby	MOBY_GetNumMobyAnimations__FPC4Moby	function	24	30	30	30	LEVEL1.REL:0x05A6E0	src/levels/shared/MOBY_GetNumMobyAnimations__FPC4Moby.c
 shared	MOBY_GetMobyAnim__FPC4Moby	MOBY_GetMobyAnim__FPC4Moby	function	24	30	30	30	LEVEL1.REL:0x05A6F8	src/levels/shared/MOBY_GetMobyAnim__FPC4Moby.c
@@ -8479,7 +8479,7 @@ shared	Alert_IsHeroConcealed__FP4Moby_L01	Alert_IsHeroConcealed__FP4Moby	functio
 shared	Alert_CheckDetectArea__FP4Moby_L01	Alert_CheckDetectArea__FP4Moby	function	36	8	8	8	LEVEL1.REL:0x0B9450	src/levels/shared/Alert_CheckDetectArea__FP4Moby_L01.c
 shared	Alert_IsPlayerEngaged__Fv_L01	Alert_IsPlayerEngaged__Fv	function	32	8	0	8	LEVEL1.REL:0x0B9478	
 shared	Alert_HasSomeoneBeenDamaged__FP4Moby_L01	Alert_HasSomeoneBeenDamaged__FP4Moby	function	12	8	8	8	LEVEL1.REL:0x0B9498	src/levels/shared/Alert_HasSomeoneBeenDamaged__FP4Moby_L01.c
-shared	Alert_FixLinks__FP4Moby	Alert_FixLinks__FP4Moby	function	60	8	0	8	LEVEL1.REL:0x0B94A8	
+shared	Alert_FixLinks__FP4Moby	Alert_FixLinks__FP4Moby	function	60	8	8	8	LEVEL1.REL:0x0B94A8	src/levels/shared/Alert_FixLinks__FP4Moby.c
 shared	Alert_InitType__FP8MobyType	Alert_InitType__FP8MobyType	function	216	8	0	8	LEVEL1.REL:0x0B94E8	
 shared	Alert_CheckLOS__FPC7MATRIX4PC4VEC3PC12Alert_Config	Alert_CheckLOS__FPC7MATRIX4PC4VEC3PC12Alert_Config	function	320	8	0	8	LEVEL1.REL:0x0B95C0	
 shared	Alert_CheckVisionCone__FPC7MATRIX4PC4VEC3PC12Alert_Configb	Alert_CheckVisionCone__FPC7MATRIX4PC4VEC3PC12Alert_Configb	function	404	8	0	8	LEVEL1.REL:0x0B9700	
@@ -8495,7 +8495,7 @@ shared	Alert_TypeReset__FP8MobyType	Alert_TypeReset__FP8MobyType	function	48	8	0
 shared	AmmoTeleporter_Init__FP4Moby	AmmoTeleporter_Init__FP4Moby	function	28	8	0	8	LEVEL1.REL:0x0BA358	
 shared	AmmoTeleporter_Term__FP4Moby	AmmoTeleporter_Term__FP4Moby	function	132	8	0	8	LEVEL1.REL:0x0BA378	
 shared	AmmoTeleporter_Update__FP4Mobyf	AmmoTeleporter_Update__FP4Mobyf	function	560	8	0	8	LEVEL1.REL:0x0BA400	
-shared	AmmoTeleporter_FixLinks__FP4Moby	AmmoTeleporter_FixLinks__FP4Moby	function	52	8	0	8	LEVEL1.REL:0x0BA630	
+shared	AmmoTeleporter_FixLinks__FP4Moby	AmmoTeleporter_FixLinks__FP4Moby	function	52	8	8	8	LEVEL1.REL:0x0BA630	src/levels/shared/AmmoTeleporter_FixLinks__FP4Moby.c
 shared	AmmoTeleporter_PostAnimCallback__FP4Moby	AmmoTeleporter_PostAnimCallback__FP4Moby	function	32	8	8	8	LEVEL1.REL:0x0BA668	src/levels/shared/AmmoTeleporter_PostAnimCallback__FP4Moby.c
 shared	AmmoTeleporter_ShouldTeleportAmmo__FP4Moby	AmmoTeleporter_ShouldTeleportAmmo__FP4Moby	function	52	8	0	8	LEVEL1.REL:0x0BA688	
 shared	Bolt_Init__FP4Moby	Bolt_Init__FP4Moby	function	8	23	23	23	LEVEL1.REL:0x0BA6C0	src/levels/shared/Bolt_Init__FP4Moby.c
@@ -9277,7 +9277,7 @@ shared	MoneyClipLure_InitType__FP8MobyType	MoneyClipLure_InitType__FP8MobyType	f
 shared	MoneyClipLure_UpdateEffects__FP4Moby	MoneyClipLure_UpdateEffects__FP4Moby	function	180	13	0	13	LEVEL1.REL:0x0F3208	
 shared	MoneyClipLure_PhazeOut__FP4Moby	MoneyClipLure_PhazeOut__FP4Moby	function	32	13	13	13	LEVEL1.REL:0x0F32C0	src/levels/shared/MoneyClipLure_PhazeOut__FP4Moby.c
 shared	MoneyClipWeapon_Init__FP4Moby	MoneyClipWeapon_Init__FP4Moby	function	148	13	0	13	LEVEL1.REL:0x0F32E0	
-shared	MoneyClipWeapon_Term__FP4Moby	MoneyClipWeapon_Term__FP4Moby	function	48	13	0	13	LEVEL1.REL:0x0F3378	
+shared	MoneyClipWeapon_Term__FP4Moby	MoneyClipWeapon_Term__FP4Moby	function	48	13	13	13	LEVEL1.REL:0x0F3378	src/levels/shared/MoneyClipWeapon_Term__FP4Moby.c
 shared	MoneyClipWeapon_Update__FP4Mobyf	MoneyClipWeapon_Update__FP4Mobyf	function	820	13	0	13	LEVEL1.REL:0x0F33A8	
 shared	MoneyClipWeapon_PreRenderCallback__FPC18DRAW_RenderContextPv	MoneyClipWeapon_PreRenderCallback__FPC18DRAW_RenderContextPv	function	164	13	0	13	LEVEL1.REL:0x0F36E0	
 shared	MoneyClipWeapon_TypeInit__FP8MobyType	MoneyClipWeapon_TypeInit__FP8MobyType	function	76	13	0	13	LEVEL1.REL:0x0F3788	
@@ -9314,7 +9314,7 @@ shared	MoneyClipWeapon_TypeInit__FP8MobyType	MoneyClipWeapon_TypeInit__FP8MobyTy
 01_museum	NightWatchmanStatic_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	NightWatchmanStatic_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	function	8	1	1	1	LEVEL1.REL:0x0F5A78	src/levels/01_museum/NightWatchmanStatic_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0.c
 01_museum	NightWatchmanStatic_TypePostReset__FP8MobyType	NightWatchmanStatic_TypePostReset__FP8MobyType	function	116	1	0	1	LEVEL1.REL:0x0F5A80	
 01_museum	NightWatchmanStatic_TypeInit__FP8MobyType	NightWatchmanStatic_TypeInit__FP8MobyType	function	188	1	0	1	LEVEL1.REL:0x0F5AF8	
-01_museum	NightWatchmanStatic_FixLinks__FP4Moby	NightWatchmanStatic_FixLinks__FP4Moby	function	72	1	0	1	LEVEL1.REL:0x0F5BB8	
+01_museum	NightWatchmanStatic_FixLinks__FP4Moby	NightWatchmanStatic_FixLinks__FP4Moby	function	72	1	1	1	LEVEL1.REL:0x0F5BB8	src/levels/01_museum/NightWatchmanStatic_FixLinks__FP4Moby.c
 01_museum	NightWatchmanStatic_PostAnimCallback__FP4Moby	NightWatchmanStatic_PostAnimCallback__FP4Moby	function	92	1	0	1	LEVEL1.REL:0x0F5C00	
 01_museum	NightWatchmanStatic_ModifyJointsCallback__FP4Moby	NightWatchmanStatic_ModifyJointsCallback__FP4Moby	function	28	1	1	1	LEVEL1.REL:0x0F5C60	src/levels/01_museum/NightWatchmanStatic_ModifyJointsCallback__FP4Moby.c
 01_museum	NightWatchmanStatic_GetExtraContentSize__Fv	NightWatchmanStatic_GetExtraContentSize__Fv	function	68	1	0	1	LEVEL1.REL:0x0F5C80	
@@ -9388,7 +9388,7 @@ shared	func_L01_0F7E78	func_L01_0F7E78	function	16	17	0	17	LEVEL1.REL:0x0F7E78
 shared	func_L01_0F7E88	func_L01_0F7E88	function	20	17	0	17	LEVEL1.REL:0x0F7E88	
 shared	PowerupAmmo_UpdateBounce__FP4Moby	PowerupAmmo_UpdateBounce__FP4Moby	function	288	17	0	17	LEVEL1.REL:0x0F7EA0	
 shared	PowerupAmmo_UpdateOnGround__FP4Moby	PowerupAmmo_UpdateOnGround__FP4Moby	function	44	17	17	17	LEVEL1.REL:0x0F7FC0	src/levels/shared/PowerupAmmo_UpdateOnGround__FP4Moby.c
-shared	PowerupAmmo_UpdatePrompt__FP4Mobyf	PowerupAmmo_UpdatePrompt__FP4Mobyf	function	64	17	0	17	LEVEL1.REL:0x0F7FF0	
+shared	PowerupAmmo_UpdatePrompt__FP4Mobyf	PowerupAmmo_UpdatePrompt__FP4Mobyf	function	64	17	17	17	LEVEL1.REL:0x0F7FF0	src/levels/shared/PowerupAmmo_UpdatePrompt__FP4Mobyf.c
 shared	PowerupAmmo_UpdateGoToPlayer__FP4Moby	PowerupAmmo_UpdateGoToPlayer__FP4Moby	function	1000	17	0	17	LEVEL1.REL:0x0F8030	
 shared	PowerupAmmo_DoesPlayerNeedAmmo__FP4MobyP6PLAYER_L01	PowerupAmmo_DoesPlayerNeedAmmo__FP4MobyP6PLAYER	function	108	17	0	17	LEVEL1.REL:0x0F8418	
 shared	PowerupAmmo_DestroyInSphere__FPC4VEC3fb_L01	PowerupAmmo_DestroyInSphere__FPC4VEC3fb	function	264	17	17	17	LEVEL1.REL:0x0F8488	src/levels/shared/PowerupAmmo_DestroyInSphere__FPC4VEC3fb_L01.c
@@ -9603,7 +9603,7 @@ shared	TangleVineTrap_TargetDied__FP4Moby_L01	TangleVineTrap_TargetDied__FP4Moby
 shared	TangleVineTrap_Spawn__FP4MobyT0_L01	TangleVineTrap_Spawn__FP4MobyT0	function	668	13	0	13	LEVEL1.REL:0x107FF8	
 shared	TangleVineTrap_TypeInit__FP8MobyType	TangleVineTrap_TypeInit__FP8MobyType	function	52	13	0	13	LEVEL1.REL:0x108298	
 shared	TangleVineWeapon_Init__FP4Moby	TangleVineWeapon_Init__FP4Moby	function	156	13	0	13	LEVEL1.REL:0x1082D0	
-shared	TangleVineWeapon_Term__FP4Moby	TangleVineWeapon_Term__FP4Moby	function	48	13	0	13	LEVEL1.REL:0x108370	
+shared	TangleVineWeapon_Term__FP4Moby	TangleVineWeapon_Term__FP4Moby	function	48	13	13	13	LEVEL1.REL:0x108370	src/levels/shared/TangleVineWeapon_Term__FP4Moby.c
 shared	TangleVineWeapon_Update__FP4Mobyf	TangleVineWeapon_Update__FP4Mobyf	function	840	13	0	13	LEVEL1.REL:0x1083A0	
 shared	TangleVineWeapon_PreDrawCallback__FP4Moby	TangleVineWeapon_PreDrawCallback__FP4Moby	function	8	13	13	13	LEVEL1.REL:0x1086E8	src/levels/shared/TangleVineWeapon_PreDrawCallback__FP4Moby.c
 shared	TangleVineWeapon_TypeInit__FP8MobyType	TangleVineWeapon_TypeInit__FP8MobyType	function	104	13	0	13	LEVEL1.REL:0x1086F0	
@@ -9673,7 +9673,7 @@ shared	ThrowTieTether_FixLinks__FP4Moby	ThrowTieTether_FixLinks__FP4Moby	functio
 shared	ThrowTieTether_InitType__FP8MobyType	ThrowTieTether_InitType__FP8MobyType	function	388	5	0	5	LEVEL1.REL:0x1110E8	
 shared	ThrowTieTether_GetNumberOfValidCables__FP4Moby	ThrowTieTether_GetNumberOfValidCables__FP4Moby	function	52	5	0	5	LEVEL1.REL:0x111270	
 shared	ThrowTieWeapon_Init__FP4Moby	ThrowTieWeapon_Init__FP4Moby	function	132	14	0	14	LEVEL1.REL:0x1112A8	
-shared	ThrowTieWeapon_Term__FP4Moby	ThrowTieWeapon_Term__FP4Moby	function	48	14	0	14	LEVEL1.REL:0x111330	
+shared	ThrowTieWeapon_Term__FP4Moby	ThrowTieWeapon_Term__FP4Moby	function	48	14	14	14	LEVEL1.REL:0x111330	src/levels/shared/ThrowTieWeapon_Term__FP4Moby.c
 shared	ThrowTieWeapon_Update__FP4Mobyf	ThrowTieWeapon_Update__FP4Mobyf	function	540	14	0	14	LEVEL1.REL:0x111360	
 shared	TitaniumBolt_Init__FP4Moby	TitaniumBolt_Init__FP4Moby	function	332	9	0	9	LEVEL1.REL:0x111580	
 shared	TitaniumBolt_Term__FP4Moby	TitaniumBolt_Term__FP4Moby	function	8	9	9	9	LEVEL1.REL:0x1116D0	src/levels/shared/TitaniumBolt_Term__FP4Moby.c
@@ -12058,7 +12058,7 @@ shared	func_L01_1826C0	func_L01_1826C0	function	280	30	0	30	LEVEL1.REL:0x1826C0
 shared	func_L01_1827D8	func_L01_1827D8	function	1024	30	0	30	LEVEL1.REL:0x1827D8	
 shared	func_L01_182BD8	func_L01_182BD8	function	416	30	0	30	LEVEL1.REL:0x182BD8	
 shared	MOBY_DrawGunMoby__FPC4MobyPC4VEC3fi	MOBY_DrawGunMoby__FPC4MobyPC4VEC3fi	function	944	30	0	30	LEVEL1.REL:0x182D78	
-shared	FIRSTPERSON_PreUpdate__FP6PLAYER	FIRSTPERSON_PreUpdate__FP6PLAYER	function	40	30	0	30	LEVEL1.REL:0x183128	
+shared	FIRSTPERSON_PreUpdate__FP6PLAYER	FIRSTPERSON_PreUpdate__FP6PLAYER	function	40	30	30	30	LEVEL1.REL:0x183128	src/levels/shared/FIRSTPERSON_PreUpdate__FP6PLAYER.c
 shared	FIRSTPERSON_Update__FP6PLAYERP7MATRIX4	FIRSTPERSON_Update__FP6PLAYERP7MATRIX4	function	364	30	0	30	LEVEL1.REL:0x183150	
 shared	FIRSTPERSON_CheckEnterState__FP6PLAYERPUi	FIRSTPERSON_CheckEnterState__FP6PLAYERPUi	function	152	30	0	30	LEVEL1.REL:0x1832C0	
 shared	FIRSTPERSON_CheckExitState__FP6PLAYER	FIRSTPERSON_CheckExitState__FP6PLAYER	function	56	30	0	30	LEVEL1.REL:0x183358	
@@ -13429,7 +13429,7 @@ shared	SCRNINVENTORY_ReleaseItemGeoInst__Fv_L03	SCRNINVENTORY_ReleaseItemGeoInst
 03_prison	Arena1Screwlevator_Update__FP4Mobyf	Arena1Screwlevator_Update__FP4Mobyf	function	268	1	0	1	LEVEL3.REL:0x0BDBB8	
 03_prison	Arena1Screwlevator_Moved__FP4Moby	Arena1Screwlevator_Moved__FP4Moby	function	360	1	0	1	LEVEL3.REL:0x0BDCC8	
 03_prison	Arena1Screwlevator_Refresh__FP4Moby	Arena1Screwlevator_Refresh__FP4Moby	function	252	1	0	1	LEVEL3.REL:0x0BDE30	
-03_prison	Arena1Screwlevator_FixLinks__FP4Moby	Arena1Screwlevator_FixLinks__FP4Moby	function	48	1	0	1	LEVEL3.REL:0x0BDF30	
+03_prison	Arena1Screwlevator_FixLinks__FP4Moby	Arena1Screwlevator_FixLinks__FP4Moby	function	48	1	1	1	LEVEL3.REL:0x0BDF30	src/levels/03_prison/Arena1Screwlevator_FixLinks__FP4Moby.c
 03_prison	Arena1Screwlevator_TurnSkirt__FP4Mobyf	Arena1Screwlevator_TurnSkirt__FP4Mobyf	function	120	1	0	1	LEVEL3.REL:0x0BDF60	
 03_prison	Arena1Screwlevator_TypeInit__FP8MobyType	Arena1Screwlevator_TypeInit__FP8MobyType	function	76	1	0	1	LEVEL3.REL:0x0BDFD8	
 03_prison	Arena1WaveHazards_Init__FP4Moby	Arena1WaveHazards_Init__FP4Moby	function	8	1	1	1	LEVEL3.REL:0x0BE028	src/levels/03_prison/Arena1WaveHazards_Init__FP4Moby.c
@@ -13932,7 +13932,7 @@ shared	DestructibleCover_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4
 shared	DestructibleCover_UpdateMeshGroups__FP4Moby	DestructibleCover_UpdateMeshGroups__FP4Moby	function	116	4	0	4	LEVEL3.REL:0x0EBC88	
 shared	DestructibleCover_SpawnBreakables__FP4MobyPC4VEC3	DestructibleCover_SpawnBreakables__FP4MobyPC4VEC3	function	436	4	0	4	LEVEL3.REL:0x0EBD00	
 shared	DestructibleCover_TypeInit__FP8MobyType	DestructibleCover_TypeInit__FP8MobyType	function	220	4	0	4	LEVEL3.REL:0x0EBEB8	
-shared	DestructibleCover_FixLinks__FP4Moby	DestructibleCover_FixLinks__FP4Moby	function	52	4	0	4	LEVEL3.REL:0x0EBF98	
+shared	DestructibleCover_FixLinks__FP4Moby	DestructibleCover_FixLinks__FP4Moby	function	52	4	4	4	LEVEL3.REL:0x0EBF98	src/levels/shared/DestructibleCover_FixLinks__FP4Moby.c
 shared	DestructibleCover_Moved__FP4Moby	DestructibleCover_Moved__FP4Moby	function	384	4	0	4	LEVEL3.REL:0x0EBFD0	
 shared	DualBlasterHUD_Init__FP4Moby	DualBlasterHUD_Init__FP4Moby	function	8	5	5	5	LEVEL3.REL:0x0EC150	src/levels/shared/DualBlasterHUD_Init__FP4Moby.c
 shared	DualBlasterHUD_Term__FP4Moby	DualBlasterHUD_Term__FP4Moby	function	8	5	5	5	LEVEL3.REL:0x0EC158	src/levels/shared/DualBlasterHUD_Term__FP4Moby.c
@@ -14076,7 +14076,7 @@ shared	MineBouncer_TypeInit__FP8MobyType	MineBouncer_TypeInit__FP8MobyType	funct
 shared	MineBouncer_TypeUpdateBegin__FP8MobyType	MineBouncer_TypeUpdateBegin__FP8MobyType	function	52	5	0	5	LEVEL3.REL:0x0FFA38	
 shared	MineBouncer_TypeReset__FP8MobyType	MineBouncer_TypeReset__FP8MobyType	function	32	5	5	5	LEVEL3.REL:0x0FFA70	src/levels/shared/MineBouncer_TypeReset__FP8MobyType.c
 shared	MineLauncher_Init__FP4Moby	MineLauncher_Init__FP4Moby	function	392	5	0	5	LEVEL3.REL:0x0FFA90	
-shared	MineLauncher_Term__FP4Moby	MineLauncher_Term__FP4Moby	function	48	5	0	5	LEVEL3.REL:0x0FFC18	
+shared	MineLauncher_Term__FP4Moby	MineLauncher_Term__FP4Moby	function	48	5	5	5	LEVEL3.REL:0x0FFC18	src/levels/shared/MineLauncher_Term__FP4Moby.c
 shared	MineLauncher_MeleeDetonate__FP4Moby_L03	MineLauncher_MeleeDetonate__FP4Moby	function	64	5	0	5	LEVEL3.REL:0x0FFC48	
 shared	MineLauncher_Update__FP4Mobyf	MineLauncher_Update__FP4Mobyf	function	924	5	0	5	LEVEL3.REL:0x0FFC88	
 shared	MineLauncher_GetProngLocation__FP4MobyiPP4VEC3_L03	MineLauncher_GetProngLocation__FP4MobyiPP4VEC3	function	28	5	0	5	LEVEL3.REL:0x100028	
@@ -14177,7 +14177,7 @@ shared	PorkBomb_TypeInit__FP8MobyType	PorkBomb_TypeInit__FP8MobyType	function	14
 shared	PorkBomb_TypeUpdateBegin__FP8MobyType	PorkBomb_TypeUpdateBegin__FP8MobyType	function	52	5	0	5	LEVEL3.REL:0x107FA8	
 shared	PorkBomb_TypeReset__FP8MobyType	PorkBomb_TypeReset__FP8MobyType	function	32	5	5	5	LEVEL3.REL:0x107FE0	src/levels/shared/PorkBomb_TypeReset__FP8MobyType.c
 shared	PorkBombGun_Init__FP4Moby	PorkBombGun_Init__FP4Moby	function	348	5	0	5	LEVEL3.REL:0x108000	
-shared	PorkBombGun_Term__FP4Moby	PorkBombGun_Term__FP4Moby	function	48	5	0	5	LEVEL3.REL:0x108160	
+shared	PorkBombGun_Term__FP4Moby	PorkBombGun_Term__FP4Moby	function	48	5	5	5	LEVEL3.REL:0x108160	src/levels/shared/PorkBombGun_Term__FP4Moby.c
 shared	PorkBombGun_Update__FP4Mobyf	PorkBombGun_Update__FP4Mobyf	function	484	5	0	5	LEVEL3.REL:0x108190	
 shared	PorkBombGun_PostAnimCB__FP4Moby	PorkBombGun_PostAnimCB__FP4Moby	function	1100	5	0	5	LEVEL3.REL:0x108378	
 shared	PorkBombGun_InitType__FP8MobyType	PorkBombGun_InitType__FP8MobyType	function	76	5	0	5	LEVEL3.REL:0x1087C8	
@@ -15467,7 +15467,7 @@ shared	func_L04_06FA9C	func_L04_06FA9C	function	24	3	0	3	LEVEL4.REL:0x06FA9C
 04_skyscrapers	Chuunin_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	Chuunin_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	function	492	1	0	1	LEVEL4.REL:0x0BEEB8	
 04_skyscrapers	Chuunin_InitType__FP8MobyType	Chuunin_InitType__FP8MobyType	function	264	1	0	1	LEVEL4.REL:0x0BF0A8	
 04_skyscrapers	Chuunin_Moved__FP4Moby	Chuunin_Moved__FP4Moby	function	388	1	0	1	LEVEL4.REL:0x0BF1B0	
-04_skyscrapers	Chuunin_FixLinks__FP4Moby	Chuunin_FixLinks__FP4Moby	function	60	1	0	1	LEVEL4.REL:0x0BF338	
+04_skyscrapers	Chuunin_FixLinks__FP4Moby	Chuunin_FixLinks__FP4Moby	function	60	1	1	1	LEVEL4.REL:0x0BF338	src/levels/04_skyscrapers/Chuunin_FixLinks__FP4Moby.c
 04_skyscrapers	Chuunin_SpawnInWave__FP4Moby	Chuunin_SpawnInWave__FP4Moby	function	8	1	1	1	LEVEL4.REL:0x0BF378	src/levels/04_skyscrapers/Chuunin_SpawnInWave__FP4Moby.c
 04_skyscrapers	Chuunin_GetSpawnPosition__FP4VEC4T0P8Navigateb	Chuunin_GetSpawnPosition__FP4VEC4T0P8Navigateb	function	568	1	0	1	LEVEL4.REL:0x0BF380	
 04_skyscrapers	Chuunin_Create__FP4Moby	Chuunin_Create__FP4Moby	function	792	1	0	1	LEVEL4.REL:0x0BF5B8	
@@ -17224,7 +17224,7 @@ shared	EnemyDropship_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4
 shared	EnemyDropship_Ignore__FP4Mobyb_L08	EnemyDropship_Ignore__FP4Mobyb	function	76	2	0	2	LEVEL8.REL:0x0BD9B0	
 shared	EnemyDropship_AnyActive__Fv_L08	EnemyDropship_AnyActive__Fv	function	88	2	0	2	LEVEL8.REL:0x0BDA00	
 shared	EnemyDropship_GetSound__F18EnemyDropshipSound	EnemyDropship_GetSound__F18EnemyDropshipSound	function	20	2	2	2	LEVEL8.REL:0x0BDA58	src/levels/shared/EnemyDropship_GetSound__F18EnemyDropshipSound.c
-shared	EnemyDropship_FixLinks__FP4Moby	EnemyDropship_FixLinks__FP4Moby	function	52	2	0	2	LEVEL8.REL:0x0BDA70	
+shared	EnemyDropship_FixLinks__FP4Moby	EnemyDropship_FixLinks__FP4Moby	function	52	2	2	2	LEVEL8.REL:0x0BDA70	src/levels/shared/EnemyDropship_FixLinks__FP4Moby.c
 shared	EnemyDropship_TypeInit__FP8MobyType	EnemyDropship_TypeInit__FP8MobyType	function	60	2	0	2	LEVEL8.REL:0x0BDAA8	
 shared	EnemyDropship_Moved__FP4Moby	EnemyDropship_Moved__FP4Moby	function	904	2	0	2	LEVEL8.REL:0x0BDAE8	
 shared	EnemyDropship_Create__FP4Moby	EnemyDropship_Create__FP4Moby	function	156	2	0	2	LEVEL8.REL:0x0BDE70	
@@ -17238,7 +17238,7 @@ shared	PowerupAmmoVehicle_Update__FP4Mobyf	PowerupAmmoVehicle_Update__FP4Mobyf	f
 shared	PowerupAmmoVehicle_UpdateGoToPlayer__FP4Moby	PowerupAmmoVehicle_UpdateGoToPlayer__FP4Moby	function	820	3	0	3	LEVEL8.REL:0x0C0A40	
 shared	PowerupAmmoVehicle_PlayerPickup__FP4MobyP6PLAYER	PowerupAmmoVehicle_PlayerPickup__FP4MobyP6PLAYER	function	188	3	0	3	LEVEL8.REL:0x0C0D78	
 shared	PowerupAmmoVehicle_InitGoToPlayer__FP4MobyP6PLAYER_L08	PowerupAmmoVehicle_InitGoToPlayer__FP4MobyP6PLAYER	function	520	3	0	3	LEVEL8.REL:0x0C0E38	
-shared	PowerupAmmoVehicle_UpdatePrompt__FP4Mobyf	PowerupAmmoVehicle_UpdatePrompt__FP4Mobyf	function	64	3	0	3	LEVEL8.REL:0x0C1040	
+shared	PowerupAmmoVehicle_UpdatePrompt__FP4Mobyf	PowerupAmmoVehicle_UpdatePrompt__FP4Mobyf	function	64	3	3	3	LEVEL8.REL:0x0C1040	src/levels/shared/PowerupAmmoVehicle_UpdatePrompt__FP4Mobyf.c
 shared	PowerupHealthVehicle_Init__FP4Moby	PowerupHealthVehicle_Init__FP4Moby	function	80	3	0	3	LEVEL8.REL:0x0C1080	
 shared	PowerupHealthVehicle_Term__FP4Moby	PowerupHealthVehicle_Term__FP4Moby	function	60	3	0	3	LEVEL8.REL:0x0C10D0	
 shared	PowerupHealthVehicle_Update__FP4Mobyf	PowerupHealthVehicle_Update__FP4Mobyf	function	88	3	0	3	LEVEL8.REL:0x0C1110	
@@ -17307,7 +17307,7 @@ shared	SkierLaser_TypeInit__FP8MobyType	SkierLaser_TypeInit__FP8MobyType	functio
 08_snowboard	Snowmobile_Ignore__FP4Mobyb_L08	Snowmobile_Ignore__FP4Mobyb	function	84	1	0	1	LEVEL8.REL:0x0C78F8	
 08_snowboard	Snowmobile_AnyActive__Fv_L08	Snowmobile_AnyActive__Fv	function	88	1	0	1	LEVEL8.REL:0x0C7950	
 08_snowboard	Snowmobile_GetSound__F15SnowmobileSound_L08	Snowmobile_GetSound__F15SnowmobileSound	function	20	1	1	1	LEVEL8.REL:0x0C79A8	src/levels/08_snowboard/Snowmobile_GetSound__F15SnowmobileSound_L08.c
-08_snowboard	Snowmobile_FixLinks__FP4Moby	Snowmobile_FixLinks__FP4Moby	function	52	1	0	1	LEVEL8.REL:0x0C79C0	
+08_snowboard	Snowmobile_FixLinks__FP4Moby	Snowmobile_FixLinks__FP4Moby	function	52	1	1	1	LEVEL8.REL:0x0C79C0	src/levels/08_snowboard/Snowmobile_FixLinks__FP4Moby.c
 08_snowboard	Snowmobile_UpdateNormal__FP4Moby	Snowmobile_UpdateNormal__FP4Moby	function	1260	1	0	1	LEVEL8.REL:0x0C79F8	
 08_snowboard	Snowmobile_TypeInit__FP8MobyType	Snowmobile_TypeInit__FP8MobyType	function	108	1	0	1	LEVEL8.REL:0x0C7EE8	
 08_snowboard	Snowmobile_Moved__FP4Moby	Snowmobile_Moved__FP4Moby	function	124	1	0	1	LEVEL8.REL:0x0C7F58	
@@ -17460,12 +17460,12 @@ shared	VehicleTunnel_Update__FP4Mobyf	VehicleTunnel_Update__FP4Mobyf	function	19
 shared	VehicleTunnel_IsActive__Fv_L08	VehicleTunnel_IsActive__Fv	function	16	3	3	3	LEVEL8.REL:0x0CF960	src/levels/shared/VehicleTunnel_IsActive__Fv_L08.c
 shared	VehicleTunnel_GetCameraTargetPos__FP4VEC3PC4VEC3T0_L08	VehicleTunnel_GetCameraTargetPos__FP4VEC3PC4VEC3T0	function	172	3	0	3	LEVEL8.REL:0x0CF970	
 shared	VehicleTunnel_IsTunnelSection__Fv_L08	VehicleTunnel_IsTunnelSection__Fv	function	108	3	0	3	LEVEL8.REL:0x0CFA20	
-shared	VehicleTunnel_FixLinks__FP4Moby	VehicleTunnel_FixLinks__FP4Moby	function	68	3	0	3	LEVEL8.REL:0x0CFA90	
+shared	VehicleTunnel_FixLinks__FP4Moby	VehicleTunnel_FixLinks__FP4Moby	function	68	3	3	3	LEVEL8.REL:0x0CFA90	src/levels/shared/VehicleTunnel_FixLinks__FP4Moby.c
 shared	VehicleTunnel_TypePostReset__FP8MobyType	VehicleTunnel_TypePostReset__FP8MobyType	function	12	3	3	3	LEVEL8.REL:0x0CFAD8	src/levels/shared/VehicleTunnel_TypePostReset__FP8MobyType.c
 08_snowboard	Yeti_Init__FP4Moby	Yeti_Init__FP4Moby	function	208	1	0	1	LEVEL8.REL:0x0CFAE8	
 08_snowboard	Yeti_Term__FP4Moby	Yeti_Term__FP4Moby	function	8	1	1	1	LEVEL8.REL:0x0CFBB8	src/levels/08_snowboard/Yeti_Term__FP4Moby.c
 08_snowboard	Yeti_Update__FP4Mobyf	Yeti_Update__FP4Mobyf	function	568	1	0	1	LEVEL8.REL:0x0CFBC0	
-08_snowboard	Yeti_FixLinks__FP4Moby	Yeti_FixLinks__FP4Moby	function	52	1	0	1	LEVEL8.REL:0x0CFDF8	
+08_snowboard	Yeti_FixLinks__FP4Moby	Yeti_FixLinks__FP4Moby	function	52	1	1	1	LEVEL8.REL:0x0CFDF8	src/levels/08_snowboard/Yeti_FixLinks__FP4Moby.c
 08_snowboard	Yeti_TypeInit__FP8MobyType	Yeti_TypeInit__FP8MobyType	function	52	1	0	1	LEVEL8.REL:0x0CFE30	
 08_snowboard	YetiBoulder_Init__FP4Moby	YetiBoulder_Init__FP4Moby	function	64	1	0	1	LEVEL8.REL:0x0CFE68	
 08_snowboard	YetiBoulder_Term__FP4Moby	YetiBoulder_Term__FP4Moby	function	28	1	1	1	LEVEL8.REL:0x0CFEA8	src/levels/08_snowboard/YetiBoulder_Term__FP4Moby.c
@@ -17718,7 +17718,7 @@ shared	SetApeGlobals__Fv_L09	SetApeGlobals__Fv	function	488	6	0	6	LEVEL9.REL:0x0
 09_cafeteria	Arena2EnemySpawner_Init__FP4Moby	Arena2EnemySpawner_Init__FP4Moby	function	8	1	1	1	LEVEL9.REL:0x0BD0A0	src/levels/09_cafeteria/Arena2EnemySpawner_Init__FP4Moby.c
 09_cafeteria	Arena2EnemySpawner_Term__FP4Moby	Arena2EnemySpawner_Term__FP4Moby	function	8	1	1	1	LEVEL9.REL:0x0BD0A8	src/levels/09_cafeteria/Arena2EnemySpawner_Term__FP4Moby.c
 09_cafeteria	Arena2EnemySpawner_Update__FP4Mobyf	Arena2EnemySpawner_Update__FP4Mobyf	function	8	1	1	1	LEVEL9.REL:0x0BD0B0	src/levels/09_cafeteria/Arena2EnemySpawner_Update__FP4Mobyf.c
-09_cafeteria	Arena2EnemySpawner_FixLinks__FP4Moby	Arena2EnemySpawner_FixLinks__FP4Moby	function	48	1	0	1	LEVEL9.REL:0x0BD0B8	
+09_cafeteria	Arena2EnemySpawner_FixLinks__FP4Moby	Arena2EnemySpawner_FixLinks__FP4Moby	function	48	1	1	1	LEVEL9.REL:0x0BD0B8	src/levels/09_cafeteria/Arena2EnemySpawner_FixLinks__FP4Moby.c
 09_cafeteria	Arena2SwarmCap_Init__FP4Moby	Arena2SwarmCap_Init__FP4Moby	function	164	1	0	1	LEVEL9.REL:0x0BD0E8	
 09_cafeteria	Arena2SwarmCap_Term__FP4Moby	Arena2SwarmCap_Term__FP4Moby	function	8	1	1	1	LEVEL9.REL:0x0BD190	src/levels/09_cafeteria/Arena2SwarmCap_Term__FP4Moby.c
 09_cafeteria	Arena2SwarmCap_Update__FP4Mobyf	Arena2SwarmCap_Update__FP4Mobyf	function	460	1	0	1	LEVEL9.REL:0x0BD198	
@@ -17914,8 +17914,8 @@ shared	func_L10_0D6AF8	func_L10_0D6AF8	function	36	2	0	2	LEVEL10.REL:0x0D6AF8
 10_carnival	HandleDamage__21ExpatGuardState_Deathf14MobyDamageType18MobyDamageStrengthPC4VEC4T4P4Moby	HandleDamage__21ExpatGuardState_Deathf14MobyDamageType18MobyDamageStrengthPC4VEC4T4P4Moby	function	172	1	0	1	LEVEL10.REL:0x0D6DA8	
 10_carnival	Update__21ExpatGuardState_Deathf	Update__21ExpatGuardState_Deathf	function	148	1	0	1	LEVEL10.REL:0x0D6E58	
 10_carnival	StartLaunch__21ExpatGuardState_DeathPC4VEC4T1P4Moby14MobyDamageType18MobyDamageStrength	StartLaunch__21ExpatGuardState_DeathPC4VEC4T1P4Moby14MobyDamageType18MobyDamageStrength	function	76	1	0	1	LEVEL10.REL:0x0D6EF0	
-10_carnival	DestroyMoby__33ExpatGuardState_KnucklesKnockback	DestroyMoby__33ExpatGuardState_KnucklesKnockback	function	68	1	0	1	LEVEL10.REL:0x0D6F40	
-10_carnival	DestroyMoby__29ExpatGuardState_EnemyTakeDown	DestroyMoby__29ExpatGuardState_EnemyTakeDown	function	68	1	0	1	LEVEL10.REL:0x0D6F88	
+10_carnival	DestroyMoby__33ExpatGuardState_KnucklesKnockback	DestroyMoby__33ExpatGuardState_KnucklesKnockback	function	68	1	1	1	LEVEL10.REL:0x0D6F40	src/levels/10_carnival/DestroyMoby__33ExpatGuardState_KnucklesKnockback.c
+10_carnival	DestroyMoby__29ExpatGuardState_EnemyTakeDown	DestroyMoby__29ExpatGuardState_EnemyTakeDown	function	68	1	1	1	LEVEL10.REL:0x0D6F88	src/levels/10_carnival/DestroyMoby__29ExpatGuardState_EnemyTakeDown.c
 10_carnival	Begin__29ExpatGuardState_CapturedClank	Begin__29ExpatGuardState_CapturedClank	function	104	1	0	1	LEVEL10.REL:0x0D6FD0	
 10_carnival	Update__29ExpatGuardState_CapturedClankf	Update__29ExpatGuardState_CapturedClankf	function	108	1	0	1	LEVEL10.REL:0x0D7038	
 10_carnival	CanActivate__21ExpatGuardState_Chase	CanActivate__21ExpatGuardState_Chase	function	68	1	0	1	LEVEL10.REL:0x0D70A8	
@@ -17961,7 +17961,7 @@ shared	func_L10_0D6AF8	func_L10_0D6AF8	function	36	2	0	2	LEVEL10.REL:0x0D6AF8
 10_carnival	Begin__22HenchbotCarnival_Death	Begin__22HenchbotCarnival_Death	function	160	1	0	1	LEVEL10.REL:0x0E11D8	
 10_carnival	Update__22HenchbotCarnival_Deathf	Update__22HenchbotCarnival_Deathf	function	144	1	0	1	LEVEL10.REL:0x0E1278	
 10_carnival	StartLaunch__22HenchbotCarnival_DeathPC4VEC4T1P4Moby14MobyDamageType18MobyDamageStrength	StartLaunch__22HenchbotCarnival_DeathPC4VEC4T1P4Moby14MobyDamageType18MobyDamageStrength	function	188	1	0	1	LEVEL10.REL:0x0E1308	
-10_carnival	DestroyMoby__34HenchbotCarnival_KnucklesKnockback	DestroyMoby__34HenchbotCarnival_KnucklesKnockback	function	64	1	0	1	LEVEL10.REL:0x0E13C8	
+10_carnival	DestroyMoby__34HenchbotCarnival_KnucklesKnockback	DestroyMoby__34HenchbotCarnival_KnucklesKnockback	function	64	1	1	1	LEVEL10.REL:0x0E13C8	src/levels/10_carnival/DestroyMoby__34HenchbotCarnival_KnucklesKnockback.c
 10_carnival	HenchbotCarnival_SetNavPoint__FP4MobyP4VEC4	HenchbotCarnival_SetNavPoint__FP4MobyP4VEC4	function	32	1	0	1	LEVEL10.REL:0x0E1408	
 10_carnival	HenchbotCarnival_PostAnimCallback__FP4Moby	HenchbotCarnival_PostAnimCallback__FP4Moby	function	68	1	0	1	LEVEL10.REL:0x0E1428	
 10_carnival	HenchbotCarnival_FixLinks__FP4Moby	HenchbotCarnival_FixLinks__FP4Moby	function	84	1	1	1	LEVEL10.REL:0x0E1470	src/levels/10_carnival/HenchbotCarnival_FixLinks__FP4Moby.c
@@ -18068,7 +18068,7 @@ shared	func_L10_0D6AF8	func_L10_0D6AF8	function	36	2	0	2	LEVEL10.REL:0x0D6AF8
 10_carnival	Kingpin_CanSeePlayer__FP4Moby	Kingpin_CanSeePlayer__FP4Moby	function	256	1	0	1	LEVEL10.REL:0x0EE6D8	
 10_carnival	Kingpin_UpdateSpotlight__FP4Moby	Kingpin_UpdateSpotlight__FP4Moby	function	416	1	0	1	LEVEL10.REL:0x0EE7D8	
 10_carnival	Kingpin_GetEffectManager__FP4Moby	Kingpin_GetEffectManager__FP4Moby	function	12	1	1	1	LEVEL10.REL:0x0EE978	src/levels/10_carnival/Kingpin_GetEffectManager__FP4Moby.c
-10_carnival	Kingpin_FixLinks__FP4Moby	Kingpin_FixLinks__FP4Moby	function	112	1	0	1	LEVEL10.REL:0x0EE988	
+10_carnival	Kingpin_FixLinks__FP4Moby	Kingpin_FixLinks__FP4Moby	function	112	1	1	1	LEVEL10.REL:0x0EE988	src/levels/10_carnival/Kingpin_FixLinks__FP4Moby.c
 10_carnival	Kingpin_Moved__FP4Moby	Kingpin_Moved__FP4Moby	function	388	1	0	1	LEVEL10.REL:0x0EE9F8	
 10_carnival	Kingpin_InitType__FP8MobyType	Kingpin_InitType__FP8MobyType	function	268	1	0	1	LEVEL10.REL:0x0EEB80	
 10_carnival	Kingpin_GetExtraContentSize__Fv	Kingpin_GetExtraContentSize__Fv	function	104	1	0	1	LEVEL10.REL:0x0EEC90	
@@ -18077,7 +18077,7 @@ shared	func_L10_0D6AF8	func_L10_0D6AF8	function	36	2	0	2	LEVEL10.REL:0x0D6AF8
 10_carnival	KingpinSuspiciousZone_Init__FP4Moby	KingpinSuspiciousZone_Init__FP4Moby	function	8	1	1	1	LEVEL10.REL:0x0EF408	src/levels/10_carnival/KingpinSuspiciousZone_Init__FP4Moby.c
 10_carnival	KingpinSuspiciousZone_Term__FP4Moby	KingpinSuspiciousZone_Term__FP4Moby	function	8	1	1	1	LEVEL10.REL:0x0EF410	src/levels/10_carnival/KingpinSuspiciousZone_Term__FP4Moby.c
 10_carnival	KingpinSuspiciousZone_Update__FP4Mobyf	KingpinSuspiciousZone_Update__FP4Mobyf	function	8	1	1	1	LEVEL10.REL:0x0EF418	src/levels/10_carnival/KingpinSuspiciousZone_Update__FP4Mobyf.c
-10_carnival	KingpinSuspiciousZone_FixLinks__FP4Moby	KingpinSuspiciousZone_FixLinks__FP4Moby	function	56	1	0	1	LEVEL10.REL:0x0EF420	
+10_carnival	KingpinSuspiciousZone_FixLinks__FP4Moby	KingpinSuspiciousZone_FixLinks__FP4Moby	function	56	1	1	1	LEVEL10.REL:0x0EF420	src/levels/10_carnival/KingpinSuspiciousZone_FixLinks__FP4Moby.c
 shared	LightweightSystem_Init__FP4Moby	LightweightSystem_Init__FP4Moby	function	8	2	2	2	LEVEL10.REL:0x0F1AB8	src/levels/shared/LightweightSystem_Init__FP4Moby.c
 shared	LightweightSystem_Term__FP4Moby	LightweightSystem_Term__FP4Moby	function	8	2	2	2	LEVEL10.REL:0x0F1AC0	src/levels/shared/LightweightSystem_Term__FP4Moby.c
 shared	LightweightSystem_Update__FP4Mobyf	LightweightSystem_Update__FP4Mobyf	function	56	2	2	2	LEVEL10.REL:0x0F1AC8	src/levels/shared/LightweightSystem_Update__FP4Mobyf.c
@@ -18109,7 +18109,7 @@ shared	LightweightSystem_TypeInit__FP8MobyType	LightweightSystem_TypeInit__FP8Mo
 10_carnival	Lvl04DisguiseCart_Init__FP4Moby	Lvl04DisguiseCart_Init__FP4Moby	function	528	1	0	1	LEVEL10.REL:0x0F3C78	
 10_carnival	Lvl04DisguiseCart_Term__FP4Moby	Lvl04DisguiseCart_Term__FP4Moby	function	100	1	0	1	LEVEL10.REL:0x0F3E88	
 10_carnival	Lvl04DisguiseCart_Update__FP4Mobyf	Lvl04DisguiseCart_Update__FP4Mobyf	function	2596	1	0	1	LEVEL10.REL:0x0F3EF0	
-10_carnival	Lvl04DisguiseCart_FixLinks__FP4Moby	Lvl04DisguiseCart_FixLinks__FP4Moby	function	76	1	0	1	LEVEL10.REL:0x0F4918	
+10_carnival	Lvl04DisguiseCart_FixLinks__FP4Moby	Lvl04DisguiseCart_FixLinks__FP4Moby	function	76	1	1	1	LEVEL10.REL:0x0F4918	src/levels/10_carnival/Lvl04DisguiseCart_FixLinks__FP4Moby.c
 10_carnival	Lvl04DisguiseCart_TypeInit__FP8MobyType	Lvl04DisguiseCart_TypeInit__FP8MobyType	function	92	1	0	1	LEVEL10.REL:0x0F4968	
 10_carnival	Lvl04EggBuilding_Fall__FP4Moby	Lvl04EggBuilding_Fall__FP4Moby	function	92	1	0	1	LEVEL10.REL:0x0F49C8	
 10_carnival	Lvl04EggBuilding_Init__FP4Moby	Lvl04EggBuilding_Init__FP4Moby	function	232	1	0	1	LEVEL10.REL:0x0F4A28	
@@ -18157,7 +18157,7 @@ shared	Lvl04Gondola_DrawEngines__FP4Moby	Lvl04Gondola_DrawEngines__FP4Moby	funct
 10_carnival	func_L10_0F79DC	func_L10_0F79DC	function	604	1	0	1	LEVEL10.REL:0x0F79DC	
 10_carnival	func_L10_0F7C38	func_L10_0F7C38	function	744	1	0	1	LEVEL10.REL:0x0F7C38	
 10_carnival	Lvl04LevelEndCutscene_ChangeState__FP4MobyUi	Lvl04LevelEndCutscene_ChangeState__FP4MobyUi	function	816	1	0	1	LEVEL10.REL:0x0F7F20	
-10_carnival	Lvl04LevelEndCutscene_FixLinks__FP4Moby	Lvl04LevelEndCutscene_FixLinks__FP4Moby	function	84	1	0	1	LEVEL10.REL:0x0F8250	
+10_carnival	Lvl04LevelEndCutscene_FixLinks__FP4Moby	Lvl04LevelEndCutscene_FixLinks__FP4Moby	function	84	1	1	1	LEVEL10.REL:0x0F8250	src/levels/10_carnival/Lvl04LevelEndCutscene_FixLinks__FP4Moby.c
 shared	Lvl04SimpleGondolaCtrl_StartAndReturnLastCar__FP4MobyUi_L10	Lvl04SimpleGondolaCtrl_StartAndReturnLastCar__FP4MobyUi	function	292	2	0	2	LEVEL10.REL:0x0F82A8	
 shared	Lvl04SimpleGondolaCtrl_Init__FP4Moby	Lvl04SimpleGondolaCtrl_Init__FP4Moby	function	48	2	0	2	LEVEL10.REL:0x0F83D0	
 shared	Lvl04SimpleGondolaCtrl_Term__FP4Moby	Lvl04SimpleGondolaCtrl_Term__FP4Moby	function	8	2	2	2	LEVEL10.REL:0x0F8400	src/levels/shared/Lvl04SimpleGondolaCtrl_Term__FP4Moby.c
@@ -18609,7 +18609,7 @@ shared	CLANK_MissionFailedScreenColor__Ff_L11	CLANK_MissionFailedScreenColor__Ff
 11_gondola	Begin__18ExpatGondola_Death	Begin__18ExpatGondola_Death	function	216	1	0	1	LEVEL11.REL:0x0D34D8	
 11_gondola	Update__18ExpatGondola_Deathf	Update__18ExpatGondola_Deathf	function	168	1	0	1	LEVEL11.REL:0x0D35B0	
 11_gondola	StartLaunch__18ExpatGondola_DeathPC4VEC4T1P4Moby14MobyDamageType18MobyDamageStrength	StartLaunch__18ExpatGondola_DeathPC4VEC4T1P4Moby14MobyDamageType18MobyDamageStrength	function	76	1	0	1	LEVEL11.REL:0x0D3658	
-11_gondola	DestroyMoby__29ExpatGondola_KnuckesKnockback	DestroyMoby__29ExpatGondola_KnuckesKnockback	function	68	1	0	1	LEVEL11.REL:0x0D36A8	
+11_gondola	DestroyMoby__29ExpatGondola_KnuckesKnockback	DestroyMoby__29ExpatGondola_KnuckesKnockback	function	68	1	1	1	LEVEL11.REL:0x0D36A8	src/levels/11_gondola/DestroyMoby__29ExpatGondola_KnuckesKnockback.c
 11_gondola	CanActivate__18ExpatGondola_Chase	CanActivate__18ExpatGondola_Chase	function	80	1	0	1	LEVEL11.REL:0x0D36F0	
 11_gondola	Update__18ExpatGondola_Chasef	Update__18ExpatGondola_Chasef	function	128	1	0	1	LEVEL11.REL:0x0D3740	
 11_gondola	CanActivate__18ExpatGondola_Melee	CanActivate__18ExpatGondola_Melee	function	80	1	0	1	LEVEL11.REL:0x0D37C0	
@@ -18653,7 +18653,7 @@ shared	GadgetTarget_GetTargetData__FUi	GadgetTarget_GetTargetData__FUi	function	
 11_gondola	HellaCarrier_PostAnimCallback__FP4Moby	HellaCarrier_PostAnimCallback__FP4Moby	function	44	1	0	1	LEVEL11.REL:0x0DD9D8	
 11_gondola	HellaCarrier_InitType__FP8MobyType	HellaCarrier_InitType__FP8MobyType	function	52	1	0	1	LEVEL11.REL:0x0DDA08	
 11_gondola	HellaCopter_Init__FP4Moby	HellaCopter_Init__FP4Moby	function	260	1	0	1	LEVEL11.REL:0x0DDA40	
-11_gondola	HellaCopter_Term__FP4Moby	HellaCopter_Term__FP4Moby	function	44	1	0	1	LEVEL11.REL:0x0DDB48	
+11_gondola	HellaCopter_Term__FP4Moby	HellaCopter_Term__FP4Moby	function	44	1	1	1	LEVEL11.REL:0x0DDB48	src/levels/11_gondola/HellaCopter_Term__FP4Moby.c
 11_gondola	HellaCopter_Update__FP4Mobyf	HellaCopter_Update__FP4Mobyf	function	744	1	0	1	LEVEL11.REL:0x0DDB78	
 11_gondola	HellaCopter_Start__FP4Moby_L11	HellaCopter_Start__FP4Moby	function	28	1	0	1	LEVEL11.REL:0x0DDE60	
 11_gondola	HellaCopter_Shoot__FP4MobyT0_L11	HellaCopter_Shoot__FP4MobyT0	function	40	1	0	1	LEVEL11.REL:0x0DDE80	
@@ -18924,7 +18924,7 @@ shared	GadgetTarget_GetTargetData__FUi	GadgetTarget_GetTargetData__FUi	function	
 11_gondola	Lvl04GondalaCombatCtrl_Update__FP4Mobyf	Lvl04GondalaCombatCtrl_Update__FP4Mobyf	function	504	1	0	1	LEVEL11.REL:0x0F7F98	
 11_gondola	Lvl04GondalaCombatCtrl_GetWaveEnemyCount__FP4MobyUi	Lvl04GondalaCombatCtrl_GetWaveEnemyCount__FP4MobyUi	function	160	1	0	1	LEVEL11.REL:0x0F8190	
 11_gondola	Lvl04GondalaCombatCtrl_SpawnWaveStuff__FP4Moby	Lvl04GondalaCombatCtrl_SpawnWaveStuff__FP4Moby	function	1212	1	0	1	LEVEL11.REL:0x0F8230	
-11_gondola	Lvl04GondalaCombatCtrl_FixLinks__FP4Moby	Lvl04GondalaCombatCtrl_FixLinks__FP4Moby	function	92	1	0	1	LEVEL11.REL:0x0F86F0	
+11_gondola	Lvl04GondalaCombatCtrl_FixLinks__FP4Moby	Lvl04GondalaCombatCtrl_FixLinks__FP4Moby	function	92	1	1	1	LEVEL11.REL:0x0F86F0	src/levels/11_gondola/Lvl04GondalaCombatCtrl_FixLinks__FP4Moby.c
 11_gondola	Lvl04GondolaChaseCtrl_Init__FP4Moby	Lvl04GondolaChaseCtrl_Init__FP4Moby	function	172	1	0	1	LEVEL11.REL:0x0F9FD8	
 11_gondola	Lvl04GondolaChaseCtrl_Term__FP4Moby	Lvl04GondolaChaseCtrl_Term__FP4Moby	function	8	1	1	1	LEVEL11.REL:0x0FA088	src/levels/11_gondola/Lvl04GondolaChaseCtrl_Term__FP4Moby.c
 11_gondola	Lvl04GondolaChaseCtrl_Update__FP4Mobyf	Lvl04GondolaChaseCtrl_Update__FP4Mobyf	function	92	1	0	1	LEVEL11.REL:0x0FA090	
@@ -18993,7 +18993,7 @@ shared	GadgetTarget_GetTargetData__FUi	GadgetTarget_GetTargetData__FUi	function	
 11_gondola	Lvl04PistonSpawner_Init__FP4Moby	Lvl04PistonSpawner_Init__FP4Moby	function	44	1	0	1	LEVEL11.REL:0x101988	
 11_gondola	Lvl04PistonSpawner_Term__FP4Moby	Lvl04PistonSpawner_Term__FP4Moby	function	8	1	1	1	LEVEL11.REL:0x1019B8	src/levels/11_gondola/Lvl04PistonSpawner_Term__FP4Moby.c
 11_gondola	Lvl04PistonSpawner_Update__FP4Mobyf	Lvl04PistonSpawner_Update__FP4Mobyf	function	644	1	0	1	LEVEL11.REL:0x1019C0	
-11_gondola	Lvl04PistonSpawner_FixLinks__FP4Moby	Lvl04PistonSpawner_FixLinks__FP4Moby	function	88	1	0	1	LEVEL11.REL:0x101C48	
+11_gondola	Lvl04PistonSpawner_FixLinks__FP4Moby	Lvl04PistonSpawner_FixLinks__FP4Moby	function	88	1	1	1	LEVEL11.REL:0x101C48	src/levels/11_gondola/Lvl04PistonSpawner_FixLinks__FP4Moby.c
 11_gondola	OmniKeyController_Draw__FP4Moby_L11	OmniKeyController_Draw__FP4Moby	function	1784	1	0	1	LEVEL11.REL:0x1071A0	
 shared	PlayerChange_Init__FP4Moby	PlayerChange_Init__FP4Moby	function	128	3	0	3	LEVEL11.REL:0x10AFF0	
 shared	PlayerChange_Term__FP4Moby	PlayerChange_Term__FP4Moby	function	8	3	3	3	LEVEL11.REL:0x10B070	src/levels/shared/PlayerChange_Term__FP4Moby.c
@@ -19092,7 +19092,7 @@ shared	QwarkPlayerMoby_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VE
 11_gondola	RonnCam_Update__FP4Mobyf	RonnCam_Update__FP4Mobyf	function	904	1	0	1	LEVEL11.REL:0x1131B0	
 11_gondola	RonnCam_UpdatePointThatCameraWantsToBe__FP4Moby	RonnCam_UpdatePointThatCameraWantsToBe__FP4Moby	function	148	1	0	1	LEVEL11.REL:0x113538	
 11_gondola	RonnCam_MoveCameraTowardTarget__FP4Moby	RonnCam_MoveCameraTowardTarget__FP4Moby	function	1248	1	0	1	LEVEL11.REL:0x1135D0	
-11_gondola	RonnCam_FixLinks__FP4Moby	RonnCam_FixLinks__FP4Moby	function	48	1	0	1	LEVEL11.REL:0x113AB0	
+11_gondola	RonnCam_FixLinks__FP4Moby	RonnCam_FixLinks__FP4Moby	function	48	1	1	1	LEVEL11.REL:0x113AB0	src/levels/11_gondola/RonnCam_FixLinks__FP4Moby.c
 11_gondola	SuckCannonComet_Spawn__FP4MobyUiPC4VEC3T2f_L11	SuckCannonComet_Spawn__FP4MobyUiPC4VEC3T2f	function	532	1	0	1	LEVEL11.REL:0x1162A0	
 11_gondola	SuckCannonCometTie_Spawn__FP4MobyUiPC4VEC3T2f_L11	SuckCannonCometTie_Spawn__FP4MobyUiPC4VEC3T2f	function	532	1	0	1	LEVEL11.REL:0x1164B8	
 11_gondola	SuckCannonCometTie_Update__FP4Mobyf	SuckCannonCometTie_Update__FP4Mobyf	function	28	1	1	1	LEVEL11.REL:0x1166D0	src/levels/11_gondola/SuckCannonCometTie_Update__FP4Mobyf.c
@@ -19341,7 +19341,7 @@ shared	__5QWARK	__5QWARK	function	464	3	0	3	LEVEL11.REL:0x2522D8
 13_casino	CasinoTourist_Update__FP4Mobyf	CasinoTourist_Update__FP4Mobyf	function	148	1	0	1	LEVEL13.REL:0x0C2848	
 13_casino	CasinoTourist_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	CasinoTourist_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	function	56	1	0	1	LEVEL13.REL:0x0C28E0	
 13_casino	CasinoTourist_SetCardPlayerToken__FP4MobyT0_L13	CasinoTourist_SetCardPlayerToken__FP4MobyT0	function	12	1	1	1	LEVEL13.REL:0x0C2918	src/levels/13_casino/CasinoTourist_SetCardPlayerToken__FP4MobyT0_L13.c
-13_casino	CasinoTourist_FixLinks__FP4Moby	CasinoTourist_FixLinks__FP4Moby	function	80	1	0	1	LEVEL13.REL:0x0C2928	
+13_casino	CasinoTourist_FixLinks__FP4Moby	CasinoTourist_FixLinks__FP4Moby	function	80	1	1	1	LEVEL13.REL:0x0C2928	src/levels/13_casino/CasinoTourist_FixLinks__FP4Moby.c
 13_casino	CasinoTourist_FacingPlayer__FP4Moby	CasinoTourist_FacingPlayer__FP4Moby	function	264	1	0	1	LEVEL13.REL:0x0C2978	
 13_casino	CasinoTourist_PostAnimCallback__FP4Moby	CasinoTourist_PostAnimCallback__FP4Moby	function	3320	1	0	1	LEVEL13.REL:0x0C2A80	
 13_casino	CasinoTourist_DetectChange__FP4Moby	CasinoTourist_DetectChange__FP4Moby	function	188	1	0	1	LEVEL13.REL:0x0C3778	
@@ -19382,7 +19382,7 @@ shared	FanWall_Update__FP4Mobyf	FanWall_Update__FP4Mobyf	function	108	3	0	3	LEVE
 shared	HoloLock_Init__FP4Moby	HoloLock_Init__FP4Moby	function	336	2	0	2	LEVEL13.REL:0x0DFFF8	
 shared	HoloLock_Term__FP4Moby	HoloLock_Term__FP4Moby	function	8	2	2	2	LEVEL13.REL:0x0E0148	src/levels/shared/HoloLock_Term__FP4Moby.c
 shared	HoloLock_Update__FP4Mobyf	HoloLock_Update__FP4Mobyf	function	636	2	0	2	LEVEL13.REL:0x0E0150	
-shared	HoloLock_FixLinks__FP4Moby	HoloLock_FixLinks__FP4Moby	function	60	2	0	2	LEVEL13.REL:0x0E03D0	
+shared	HoloLock_FixLinks__FP4Moby	HoloLock_FixLinks__FP4Moby	function	60	2	2	2	LEVEL13.REL:0x0E03D0	src/levels/shared/HoloLock_FixLinks__FP4Moby.c
 shared	HoloLock_InitType__FP8MobyType	HoloLock_InitType__FP8MobyType	function	876	2	0	2	LEVEL13.REL:0x0E0410	
 shared	HoloLock_DrawEffect__FPC18DRAW_RenderContextPv	HoloLock_DrawEffect__FPC18DRAW_RenderContextPv	function	460	2	0	2	LEVEL13.REL:0x0E0780	
 13_casino	Level05CasinoController_MissionFailed__FP4Mobyb	Level05CasinoController_MissionFailed__FP4Mobyb	function	424	1	0	1	LEVEL13.REL:0x0E5138	
@@ -19459,7 +19459,7 @@ shared	OmniKeyUberDoorUnlockLogic_Update__FP4Mobyf	OmniKeyUberDoorUnlockLogic_Up
 13_casino	SecurityConsole_Init__FP4Moby	SecurityConsole_Init__FP4Moby	function	340	1	0	1	LEVEL13.REL:0x0F7778	
 13_casino	SecurityConsole_Term__FP4Moby	SecurityConsole_Term__FP4Moby	function	228	1	0	1	LEVEL13.REL:0x0F78D0	
 13_casino	SecurityConsole_Update__FP4Mobyf	SecurityConsole_Update__FP4Mobyf	function	336	1	0	1	LEVEL13.REL:0x0F79B8	
-13_casino	SecurityConsole_FixLinks__FP4Moby	SecurityConsole_FixLinks__FP4Moby	function	52	1	0	1	LEVEL13.REL:0x0F7B08	
+13_casino	SecurityConsole_FixLinks__FP4Moby	SecurityConsole_FixLinks__FP4Moby	function	52	1	1	1	LEVEL13.REL:0x0F7B08	src/levels/13_casino/SecurityConsole_FixLinks__FP4Moby.c
 13_casino	SecurityConsole_InitType__FP8MobyType	SecurityConsole_InitType__FP8MobyType	function	60	1	0	1	LEVEL13.REL:0x0F7B40	
 13_casino	SecurityConsoleController_Init__FP4Moby	SecurityConsoleController_Init__FP4Moby	function	200	1	0	1	LEVEL13.REL:0x0F7B80	
 13_casino	SecurityConsoleController_Term__FP4Moby	SecurityConsoleController_Term__FP4Moby	function	8	1	1	1	LEVEL13.REL:0x0F7C48	src/levels/13_casino/SecurityConsoleController_Term__FP4Moby.c
@@ -19587,7 +19587,7 @@ shared	Arena3DodgeballCannon_Init__FP4Moby	Arena3DodgeballCannon_Init__FP4Moby	f
 shared	Arena3DodgeballCannon_Term__FP4Moby	Arena3DodgeballCannon_Term__FP4Moby	function	92	2	2	2	LEVEL14.REL:0x0BAB68	src/levels/shared/Arena3DodgeballCannon_Term__FP4Moby.c
 shared	Arena3DodgeballCannon_Update__FP4Mobyf	Arena3DodgeballCannon_Update__FP4Mobyf	function	2204	2	0	2	LEVEL14.REL:0x0BABC8	
 shared	Arena3DodgeballCannon_IsActive__FP4Moby_L14	Arena3DodgeballCannon_IsActive__FP4Moby	function	52	2	0	2	LEVEL14.REL:0x0BB468	
-shared	Arena3DodgeballCannon_FixLinks__FP4Moby	Arena3DodgeballCannon_FixLinks__FP4Moby	function	52	2	0	2	LEVEL14.REL:0x0BB4A0	
+shared	Arena3DodgeballCannon_FixLinks__FP4Moby	Arena3DodgeballCannon_FixLinks__FP4Moby	function	52	2	2	2	LEVEL14.REL:0x0BB4A0	src/levels/shared/Arena3DodgeballCannon_FixLinks__FP4Moby.c
 shared	Arena3DodgeballCannon_InitType__FP8MobyType	Arena3DodgeballCannon_InitType__FP8MobyType	function	84	2	0	2	LEVEL14.REL:0x0BB4D8	
 shared	Arena3DodgeballCourt_Init__FP4Moby	Arena3DodgeballCourt_Init__FP4Moby	function	84	2	0	2	LEVEL14.REL:0x0BB530	
 shared	Arena3DodgeballCourt_Term__FP4Moby	Arena3DodgeballCourt_Term__FP4Moby	function	8	2	2	2	LEVEL14.REL:0x0BB588	src/levels/shared/Arena3DodgeballCourt_Term__FP4Moby.c
@@ -19600,7 +19600,7 @@ shared	func_L14_0BB728	func_L14_0BB728	function	1300	2	0	2	LEVEL14.REL:0x0BB728
 shared	func_L14_0BBC3C	func_L14_0BBC3C	function	1316	2	0	2	LEVEL14.REL:0x0BBC3C	
 shared	func_L14_0BC160	func_L14_0BC160	function	40	2	0	2	LEVEL14.REL:0x0BC160	
 shared	func_L14_0BC188	func_L14_0BC188	function	2696	2	0	2	LEVEL14.REL:0x0BC188	
-shared	Arena3DoorBridgeCtrl_FixLinks__FP4Moby	Arena3DoorBridgeCtrl_FixLinks__FP4Moby	function	64	2	0	2	LEVEL14.REL:0x0BCC10	
+shared	Arena3DoorBridgeCtrl_FixLinks__FP4Moby	Arena3DoorBridgeCtrl_FixLinks__FP4Moby	function	64	2	2	2	LEVEL14.REL:0x0BCC10	src/levels/shared/Arena3DoorBridgeCtrl_FixLinks__FP4Moby.c
 shared	Arena3DoorBridgeCtrl_InitType__FP8MobyType	Arena3DoorBridgeCtrl_InitType__FP8MobyType	function	52	2	0	2	LEVEL14.REL:0x0BCC50	
 shared	Arena3DoorBridgeCtrl_LowerGate__FP4Moby_L14	Arena3DoorBridgeCtrl_LowerGate__FP4Moby	function	88	2	0	2	LEVEL14.REL:0x0BCC88	
 shared	Arena3DoorBridgeCtrl_RaiseGate__FP4Moby_L14	Arena3DoorBridgeCtrl_RaiseGate__FP4Moby	function	88	2	0	2	LEVEL14.REL:0x0BCCE0	
@@ -19612,7 +19612,7 @@ shared	Arena3FlippyFloor_Init__FP4Moby	Arena3FlippyFloor_Init__FP4Moby	function	
 shared	Arena3FlippyFloor_Term__FP4Moby	Arena3FlippyFloor_Term__FP4Moby	function	44	2	2	2	LEVEL14.REL:0x0BD070	src/levels/shared/Arena3FlippyFloor_Term__FP4Moby.c
 shared	Arena3FlippyFloor_Update__FP4Mobyf	Arena3FlippyFloor_Update__FP4Mobyf	function	988	2	0	2	LEVEL14.REL:0x0BD0A0	
 shared	Arena3FlippyFloor_ResetMobyToFlip__FP4Moby	Arena3FlippyFloor_ResetMobyToFlip__FP4Moby	function	1280	2	0	2	LEVEL14.REL:0x0BD480	
-shared	Arena3FlippyFloor_FixLinks__FP4Moby	Arena3FlippyFloor_FixLinks__FP4Moby	function	72	2	0	2	LEVEL14.REL:0x0BD980	
+shared	Arena3FlippyFloor_FixLinks__FP4Moby	Arena3FlippyFloor_FixLinks__FP4Moby	function	72	2	2	2	LEVEL14.REL:0x0BD980	src/levels/shared/Arena3FlippyFloor_FixLinks__FP4Moby.c
 shared	Arena3FlippyFloor_InitType__FP8MobyType	Arena3FlippyFloor_InitType__FP8MobyType	function	76	2	0	2	LEVEL14.REL:0x0BD9C8	
 shared	Arena3SentryGunMissile_Launch__FPC4VEC3T0b_L14	Arena3SentryGunMissile_Launch__FPC4VEC3T0b	function	424	2	0	2	LEVEL14.REL:0x0BDA18	
 shared	Arena3SentryGunMissile_Init__FP4Moby	Arena3SentryGunMissile_Init__FP4Moby	function	12	2	2	2	LEVEL14.REL:0x0BDBC0	src/levels/shared/Arena3SentryGunMissile_Init__FP4Moby.c
@@ -20072,7 +20072,7 @@ shared	isnan	isnan	function	56	2	0	2	LEVEL14.REL:0x2544C0
 16_lab	Amoeboid_InitType__FP8MobyType	Amoeboid_InitType__FP8MobyType	function	248	1	0	1	LEVEL16.REL:0x0BBB68	
 16_lab	Amoeboid_PostAnimCallback__FP4Moby	Amoeboid_PostAnimCallback__FP4Moby	function	68	1	0	1	LEVEL16.REL:0x0BBC60	
 16_lab	Amoeboid_Moved__FP4Moby	Amoeboid_Moved__FP4Moby	function	444	1	0	1	LEVEL16.REL:0x0BBCA8	
-16_lab	Amoeboid_FixLinks__FP4Moby	Amoeboid_FixLinks__FP4Moby	function	92	1	0	1	LEVEL16.REL:0x0BBE68	
+16_lab	Amoeboid_FixLinks__FP4Moby	Amoeboid_FixLinks__FP4Moby	function	92	1	1	1	LEVEL16.REL:0x0BBE68	src/levels/16_lab/Amoeboid_FixLinks__FP4Moby.c
 16_lab	Amoeboid_GetExtraContentSize__Fv	Amoeboid_GetExtraContentSize__Fv	function	332	1	0	1	LEVEL16.REL:0x0BBEC8	
 16_lab	Begin__17Amoeboid_SpewBaby	Begin__17Amoeboid_SpewBaby	function	76	1	0	1	LEVEL16.REL:0x0BC018	
 16_lab	FireProjectile__17Amoeboid_SpewBabyPC4VEC3P4VEC3	FireProjectile__17Amoeboid_SpewBabyPC4VEC3P4VEC3	function	140	1	0	1	LEVEL16.REL:0x0BC068	
@@ -20124,7 +20124,7 @@ shared	isnan	isnan	function	56	2	0	2	LEVEL14.REL:0x2544C0
 16_lab	AmoeboidSludgeSpawner_Init__FP4Moby	AmoeboidSludgeSpawner_Init__FP4Moby	function	8	1	1	1	LEVEL16.REL:0x0BDFB0	src/levels/16_lab/AmoeboidSludgeSpawner_Init__FP4Moby.c
 16_lab	AmoeboidSludgeSpawner_Term__FP4Moby	AmoeboidSludgeSpawner_Term__FP4Moby	function	28	1	1	1	LEVEL16.REL:0x0BDFB8	src/levels/16_lab/AmoeboidSludgeSpawner_Term__FP4Moby.c
 16_lab	AmoeboidSludgeSpawner_Update__FP4Mobyf	AmoeboidSludgeSpawner_Update__FP4Mobyf	function	208	1	0	1	LEVEL16.REL:0x0BDFD8	
-16_lab	AmoeboidSludgeSpawner_FixLinks__FP4Moby	AmoeboidSludgeSpawner_FixLinks__FP4Moby	function	76	1	0	1	LEVEL16.REL:0x0BE0A8	
+16_lab	AmoeboidSludgeSpawner_FixLinks__FP4Moby	AmoeboidSludgeSpawner_FixLinks__FP4Moby	function	76	1	1	1	LEVEL16.REL:0x0BE0A8	src/levels/16_lab/AmoeboidSludgeSpawner_FixLinks__FP4Moby.c
 16_lab	AmoeboidSmall_RemoveIntro__FP4Moby_L16	AmoeboidSmall_RemoveIntro__FP4Moby	function	768	1	0	1	LEVEL16.REL:0x0BE0F8	
 16_lab	AmoeboidSmall_AddController__FP4Moby_L16	AmoeboidSmall_AddController__FP4Moby	function	148	1	0	1	LEVEL16.REL:0x0BE3F8	
 16_lab	AmoeboidSmall_Spew__FP4MobyPC4VEC3T1P8NavigateT0N20bT7Ui_L16	AmoeboidSmall_Spew__FP4MobyPC4VEC3T1P8NavigateT0N20bT7Ui	function	1096	1	0	1	LEVEL16.REL:0x0BE490	
@@ -20138,7 +20138,7 @@ shared	isnan	isnan	function	56	2	0	2	LEVEL14.REL:0x2544C0
 16_lab	AmoeboidSmall_Explode__FP4Moby_L16	AmoeboidSmall_Explode__FP4Moby	function	784	1	0	1	LEVEL16.REL:0x0BFBF0	
 16_lab	AmoeboidSmall_PostAnimCallback__FP4Moby	AmoeboidSmall_PostAnimCallback__FP4Moby	function	68	1	0	1	LEVEL16.REL:0x0BFF00	
 16_lab	AmoeboidSmall_Moved__FP4Moby	AmoeboidSmall_Moved__FP4Moby	function	452	1	0	1	LEVEL16.REL:0x0BFF48	
-16_lab	AmoeboidSmall_FixLinks__FP4Moby	AmoeboidSmall_FixLinks__FP4Moby	function	92	1	0	1	LEVEL16.REL:0x0C0110	
+16_lab	AmoeboidSmall_FixLinks__FP4Moby	AmoeboidSmall_FixLinks__FP4Moby	function	92	1	1	1	LEVEL16.REL:0x0C0110	src/levels/16_lab/AmoeboidSmall_FixLinks__FP4Moby.c
 16_lab	AmoeboidSmall_GetExtraContentSize__Fv	AmoeboidSmall_GetExtraContentSize__Fv	function	400	1	0	1	LEVEL16.REL:0x0C0170	
 16_lab	Begin__20AmoeboidSmall_Spewed	Begin__20AmoeboidSmall_Spewed	function	116	1	0	1	LEVEL16.REL:0x0C0300	
 16_lab	SetParent__20AmoeboidSmall_SpewedP4Moby	SetParent__20AmoeboidSmall_SpewedP4Moby	function	16	1	1	1	LEVEL16.REL:0x0C0378	src/levels/16_lab/SetParent__20AmoeboidSmall_SpewedP4Moby.c
@@ -20177,7 +20177,7 @@ shared	isnan	isnan	function	56	2	0	2	LEVEL14.REL:0x2544C0
 16_lab	AmoeboidTubes_Init__FP4Moby	AmoeboidTubes_Init__FP4Moby	function	716	1	0	1	LEVEL16.REL:0x0C2520	
 16_lab	AmoeboidTubes_Term__FP4Moby	AmoeboidTubes_Term__FP4Moby	function	108	1	0	1	LEVEL16.REL:0x0C27F0	
 16_lab	AmoeboidTubes_Update__FP4Mobyf	AmoeboidTubes_Update__FP4Mobyf	function	144	1	0	1	LEVEL16.REL:0x0C2860	
-16_lab	AmoeboidTubes_FixLinks__FP4Moby	AmoeboidTubes_FixLinks__FP4Moby	function	64	1	0	1	LEVEL16.REL:0x0C28F0	
+16_lab	AmoeboidTubes_FixLinks__FP4Moby	AmoeboidTubes_FixLinks__FP4Moby	function	64	1	1	1	LEVEL16.REL:0x0C28F0	src/levels/16_lab/AmoeboidTubes_FixLinks__FP4Moby.c
 16_lab	AmoeboidTubes_InitType__FP8MobyType	AmoeboidTubes_InitType__FP8MobyType	function	76	1	0	1	LEVEL16.REL:0x0C2930	
 16_lab	BioSuspensionController_Init__FP4Moby	BioSuspensionController_Init__FP4Moby	function	92	1	0	1	LEVEL16.REL:0x0C2980	
 16_lab	BioSuspensionController_Term__FP4Moby	BioSuspensionController_Term__FP4Moby	function	8	1	1	1	LEVEL16.REL:0x0C29E0	src/levels/16_lab/BioSuspensionController_Term__FP4Moby.c
@@ -20275,7 +20275,7 @@ shared	BoltThief_Explode__FP4Moby	BoltThief_Explode__FP4Moby	function	180	3	0	3	
 shared	BoltThief_Destroy__FP4MobybT1	BoltThief_Destroy__FP4MobybT1	function	512	3	0	3	LEVEL16.REL:0x0CB930	
 shared	BoltThief_InitType__FP8MobyType	BoltThief_InitType__FP8MobyType	function	280	3	0	3	LEVEL16.REL:0x0CBB30	
 shared	BoltThief_Spawn__FP4Moby	BoltThief_Spawn__FP4Moby	function	432	3	0	3	LEVEL16.REL:0x0CBC48	
-shared	BoltThief_FixLinks__FP4Moby	BoltThief_FixLinks__FP4Moby	function	128	3	0	3	LEVEL16.REL:0x0CBDF8	
+shared	BoltThief_FixLinks__FP4Moby	BoltThief_FixLinks__FP4Moby	function	128	3	3	3	LEVEL16.REL:0x0CBDF8	src/levels/shared/BoltThief_FixLinks__FP4Moby.c
 shared	BoltThief_Moved__FP4Moby	BoltThief_Moved__FP4Moby	function	408	3	0	3	LEVEL16.REL:0x0CBE78	
 shared	BoltThief_DrawAntenna__FP4Moby	BoltThief_DrawAntenna__FP4Moby	function	416	3	0	3	LEVEL16.REL:0x0CC010	
 shared	BoltThief_PostAnimCallback__FP4Moby	BoltThief_PostAnimCallback__FP4Moby	function	276	3	0	3	LEVEL16.REL:0x0CC1B0	
@@ -20308,7 +20308,7 @@ shared	DoorHinge_InitType__FP8MobyType	DoorHinge_InitType__FP8MobyType	function	
 16_lab	Drone_ModifyJointsCallback__FP4Moby	Drone_ModifyJointsCallback__FP4Moby	function	432	1	0	1	LEVEL16.REL:0x0E0810	
 16_lab	Drone_EmitMuzzleFlash__FP4MobyP4VEC4	Drone_EmitMuzzleFlash__FP4MobyP4VEC4	function	72	1	0	1	LEVEL16.REL:0x0E09C0	
 16_lab	Drone_Moved__FP4Moby	Drone_Moved__FP4Moby	function	408	1	0	1	LEVEL16.REL:0x0E0A08	
-16_lab	Drone_FixLinks__FP4Moby	Drone_FixLinks__FP4Moby	function	64	1	0	1	LEVEL16.REL:0x0E0BA0	
+16_lab	Drone_FixLinks__FP4Moby	Drone_FixLinks__FP4Moby	function	64	1	1	1	LEVEL16.REL:0x0E0BA0	src/levels/16_lab/Drone_FixLinks__FP4Moby.c
 16_lab	Drone_GetEffectMan__FP4Moby	Drone_GetEffectMan__FP4Moby	function	12	1	1	1	LEVEL16.REL:0x0E0BE0	src/levels/16_lab/Drone_GetEffectMan__FP4Moby.c
 16_lab	Drone_InitType__FP8MobyType	Drone_InitType__FP8MobyType	function	60	1	0	1	LEVEL16.REL:0x0E0BF0	
 16_lab	Drone_GetExtraContentSize__Fv	Drone_GetExtraContentSize__Fv	function	212	1	0	1	LEVEL16.REL:0x0E0C30	
@@ -20374,7 +20374,7 @@ shared	DoorHinge_InitType__FP8MobyType	DoorHinge_InitType__FP8MobyType	function	
 16_lab	Level06Box_HandleLateralCollision__FP4Moby	Level06Box_HandleLateralCollision__FP4Moby	function	2776	1	0	1	LEVEL16.REL:0x0F6378	
 16_lab	Level06Box_HandleFallDamage__FP4Moby	Level06Box_HandleFallDamage__FP4Moby	function	1080	1	0	1	LEVEL16.REL:0x0F6E50	
 16_lab	Level06Box_PointInsideBox__FPC4VEC3N20	Level06Box_PointInsideBox__FPC4VEC3N20	function	188	1	0	1	LEVEL16.REL:0x0F7288	
-16_lab	Level06Box_FixLinks__FP4Moby	Level06Box_FixLinks__FP4Moby	function	72	1	0	1	LEVEL16.REL:0x0F7348	
+16_lab	Level06Box_FixLinks__FP4Moby	Level06Box_FixLinks__FP4Moby	function	72	1	1	1	LEVEL16.REL:0x0F7348	src/levels/16_lab/Level06Box_FixLinks__FP4Moby.c
 16_lab	Level06Box_Moved__FP4Moby	Level06Box_Moved__FP4Moby	function	492	1	0	1	LEVEL16.REL:0x0F7390	
 16_lab	Level06Box_InitType__FP8MobyType	Level06Box_InitType__FP8MobyType	function	332	1	0	1	LEVEL16.REL:0x0F7580	
 16_lab	Level06Box_IntersectSphereWithWorld__FP4VEC3P15CollSurfaceInfoPC4VEC3T2fii20Level06BoxCollFilteriUib	Level06Box_IntersectSphereWithWorld__FP4VEC3P15CollSurfaceInfoPC4VEC3T2fii20Level06BoxCollFilteriUib	function	1176	1	0	1	LEVEL16.REL:0x0F76D0	
@@ -20396,7 +20396,7 @@ shared	DoorHinge_InitType__FP8MobyType	DoorHinge_InitType__FP8MobyType	function	
 16_lab	Level06Grate_Term__FP4Moby	Level06Grate_Term__FP4Moby	function	8	1	1	1	LEVEL16.REL:0x0F8EA8	src/levels/16_lab/Level06Grate_Term__FP4Moby.c
 16_lab	Level06Grate_Update__FP4Mobyf	Level06Grate_Update__FP4Mobyf	function	768	1	0	1	LEVEL16.REL:0x0F8EB0	
 16_lab	Level06Grate_InitType__FP8MobyType	Level06Grate_InitType__FP8MobyType	function	8	1	1	1	LEVEL16.REL:0x0F91B0	src/levels/16_lab/Level06Grate_InitType__FP8MobyType.c
-16_lab	Level06Grate_FixLinks__FP4Moby	Level06Grate_FixLinks__FP4Moby	function	84	1	0	1	LEVEL16.REL:0x0F91B8	
+16_lab	Level06Grate_FixLinks__FP4Moby	Level06Grate_FixLinks__FP4Moby	function	84	1	1	1	LEVEL16.REL:0x0F91B8	src/levels/16_lab/Level06Grate_FixLinks__FP4Moby.c
 16_lab	Level06HelpTextManager_Init__FP4Moby	Level06HelpTextManager_Init__FP4Moby	function	272	1	0	1	LEVEL16.REL:0x0F9210	
 16_lab	Level06HelpTextManager_Term__FP4Moby	Level06HelpTextManager_Term__FP4Moby	function	8	1	1	1	LEVEL16.REL:0x0F9320	src/levels/16_lab/Level06HelpTextManager_Term__FP4Moby.c
 16_lab	Level06HelpTextManager_Update__FP4Mobyf	Level06HelpTextManager_Update__FP4Mobyf	function	1636	1	0	1	LEVEL16.REL:0x0F9328	
@@ -20411,7 +20411,7 @@ shared	DoorHinge_InitType__FP8MobyType	DoorHinge_InitType__FP8MobyType	function	
 16_lab	Level06Plugs_Init__FP4Moby	Level06Plugs_Init__FP4Moby	function	468	1	0	1	LEVEL16.REL:0x0FAA20	
 16_lab	Level06Plugs_Term__FP4Moby	Level06Plugs_Term__FP4Moby	function	56	1	1	1	LEVEL16.REL:0x0FABF8	src/levels/16_lab/Level06Plugs_Term__FP4Moby.c
 16_lab	Level06Plugs_Update__FP4Mobyf	Level06Plugs_Update__FP4Mobyf	function	776	1	0	1	LEVEL16.REL:0x0FAC30	
-16_lab	Level06Plugs_FixLinks__FP4Moby	Level06Plugs_FixLinks__FP4Moby	function	72	1	0	1	LEVEL16.REL:0x0FAF38	
+16_lab	Level06Plugs_FixLinks__FP4Moby	Level06Plugs_FixLinks__FP4Moby	function	72	1	1	1	LEVEL16.REL:0x0FAF38	src/levels/16_lab/Level06Plugs_FixLinks__FP4Moby.c
 16_lab	Level06Plugs_Moved__FP4Moby	Level06Plugs_Moved__FP4Moby	function	372	1	0	1	LEVEL16.REL:0x0FAF80	
 16_lab	Level06Plugs_InitType__FP8MobyType	Level06Plugs_InitType__FP8MobyType	function	76	1	0	1	LEVEL16.REL:0x0FB0F8	
 16_lab	Level06Support_Explode__FP4Moby	Level06Support_Explode__FP4Moby	function	108	1	0	1	LEVEL16.REL:0x0FB148	
@@ -20429,11 +20429,11 @@ shared	DoorHinge_InitType__FP8MobyType	DoorHinge_InitType__FP8MobyType	function	
 16_lab	TriggeredWaitAndSpawn_Init__FP4Moby	TriggeredWaitAndSpawn_Init__FP4Moby	function	56	1	0	1	LEVEL16.REL:0x11A2D8	
 16_lab	TriggeredWaitAndSpawn_Term__FP4Moby	TriggeredWaitAndSpawn_Term__FP4Moby	function	28	1	1	1	LEVEL16.REL:0x11A310	src/levels/16_lab/TriggeredWaitAndSpawn_Term__FP4Moby.c
 16_lab	TriggeredWaitAndSpawn_Update__FP4Mobyf	TriggeredWaitAndSpawn_Update__FP4Mobyf	function	140	1	0	1	LEVEL16.REL:0x11A330	
-16_lab	TriggeredWaitAndSpawn_FixLinks__FP4Moby	TriggeredWaitAndSpawn_FixLinks__FP4Moby	function	52	1	0	1	LEVEL16.REL:0x11A3C0	
+16_lab	TriggeredWaitAndSpawn_FixLinks__FP4Moby	TriggeredWaitAndSpawn_FixLinks__FP4Moby	function	52	1	1	1	LEVEL16.REL:0x11A3C0	src/levels/16_lab/TriggeredWaitAndSpawn_FixLinks__FP4Moby.c
 16_lab	TrooperChamberLockLogic_Init__FP4Moby	TrooperChamberLockLogic_Init__FP4Moby	function	8	1	1	1	LEVEL16.REL:0x11A3F8	src/levels/16_lab/TrooperChamberLockLogic_Init__FP4Moby.c
 16_lab	TrooperChamberLockLogic_Term__FP4Moby	TrooperChamberLockLogic_Term__FP4Moby	function	8	1	1	1	LEVEL16.REL:0x11A400	src/levels/16_lab/TrooperChamberLockLogic_Term__FP4Moby.c
 16_lab	TrooperChamberLockLogic_Update__FP4Mobyf	TrooperChamberLockLogic_Update__FP4Mobyf	function	224	1	0	1	LEVEL16.REL:0x11A408	
-16_lab	TrooperChamberLockLogic_FixLinks__FP4Moby	TrooperChamberLockLogic_FixLinks__FP4Moby	function	92	1	0	1	LEVEL16.REL:0x11A4E8	
+16_lab	TrooperChamberLockLogic_FixLinks__FP4Moby	TrooperChamberLockLogic_FixLinks__FP4Moby	function	92	1	1	1	LEVEL16.REL:0x11A4E8	src/levels/16_lab/TrooperChamberLockLogic_FixLinks__FP4Moby.c
 shared	PathFollow_Setup__FP10PathFollowP7MATRIX4PC5Curve	PathFollow_Setup__FP10PathFollowP7MATRIX4PC5Curve	function	644	2	0	2	LEVEL16.REL:0x1225A8	
 shared	PathFollow_Update__FP10PathFollowP7MATRIX4PC5CurvePC16PathFollowParamsf	PathFollow_Update__FP10PathFollowP7MATRIX4PC5CurvePC16PathFollowParamsf	function	536	2	0	2	LEVEL16.REL:0x122830	
 16_lab	Init__23ControlledMoveToFirePosPC29ControlledMoveToFirePosConfigP8NavigateP4MobyPUi	Init__23ControlledMoveToFirePosPC29ControlledMoveToFirePosConfigP8NavigateP4MobyPUi	function	20	1	0	1	LEVEL16.REL:0x13C2F0	
@@ -20689,7 +20689,7 @@ shared	Vaporize__20BoltThiefBombContentP4Moby	Vaporize__20BoltThiefBombContentP4
 17_race	CanalHelpTextManager_Init__FP4Moby	CanalHelpTextManager_Init__FP4Moby	function	56	1	0	1	LEVEL17.REL:0x0B8CA8	
 17_race	CanalHelpTextManager_Term__FP4Moby	CanalHelpTextManager_Term__FP4Moby	function	8	1	1	1	LEVEL17.REL:0x0B8CE0	src/levels/17_race/CanalHelpTextManager_Term__FP4Moby.c
 17_race	CanalHelpTextManager_Update__FP4Mobyf	CanalHelpTextManager_Update__FP4Mobyf	function	460	1	0	1	LEVEL17.REL:0x0B8CE8	
-17_race	CanalHelpTextManager_FixLinks__FP4Moby	CanalHelpTextManager_FixLinks__FP4Moby	function	132	1	0	1	LEVEL17.REL:0x0B8EB8	
+17_race	CanalHelpTextManager_FixLinks__FP4Moby	CanalHelpTextManager_FixLinks__FP4Moby	function	132	1	1	1	LEVEL17.REL:0x0B8EB8	src/levels/17_race/CanalHelpTextManager_FixLinks__FP4Moby.c
 17_race	CanalSupportPost_Init__FP4Moby	CanalSupportPost_Init__FP4Moby	function	340	1	0	1	LEVEL17.REL:0x0B8F40	
 17_race	CanalSupportPost_Term__FP4Moby	CanalSupportPost_Term__FP4Moby	function	56	1	1	1	LEVEL17.REL:0x0B9098	src/levels/17_race/CanalSupportPost_Term__FP4Moby.c
 17_race	CanalSupportPost_Update__FP4Mobyf	CanalSupportPost_Update__FP4Mobyf	function	304	1	0	1	LEVEL17.REL:0x0B90D0	
@@ -20941,7 +20941,7 @@ shared	__final_insertion_sort__H2ZP30ClankVehicleHoverAutoAimResultZ49ClankVehic
 18_qwark	OperaAlienLarge_PostAnimCallback__FP4Moby	OperaAlienLarge_PostAnimCallback__FP4Moby	function	68	1	0	1	LEVEL18.REL:0x0C5BA8	
 18_qwark	OperaAlienLarge_SpawnChildren__FP4Moby	OperaAlienLarge_SpawnChildren__FP4Moby	function	280	1	0	1	LEVEL18.REL:0x0C5BF0	
 18_qwark	OperaAlienLarge_InitType__FP8MobyType	OperaAlienLarge_InitType__FP8MobyType	function	136	1	0	1	LEVEL18.REL:0x0C5D08	
-18_qwark	OperaAlienLarge_FixLinks__FP4Moby	OperaAlienLarge_FixLinks__FP4Moby	function	60	1	0	1	LEVEL18.REL:0x0C5D90	
+18_qwark	OperaAlienLarge_FixLinks__FP4Moby	OperaAlienLarge_FixLinks__FP4Moby	function	60	1	1	1	LEVEL18.REL:0x0C5D90	src/levels/18_qwark/OperaAlienLarge_FixLinks__FP4Moby.c
 18_qwark	OperaAlienLarge_SpawnInWave__FP4Moby	OperaAlienLarge_SpawnInWave__FP4Moby	function	140	1	0	1	LEVEL18.REL:0x0C5DD0	
 18_qwark	OperaAlienLarge_GetExtraContentSize__Fv	OperaAlienLarge_GetExtraContentSize__Fv	function	108	1	0	1	LEVEL18.REL:0x0C5E60	
 18_qwark	CanActivate__18OperaAlienLargeBud	CanActivate__18OperaAlienLargeBud	function	44	1	1	1	LEVEL18.REL:0x0C5ED0	src/levels/18_qwark/CanActivate__18OperaAlienLargeBud.c
@@ -20994,7 +20994,7 @@ shared	__final_insertion_sort__H2ZP30ClankVehicleHoverAutoAimResultZ49ClankVehic
 18_qwark	OperaButterfly_Moved__FP4Moby	OperaButterfly_Moved__FP4Moby	function	56	1	0	1	LEVEL18.REL:0x0C8500	
 18_qwark	OperaButterfly_KillAll__Fv_L18	OperaButterfly_KillAll__Fv	function	148	1	0	1	LEVEL18.REL:0x0C8538	
 18_qwark	OperaButterfly_InitType__FP8MobyType	OperaButterfly_InitType__FP8MobyType	function	168	1	0	1	LEVEL18.REL:0x0C85D0	
-18_qwark	OperaButterfly_FixLinks__FP4Moby	OperaButterfly_FixLinks__FP4Moby	function	60	1	0	1	LEVEL18.REL:0x0C8678	
+18_qwark	OperaButterfly_FixLinks__FP4Moby	OperaButterfly_FixLinks__FP4Moby	function	60	1	1	1	LEVEL18.REL:0x0C8678	src/levels/18_qwark/OperaButterfly_FixLinks__FP4Moby.c
 18_qwark	OperaButterfly_SpawnInWave__FP4Moby	OperaButterfly_SpawnInWave__FP4Moby	function	84	1	0	1	LEVEL18.REL:0x0C86B8	
 18_qwark	OperaButterfly_GetExtraContentSize__Fv	OperaButterfly_GetExtraContentSize__Fv	function	80	1	0	1	LEVEL18.REL:0x0C8710	
 18_qwark	CanActivate__20OperaButterflyWander	CanActivate__20OperaButterflyWander	function	8	1	1	1	LEVEL18.REL:0x0C8760	src/levels/18_qwark/CanActivate__20OperaButterflyWander.c
@@ -21021,7 +21021,7 @@ shared	__final_insertion_sort__H2ZP30ClankVehicleHoverAutoAimResultZ49ClankVehic
 18_qwark	OperaClam_GetEffectMan__FP4Moby	OperaClam_GetEffectMan__FP4Moby	function	12	1	1	1	LEVEL18.REL:0x0C9538	src/levels/18_qwark/OperaClam_GetEffectMan__FP4Moby.c
 18_qwark	OperaClam_PostAnimCallback__FP4Moby	OperaClam_PostAnimCallback__FP4Moby	function	108	1	0	1	LEVEL18.REL:0x0C9548	
 18_qwark	OperaClam_InitType__FP8MobyType	OperaClam_InitType__FP8MobyType	function	28	1	1	1	LEVEL18.REL:0x0C95B8	src/levels/18_qwark/OperaClam_InitType__FP8MobyType.c
-18_qwark	OperaClam_FixLinks__FP4Moby	OperaClam_FixLinks__FP4Moby	function	60	1	0	1	LEVEL18.REL:0x0C95D8	
+18_qwark	OperaClam_FixLinks__FP4Moby	OperaClam_FixLinks__FP4Moby	function	60	1	1	1	LEVEL18.REL:0x0C95D8	src/levels/18_qwark/OperaClam_FixLinks__FP4Moby.c
 18_qwark	OperaClam_SpawnInWave__FP4Moby	OperaClam_SpawnInWave__FP4Moby	function	140	1	0	1	LEVEL18.REL:0x0C9618	
 18_qwark	OperaClam_GetExtraContentSize__Fv	OperaClam_GetExtraContentSize__Fv	function	96	1	0	1	LEVEL18.REL:0x0C96A8	
 18_qwark	OperaController_Init__FP4Moby	OperaController_Init__FP4Moby	function	588	1	0	1	LEVEL18.REL:0x0C9708	
@@ -21099,7 +21099,7 @@ shared	__final_insertion_sort__H2ZP30ClankVehicleHoverAutoAimResultZ49ClankVehic
 18_qwark	OperaLemur_GetEffectMan__FP4Moby	OperaLemur_GetEffectMan__FP4Moby	function	12	1	1	1	LEVEL18.REL:0x0CE948	src/levels/18_qwark/OperaLemur_GetEffectMan__FP4Moby.c
 18_qwark	OperaLemur_PostAnimCallback__FP4Moby	OperaLemur_PostAnimCallback__FP4Moby	function	68	1	0	1	LEVEL18.REL:0x0CE958	
 18_qwark	OperaLemur_InitType__FP8MobyType	OperaLemur_InitType__FP8MobyType	function	28	1	1	1	LEVEL18.REL:0x0CE9A0	src/levels/18_qwark/OperaLemur_InitType__FP8MobyType.c
-18_qwark	OperaLemur_FixLinks__FP4Moby	OperaLemur_FixLinks__FP4Moby	function	60	1	0	1	LEVEL18.REL:0x0CE9C0	
+18_qwark	OperaLemur_FixLinks__FP4Moby	OperaLemur_FixLinks__FP4Moby	function	60	1	1	1	LEVEL18.REL:0x0CE9C0	src/levels/18_qwark/OperaLemur_FixLinks__FP4Moby.c
 18_qwark	OperaLemur_SpawnInWave__FP4Moby	OperaLemur_SpawnInWave__FP4Moby	function	136	1	0	1	LEVEL18.REL:0x0CEA00	
 18_qwark	OperaLemur_GetExtraContentSize__Fv	OperaLemur_GetExtraContentSize__Fv	function	104	1	0	1	LEVEL18.REL:0x0CEA88	
 18_qwark	Begin__11LemurRanged	Begin__11LemurRanged	function	64	1	0	1	LEVEL18.REL:0x0CEAF0	
@@ -21398,7 +21398,7 @@ shared	Update__27Doppleganger_TangleVineTrapf	Update__27Doppleganger_TangleVineT
 shared	Doppleganger_Destroy__FP4Moby	Doppleganger_Destroy__FP4Moby	function	464	2	0	2	LEVEL19.REL:0x0D9370	
 shared	Doppleganger_UpdateMeshGroup__FP4Moby	Doppleganger_UpdateMeshGroup__FP4Moby	function	156	2	0	2	LEVEL19.REL:0x0D9540	
 shared	Doppleganger_InitType__FP8MobyType	Doppleganger_InitType__FP8MobyType	function	68	2	0	2	LEVEL19.REL:0x0D95E0	
-shared	Doppleganger_FixLinks__FP4Moby	Doppleganger_FixLinks__FP4Moby	function	108	2	0	2	LEVEL19.REL:0x0D9628	
+shared	Doppleganger_FixLinks__FP4Moby	Doppleganger_FixLinks__FP4Moby	function	108	2	2	2	LEVEL19.REL:0x0D9628	src/levels/shared/Doppleganger_FixLinks__FP4Moby.c
 shared	Doppleganger_Moved__FP4Moby	Doppleganger_Moved__FP4Moby	function	408	2	0	2	LEVEL19.REL:0x0D9698	
 shared	Doppleganger_PostAnimCallback__FP4Moby	Doppleganger_PostAnimCallback__FP4Moby	function	248	2	0	2	LEVEL19.REL:0x0D9830	
 shared	Doppleganger_GetEffectManager__FP4Moby	Doppleganger_GetEffectManager__FP4Moby	function	12	2	2	2	LEVEL19.REL:0x0D9928	src/levels/shared/Doppleganger_GetEffectManager__FP4Moby.c
@@ -21529,7 +21529,7 @@ shared	InitialCamera_Update__FP4Mobyf	InitialCamera_Update__FP4Mobyf	function	21
 19_foundry	Lvl07Pipe_Init__FP4Moby	Lvl07Pipe_Init__FP4Moby	function	344	1	0	1	LEVEL19.REL:0x0F9E58	
 19_foundry	Lvl07Pipe_Term__FP4Moby	Lvl07Pipe_Term__FP4Moby	function	92	1	1	1	LEVEL19.REL:0x0F9FB0	src/levels/19_foundry/Lvl07Pipe_Term__FP4Moby.c
 19_foundry	Lvl07Pipe_Update__FP4Mobyf	Lvl07Pipe_Update__FP4Mobyf	function	208	1	0	1	LEVEL19.REL:0x0FA010	
-19_foundry	Lvl07Pipe_FixLinks__FP4Moby	Lvl07Pipe_FixLinks__FP4Moby	function	64	1	0	1	LEVEL19.REL:0x0FA0E0	
+19_foundry	Lvl07Pipe_FixLinks__FP4Moby	Lvl07Pipe_FixLinks__FP4Moby	function	64	1	1	1	LEVEL19.REL:0x0FA0E0	src/levels/19_foundry/Lvl07Pipe_FixLinks__FP4Moby.c
 19_foundry	Lvl07Pipe_CheckForClank__FP4Moby	Lvl07Pipe_CheckForClank__FP4Moby	function	612	1	0	1	LEVEL19.REL:0x0FA120	
 19_foundry	Lvl07Pipe_UpdateSteam__FP4Moby	Lvl07Pipe_UpdateSteam__FP4Moby	function	328	1	0	1	LEVEL19.REL:0x0FA388	
 19_foundry	Lvl07Pipe_TypeInit__FP8MobyType	Lvl07Pipe_TypeInit__FP8MobyType	function	104	1	0	1	LEVEL19.REL:0x0FA4D0	
@@ -21560,7 +21560,7 @@ shared	InitialCamera_Update__FP4Mobyf	InitialCamera_Update__FP4Mobyf	function	21
 19_foundry	Lvl07VaultDoor_EnemiesInActiveArea__FP4Moby	Lvl07VaultDoor_EnemiesInActiveArea__FP4Moby	function	416	1	0	1	LEVEL19.REL:0x0FC708	
 19_foundry	Lvl07VaultDoor_InitType__FP8MobyType	Lvl07VaultDoor_InitType__FP8MobyType	function	244	1	0	1	LEVEL19.REL:0x0FC8A8	
 19_foundry	Lvl07VaultDoor_Moved__FP4Moby	Lvl07VaultDoor_Moved__FP4Moby	function	372	1	0	1	LEVEL19.REL:0x0FC9A0	
-19_foundry	Lvl07VaultDoor_FixLinks__FP4Moby	Lvl07VaultDoor_FixLinks__FP4Moby	function	80	1	0	1	LEVEL19.REL:0x0FCB18	
+19_foundry	Lvl07VaultDoor_FixLinks__FP4Moby	Lvl07VaultDoor_FixLinks__FP4Moby	function	80	1	1	1	LEVEL19.REL:0x0FCB18	src/levels/19_foundry/Lvl07VaultDoor_FixLinks__FP4Moby.c
 19_foundry	MidgeAlarm_StartAlarm__FP4Moby_L19	MidgeAlarm_StartAlarm__FP4Moby	function	132	1	0	1	LEVEL19.REL:0x0FDD28	
 19_foundry	MidgeAlarm_StopAlarm__FP4Moby_L19	MidgeAlarm_StopAlarm__FP4Moby	function	92	1	0	1	LEVEL19.REL:0x0FDDB0	
 19_foundry	MidgeAlarm_Init__FP4Moby	MidgeAlarm_Init__FP4Moby	function	548	1	0	1	LEVEL19.REL:0x0FDE10	
@@ -21595,7 +21595,7 @@ shared	StaticMidge_Update__FP4Mobyf	StaticMidge_Update__FP4Mobyf	function	256	2	
 shared	StaticMidge_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	StaticMidge_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	function	1100	2	0	2	LEVEL19.REL:0x10F780	
 shared	StaticMidge_Spawn__FP4Moby	StaticMidge_Spawn__FP4Moby	function	504	2	0	2	LEVEL19.REL:0x10FBD0	
 shared	StaticMidge_InitType__FP8MobyType	StaticMidge_InitType__FP8MobyType	function	412	2	0	2	LEVEL19.REL:0x10FDC8	
-shared	StaticMidge_FixLinks__FP4Moby	StaticMidge_FixLinks__FP4Moby	function	148	2	0	2	LEVEL19.REL:0x10FF68	
+shared	StaticMidge_FixLinks__FP4Moby	StaticMidge_FixLinks__FP4Moby	function	148	2	2	2	LEVEL19.REL:0x10FF68	src/levels/shared/StaticMidge_FixLinks__FP4Moby.c
 shared	StaticMidge_Moved__FP4Moby	StaticMidge_Moved__FP4Moby	function	440	2	0	2	LEVEL19.REL:0x110000	
 shared	StaticMidge_GetEffectMan__FP4Moby	StaticMidge_GetEffectMan__FP4Moby	function	12	2	2	2	LEVEL19.REL:0x1101B8	src/levels/shared/StaticMidge_GetEffectMan__FP4Moby.c
 shared	StaticMidge_PostAnimCallback__FP4Moby	StaticMidge_PostAnimCallback__FP4Moby	function	68	2	0	2	LEVEL19.REL:0x1101C8	
@@ -21807,7 +21807,7 @@ shared	GBMidge_Term__FP4Moby	GBMidge_Term__FP4Moby	function	228	2	0	2	LEVEL20.RE
 shared	GBMidge_Update__FP4Mobyf	GBMidge_Update__FP4Mobyf	function	32	2	2	2	LEVEL20.REL:0x0D3B38	src/levels/shared/GBMidge_Update__FP4Mobyf.c
 shared	GBMidge_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	GBMidge_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	function	300	2	0	2	LEVEL20.REL:0x0D3B58	
 shared	GBMidge_InitType__FP8MobyType	GBMidge_InitType__FP8MobyType	function	136	2	0	2	LEVEL20.REL:0x0D3C88	
-shared	GBMidge_FixLinks__FP4Moby	GBMidge_FixLinks__FP4Moby	function	92	2	0	2	LEVEL20.REL:0x0D3D10	
+shared	GBMidge_FixLinks__FP4Moby	GBMidge_FixLinks__FP4Moby	function	92	2	2	2	LEVEL20.REL:0x0D3D10	src/levels/shared/GBMidge_FixLinks__FP4Moby.c
 shared	GBMidge_Moved__FP4Moby	GBMidge_Moved__FP4Moby	function	388	2	0	2	LEVEL20.REL:0x0D3D70	
 shared	GBMidge_GetExtraContentSize__Fv	GBMidge_GetExtraContentSize__Fv	function	104	2	0	2	LEVEL20.REL:0x0D3EF8	
 shared	GBMidge_SetTarget__FP4MobyT0	GBMidge_SetTarget__FP4MobyT0	function	12	2	2	2	LEVEL20.REL:0x0D3F60	src/levels/shared/GBMidge_SetTarget__FP4MobyT0.c
@@ -21930,7 +21930,7 @@ shared	CanActivate__8GBM_Idle	CanActivate__8GBM_Idle	function	8	2	2	2	LEVEL20.RE
 21_shower	Arena4Camera_UpdateHover__FP4Moby	Arena4Camera_UpdateHover__FP4Moby	function	196	1	0	1	LEVEL21.REL:0x0BA920	
 21_shower	Arena4Camera_DrawEngines__FP4Moby	Arena4Camera_DrawEngines__FP4Moby	function	356	1	0	1	LEVEL21.REL:0x0BA9E8	
 21_shower	Arena4Camera_GetFloorHeight__FP4Moby	Arena4Camera_GetFloorHeight__FP4Moby	function	48	1	0	1	LEVEL21.REL:0x0BAB50	
-21_shower	Arena4Camera_FixLinks__FP4Moby	Arena4Camera_FixLinks__FP4Moby	function	88	1	0	1	LEVEL21.REL:0x0BAB80	
+21_shower	Arena4Camera_FixLinks__FP4Moby	Arena4Camera_FixLinks__FP4Moby	function	88	1	1	1	LEVEL21.REL:0x0BAB80	src/levels/21_shower/Arena4Camera_FixLinks__FP4Moby.c
 21_shower	Arena4Camera_TypeInit__FP8MobyType	Arena4Camera_TypeInit__FP8MobyType	function	172	1	0	1	LEVEL21.REL:0x0BABD8	
 21_shower	Arena4Camera_Moved__FP4Moby	Arena4Camera_Moved__FP4Moby	function	44	1	0	1	LEVEL21.REL:0x0BAC88	
 21_shower	Arena4Camera_GetEffectManager__FP4Moby	Arena4Camera_GetEffectManager__FP4Moby	function	12	1	1	1	LEVEL21.REL:0x0BACB8	src/levels/21_shower/Arena4Camera_GetEffectManager__FP4Moby.c
@@ -22009,7 +22009,7 @@ shared	CanActivate__8GBM_Idle	CanActivate__8GBM_Idle	function	8	2	2	2	LEVEL20.RE
 21_shower	Arena4Dryer_Activate__FP4Moby_L21	Arena4Dryer_Activate__FP4Moby	function	28	1	0	1	LEVEL21.REL:0x0BF4A8	
 21_shower	Arena4Dryer_Deactivate__FP4Moby_L21	Arena4Dryer_Deactivate__FP4Moby	function	16	1	1	1	LEVEL21.REL:0x0BF4C8	src/levels/21_shower/Arena4Dryer_Deactivate__FP4Moby_L21.c
 21_shower	Arena4Dryer_Overload__FP4Moby_L21	Arena4Dryer_Overload__FP4Moby	function	96	1	0	1	LEVEL21.REL:0x0BF4D8	
-21_shower	Arena4Dryer_FixLinks__FP4Moby	Arena4Dryer_FixLinks__FP4Moby	function	64	1	0	1	LEVEL21.REL:0x0BF538	
+21_shower	Arena4Dryer_FixLinks__FP4Moby	Arena4Dryer_FixLinks__FP4Moby	function	64	1	1	1	LEVEL21.REL:0x0BF538	src/levels/21_shower/Arena4Dryer_FixLinks__FP4Moby.c
 21_shower	Arena4Dryer_InitType__FP8MobyType	Arena4Dryer_InitType__FP8MobyType	function	200	1	0	1	LEVEL21.REL:0x0BF578	
 21_shower	Arena4Dryer_CollectEnemies__FP4Moby	Arena4Dryer_CollectEnemies__FP4Moby	function	984	1	0	1	LEVEL21.REL:0x0BF640	
 21_shower	func_L21_0BFA18	func_L21_0BFA18	function	28	1	0	1	LEVEL21.REL:0x0BFA18	
@@ -22182,7 +22182,7 @@ shared	func_L21_18F838	func_L21_18F838	function	8	2	2	2	LEVEL21.REL:0x18F838	src
 22_graveyard	FlameEngine_InitType__FP8MobyType	FlameEngine_InitType__FP8MobyType	function	192	1	0	1	LEVEL22.REL:0x0DD7F8	
 22_graveyard	ImmatureSpore_Explode__FP4Moby	ImmatureSpore_Explode__FP4Moby	function	72	1	0	1	LEVEL22.REL:0x0ED548	
 22_graveyard	ImmatureSpore_Init__FP4Moby	ImmatureSpore_Init__FP4Moby	function	348	1	0	1	LEVEL22.REL:0x0ED590	
-22_graveyard	ImmatureSpore_Term__FP4Moby	ImmatureSpore_Term__FP4Moby	function	48	1	0	1	LEVEL22.REL:0x0ED6F0	
+22_graveyard	ImmatureSpore_Term__FP4Moby	ImmatureSpore_Term__FP4Moby	function	48	1	1	1	LEVEL22.REL:0x0ED6F0	src/levels/22_graveyard/ImmatureSpore_Term__FP4Moby.c
 22_graveyard	ImmatureSpore_Update__FP4Mobyf	ImmatureSpore_Update__FP4Mobyf	function	1004	1	0	1	LEVEL22.REL:0x0ED720	
 22_graveyard	ImmatureSpore_InitType__FP8MobyType	ImmatureSpore_InitType__FP8MobyType	function	36	1	1	1	LEVEL22.REL:0x0EDB10	src/levels/22_graveyard/ImmatureSpore_InitType__FP8MobyType.c
 22_graveyard	ImmatureSpore_PostAnimCallback__FP4Moby	ImmatureSpore_PostAnimCallback__FP4Moby	function	160	1	0	1	LEVEL22.REL:0x0EDB38	
@@ -22251,7 +22251,7 @@ shared	func_L21_18F838	func_L21_18F838	function	8	2	2	2	LEVEL21.REL:0x18F838	src
 22_graveyard	Level08SupaHaxorsBoxDroppingDoppleAgroingMoby_Init__FP4Moby	Level08SupaHaxorsBoxDroppingDoppleAgroingMoby_Init__FP4Moby	function	152	1	0	1	LEVEL22.REL:0x0F1980	
 22_graveyard	Level08SupaHaxorsBoxDroppingDoppleAgroingMoby_Term__FP4Moby	Level08SupaHaxorsBoxDroppingDoppleAgroingMoby_Term__FP4Moby	function	8	1	1	1	LEVEL22.REL:0x0F1A18	src/levels/22_graveyard/Level08SupaHaxorsBoxDroppingDoppleAgroingMoby_Term__FP4Moby.c
 22_graveyard	Level08SupaHaxorsBoxDroppingDoppleAgroingMoby_Update__FP4Mobyf	Level08SupaHaxorsBoxDroppingDoppleAgroingMoby_Update__FP4Mobyf	function	296	1	0	1	LEVEL22.REL:0x0F1A20	
-22_graveyard	Level08SupaHaxorsBoxDroppingDoppleAgroingMoby_FixLinks__FP4Moby	Level08SupaHaxorsBoxDroppingDoppleAgroingMoby_FixLinks__FP4Moby	function	64	1	0	1	LEVEL22.REL:0x0F1B48	
+22_graveyard	Level08SupaHaxorsBoxDroppingDoppleAgroingMoby_FixLinks__FP4Moby	Level08SupaHaxorsBoxDroppingDoppleAgroingMoby_FixLinks__FP4Moby	function	64	1	1	1	LEVEL22.REL:0x0F1B48	src/levels/22_graveyard/Level08SupaHaxorsBoxDroppingDoppleAgroingMoby_FixLinks__FP4Moby.c
 22_graveyard	Level08SuperMidgeHappyFunTimeController_Init__FP4Moby	Level08SuperMidgeHappyFunTimeController_Init__FP4Moby	function	16	1	1	1	LEVEL22.REL:0x0F1B88	src/levels/22_graveyard/Level08SuperMidgeHappyFunTimeController_Init__FP4Moby.c
 22_graveyard	Level08SuperMidgeHappyFunTimeController_Term__FP4Moby	Level08SuperMidgeHappyFunTimeController_Term__FP4Moby	function	28	1	1	1	LEVEL22.REL:0x0F1B98	src/levels/22_graveyard/Level08SuperMidgeHappyFunTimeController_Term__FP4Moby.c
 22_graveyard	Level08SuperMidgeHappyFunTimeController_Update__FP4Mobyf	Level08SuperMidgeHappyFunTimeController_Update__FP4Mobyf	function	464	1	0	1	LEVEL22.REL:0x0F1BB8	
@@ -22450,7 +22450,7 @@ shared	Level08Turret_BurnWithinSphere__FPC4VEC3P4MobyUiUiUi	Level08Turret_BurnWi
 23_qwark	PirateGun_Update__FP4Mobyf	PirateGun_Update__FP4Mobyf	function	32	1	1	1	LEVEL23.REL:0x0D4038	src/levels/23_qwark/PirateGun_Update__FP4Mobyf.c
 23_qwark	PirateGun_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	PirateGun_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	function	84	1	0	1	LEVEL23.REL:0x0D4058	
 23_qwark	PirateGun_Spawn__FPC7MATRIX4P23PirateSharedExposedData_L23	PirateGun_Spawn__FPC7MATRIX4P23PirateSharedExposedData	function	188	1	0	1	LEVEL23.REL:0x0D40B0	
-23_qwark	PirateGun_FixLinks__FP4Moby	PirateGun_FixLinks__FP4Moby	function	72	1	0	1	LEVEL23.REL:0x0D4170	
+23_qwark	PirateGun_FixLinks__FP4Moby	PirateGun_FixLinks__FP4Moby	function	72	1	1	1	LEVEL23.REL:0x0D4170	src/levels/23_qwark/PirateGun_FixLinks__FP4Moby.c
 23_qwark	PirateGun_Moved__FP4Moby	PirateGun_Moved__FP4Moby	function	60	1	0	1	LEVEL23.REL:0x0D41B8	
 23_qwark	PirateGun_GetExtraContentSize__Fv	PirateGun_GetExtraContentSize__Fv	function	140	1	0	1	LEVEL23.REL:0x0D41F8	
 23_qwark	PirateGun_PostAnimCallback__FP4Moby	PirateGun_PostAnimCallback__FP4Moby	function	68	1	0	1	LEVEL23.REL:0x0D4288	
@@ -22483,7 +22483,7 @@ shared	Level08Turret_BurnWithinSphere__FPC4VEC3P4MobyUiUiUi	Level08Turret_BurnWi
 23_qwark	PirateMelee_Update__FP4Mobyf	PirateMelee_Update__FP4Mobyf	function	32	1	1	1	LEVEL23.REL:0x0D6420	src/levels/23_qwark/PirateMelee_Update__FP4Mobyf.c
 23_qwark	PirateMelee_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	PirateMelee_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	function	84	1	0	1	LEVEL23.REL:0x0D6440	
 23_qwark	PirateMelee_Spawn__FPC7MATRIX4P23PirateSharedExposedData_L23	PirateMelee_Spawn__FPC7MATRIX4P23PirateSharedExposedData	function	188	1	0	1	LEVEL23.REL:0x0D6498	
-23_qwark	PirateMelee_FixLinks__FP4Moby	PirateMelee_FixLinks__FP4Moby	function	72	1	0	1	LEVEL23.REL:0x0D6558	
+23_qwark	PirateMelee_FixLinks__FP4Moby	PirateMelee_FixLinks__FP4Moby	function	72	1	1	1	LEVEL23.REL:0x0D6558	src/levels/23_qwark/PirateMelee_FixLinks__FP4Moby.c
 23_qwark	PirateMelee_Moved__FP4Moby	PirateMelee_Moved__FP4Moby	function	60	1	0	1	LEVEL23.REL:0x0D65A0	
 23_qwark	PirateMelee_GetExtraContentSize__Fv	PirateMelee_GetExtraContentSize__Fv	function	120	1	0	1	LEVEL23.REL:0x0D65E0	
 23_qwark	PirateMelee_PostAnimCallback__FP4Moby	PirateMelee_PostAnimCallback__FP4Moby	function	68	1	0	1	LEVEL23.REL:0x0D6658	
@@ -23799,7 +23799,7 @@ shared	TieSlider_Update__FP4Mobyf	TieSlider_Update__FP4Mobyf	function	632	2	0	2	
 26_damrace	DamHydro_Init__FP4Moby	DamHydro_Init__FP4Moby	function	516	1	0	1	LEVEL26.REL:0x0BC858	
 26_damrace	DamHydro_Term__FP4Moby	DamHydro_Term__FP4Moby	function	116	1	0	1	LEVEL26.REL:0x0BCA60	
 26_damrace	DamHydro_Update__FP4Mobyf	DamHydro_Update__FP4Mobyf	function	216	1	0	1	LEVEL26.REL:0x0BCAD8	
-26_damrace	DamHydro_FixLinks__FP4Moby	DamHydro_FixLinks__FP4Moby	function	60	1	0	1	LEVEL26.REL:0x0BCBB0	
+26_damrace	DamHydro_FixLinks__FP4Moby	DamHydro_FixLinks__FP4Moby	function	60	1	1	1	LEVEL26.REL:0x0BCBB0	src/levels/26_damrace/DamHydro_FixLinks__FP4Moby.c
 26_damrace	DamHydro_InitType__FP8MobyType	DamHydro_InitType__FP8MobyType	function	132	1	0	1	LEVEL26.REL:0x0BCBF0	
 26_damrace	DamHydro_UpdateController__FP4Moby	DamHydro_UpdateController__FP4Moby	function	1836	1	0	1	LEVEL26.REL:0x0BCC78	
 26_damrace	DamHydro_DrawElectricity__FP4Moby	DamHydro_DrawElectricity__FP4Moby	function	216	1	0	1	LEVEL26.REL:0x0BD3A8	
@@ -23930,7 +23930,7 @@ shared	TieSlider_Update__FP4Mobyf	TieSlider_Update__FP4Mobyf	function	632	2	0	2	
 26_damrace	EnemyVan_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	EnemyVan_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	function	236	1	0	1	LEVEL26.REL:0x0C8170	
 26_damrace	EnemyVan_Ignore__FP4Mobyb_L26	EnemyVan_Ignore__FP4Mobyb	function	84	1	0	1	LEVEL26.REL:0x0C8260	
 26_damrace	EnemyVan_AnyActive__Fv_L26	EnemyVan_AnyActive__Fv	function	88	1	0	1	LEVEL26.REL:0x0C82B8	
-26_damrace	EnemyVan_FixLinks__FP4Moby	EnemyVan_FixLinks__FP4Moby	function	52	1	0	1	LEVEL26.REL:0x0C8310	
+26_damrace	EnemyVan_FixLinks__FP4Moby	EnemyVan_FixLinks__FP4Moby	function	52	1	1	1	LEVEL26.REL:0x0C8310	src/levels/26_damrace/EnemyVan_FixLinks__FP4Moby.c
 26_damrace	EnemyVan_UpdateNormal__FP4Moby	EnemyVan_UpdateNormal__FP4Moby	function	1296	1	0	1	LEVEL26.REL:0x0C8348	
 26_damrace	EnemyVan_TypeInit__FP8MobyType	EnemyVan_TypeInit__FP8MobyType	function	60	1	0	1	LEVEL26.REL:0x0C8858	
 26_damrace	EnemyVan_Moved__FP4Moby	EnemyVan_Moved__FP4Moby	function	84	1	0	1	LEVEL26.REL:0x0C8898	
@@ -23993,7 +23993,7 @@ shared	CylinderBendy_Draw__FUiPC4VEC3N21P20CylinderBendy_ConfigT1_L26	CylinderBe
 27_qwarkdam	CactusPirate_GetType__Fv_L27	CactusPirate_GetType__Fv	function	12	1	1	1	LEVEL27.REL:0x0BDE40	src/levels/27_qwarkdam/CactusPirate_GetType__Fv_L27.c
 27_qwarkdam	CactusPirate_CanBeSpongeTarget__FP4Moby_L27	CactusPirate_CanBeSpongeTarget__FP4Moby	function	56	1	0	1	LEVEL27.REL:0x0BDE50	
 27_qwarkdam	CactusPirate_InitType__FP8MobyType	CactusPirate_InitType__FP8MobyType	function	448	1	0	1	LEVEL27.REL:0x0BDE88	
-27_qwarkdam	CactusPirate_FixLinks__FP4Moby	CactusPirate_FixLinks__FP4Moby	function	84	1	0	1	LEVEL27.REL:0x0BE048	
+27_qwarkdam	CactusPirate_FixLinks__FP4Moby	CactusPirate_FixLinks__FP4Moby	function	84	1	1	1	LEVEL27.REL:0x0BE048	src/levels/27_qwarkdam/CactusPirate_FixLinks__FP4Moby.c
 27_qwarkdam	CactusPirate_GetExtraContentSize__Fv	CactusPirate_GetExtraContentSize__Fv	function	112	1	0	1	LEVEL27.REL:0x0BE0A0	
 27_qwarkdam	CactusPirate_Moved__FP4Moby	CactusPirate_Moved__FP4Moby	function	440	1	0	1	LEVEL27.REL:0x0BE110	
 27_qwarkdam	CactusPirate_ChangeType__FP4MobyUi	CactusPirate_ChangeType__FP4MobyUi	function	76	1	0	1	LEVEL27.REL:0x0BE2C8	
@@ -24105,7 +24105,7 @@ shared	CylinderBendy_Draw__FUiPC4VEC3N21P20CylinderBendy_ConfigT1_L26	CylinderBe
 27_qwarkdam	DamLeak_AreAnyLeaking__Fv_L27	DamLeak_AreAnyLeaking__Fv	function	152	1	0	1	LEVEL27.REL:0x0C8050	
 27_qwarkdam	DamLeak_InitType__FP8MobyType	DamLeak_InitType__FP8MobyType	function	1080	1	0	1	LEVEL27.REL:0x0C80E8	
 27_qwarkdam	DamLeak_UpdateType__FP8MobyType	DamLeak_UpdateType__FP8MobyType	function	396	1	0	1	LEVEL27.REL:0x0C8520	
-27_qwarkdam	DamLeak_FixLinks__FP4Moby	DamLeak_FixLinks__FP4Moby	function	52	1	0	1	LEVEL27.REL:0x0C86B0	
+27_qwarkdam	DamLeak_FixLinks__FP4Moby	DamLeak_FixLinks__FP4Moby	function	52	1	1	1	LEVEL27.REL:0x0C86B0	src/levels/27_qwarkdam/DamLeak_FixLinks__FP4Moby.c
 27_qwarkdam	DamLeak_UpdateWater__FP4Moby	DamLeak_UpdateWater__FP4Moby	function	1380	1	0	1	LEVEL27.REL:0x0C86E8	
 27_qwarkdam	DamLeak_ResetType__FP8MobyType	DamLeak_ResetType__FP8MobyType	function	12	1	1	1	LEVEL27.REL:0x0C8C50	src/levels/27_qwarkdam/DamLeak_ResetType__FP8MobyType.c
 27_qwarkdam	DamPill_Init__FP4Moby	DamPill_Init__FP4Moby	function	28	1	0	1	LEVEL27.REL:0x0C8C60	
@@ -24441,7 +24441,7 @@ shared	WaterSpout_EmitQuad__FP24WaterSpoutCirclesEmitterPC20WaterSpoutQuadConfig
 29_base	Balcony_Term__FP4Moby	Balcony_Term__FP4Moby	function	28	1	1	1	LEVEL29.REL:0x0BBFB8	src/levels/29_base/Balcony_Term__FP4Moby.c
 29_base	Balcony_Update__FP4Mobyf	Balcony_Update__FP4Mobyf	function	564	1	0	1	LEVEL29.REL:0x0BBFD8	
 29_base	Balcony_NotifyDied__FP4MobyT0_L29	Balcony_NotifyDied__FP4MobyT0	function	96	1	0	1	LEVEL29.REL:0x0BC210	
-29_base	Balcony_FixLinks__FP4Moby	Balcony_FixLinks__FP4Moby	function	52	1	0	1	LEVEL29.REL:0x0BC270	
+29_base	Balcony_FixLinks__FP4Moby	Balcony_FixLinks__FP4Moby	function	52	1	1	1	LEVEL29.REL:0x0BC270	src/levels/29_base/Balcony_FixLinks__FP4Moby.c
 29_base	Balcony_Fall__FP4Moby	Balcony_Fall__FP4Moby	function	240	1	0	1	LEVEL29.REL:0x0BC2A8	
 29_base	Balcony_TypeInit__FP8MobyType	Balcony_TypeInit__FP8MobyType	function	52	1	0	1	LEVEL29.REL:0x0BC398	
 29_base	Balcony_HelpCheck__FP4Moby	Balcony_HelpCheck__FP4Moby	function	152	1	0	1	LEVEL29.REL:0x0BC3D0	
@@ -24460,7 +24460,7 @@ shared	WaterSpout_EmitQuad__FP24WaterSpoutCirclesEmitterPC20WaterSpoutQuadConfig
 29_base	ButtonWallMounted_SetHandled__FP4Moby	ButtonWallMounted_SetHandled__FP4Moby	function	12	1	1	1	LEVEL29.REL:0x0C7338	src/levels/29_base/ButtonWallMounted_SetHandled__FP4Moby.c
 29_base	ButtonWallMounted_SetButtonPressCutSceneParams__FP4MobyPC4VEC3fff	ButtonWallMounted_SetButtonPressCutSceneParams__FP4MobyPC4VEC3fff	function	64	1	0	1	LEVEL29.REL:0x0C7348	
 29_base	ButtonWallMounted_Reset__FP4Moby	ButtonWallMounted_Reset__FP4Moby	function	28	1	0	1	LEVEL29.REL:0x0C7388	
-29_base	ButtonWallMounted_FixLinks__FP4Moby	ButtonWallMounted_FixLinks__FP4Moby	function	52	1	0	1	LEVEL29.REL:0x0C73A8	
+29_base	ButtonWallMounted_FixLinks__FP4Moby	ButtonWallMounted_FixLinks__FP4Moby	function	52	1	1	1	LEVEL29.REL:0x0C73A8	src/levels/29_base/ButtonWallMounted_FixLinks__FP4Moby.c
 29_base	ButtonWallMounted_ForceButtonCamera__FP4MobyPC4VEC3	ButtonWallMounted_ForceButtonCamera__FP4MobyPC4VEC3	function	144	1	0	1	LEVEL29.REL:0x0C73E0	
 29_base	ButtonWallMounted_SetFormPushLocation__FP4Moby	ButtonWallMounted_SetFormPushLocation__FP4Moby	function	352	1	0	1	LEVEL29.REL:0x0C7470	
 29_base	ButtonWallMounted_AreEnemiesInPushTrigger__FP4Moby	ButtonWallMounted_AreEnemiesInPushTrigger__FP4Moby	function	176	1	0	1	LEVEL29.REL:0x0C75D0	
@@ -24547,7 +24547,7 @@ shared	WaterSpout_EmitQuad__FP24WaterSpoutCirclesEmitterPC20WaterSpoutQuadConfig
 29_base	FloatingMine2_TypeReset__FP8MobyType	FloatingMine2_TypeReset__FP8MobyType	function	28	1	1	1	LEVEL29.REL:0x0E5328	src/levels/29_base/FloatingMine2_TypeReset__FP8MobyType.c
 29_base	FloatingMine2_UpdateFlashlight__FP4Moby	FloatingMine2_UpdateFlashlight__FP4Moby	function	1152	1	0	1	LEVEL29.REL:0x0E5348	
 29_base	FloatingMine2_CanSeePlayer__FP4MobyPC16FlashlightParams	FloatingMine2_CanSeePlayer__FP4MobyPC16FlashlightParams	function	136	1	0	1	LEVEL29.REL:0x0E57C8	
-29_base	FloatingMine2_FixLinks__FP4Moby	FloatingMine2_FixLinks__FP4Moby	function	60	1	0	1	LEVEL29.REL:0x0E5850	
+29_base	FloatingMine2_FixLinks__FP4Moby	FloatingMine2_FixLinks__FP4Moby	function	60	1	1	1	LEVEL29.REL:0x0E5850	src/levels/29_base/FloatingMine2_FixLinks__FP4Moby.c
 29_base	FloatingMine2_GetEffectMan__FP4Moby	FloatingMine2_GetEffectMan__FP4Moby	function	12	1	1	1	LEVEL29.REL:0x0E5890	src/levels/29_base/FloatingMine2_GetEffectMan__FP4Moby.c
 29_base	GasTrapController_Init__FP4Moby	GasTrapController_Init__FP4Moby	function	116	1	0	1	LEVEL29.REL:0x0E9FF0	
 29_base	GasTrapController_Term__FP4Moby	GasTrapController_Term__FP4Moby	function	92	1	0	1	LEVEL29.REL:0x0EA068	
@@ -24567,7 +24567,7 @@ shared	WaterSpout_EmitQuad__FP24WaterSpoutCirclesEmitterPC20WaterSpoutQuadConfig
 29_base	Level10UberDoorLogic_Init__FP4Moby	Level10UberDoorLogic_Init__FP4Moby	function	504	1	0	1	LEVEL29.REL:0x0F6490	
 29_base	Level10UberDoorLogic_Term__FP4Moby	Level10UberDoorLogic_Term__FP4Moby	function	8	1	1	1	LEVEL29.REL:0x0F6688	src/levels/29_base/Level10UberDoorLogic_Term__FP4Moby.c
 29_base	Level10UberDoorLogic_Update__FP4Mobyf	Level10UberDoorLogic_Update__FP4Mobyf	function	968	1	0	1	LEVEL29.REL:0x0F6690	
-29_base	Level10UberDoorLogic_FixLinks__FP4Moby	Level10UberDoorLogic_FixLinks__FP4Moby	function	120	1	0	1	LEVEL29.REL:0x0F6A58	
+29_base	Level10UberDoorLogic_FixLinks__FP4Moby	Level10UberDoorLogic_FixLinks__FP4Moby	function	120	1	1	1	LEVEL29.REL:0x0F6A58	src/levels/29_base/Level10UberDoorLogic_FixLinks__FP4Moby.c
 29_base	Level10UberDoorLogic_CheckGunsKilled__FP4Moby	Level10UberDoorLogic_CheckGunsKilled__FP4Moby	function	124	1	0	1	LEVEL29.REL:0x0F6AD0	
 29_base	Lvl10Elevator_Init__FP4Moby	Lvl10Elevator_Init__FP4Moby	function	552	1	0	1	LEVEL29.REL:0x0FBE20	
 29_base	Lvl10Elevator_Term__FP4Moby	Lvl10Elevator_Term__FP4Moby	function	100	1	0	1	LEVEL29.REL:0x0FC048	
@@ -24582,7 +24582,7 @@ shared	WaterSpout_EmitQuad__FP24WaterSpoutCirclesEmitterPC20WaterSpoutQuadConfig
 29_base	Sharkaangler_Init__FP4Moby	Sharkaangler_Init__FP4Moby	function	444	1	0	1	LEVEL29.REL:0x10AA00	
 29_base	Sharkaangler_Term__FP4Moby	Sharkaangler_Term__FP4Moby	function	56	1	1	1	LEVEL29.REL:0x10ABC0	src/levels/29_base/Sharkaangler_Term__FP4Moby.c
 29_base	Sharkaangler_Update__FP4Mobyf	Sharkaangler_Update__FP4Mobyf	function	800	1	0	1	LEVEL29.REL:0x10ABF8	
-29_base	Sharkaangler_FixLinks__FP4Moby	Sharkaangler_FixLinks__FP4Moby	function	48	1	0	1	LEVEL29.REL:0x10AF18	
+29_base	Sharkaangler_FixLinks__FP4Moby	Sharkaangler_FixLinks__FP4Moby	function	48	1	1	1	LEVEL29.REL:0x10AF18	src/levels/29_base/Sharkaangler_FixLinks__FP4Moby.c
 29_base	Sharkaangler_Moved__FP4Moby	Sharkaangler_Moved__FP4Moby	function	360	1	0	1	LEVEL29.REL:0x10AF48	
 29_base	Sharkaangler_TypeInit__FP8MobyType	Sharkaangler_TypeInit__FP8MobyType	function	340	1	0	1	LEVEL29.REL:0x10B0B0	
 29_base	Sharkaangler_TypeReset__FP8MobyType	Sharkaangler_TypeReset__FP8MobyType	function	28	1	1	1	LEVEL29.REL:0x10B208	src/levels/29_base/Sharkaangler_TypeReset__FP8MobyType.c
@@ -24618,7 +24618,7 @@ shared	WaterSpout_EmitQuad__FP24WaterSpoutCirclesEmitterPC20WaterSpoutQuadConfig
 29_base	Submarine_Init__FP4Moby	Submarine_Init__FP4Moby	function	468	1	0	1	LEVEL29.REL:0x10F908	
 29_base	Submarine_Term__FP4Moby	Submarine_Term__FP4Moby	function	60	1	1	1	LEVEL29.REL:0x10FAE0	src/levels/29_base/Submarine_Term__FP4Moby.c
 29_base	Submarine_Update__FP4Mobyf	Submarine_Update__FP4Mobyf	function	940	1	0	1	LEVEL29.REL:0x10FB20	
-29_base	Submarine_FixLinks__FP4Moby	Submarine_FixLinks__FP4Moby	function	64	1	0	1	LEVEL29.REL:0x10FED0	
+29_base	Submarine_FixLinks__FP4Moby	Submarine_FixLinks__FP4Moby	function	64	1	1	1	LEVEL29.REL:0x10FED0	src/levels/29_base/Submarine_FixLinks__FP4Moby.c
 29_base	Submarine_InitType__FP8MobyType	Submarine_InitType__FP8MobyType	function	60	1	0	1	LEVEL29.REL:0x10FF10	
 29_base	Submarine_FallAndAsplode__FP4Moby	Submarine_FallAndAsplode__FP4Moby	function	392	1	0	1	LEVEL29.REL:0x10FF50	
 29_base	Submarine_Moved__FP4Moby	Submarine_Moved__FP4Moby	function	372	1	0	1	LEVEL29.REL:0x1100D8	
@@ -24881,7 +24881,7 @@ shared	WaterSpout_EmitQuad__FP24WaterSpoutCirclesEmitterPC20WaterSpoutQuadConfig
 30_boss	Klunk_Term__FP4Moby	Klunk_Term__FP4Moby	function	244	1	0	1	LEVEL30.REL:0x0E01A8	
 30_boss	Klunk_Update__FP4Mobyf	Klunk_Update__FP4Mobyf	function	628	1	0	1	LEVEL30.REL:0x0E02A0	
 30_boss	Klunk_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	Klunk_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	function	960	1	0	1	LEVEL30.REL:0x0E0518	
-30_boss	Klunk_FixLinks__FP4Moby	Klunk_FixLinks__FP4Moby	function	64	1	0	1	LEVEL30.REL:0x0E08D8	
+30_boss	Klunk_FixLinks__FP4Moby	Klunk_FixLinks__FP4Moby	function	64	1	1	1	LEVEL30.REL:0x0E08D8	src/levels/30_boss/Klunk_FixLinks__FP4Moby.c
 30_boss	Klunk_InitType__FP8MobyType	Klunk_InitType__FP8MobyType	function	232	1	0	1	LEVEL30.REL:0x0E0918	
 30_boss	Klunk_GetExtraContentSize__Fv	Klunk_GetExtraContentSize__Fv	function	116	1	0	1	LEVEL30.REL:0x0E0A00	
 30_boss	Klunk_ModifyJointsCallback__FP4Moby	Klunk_ModifyJointsCallback__FP4Moby	function	36	1	0	1	LEVEL30.REL:0x0E0A78	
@@ -24964,7 +24964,7 @@ shared	WaterSpout_EmitQuad__FP24WaterSpoutCirclesEmitterPC20WaterSpoutQuadConfig
 30_boss	KlunkKingpin_IsOutOfChamber__FP4Moby_L30	KlunkKingpin_IsOutOfChamber__FP4Moby	function	16	1	1	1	LEVEL30.REL:0x0E6278	src/levels/30_boss/KlunkKingpin_IsOutOfChamber__FP4Moby_L30.c
 30_boss	KlunkKingpin_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	KlunkKingpin_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	function	360	1	0	1	LEVEL30.REL:0x0E6288	
 30_boss	KlunkKingpin_GetTorsoDir__FP4MobyP4VEC2_L30	KlunkKingpin_GetTorsoDir__FP4MobyP4VEC2	function	24	1	1	1	LEVEL30.REL:0x0E63F0	src/levels/30_boss/KlunkKingpin_GetTorsoDir__FP4MobyP4VEC2_L30.c
-30_boss	KlunkKingpin_FixLinks__FP4Moby	KlunkKingpin_FixLinks__FP4Moby	function	112	1	0	1	LEVEL30.REL:0x0E6408	
+30_boss	KlunkKingpin_FixLinks__FP4Moby	KlunkKingpin_FixLinks__FP4Moby	function	112	1	1	1	LEVEL30.REL:0x0E6408	src/levels/30_boss/KlunkKingpin_FixLinks__FP4Moby.c
 30_boss	KlunkKingpin_GetExtraContentSize__Fv	KlunkKingpin_GetExtraContentSize__Fv	function	92	1	0	1	LEVEL30.REL:0x0E6478	
 30_boss	KlunkKingpin_PostAnimCallback__FP4Moby	KlunkKingpin_PostAnimCallback__FP4Moby	function	104	1	0	1	LEVEL30.REL:0x0E64D8	
 30_boss	KlunkKingpin_TypeInit__FP8MobyType	KlunkKingpin_TypeInit__FP8MobyType	function	224	1	0	1	LEVEL30.REL:0x0E6540	
@@ -25007,7 +25007,7 @@ shared	WaterSpout_EmitQuad__FP24WaterSpoutCirclesEmitterPC20WaterSpoutQuadConfig
 30_boss	Nefarious_GetTorsoDir__FP4MobyP4VEC2_L30	Nefarious_GetTorsoDir__FP4MobyP4VEC2	function	20	1	1	1	LEVEL30.REL:0x0EF000	src/levels/30_boss/Nefarious_GetTorsoDir__FP4MobyP4VEC2_L30.c
 30_boss	Nefarious_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	Nefarious_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0	function	352	1	0	1	LEVEL30.REL:0x0EF018	
 30_boss	Nefarious_ClearBullets__Fv_L30	Nefarious_ClearBullets__Fv	function	32	1	1	1	LEVEL30.REL:0x0EF178	src/levels/30_boss/Nefarious_ClearBullets__Fv_L30.c
-30_boss	Nefarious_FixLinks__FP4Moby	Nefarious_FixLinks__FP4Moby	function	112	1	0	1	LEVEL30.REL:0x0EF198	
+30_boss	Nefarious_FixLinks__FP4Moby	Nefarious_FixLinks__FP4Moby	function	112	1	1	1	LEVEL30.REL:0x0EF198	src/levels/30_boss/Nefarious_FixLinks__FP4Moby.c
 30_boss	Nefarious_GetExtraContentSize__Fv	Nefarious_GetExtraContentSize__Fv	function	96	1	0	1	LEVEL30.REL:0x0EF208	
 30_boss	Nefarious_PostAnimCallback__FP4Moby	Nefarious_PostAnimCallback__FP4Moby	function	104	1	0	1	LEVEL30.REL:0x0EF268	
 30_boss	Nefarious_TypeInit__FP8MobyType	Nefarious_TypeInit__FP8MobyType	function	224	1	0	1	LEVEL30.REL:0x0EF2D0	
@@ -25058,7 +25058,7 @@ shared	WaterSpout_EmitQuad__FP24WaterSpoutCirclesEmitterPC20WaterSpoutQuadConfig
 30_boss	RoboRatchet_UseGadgebotCamera__FP4Moby_L30	RoboRatchet_UseGadgebotCamera__FP4Moby	function	484	1	0	1	LEVEL30.REL:0x0F5C30	
 30_boss	RoboRatchet_IsOutOfChamber__FP4Moby_L30	RoboRatchet_IsOutOfChamber__FP4Moby	function	16	1	1	1	LEVEL30.REL:0x0F5E18	src/levels/30_boss/RoboRatchet_IsOutOfChamber__FP4Moby_L30.c
 30_boss	RoboRatchet_GetTorsoDir__FP4MobyP4VEC2_L30	RoboRatchet_GetTorsoDir__FP4MobyP4VEC2	function	24	1	1	1	LEVEL30.REL:0x0F5E28	src/levels/30_boss/RoboRatchet_GetTorsoDir__FP4MobyP4VEC2_L30.c
-30_boss	RoboRatchet_FixLinks__FP4Moby	RoboRatchet_FixLinks__FP4Moby	function	112	1	0	1	LEVEL30.REL:0x0F5E40	
+30_boss	RoboRatchet_FixLinks__FP4Moby	RoboRatchet_FixLinks__FP4Moby	function	112	1	1	1	LEVEL30.REL:0x0F5E40	src/levels/30_boss/RoboRatchet_FixLinks__FP4Moby.c
 30_boss	RoboRatchet_GetExtraContentSize__Fv	RoboRatchet_GetExtraContentSize__Fv	function	92	1	0	1	LEVEL30.REL:0x0F5EB0	
 30_boss	RoboRatchet_PostAnimCallback__FP4Moby	RoboRatchet_PostAnimCallback__FP4Moby	function	1392	1	0	1	LEVEL30.REL:0x0F5F10	
 30_boss	RoboRatchet_EquipCrossbow__FP4Moby	RoboRatchet_EquipCrossbow__FP4Moby	function	148	1	0	1	LEVEL30.REL:0x0F6480	
@@ -25323,7 +25323,7 @@ shared	WaterSpout_EmitQuad__FP24WaterSpoutCirclesEmitterPC20WaterSpoutQuadConfig
 31_treehouse	TreehouseBoltBoss_Term__FP4Moby	TreehouseBoltBoss_Term__FP4Moby	function	172	1	0	1	LEVEL31.REL:0x0F67C0	
 31_treehouse	TreehouseBoltBoss_Update__FP4Mobyf	TreehouseBoltBoss_Update__FP4Mobyf	function	668	1	0	1	LEVEL31.REL:0x0F6870	
 31_treehouse	TreehouseBoltBoss_GetCollisionMotionBound__FP4VEC3T0PC4Moby	TreehouseBoltBoss_GetCollisionMotionBound__FP4VEC3T0PC4Moby	function	88	1	0	1	LEVEL31.REL:0x0F6B10	
-31_treehouse	TreehouseBoltBoss_FixLinks__FP4Moby	TreehouseBoltBoss_FixLinks__FP4Moby	function	52	1	0	1	LEVEL31.REL:0x0F6B68	
+31_treehouse	TreehouseBoltBoss_FixLinks__FP4Moby	TreehouseBoltBoss_FixLinks__FP4Moby	function	52	1	1	1	LEVEL31.REL:0x0F6B68	src/levels/31_treehouse/TreehouseBoltBoss_FixLinks__FP4Moby.c
 31_treehouse	TreehouseBoltBoss_PostAnimCallback__FP4Moby	TreehouseBoltBoss_PostAnimCallback__FP4Moby	function	32	1	1	1	LEVEL31.REL:0x0F6BA0	src/levels/31_treehouse/TreehouseBoltBoss_PostAnimCallback__FP4Moby.c
 31_treehouse	TreehouseBoltBoss_GetEffectManager__FP4Moby	TreehouseBoltBoss_GetEffectManager__FP4Moby	function	8	1	1	1	LEVEL31.REL:0x0F6BC0	src/levels/31_treehouse/TreehouseBoltBoss_GetEffectManager__FP4Moby.c
 31_treehouse	TreehouseMonocleTarget_Init__FP4Moby	TreehouseMonocleTarget_Init__FP4Moby	function	1044	1	0	1	LEVEL31.REL:0x0F6BC8	
