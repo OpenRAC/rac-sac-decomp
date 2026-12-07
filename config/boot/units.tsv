@@ -159,7 +159,7 @@ func_00104F10	function	0x00104F10	128	0
 func_00104F90	function	0x00104F90	80	0	
 func_00104FE0	function	0x00104FE0	8	1	src/boot/func_00104FE0.c
 func_00104FE8	function	0x00104FE8	44	1	src/boot/func_00104FE8.c
-func_00105018	function	0x00105018	56	0	
+func_00105018	function	0x00105018	56	1	src/boot/func_00105018.c
 func_00105050	function	0x00105050	164	0	
 func_001050F8	function	0x001050F8	164	0	
 func_001051A0	function	0x001051A0	440	0	
