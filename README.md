@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://bytematch.dev/OpenRAC/rac-sac-decomp"><img src="https://bytematch.dev/OpenRAC/rac-sac-decomp.svg?mode=shield&label=Code&measure=matched_code_percent" alt="Code matched"></a>
+  <a href="https://ci.openrac.dev/repos/9"><img src="https://ci.openrac.dev/api/v1/badges/9/status.svg?branch=main" alt="CI"></a>
   <a href="https://openrac.dev/"><img src="https://img.shields.io/badge/website-openrac.dev-e8a317" alt="openrac.dev"></a>
   <a href="https://discord.gg/Sfd2B54PDG"><img src="https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
 </p>
@@ -19,6 +20,13 @@
   A matching decompilation of <i>Secret Agent Clank</i> (2008) for PlayStation 2.<br>
   The executable and its modules, rebuilt as C that matches retail byte for byte.
 </p>
+
+> [!IMPORTANT]
+> **rac-sac-decomp has moved to [git.openrac.dev](https://git.openrac.dev/OpenRAC/rac-sac-decomp).**
+> The code and pull requests now live on our own server, next to our own [CI](https://ci.openrac.dev).
+>
+> - **This GitHub repository** stays up to date, but it is a read-only mirror
+> - **Pull requests:** [sign in](https://git.openrac.dev/user/login) with your Discord or GitHub account
 
 > [!WARNING]
 > This repository has no game data, executables, disc images or proprietary toolchains.

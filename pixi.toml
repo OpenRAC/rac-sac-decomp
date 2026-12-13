@@ -1,0 +1,12 @@
+# The tools CI needs, at fixed versions, from conda-forge: `pixi install --locked` puts them in
+# one folder, the same on every agent (pixi.lock pins each package). Crow CI uses it (.crow/).
+# The gates are not here: they need SN's tools and the retail programs (docs/build/).
+[workspace]
+name = "rac-sac-decomp"
+channels = ["conda-forge"]
+platforms = [{ name = "linux-x64", subdir = "linux-64", glibc = "2.35" }]
+
+[dependencies]
+python = "3.12.*"
+git = "*"
+curl = "*"

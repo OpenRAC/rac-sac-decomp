@@ -2,8 +2,8 @@
 """
 Progress report for ByteMatch (bytematch.dev), in objdiff's report format (version 2).
 
-ByteMatch reads a `report.json` uploaded by GitHub Actions as an artifact named
-`<SERIAL>_report` (`SCUS_976.23_report` and `SCES_554.96_report`). Its map draws
+ByteMatch reads each `report.json` from the `progress` branch, which Crow CI's publish
+workflow writes (.crow/; `reports.json` there names each version's report). Its map draws
 one tile per unit, grouped in folders by the unit names, sized by code bytes and
 coloured by how much of the unit is matched.
 
