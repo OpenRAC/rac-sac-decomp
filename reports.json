@@ -1,0 +1,12 @@
+{
+  "default": "SCUS_976.23",
+  "versions": {
+    "SCUS_976.23": {
+      "report": "report.json",
+      "functional": "functional.json"
+    },
+    "SCES_554.96": {
+      "report": "pal/report.json"
+    }
+  }
+}
