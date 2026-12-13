@@ -75,7 +75,7 @@ from nothing. Every download is checked again at each use.
 
 `publish` puts the reports on the `progress` branch, one commit per change, as Lombyte does.
 ByteMatch reads them there. Only main's newest commit publishes. A pull request's log shows
-its change against that branch.
+its change against its target branch.
 
 `reports.json` on that branch lists every version: its ByteMatch id, its objdiff report and, if
 there is one, its functional C list. ByteMatch reads it the same way in every decomp repository.
@@ -90,4 +90,6 @@ The token is `FORGEJO_REPO_TOKEN`: the `openrac-ci` bot's Forgejo token, from th
 organization secret `forgejo_repo_token` in Crow (events push, tag, cron, manual; never pull
 requests), the same in every OpenRAC repository. The bot needs write access here. Only
 `publish` names it, and the repository does not need to be trusted in Crow. The token reaches
-git only for the push, never the tools the job runs, its command line or the log.
+git only for publish's fetches and push, never the tools the job runs, its command line or the
+log. The repositories are visible only to signed-in users, so a pull request's
+clone step, the only one signed in, merges it into its target branch.
