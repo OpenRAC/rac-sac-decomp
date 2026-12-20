@@ -3,9 +3,9 @@
 
 A **candidate** is a module offset that some evidence makes worth a look: a
 direct call, a code pointer, an exported symbol, or the start of the code
-interval.  A candidate is **bounded** when a real ``jr $ra`` (plus its delay
-slot) ends its body before the next candidate starts, and nothing but zeros
-follows that body up to the next candidate.
+interval.  A candidate is **bounded** when a return or a reviewed terminal
+transfer ends its body, including the delay slot, with only zero padding
+before the next candidate.
 
 Nothing here proves that a candidate is a function, and nothing here claims a
 byte match: the rows are a work queue, and the tracked summary never publishes
@@ -175,6 +175,54 @@ def masked_body(body: bytes, start: int, relocs: dict[int, tuple],
     return digest(fingerprint), len(descriptors)
 
 
+# These library exports end in a non-returning call or a direct tail jump.
+# Require the relocation and its destination, not just an interval length.
+TERMINAL_TRANSFERS = {
+    "__default_terminate": (8, 3, "abort"),
+    "dl_mspace_footprint": (8, 3, "abort"),
+    "dl_mspace_max_footprint": (8, 3, "abort"),
+    "sn_reg_frame": (12, 2, "__register_frame_info_table"),
+    "sn_dereg_frame": (4, 2, "__deregister_frame_info"),
+    "__deregister_frame": (24, 2, "free"),
+}
+
+
+def terminal_end(data: bytes, start: int, limit: int, exports: dict[int, str],
+                 relocs: dict[int, tuple]) -> int | None:
+    """Check the final transfer and its delay slot for a known library wrapper."""
+    name = exports.get(start, "")
+    if name not in TERMINAL_TRANSFERS:
+        return None
+    offset, opcode, target = TERMINAL_TRANSFERS[name]
+    site = start + offset
+    end = site + 8
+    if end > limit or limit - end not in (0, 4) or any(data[end:limit]):
+        return None
+    word = WORD.unpack_from(data, site)[0]
+    if word >> 26 != opcode:
+        return None
+    relocation = relocs.get(site)
+    if relocation == ("local", 2, "", 0):
+        if exports.get((word & 0x03FFFFFF) << 2) != target:
+            return None
+    elif relocation != ("named", 4, target, 0) or word & 0x03FFFFFF:
+        return None
+    # Reject unexpected control flow or a second transfer in the delay slot.
+    for pos in range(start, end, 4):
+        if pos == site:
+            continue
+        insn = WORD.unpack_from(data, pos)[0]
+        if name == "__deregister_frame" and pos == start + 8:
+            callee = exports.get((insn & 0x03FFFFFF) << 2)
+            if (insn >> 26 != 3 or relocs.get(pos) != ("local", 2, "", 0)
+                    or callee != "__deregister_frame_info"):
+                return None
+        elif (is_branch_word(insn) or insn >> 26 in (2, 3)
+              or (insn >> 26 == 0 and insn & 63 in (8, 9, 12, 13))):
+            return None
+    return end
+
+
 def module_rows(module: str, data: bytes, code_end: int) -> list[dict]:
     """Return the candidate intervals of one module."""
     relocs, calls, pointers = module_tables(data)
@@ -193,6 +241,8 @@ def module_rows(module: str, data: bytes, code_end: int) -> list[dict]:
         index = bisect.bisect_right(ordered_returns, limit - 8) - 1
         body_end = ordered_returns[index] + 8 \
             if index >= 0 and ordered_returns[index] >= start else None
+        if body_end is None and limit <= code_end:
+            body_end = terminal_end(data, start, limit, exports, relocs)
         if body_end is None:
             status = "no_return"
         elif any(data[body_end:limit]):

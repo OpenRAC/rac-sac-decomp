@@ -29,6 +29,38 @@ import gen_progress_report  # noqa: E402
 from c_source_policy import policy_errors  # noqa: E402
 
 
+class TerminalBoundsTest(unittest.TestCase):
+    def test_named_nonreturning_call(self):
+        data = struct.pack("<4I", 0, 0, 3 << 26, 0)
+        exports = {0: "__default_terminate"}
+        calls = {8: ("named", 4, "abort", 0)}
+        self.assertEqual(inventory.terminal_end(data, 0, 16, exports, calls), 16)
+        for relocation in (("named", 4, "free", 0), ("named", 4, "abort", 4)):
+            self.assertIsNone(inventory.terminal_end(data, 0, 16, exports, {8: relocation}))
+        self.assertIsNone(inventory.terminal_end(data, 0, 16, {}, calls))
+        self.assertIsNone(inventory.terminal_end(data, 0, 12, exports, calls))
+
+    def test_tail_jump_requires_relocation_and_only_zero_padding(self):
+        exports = {0: "sn_dereg_frame", 64: "__deregister_frame_info"}
+        local = {4: ("local", 2, "", 0)}
+        data = struct.pack("<4I", 0, (2 << 26) | 16, 1, 0)
+        self.assertEqual(inventory.terminal_end(data, 0, 16, exports, local), 12)
+        self.assertIsNone(inventory.terminal_end(data, 0, 16, exports, {}))
+        self.assertIsNone(inventory.terminal_end(data, 0, 16, {0: exports[0]}, local))
+        bad_tail = data[:12] + struct.pack("<I", 1)
+        self.assertIsNone(inventory.terminal_end(bad_tail, 0, 16, exports, local))
+        bad_slot = data[:8] + struct.pack("<II", inventory.JR_RA, 0)
+        self.assertIsNone(inventory.terminal_end(bad_slot, 0, 16, exports, local))
+
+    def test_deregister_requires_both_targets(self):
+        data = struct.pack("<8I", 0, 0, (3 << 26) | 16, 0, 0, 0, 2 << 26, 0)
+        exports = {0: "__deregister_frame", 64: "__deregister_frame_info"}
+        calls = {8: ("local", 2, "", 0), 24: ("named", 4, "free", 0)}
+        self.assertEqual(inventory.terminal_end(data, 0, 32, exports, calls), 32)
+        exports[64] = "unrelated"
+        self.assertIsNone(inventory.terminal_end(data, 0, 32, exports, calls))
+
+
 class DiscTest(unittest.TestCase):
     def test_hash_image(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

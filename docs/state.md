@@ -1,4 +1,4 @@
-# STATE — the anchor of the workspace
+# STATE â€” the anchor of the workspace
 
 > **Convention** : this file is the resume. Read it first, update it at every
 > milestone. Everything else in the private workspace is disposable; this file
@@ -21,21 +21,23 @@ objects, and 99 that link only through a construct the rules refuse were
 moved to `nonmatching/levels/`. Profiles: 1,836 `gnu-ee-20261015`, 144
 `divpad`, 83 `rac5-gnu-ee-trial`, 73 `sdk991111` and 8
 `rac5-pinned-mfc1`, whose recorded scope now also covers authored
-sources (`config/toolchain.json`, for review); no new route. The object
-hashes were measured with chains rebuilt from public sources, whose
-binary hashes differ from the pins: they are provisional until measured
-with the pinned binaries.
+sources (`config/toolchain.json`, for review); no new route.
 
-The targeted placement gate measures each of the 2,144 new sources at its
-canonical placement and checks intervals and overlaps over all 201,070
-placements. The private bound files were not available on the workstation
-that ran it, so extents were not compared with measured bounds. The
-targeted module gate rebuilds the 40,443 new placements from source over
-copies of the retail modules: all 31 modules come out identical, and the
-disc image with them written back reproduces the pinned USA SHA-256. It
-ran without the assembly baseline, whose SN assembler was not available.
-This is a scoped gate for the branch; it does not recheck the older C
-sources.
+The pinned replay reproduced the 2,144 submitted object hashes. Two SDK
+objects, `sn_reg_frame` and `sn_dereg_frame`, originally had eight-byte
+section alignment. The SN linker moved their FE entries four bytes past
+0x0D7D74 and 0x0D7D8C. The recorded `-malign-functions=2` flag requests
+four-byte alignment for both across all modules. Only their object hashes
+and flags change.
+
+Regenerate private bounds with `tools/function_inventory.py` before
+replaying the placement gate. Six exports per module end in calls to
+`abort` or direct tail jumps. Their bounds require the expected transfer
+and relocation target, the delay slot, and at most one zero padding word.
+The 186 new bounds agree with the table. For the four placements of
+`GadgetBot_TeleportBots__FPC7MATRIX4bT1_L04.c`, resolve the bot stack
+base by subtracting the object's field addend from the relocated address.
+The base and its field at +12 must resolve to the same symbol.
 
 The branch retains 419 attempts in `nonmatching/levels/`, each with its
 profile, its first difference or refused construct, and a reopening
@@ -130,10 +132,10 @@ short sequences of typed calls and constructor initialization. Six
 constructor variants remain in `nonmatching/levels/`. The rebuilt USA
 modules and disc reproduce their retail hashes.
 
-The S055–S062 wave now has 112 C sources at 2,030 level placements: 88 sources
+The S055â€“S062 wave now has 112 C sources at 2,030 level placements: 88 sources
 had already been staged, and 24 were integrated after this wave was resumed.
 Each final source was independently recompiled at every placement, with
-1,290/1,290 placements for S057–S062 and 740/740 for S055–S056. The targeted
+1,290/1,290 placements for S057â€“S062 and 740/740 for S055â€“S056. The targeted
 placement gate accepts all 2,030 bounds and detects no overlap. The targeted
 module gate reassembles the 31 affected modules, replaces those placements,
 recovers the retail bytes in every module, and reproduces the pinned USA disc
@@ -190,7 +192,7 @@ command written next to it.
       verify images against the pinned targets; `tools/rel.py` validates
       module headers and tables.
 - [x] **The extraction.** The disc holds 31 SNR2 modules under `BIN/`:
-      `FE.REL` (the frontend) and `LEVEL1.REL` … `LEVEL32.REL` (no 6, no 12),
+      `FE.REL` (the frontend) and `LEVEL1.REL` â€¦ `LEVEL32.REL` (no 6, no 12),
       plus the boot ELF, the Bink videos, the FSB banks and `IMAGE.ZIP`.
       `tools/rel.py` reads the module tables; the modules themselves stay in
       the private workspace.
