@@ -1,0 +1,27 @@
+/* _$_24ApeAnimAdditiveInOutNode -- 76 bytes.
+ *
+ * One source for every placement of this function in the level modules;
+ * the placements are listed in config/levels/bodies.tsv.
+ *
+ * Restores the additive in/out node's virtual table, destroys its embedded
+ * array, then runs the base tree-node destructor.
+ *
+ * Adapted from rac-sac-decomp src/levels/shared/_$_24ApeAnimJointModifierNode.c.
+ */
+
+struct ApeAnimOperatorNode {
+    char pad_00[0x24];
+    const void *vtable;         /* 0x24 */
+    char array_28[0x14];        /* 0x28: embedded ApeArrayBase */
+};
+
+extern unsigned char _vt$22ApeAnimAddOperatorNode[];
+extern void Destroy__12ApeArrayBase(void *array);
+extern void _$_15ApeAnimTreeNode(struct ApeAnimOperatorNode *self, int flags);
+
+void _$_24ApeAnimAdditiveInOutNode(struct ApeAnimOperatorNode *self, int flags)
+{
+    self->vtable = _vt$22ApeAnimAddOperatorNode;
+    Destroy__12ApeArrayBase(self->array_28);
+    _$_15ApeAnimTreeNode(self, flags);
+}

@@ -1,0 +1,69 @@
+/* sceGsResetGraph -- 400 bytes.
+ *
+ * One source for every placement of this function in the level modules;
+ * the placements are listed in config/levels/bodies.tsv.
+ *
+ * Ported from OpenRAC/rac5-sm-decomp src/boot/sceGsResetGraph.c (commit 3470a58cb).
+ */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned short u16;
+typedef signed int s32;
+typedef unsigned int u32;
+typedef signed long long s64;
+typedef unsigned long long u64;
+typedef float f32;
+typedef double f64;
+typedef void VOID;
+#define NULL ((void *)0)
+
+typedef struct {
+    s16 sceGsInterMode;
+    s16 sceGsOutMode;
+    s16 sceGsFFMode;
+    s16 sceGsVersion;
+    volatile s32 (*sceGsVSCfunc)(s32);
+    s32 sceGsVSCid;
+} sceGsGParam;
+
+extern sceGsGParam *sceGsGetGParam(void);
+extern s32 GsPutIMR();
+extern s32 RemoveIntcHandler();
+extern s32 DisableIntc();
+extern void SetGsCrt(s32, s32, s32);
+
+void sceGsResetGraph(s16 mode, s16 inter, s16 out, s16 ff) {
+    sceGsGParam *gp;
+
+    switch (mode) {
+    case 0:
+        gp = sceGsGetGParam();
+        *(volatile u64 *)0x12001000 = 0x200;
+        gp->sceGsInterMode = inter;
+        gp->sceGsOutMode = out;
+        gp->sceGsVersion = (s16)((*(volatile u64 *)0x12001000 >> 16) & 0xFF);
+        GsPutIMR(0xFF00);
+        gp->sceGsFFMode = (ff != 0);
+        if (gp->sceGsVSCfunc != 0) {
+            DisableIntc(2);
+            RemoveIntcHandler(2, gp->sceGsVSCid);
+            gp->sceGsVSCfunc = 0;
+            gp->sceGsVSCid = 0;
+        }
+        SetGsCrt(inter & 1, out & 0xFF, ff & 1);
+        break;
+    case 1:
+        *(volatile u64 *)0x12001000 = 0x100;
+        break;
+    case 5:
+        gp = sceGsGetGParam();
+        gp->sceGsFFMode = (ff != 0);
+        gp->sceGsInterMode = inter;
+        gp->sceGsOutMode = out;
+        gp->sceGsVersion = (s16)((*(volatile u64 *)0x12001000 >> 16) & 0xFF);
+        SetGsCrt(inter & 1, out & 0xFF, ff & 1);
+        break;
+    }
+}

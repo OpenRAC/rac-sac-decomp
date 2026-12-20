@@ -350,7 +350,10 @@ def totals(level: list[dict], boot: list[dict], level_padding: int, boot_padding
 # --------------------------------------------------------------------------
 
 TITLE = re.compile(r"\s*/\*\s*([A-Za-z_$][\w$]*)\s+--")
-KR_DECLARATIONS = re.compile(r"\)\s*(?:[^;{}()]+;\s*)+$")
+# Each declaration starts with a non-space character, so the whitespace between two of
+# them belongs to `\s*` alone: without that, a long run of statements after a `)` (a static
+# helper's body before the next definition) backtracks exponentially.
+KR_DECLARATIONS = re.compile(r"\)\s*(?:[^;{}()\s][^;{}()]*;\s*)+$")
 ATTRIBUTE = re.compile(r"__attribute__\s*\(\(.*?\)\)", re.S)
 PREPROCESSOR = re.compile(r"^[ \t]*#(?:[^\n]*\\\n)*[^\n]*$", re.M)
 

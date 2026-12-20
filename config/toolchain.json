@@ -331,7 +331,7 @@
     },
     {
       "id": "rac5-pinned-mfc1",
-      "scope": "level bodies ported from rac5-sm-decomp sources accepted on its pinned/r5900-mfc1 route",
+      "scope": "level bodies whose only difference under gnu-ee-20261015 is the hazard nop its assembler inserts after mfc1: sources ported from rac5-sm-decomp's pinned/r5900-mfc1 route, and authored sources measured the same way",
       "provenance": "The cpp and cc1 of gnu-ee-20261015 with the r5900-mfc1 assembler of rac5-sm-decomp (RAC2's build.sh at e07c4844). OpenRAC/rac5-sm-decomp builds it from public sources with tools/compiler/build_gnu_ee.sh (selector r5900-mfc1); external binary, pinned by hash, never committed here.",
       "toolchain": {
         "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
@@ -345,9 +345,9 @@
           "-G0"
         ]
       },
-      "measured_cause": "One SAC function whose rac5 twin is accepted on this route is exact at every placement with it.",
-      "regression_control": "The same source differs under gnu-ee-20261015. The profile is chosen per source.",
-      "verdict": "route accepted for the ported source that needs it.",
+      "measured_cause": "The preprocessor and compiler are those of gnu-ee-20261015, so both routes assemble the same text. The recent GNU as inserts a nop after mfc1 when the next instruction reads the moved register; the retail has none, and the r5900-mfc1 assembler inserts none.",
+      "regression_control": "Each of the 9 sources on this route differs under gnu-ee-20261015, whose object is longer by at most one word per mfc1 site; all 9 are exact at every placement on this route. The profile is chosen per source.",
+      "verdict": "route accepted for the sources that need it; widening from ported to authored sources is proposed for review.",
       "reproduce": "the private profile table, work/E0/profiles.json"
     },
     {

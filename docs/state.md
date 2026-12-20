@@ -4,7 +4,55 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-03** (IFF reader matching).
+Last update: **2026-12-18** (the twins, near-twin and authored-wave branch).
+
+The branch `match/rac5-twins-and-wave1` adds 2,144 level function units
+at 40,443 placements, covering 6,078,236 bytes by placement in all 31
+modules. The unit tables now report 11,425/25,377 level functions
+(670,188 bytes) and, unchanged, 866/3,819 boot functions. These bodies
+are proved, not promoted: the complete-program gate does not exist yet.
+The sources are 85 rac5-sm-decomp twins and 88 near-twin ports, which
+cite their upstream files, and authored sources from ten waves of lots.
+Each source was linked again at every placement before integration and
+read against `AGENTS.md` by a second reviewer. A later audit read every
+source of the branch again: 297 were repaired (code forms, names and
+types, comments) and proved again at every placement with unchanged
+objects, and 99 that link only through a construct the rules refuse were
+moved to `nonmatching/levels/`. Profiles: 1,836 `gnu-ee-20261015`, 144
+`divpad`, 83 `rac5-gnu-ee-trial`, 73 `sdk991111` and 8
+`rac5-pinned-mfc1`, whose recorded scope now also covers authored
+sources (`config/toolchain.json`, for review); no new route. The object
+hashes were measured with chains rebuilt from public sources, whose
+binary hashes differ from the pins: they are provisional until measured
+with the pinned binaries.
+
+The targeted placement gate measures each of the 2,144 new sources at its
+canonical placement and checks intervals and overlaps over all 201,070
+placements. The private bound files were not available on the workstation
+that ran it, so extents were not compared with measured bounds. The
+targeted module gate rebuilds the 40,443 new placements from source over
+copies of the retail modules: all 31 modules come out identical, and the
+disc image with them written back reproduces the pinned USA SHA-256. It
+ran without the assembly baseline, whose SN assembler was not available.
+This is a scoped gate for the branch; it does not recheck the older C
+sources.
+
+The branch retains 419 attempts in `nonmatching/levels/`, each with its
+profile, its first difference or refused construct, and a reopening
+condition. 105 of them link exactly, but only through a construct the
+rules refuse (99 are the sources the audit moved out of `src/`).
+Twenty-one link exactly only under a rac5-sm-decomp build variant this
+project has not qualified: `gnu-ee-trial-divpad-blockmove` for the eight
+`GCS_Wave*Grid_LoadWave` functions and `IKLEG_Init`, the `span5` and
+`span5b` assemblers, and `sdk991111sync`, which is the composition of
+`rac5-sdk991111sync` outside its recorded scope (section 6). The rest are
+near misses. Thirty-one candidate units look wrongly bounded: thirty read
+their inputs from the saved registers of an enclosing function and have
+no standalone body, and `ForAllChildren__6ApeObjPFR6ApeObjPv_bPvb` spans
+two functions. About 760 further units keep private attempts that are too
+far from the retail bytes to be useful; most differ first in the stack
+frame or the saved registers, then in register allocation and instruction
+order.
 
 Eight fixed-size IFF read overloads, the underlying byte reader and the
 RAM file's seek function now match in the USA release. The placement gate
@@ -565,8 +613,8 @@ first, and this is what that means.
 
 ## 4. What is next
 
-1. **Close the coverage.**  The current unit tables leave 17,748 level
-   functions and 3,232 boot functions without accepted C
+1. **Close the coverage.**  The current unit tables leave 13,952 level
+   functions and 2,953 boot functions without accepted C
    (`tools/function_units.py`).  One source serves every placement of its
    function, so a new match covers all of its copies at once.  The
    complete-program gate passes when that number is zero.
@@ -600,3 +648,9 @@ If a session is interrupted:
   complete-program gate has to treat both.
 - The retail compiler identity is still unknown: the pinned chain reproduces
   the bodies it was measured on, and nothing more.
+- Whether to qualify the rac5-sm-decomp build variants that link retained
+  attempts exactly (`gnu-ee-trial-divpad-blockmove`, `span5`, `span5b`,
+  `gnu-ee-trial-static-arg-save-order` and others), and whether
+  `rac5-sdk991111sync` may serve level bodies. Each needs a measured cause
+  and a regression control over the proved bodies; the candidates are the
+  records in `nonmatching/levels/` that name a route.

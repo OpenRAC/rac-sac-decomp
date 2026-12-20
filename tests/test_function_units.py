@@ -11,6 +11,7 @@ from __future__ import annotations
 import struct
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -140,6 +141,16 @@ class DefinitionsTest(unittest.TestCase):
     def test_old_style_definition(self) -> None:
         text = "void\nBfree(ptr, v)\n    struct _reent *ptr;\n    struct _Bigint *v;\n{\n}\n"
         self.assertEqual(fu.defined_names(text), {"Bfree"})
+
+    def test_long_statement_run_after_a_parenthesis(self) -> None:
+        # A static helper whose body runs many statements after a call, then a definition:
+        # the old-style declaration pattern must fail fast on it, not backtrack for minutes.
+        statements = "".join(f"            p->f{i} = q->f{i};\n" for i in range(40))
+        text = ("static void fill(int *p, int *q)\n{\n        x = (float)rand();\n" + statements
+                + "        c = g(x);\n}\n\nvoid f(int a)\n{\n    fill(0, 0);\n}\n")
+        started = time.monotonic()
+        self.assertEqual(fu.definitions(text), [(True, "fill"), (False, "f")])
+        self.assertLess(time.monotonic() - started, 2.0)
 
 
 class ReportTest(unittest.TestCase):
