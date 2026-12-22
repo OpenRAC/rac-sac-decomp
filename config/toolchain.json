@@ -271,6 +271,46 @@
       "reproduce": "the patch and the build script are in the private kit, work/E0/toolchains/wideargs"
     },
     {
+      "id": "loopalign",
+      "scope": "the bodies of the level modules",
+      "provenance": "The compiler is the tree of the wideargs route, copied, with the length of block moves counted in mips_r5900_pad_loops (config/mips/mips.c).  The assembler is the pinned R5900 assembler with the mfc1 rule, rebuilt from its patches with one line changed in mips_emit_delays (gas/config/tc-mips.c).  External binaries: pinned by hash, never rebuilt here and never committed.",
+      "toolchain": {
+        "cc1_sha256": "db686bcd07a3bbdfc7d7e40305d91379f387b84572710b58663b5b1b3ba3fc8d",
+        "as_sha256": "06f56d31e082bfdafae8b934e6aea1ea92b8473407511a7d1d280c71868ce00d"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0"
+        ]
+      },
+      "measured_cause": "Two differences that keep whole families of loops from matching.  The retail counts a block move by its number of machine words when it decides whether a loop is short enough to need padding; the pinned compiler counted one.  And the retail assembler puts no hazard nop between a mtc1 and an aligned loop head, nor after a mfc1.",
+      "regression_control": "The 11 921 proved sources of the level modules were compiled with the route and with gprfirst-divctx-sqrt.  The route reproduces 11 716 of them, the reference 11 685: 31 are gained and none is lost.  The others were written for another chain and match with neither.",
+      "verdict": "route accepted: it gains bodies and loses none on the control.  Its rules are models of the retail's output, not claims about the retail tools' sources.",
+      "reproduce": "the patches and the build scripts are in the private kit, work/E0/toolchains/loopalign"
+    },
+    {
+      "id": "loopalign-div",
+      "scope": "the bodies of the level modules",
+      "provenance": "The loopalign route with three padding rules added to the contextual padding of the divisions (config/mips/mips.c); same assembler.  External binaries: pinned by hash, never rebuilt here and never committed.",
+      "toolchain": {
+        "cc1_sha256": "246394cce8e95ca576f13e4bd1b08297f7b6d9f750cb8a3f1249a9f180d8870e",
+        "as_sha256": "06f56d31e082bfdafae8b934e6aea1ea92b8473407511a7d1d280c71868ce00d"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0"
+        ]
+      },
+      "measured_cause": "The number of nops the retail puts in front of a div.s depends on more context than the gprfirst-divctx-sqrt route models.  Three rules were added; they were fitted on the divisions of the level modules, those of the functions proved with this route included, and some divisions still contradict them.",
+      "regression_control": "The 11 921 proved sources of the level modules were compiled with the route and with gprfirst-divctx-sqrt.  The route reproduces 11 729 of them, the reference 11 685: 54 are gained and 10 are lost.",
+      "verdict": "route accepted for the bodies that need it, and not as a replacement: it loses 10 bodies the other routes reproduce.  A body proved with it is byte-exact, but the padding rules are an incomplete model fitted on the retail.",
+      "reproduce": "the patches and the build scripts are in the private kit, work/E0/toolchains/loopalign-div"
+    },
+    {
       "id": "boot-astragf",
       "scope": "the bodies of the boot whose frame saves a callee-saved floating-point register",
       "provenance": "The ASTRA tree, copied, with the three deviations of the RAC2 patch undone.  External binary: pinned by hash, never rebuilt here and never committed.",

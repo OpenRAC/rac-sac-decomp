@@ -1,0 +1,460 @@
+/* GENPAR_MobyBoneGlowEmit__FiPC25GENPAR_MobyBoneGlowConfigPC18GENPAR_PointVolumeiff -- 2744 bytes.
+ *
+ * One source for every placement of this function in the level modules;
+ * the placements are listed in config/levels/bodies.tsv.
+ *
+ * Emits the glowing particles of a bone at one point, each with a random life,
+ * spin and colour between the two ends of the configuration. The second routine
+ * updates and draws the particles of the system declared next in the module.
+ */
+
+typedef struct { unsigned char c[4]; } APERGBA;
+typedef struct { float x, y, z; } VEC3;
+typedef struct { float x, y; } AVec2;
+typedef unsigned int u128 __attribute__((mode(TI), aligned(16)));
+typedef struct { u128 q; } AVec3;
+typedef struct { AVec3 row[4]; } AMtx;
+struct AglTexture;
+
+typedef struct TexVtbl {
+    char pad_00[0x10];
+    short relDelta;                         /* 0x10 */
+    short relIndex;
+    void (*release)(void *self);            /* 0x14 */
+} TexVtbl;
+
+typedef struct AglTexture {
+    short refCount;                         /* 0x00 */
+    char pad_02[0xA];
+    TexVtbl *vtbl;                          /* 0x0C */
+    char pad_10[4];
+    int id;                                 /* 0x14 */
+    char pad_18[0x18];
+    unsigned int hash;                      /* 0x30 */
+    unsigned short width;                   /* 0x34 */
+    unsigned short height;                  /* 0x36 */
+} AglTexture;
+
+typedef struct DrawVert {
+    AVec3 pos;                              /* 0x00 */
+    AVec2 uv;                               /* 0x10 */
+    APERGBA color;                          /* 0x18 */
+    int pad_1C;
+} DrawVert;
+
+typedef struct DrawObj {
+    DrawVert *verts;                        /* 0x00 */
+    AglTexture *texture;                    /* 0x04 */
+    APERGBA color;                          /* 0x08 */
+    AglTexture *material;                   /* 0x0C */
+    char *mesh;                             /* 0x10 */
+    short nVerts;                           /* 0x14 */
+    short pad_16;
+    AMtx *mtx;                              /* 0x18 */
+    unsigned char scissor;                  /* 0x1C */
+    unsigned char layer;                    /* 0x1D */
+    unsigned char prim;                     /* 0x1E */
+    unsigned char format;                   /* 0x1F */
+    struct {
+        unsigned int colored : 1;
+        unsigned int is2D : 1;
+        unsigned int f2 : 1;
+        unsigned int scissorOn : 1;
+        unsigned int scissorFirst : 1;
+        unsigned int scissorLast : 1;
+        unsigned int f6 : 1;
+        unsigned int rest : 25;
+    } flags;                                /* 0x20 */
+} DrawObj;
+
+typedef struct BinMap {
+    unsigned short count;                   /* 0x00 */
+    unsigned short capacity;                /* 0x02 */
+    unsigned short elemSize;                /* 0x04 */
+    void *f08;                              /* 0x08 */
+    const char *name;                       /* 0x0C */
+    void *data;                             /* 0x10 */
+    unsigned int flags;                     /* 0x14 */
+    int f18;                                /* 0x18 */
+} BinMap;
+
+typedef struct Scissor {
+    unsigned short x, y, w, h;
+} Scissor;
+
+typedef struct StreamTxt {
+    int id;                                 /* 0x00 */
+    AglTexture *texture;                    /* 0x04 */
+} StreamTxt;
+
+typedef struct StreamTable {
+    const char **names;                     /* 0x00 */
+    unsigned short count;                   /* 0x04 */
+} StreamTable;
+
+typedef struct DrawObjManager {
+    int tex0;                               /* 0x00 */
+    int tex1;                               /* 0x04 */
+    DrawObj obj3D[0x200];
+    DrawObj obj2D[0x2EE];
+    AMtx mtx[0x200];
+    BinMap materials;
+    short n3D;
+    short n2D;
+    unsigned short nMesh;
+    short nMtx;
+    DrawVert vert[0x1400];
+    int nVert;                              /* +0x00 */
+    AglTexture *defMaterial;                /* +0x04 */
+    AglTexture *material2D;                 /* +0x08 */
+    void *m0C;
+    void *m10;
+    void *m14;
+    void *m18;
+    AglTexture *hackMaterial2D;             /* +0x1C */
+    AglTexture *plainMaterial;              /* +0x20 */
+    void *m24;
+    void *m28;
+    BinMap textures;
+    char *meshStart;                        /* +0x48 */
+    char *meshEnd;                          /* +0x4C */
+    char *meshCur;                          /* +0x50 */
+    char *meshTop;                          /* +0x54 */
+    int fontTex[0xD7];                         /* +0x58 */
+    AglTexture *mapHidden;                  /* +0x60 */
+    AglTexture *mapReveal;                  /* +0x64 */
+    unsigned char levelLoaded;              /* +0x68 */
+    unsigned char b69, b6A, b6B;
+    int w6C;
+    int w70;
+    unsigned char b74;
+    int w78;
+    int w7C;
+    unsigned char b80, b81, b82;
+    APERGBA hackColor;                      /* +0x83 */
+    unsigned char useHackColor;             /* +0x87 */
+    unsigned char useHackMaterial;          /* +0x88 */
+    unsigned char hackLayer;                /* +0x89 */
+    unsigned char useHackLayer;             /* +0x8A */
+    unsigned char vignette;                 /* +0x8B */
+    Scissor scissor[8];                     /* +0x8C */
+    unsigned char scissorOn;                /* +0xCC */
+    unsigned char nScissor;                 /* +0xCD */
+    unsigned short nScissored;              /* +0xCE */
+    StreamTxt stream[2];                    /* +0xD0 */
+    StreamTable streamTable[2];             /* +0xE0 */
+    int wF0;
+    AglTexture *hackInst[4];        /* +0xF4 */
+    int hackMode;                           /* +0x104 */
+    unsigned char dropObjs;                 /* +0x108 */
+    float dropRate;                         /* +0x10C */
+} DrawObjManager;
+
+/* The singleton holder: one pointer to the live manager. */
+typedef struct DrawObjManagerRef {
+    DrawObjManager *instance;               /* 0x00 */
+} DrawObjManagerRef;
+
+extern DrawObjManagerRef _14DrawObjManager$s_singletonInstance;
+
+/* The view of the frame: the projection matrix, then the culling limits. */
+typedef struct DRAW_RenderContext {
+    float m[4][4];                          /* 0x00 */
+    char pad_40[0x80];
+    VEC3 front;                             /* 0xC0 */
+    float limitX;                           /* 0xCC */
+    float limitY;                           /* 0xD0 */
+    float scaleX;                           /* 0xD4 */
+    float scaleY;                           /* 0xD8 */
+} DRAW_RenderContext;
+
+typedef struct PAR_UpdateAndTesselateContext {
+    DRAW_RenderContext *render;             /* 0x00 */
+    unsigned short width;                   /* 0x04 */
+    unsigned short height;                  /* 0x06 */
+} PAR_UpdateAndTesselateContext;
+
+/* One block of particles; the group itself is the head of the ring. */
+typedef struct PAR_Group {
+    struct PAR_Group *previous;             /* 0x00 */
+    struct PAR_Group *next;                 /* 0x04 */
+    void *data;                             /* 0x08 */
+    unsigned short first;                   /* 0x0C */
+    unsigned short count;                   /* 0x0E */
+    unsigned short system;                  /* 0x10 */
+} PAR_Group;
+
+/* The point emitters start from. */
+typedef struct GENPAR_PointVolume {
+    VEC3 center;                            /* 0x00 */
+} GENPAR_PointVolume;
+
+extern int rand(void);
+extern float sqrtf(float x);
+extern float fabsf(float x);
+extern void *PAR_Emit__FPiii(int *count, int system, int wanted);
+extern unsigned int PAR_GetSystemMaterial__Fi(int system);
+extern float cosf(float x);
+extern float floorf(float x);
+
+/* Lets the manager drop some of the draw objects while a system is drawn. */
+static __inline__ void StartDropping(DrawObjManager *mgr, float rate)
+{
+    mgr->dropObjs = 1;
+    mgr->dropRate = rate;
+}
+
+static __inline__ void StopDropping(DrawObjManager *mgr)
+{
+    mgr->dropObjs = 0;
+}
+
+static __inline__ void SetVec3(VEC3 *v, float x, float y, float z)
+{
+    v->x = x;
+    v->y = y;
+    v->z = z;
+}
+
+/* The sine of an angle of [-pi, pi] whose cosine is known. */
+static __inline__ float SinFromCos(float angle, float c)
+{
+    float s = sqrtf(1.0f - c * c);
+
+    if (angle < 0.0f) {
+        s = -s;
+    }
+    return s;
+}
+
+extern void DRAW_Draw2DRotatedCardUV__FPC18DRAW_RenderContextPC4VEC3UiffUiffiffff(const DRAW_RenderContext *render, const VEC3 *pos, unsigned int material, float halfW, float halfH, unsigned int color, float cosA, float sinA, int unused, float u0, float u1, float v0, float v1);
+
+static __inline__ float MinFloat(float a, float b)
+{
+    return (a + b - fabsf(a - b)) * 0.5f;
+}
+
+/* Packs four float channels into an ABGR colour. */
+static __inline__ unsigned int PackColor(float r, float g, float b, float a)
+{
+    unsigned int color = (int)a << 24;
+    color |= (int)b << 16;
+    color |= (int)g << 8;
+    color |= (int)r;
+    return color;
+}
+
+typedef struct GENPAR_MobyBoneGlowConfig {
+    float minLife;                          /* 0x00 */
+    char pad_04[0x4];
+    float minSpin;                          /* 0x08 */
+    char pad_0C[0x8];
+    unsigned int minColor;                  /* 0x14 */
+    unsigned int maxColor;                  /* 0x18 */
+    float minPitch;                         /* 0x1C */
+    char pad_20[0x4];
+    float lifeScale;                        /* 0x24 */
+    float spinScale;                        /* 0x28 */
+    char pad_2C[0x10];
+    float pitchScale;                       /* 0x3C */
+} GENPAR_MobyBoneGlowConfig;
+
+typedef struct MobyBoneGlowParticle {
+    float life;                             /* 0x00 */
+    VEC3 pos;                               /* 0x04 */
+    const GENPAR_MobyBoneGlowConfig *config; /* 0x10 */
+    float decay;                            /* 0x14 */
+    float cosYaw, sinYaw;                   /* 0x18 */
+    float cosPitch, sinPitch;               /* 0x20 */
+    unsigned int color;                     /* 0x28 */
+} MobyBoneGlowParticle;
+
+void GENPAR_MobyBoneGlowEmit__FiPC25GENPAR_MobyBoneGlowConfigPC18GENPAR_PointVolumeiff(int system, const GENPAR_MobyBoneGlowConfig *config, const GENPAR_PointVolume *volume, int wanted, float time, float timeStep)
+{
+    float minLife = config->minLife;
+    float lifeScale = config->lifeScale;
+    float minSpin = config->minSpin;
+    float spinScale = config->spinScale;
+    float minPitch = config->minPitch;
+    float pitchScale = config->pitchScale;
+    float red = (float)(config->minColor & 0xFFu);
+    float green = (float)((config->minColor >> 8) & 0xFFu);
+    float blue = (float)((config->minColor >> 16) & 0xFFu);
+    float alpha = (float)((config->minColor >> 24) & 0xFFu);
+    float redEnd = (float)(config->maxColor & 0xFFu);
+    float greenEnd = (float)((config->maxColor >> 8) & 0xFFu);
+    float blueEnd = (float)((config->maxColor >> 16) & 0xFFu);
+    float alphaEnd = (float)((config->maxColor >> 24) & 0xFFu);
+    float redScale = (redEnd - red) * 4.656613e-10f;
+    float greenScale = (greenEnd - green) * 4.656613e-10f;
+    float blueScale = (blueEnd - blue) * 4.656613e-10f;
+    float alphaScale = (alphaEnd - alpha) * 4.656613e-10f;
+    float centerX = volume->center.x;
+    float centerY = volume->center.y;
+    float centerZ = volume->center.z;
+    float start = time;
+    int count;
+
+    rand();
+    while (wanted > 0) {
+        MobyBoneGlowParticle *first = PAR_Emit__FPiii(&count, system, wanted);
+        MobyBoneGlowParticle *end, *p;
+
+        if (count == 0) {
+            break;
+        }
+        end = first + count;
+        for (p = first; p != end; p++) {
+            float random, age, decay, spin, yaw, pitch, cosYaw, sinYaw, cosPitch, sinPitch;
+            float r, g, b, a;
+
+            age = 1.0f - start;
+            random = (float)rand();
+            decay = 1.0f / (minLife + lifeScale * random);
+            p->decay = decay;
+            random = (float)rand();
+            spin = minSpin + spinScale * random;
+            random = (float)rand();
+            yaw = random * 2.9258362e-09f + -3.1415927f;
+            random = (float)rand();
+            pitch = minPitch + pitchScale * random;
+            random = (float)rand();
+            pitch *= 1.0f - 2.0f * floorf(random * 4.656613e-10f + 0.5f);
+            cosYaw = cosf(yaw);
+            sinYaw = SinFromCos(yaw, cosYaw);
+            cosPitch = cosf(pitch);
+            sinPitch = SinFromCos(pitch, cosPitch);
+            p->cosYaw = cosYaw * spin;
+            p->sinYaw = sinYaw * spin;
+            p->cosPitch = cosPitch;
+            p->sinPitch = sinPitch;
+            SetVec3(&p->pos, centerX, centerY, centerZ);
+            random = (float)rand();
+            r = red + random * redScale;
+            random = (float)rand();
+            g = green + random * greenScale;
+            random = (float)rand();
+            b = blue + random * blueScale;
+            random = (float)rand();
+            a = alpha + random * alphaScale;
+            p->config = config;
+            p->color = PackColor(r, g, b, a);
+            p->life = 1.0f - age * decay;
+            start += timeStep;
+        }
+        wanted -= count;
+    }
+}
+
+typedef struct JetConfig {
+    char pad_00[0x18];
+    float baseSize;                         /* 0x18 */
+    char pad_1C[0x20];
+    float sizeScale;                        /* 0x3C */
+    float fadeScale;                        /* 0x40 */
+    float red, green, blue, alpha;          /* 0x44 */
+} JetConfig;
+
+typedef struct JetParticle {
+    float life;                             /* 0x00 */
+    VEC3 pos;                               /* 0x04 */
+    const JetConfig *config;                /* 0x10 */
+    float decay;                            /* 0x14 */
+    VEC3 velocity;                          /* 0x18 */
+    float cosA, sinA;                       /* 0x24 */
+    float cosStep, sinStep;                 /* 0x2C */
+    int pad_34;
+} JetParticle;
+
+static int func_L03_1783E8(void *unused, int unusedCount, const PAR_Group *group, const PAR_UpdateAndTesselateContext *context)
+{
+    const DRAW_RenderContext *render;
+    float limitX, limitY, scaleX, scaleY;
+    float m00, m01, m03, m10, m11, m13, m20, m21, m23, m30, m31, m33;
+    PAR_Group *node;
+
+    StartDropping(_14DrawObjManager$s_singletonInstance.instance, 80.0f);
+    render = context->render;
+    limitX = render->limitX;
+    limitY = render->limitY;
+    scaleX = render->scaleX;
+    scaleY = render->scaleY;
+    m00 = render->m[0][0];
+    m01 = render->m[0][1];
+    m03 = render->m[0][3];
+    m10 = render->m[1][0];
+    m11 = render->m[1][1];
+    m13 = render->m[1][3];
+    m20 = render->m[2][0];
+    m21 = render->m[2][1];
+    m23 = render->m[2][3];
+    m30 = render->m[3][0];
+    m31 = render->m[3][1];
+    m33 = render->m[3][3];
+    for (node = group->next; node != group; node = node->next) {
+        JetParticle *p = (JetParticle *)node->data + node->first;
+        JetParticle *end = p + node->count;
+
+        do {
+            const JetConfig *config = p->config;
+            float life = p->life - p->decay;
+            float cosA, sinA, c, s, cs, ss, size, fade;
+            float posX, posY, posZ;
+            float x, y, w, inv, sx, sy, cosX, sinX, sinY, cosY, extentX, extentY;
+
+            if (life < 0.0f) {
+                end--;
+                *p = *end;
+                continue;
+            }
+            p->life = life;
+            posX = p->pos.x + p->velocity.x;
+            posY = p->pos.y + p->velocity.y;
+            posZ = p->pos.z + p->velocity.z;
+            p->pos.x = posX;
+            p->pos.y = posY;
+            p->pos.z = posZ;
+            ss = p->sinStep;
+            cs = p->cosStep;
+            c = p->cosA;
+            s = p->sinA;
+            cosA = cs * c - ss * s;
+            sinA = cs * s + ss * c;
+            size = config->baseSize + config->sizeScale * life;
+            fade = MinFloat(1.0f, config->fadeScale * life);
+            p->cosA = cosA;
+            p->sinA = sinA;
+            /* Skip the card when it is behind the camera or completely off screen. */
+            do {
+                x = posX * m00 + posY * m10 + posZ * m20 + m30;
+                y = posX * m01 + posY * m11 + posZ * m21 + m31;
+                w = posX * m03 + posY * m13 + posZ * m23 + m33;
+                if (w < 0.1f) goto next;
+                inv = 1.0f / w;
+                sx = scaleX * (size * inv);
+                sy = scaleY * (size * inv);
+                cosX = cosA * sx;
+                sinX = sinA * sx;
+                sinY = sinA * sy;
+                cosY = cosA * sy;
+                extentX = fabsf(x * inv) - fabsf(cosX) - fabsf(sinX);
+                extentY = fabsf(y * inv) - fabsf(sinY) - fabsf(cosY);
+                if (limitX < extentX) goto next;
+                if (limitY < extentY) goto next;
+            } while (0);
+            {
+                VEC3 pos;
+                unsigned int color = PackColor(config->red * fade, config->green * fade, config->blue * fade, config->alpha * fade);
+
+                SetVec3(&pos, posX, posY, posZ);
+                DRAW_Draw2DRotatedCardUV__FPC18DRAW_RenderContextPC4VEC3UiffUiffiffff(0, &pos, PAR_GetSystemMaterial__Fi(group->system),
+                    size * 0.1f, size * 0.1f, color, cosA, sinA, 0, 0.0f, 1.0f, 0.0f, 1.0f);
+            }
+        next:
+            p++;
+        } while (p != end);
+        node->count = end - ((JetParticle *)node->data + node->first);
+    }
+    StopDropping(_14DrawObjManager$s_singletonInstance.instance);
+    return 0;
+}

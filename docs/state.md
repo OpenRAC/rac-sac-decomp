@@ -4,7 +4,26 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-21** (the per-level variants lot).
+Last update: **2026-12-21** (the second per-level variants lot).
+
+The second variants lot proves 143 level function units: the remaining draw
+manager bodies, the front end and level start functions, the rocket and smoke
+ring emitters, the rectangle dust emitter. As in the first lot many of them are
+variants of the same functions, one body per module. The tables now report
+12,064/25,377 level functions (1,003,360 bytes) and 874/3,819 boot functions;
+the report gives 13.43% of the code.
+
+Two compiler routes were added to `config/toolchain.json`, each with its
+regression control over the proved sources: `loopalign` (length of block moves
+in the padding of short loops, and no nop between a `mtc1` and an aligned loop
+head) gains 31 bodies and loses none; `loopalign-div` adds three padding rules
+for the divisions, gains 54 and loses 10, so it is used only where it is
+needed.
+
+Every source was compiled and linked at every one of its placements. The full
+disc was not recomposed for this lot.
+
+Last update before: **2026-12-21** (the per-level variants lot).
 
 The variants lot proves 450 level function units. Most of them are *variants*:
 the draw manager's pools have a different size in most modules, so the same
@@ -28,7 +47,7 @@ Three things were learned:
 Every source was compiled and linked at every one of its placements. The full
 disc was not recomposed for this lot.
 
-Last update before: **2026-12-21** (the cross-game twin lot).
+Earlier: **2026-12-21** (the cross-game twin lot).
 
 The cross-game twin lot proves 4 level function units at 75 placements,
 covering 7,388 bytes by placement. Each unit is an open function whose
