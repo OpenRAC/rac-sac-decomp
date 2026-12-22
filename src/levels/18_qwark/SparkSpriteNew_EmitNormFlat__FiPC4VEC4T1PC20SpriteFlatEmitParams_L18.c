@@ -356,7 +356,7 @@ static __inline__ void SetVertex(BeamVertex *out, float u, float v, unsigned int
     out->pos.z = z;
 }
 
-/* KEEP: second function of the unit. Writes the ribbons of the beams of a group, ten vertices per segment, and
+/* Second function of the unit. Writes the ribbons of the beams of a group, ten vertices per segment, and
  * returns the number of vertices written. */
 static int SparkSprite_TesselateBeams(BeamVertex *buffer, int capacity, BeamGroup *group, const RenderContext *context)
 {

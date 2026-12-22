@@ -278,7 +278,7 @@ static __inline__ unsigned int PackedWidth(unsigned int size) { size &= 0xFFFF; 
 
 static __inline__ unsigned int PackedHeight(unsigned int size) { return (size >> 16) & 0xFFFF; }
 
-/* KEEP: second function of the unit. */
+/* Second function of the unit. */
 static int func_L03_17D8F0(void *unused, int unusedCount, PAR_Group *group, const PAR_UpdateAndTesselateContext *context)
 {
     unsigned int texels;

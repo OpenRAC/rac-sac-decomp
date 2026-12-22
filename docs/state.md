@@ -4,7 +4,28 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-22** (whole switch functions, and the first static
+Last update: **2026-12-22** (fifth lot, close of the campaign).
+
+252 sources are added: the start-up function of 30 level modules, the particle
+system set-up, 79 small functions with a `switch`, particle emitters and the
+enemy vehicles. The tables now report 12,790/22,925 level functions (1,957,700
+bytes) and 874/3,819 boot functions; the report gives 24.90% of the code. Many
+of the sources are variants of one function that differ by module, and the
+tables count each body. Every source was compiled and linked at every one of
+its placements; the full disc was not recomposed.
+
+**Eight sources of an earlier lot are withdrawn** (the `EmitParticles` variants
+of `DRIPPYFIRE_ConeEmitter`): they matched, but set a vector to zero and then
+overwrote it before any read, a form the project does not accept. Matching
+bodies that need such a form, a repeated test or two identical branches are
+held back until the maintainer decides.
+
+Points a reader may question: the target of a C++ `new` is computed before the
+allocation with a comma expression in the start-up functions; `MaterialRef` in
+`ConvertMaterial` is a structure of one pointer; the default case of
+`func_L01_099020` stores to address 0, as the retail code does.
+
+Last update before: **2026-12-22** (whole switch functions, and the first static
 initialisers).
 
 **The inventory cut functions at the labels of their jump tables.** Every code

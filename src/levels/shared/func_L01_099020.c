@@ -1,0 +1,54 @@
+/* func_L01_099020 -- 268 bytes.
+ *
+ * One source for every placement of this function in the level modules;
+ * the placements are listed in config/levels/bodies.tsv.
+ *
+ * Refreshes the text of an entry of the options menu from the current setting.
+ */
+
+typedef struct GlobalVars {
+    char pad0[8];
+    unsigned int flags;
+    char padC[0x1C];
+    float invertThird;
+    float invertFirst;
+    char pad30[4];
+    float invertFlight;
+    char pad38[0xA];
+    unsigned short vibration;
+    int subtitles;
+} GlobalVars;
+
+extern GlobalVars *pGV;
+extern char L_25DA00[];
+extern void PAUSEMENU_SetText__FP10tPAUSEMENUUiUiUib(void *menu, unsigned int row, unsigned int column, unsigned int text, int center);
+
+void func_L01_099020(unsigned int row)
+{
+    unsigned int text = 0;
+
+    switch (row) {
+    case 1:
+        text = (pGV->flags & 1) ? 0x3DB : 0x3DA;
+        break;
+    case 2:
+        text = pGV->invertFlight < 0.0f ? 0x2AC : 0x2AB;
+        break;
+    case 3:
+        text = pGV->invertFirst < 0.0f ? 0x2AC : 0x2AB;
+        break;
+    case 4:
+        text = pGV->invertThird < 0.0f ? 0x2AC : 0x2AB;
+        break;
+    case 0:
+        text = pGV->vibration ? 0x2B1 : 0x2B2;
+        break;
+    case 5:
+        text = pGV->subtitles ? 0x2A2 : 0x2A3;
+        break;
+    default:
+        *(int *)0 = 0;
+        break;
+    }
+    PAUSEMENU_SetText__FP10tPAUSEMENUUiUiUib(L_25DA00, row, 1, text, 0);
+}

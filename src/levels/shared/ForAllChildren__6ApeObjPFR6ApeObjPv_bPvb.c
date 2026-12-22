@@ -31,7 +31,7 @@ int ForAllChildren__6ApeObjPFR6ApeObjPv_bPvb(ApeObj *self, ApeObjVisitor visit, 
     return 1;
 }
 
-/* KEEP: visitor that counts the objects it is given; it follows the walk in the same unit. */
+/* Visitor that counts the objects it is given; it follows the walk in the same unit. */
 static int func_FE_0B6A70(ApeObj *object, void *data)
 {
     int *count = data;
