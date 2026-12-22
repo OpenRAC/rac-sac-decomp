@@ -4,7 +4,31 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-21** (the cross-game twin lot).
+Last update: **2026-12-21** (the per-level variants lot).
+
+The variants lot proves 450 level function units. Most of them are *variants*:
+the draw manager's pools have a different size in most modules, so the same
+function exists in up to eleven bodies that differ only by offsets, array
+sizes and data addresses. The unit tables count each body as its own unit, and
+so does the report: these units come from about fifty distinct functions, not
+from 450. The tables now report 11,921/25,377 level functions (838,560 bytes)
+and 874/3,819 boot functions; the report gives 11.37% of the code.
+
+Three things were learned:
+
+- the manager pointer is a C++ static member: declared as a struct member it
+  is read again after every store, as the retail does;
+- the functions that receive stack arguments save their registers in 16-byte
+  slots. A new compiler route (`config/toolchain.json`, id `wideargs`) models
+  it; its regression control is recorded there. It proves its first 22 units,
+  two 2D mesh readers in eleven variants each;
+- `DRAW_DrawRing` keeps a texture coordinate written twice, as the retail does.
+  The maintainer accepted that form for this function; its sources say so.
+
+Every source was compiled and linked at every one of its placements. The full
+disc was not recomposed for this lot.
+
+Last update before: **2026-12-21** (the cross-game twin lot).
 
 The cross-game twin lot proves 4 level function units at 75 placements,
 covering 7,388 bytes by placement. Each unit is an open function whose

@@ -252,6 +252,25 @@
       "reproduce": "the private kit, work/E0/preuves/divpad-contextuel-sqrt"
     },
     {
+      "id": "wideargs",
+      "scope": "the bodies of the level modules that receive stack arguments (more than eight integer arguments, or a variable argument list)",
+      "provenance": "The tree of the gprfirst-divctx-sqrt route, copied, with one block added to compute_frame_size in config/mips/mips.c: in a function whose incoming arguments use the stack, the general purpose registers are saved in the 16-byte mode, and $ra stays in the 8-byte one.  The tree is copied outside the shared one, which is never modified.  External binary: pinned by hash, never rebuilt here and never committed.",
+      "toolchain": {
+        "cc1_sha256": "a9b5c71672631ec39c01b0f83247cba95fb2dbf7719afffa1c9382773af97ae1"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0"
+        ]
+      },
+      "measured_cause": "In the level modules the functions that receive stack arguments and save registers save $s0-$s7 and $fp with sq/lq in 16-byte slots and $ra with sd in the last slot; the others use sd/ld in 8-byte slots.  The pinned chain always uses the 8-byte form, so the 177 open functions of the class could not match; the six proved bodies that receive stack arguments save only $ra.",
+      "regression_control": "The 11 899 proved sources of the level modules were compiled with the route and with the gprfirst-divctx-sqrt route it derives from.  11 875 give the same instructions (for six of them only a comment of the .frame line differs); the other 24 do not compile with either, being written for another chain, and are not measured.  A positive control of the class differs, as it should.",
+      "verdict": "route accepted: it changes nothing outside the functions that receive stack arguments, and it opens that class.  Its rule is a model of the retail's prologues, not a claim about the retail compiler's source.",
+      "reproduce": "the patch and the build script are in the private kit, work/E0/toolchains/wideargs"
+    },
+    {
       "id": "boot-astragf",
       "scope": "the bodies of the boot whose frame saves a callee-saved floating-point register",
       "provenance": "The ASTRA tree, copied, with the three deviations of the RAC2 patch undone.  External binary: pinned by hash, never rebuilt here and never committed.",
