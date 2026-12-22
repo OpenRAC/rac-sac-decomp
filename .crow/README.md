@@ -40,8 +40,10 @@ SHA-256. To change a version, edit `pixi.toml`, run `pixi lock` and commit both 
 
 ## Discs
 
-An agent without discs builds nothing and `build` passes. `checks` and `progress` never need a
-disc. To build, put the images on the agent, one name each, as in OpenRAC's CI:
+`build` runs only on an agent labelled `discs-sac=yes` (in its `CROW_AGENT_LABELS`), and fails
+when that agent has no good image, so a pass always means the discs were checked. `checks` and
+`progress` never need a disc. To build, put the images on the agent, one name each, as in
+OpenRAC's CI, and give it the label:
 
 | File | Release |
 |---|---|

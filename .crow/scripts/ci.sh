@@ -4,7 +4,7 @@
 #   .crow/scripts/ci.sh checks     tests and the tables' checks, no game data
 #   .crow/scripts/ci.sh progress   the committed progress reports are current and valid
 #   .crow/scripts/ci.sh publish    progress, then the reports go to the progress branch
-#   .crow/scripts/ci.sh build      the agent's discs against the committed tables (none: nothing)
+#   .crow/scripts/ci.sh build      the agent's discs against the committed tables (none: it fails)
 #
 # A pull request is checked as it will land: merged into its target. Every job takes its tools
 # from pixi (lib.sh).
@@ -76,12 +76,12 @@ job_build() {
         fi
         say "$version: $image"
         quiet "dump-$version" python3 tools/versions.py dump --version "$version" --image "$image"
-        python3 tools/versions.py check --version "$version"
+        python3 tools/versions.py check --version "$version" --image "$image"
         found=$((found + 1))
     done
     if [ "$found" = 0 ]; then
-        echo "no disc on this agent: nothing was checked"
-        return 0
+        echo "no disc on this agent: nothing was checked (.crow/README.md, Discs)" >&2
+        exit 1
     fi
     say "The tables equal the committed ones"
     if ! git diff --quiet -- config progress; then
