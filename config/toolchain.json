@@ -351,6 +351,26 @@
       "reproduce": "the patches and the build scripts are in the private kit, work/E0/toolchains/retail4-div"
     },
     {
+      "id": "retail4-init",
+      "scope": "the bodies of the level modules",
+      "provenance": "The retail4 compiler with four more changes (rtl.def, c-typeck.c, expr.c, recog.c with config/mips/mips.c and mips.md); same assembler.  External binaries: pinned by hash, never rebuilt here and never committed.",
+      "toolchain": {
+        "cc1_sha256": "c19a238da8df6fb24dc39dcec088406fa334db02a17b4246adb38124bcf0e7ac",
+        "as_sha256": "0098d837983e021e7bcf6eebce53623c3b18b18a989d5ebc935c09807381bb74"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0"
+        ]
+      },
+      "measured_cause": "Four differences found on the static initialisers, whose size makes them visible.  The three rtl codes that only the generator programs use must not come before CONST_INT: the codes enter the hash values of the global common subexpression pass, and so the order of the stack slots.  A constant aggregate is built in place, as the C++ front end does, instead of copied from a static image.  A nested aggregate of zeros is cleared on its own even when the whole object has been cleared.  After reload, the load of a symbol address is split in two instructions only when the register is then the base of a memory access before the next call.",
+      "regression_control": "The 12 511 proved sources of the level modules were compiled with the route and with retail4.  Both reproduce 12 232 of them: none is gained and none is lost.",
+      "verdict": "route accepted: neutral on the control, and it reproduces three static initialisers of 10 396, 22 296 and 22 788 bytes.  The rule of the split load is fitted on the bodies measured, not a claim about the retail compiler's sources.",
+      "reproduce": "the patches and the build scripts are in the private kit, work/E0/toolchains/retail4-init"
+    },
+    {
       "id": "boot-astragf",
       "scope": "the bodies of the boot whose frame saves a callee-saved floating-point register",
       "provenance": "The ASTRA tree, copied, with the three deviations of the RAC2 patch undone.  External binary: pinned by hash, never rebuilt here and never committed.",

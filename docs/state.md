@@ -4,7 +4,36 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-21** (the third per-level variants lot).
+Last update: **2026-12-22** (whole switch functions, and the first static
+initialisers).
+
+**The inventory cut functions at the labels of their jump tables.** Every code
+pointer in the data used to start a candidate, and the entries of a `switch`
+jump table are code pointers, so a function with a jump table was counted as
+several pieces that no C source could match. `tools/function_inventory.py` now
+recognises a table by the code that reads it (bound, relocated table address,
+indirect jump) and by its entries (all relocated, all inside the function that
+jumps). Consequences on the published numbers:
+
+- 25,377 level candidates become 22,925 whole functions;
+- 77 sources of 8 or 12 bytes that only covered the tail of a case, or a
+  duplicate of another function, were removed: they were not functions;
+- the code total grows from 8,002,736 to 8,149,900 bytes, because pieces that
+  several modules shared are now part of functions that differ by module. The
+  percentage is lower for the same work.
+
+A body with a jump table is accepted only when the table itself, linked at the
+address the code reads, equals the retail bytes.
+
+This lot adds 63 sources: smoke trail, screen flash, dripping fire and spark
+emitters, two switch functions, and three static initialisers of 10 to 23 KB.
+The tables now report 12,518/22,925 level functions (1,557,236 bytes) and
+874/3,819 boot functions; the report gives 19.98% of the code. The compiler
+route `retail4-init` was added for the static initialisers: it is neutral on
+the control over the proved sources. Every source was compiled and linked at
+every one of its placements; the full disc was not recomposed for this lot.
+
+Last update before: **2026-12-21** (the third per-level variants lot).
 
 The third variants lot proves 468 level function units: the two-dimensional
 mesh readers, the HUD animations, the particle emitters and their inlined

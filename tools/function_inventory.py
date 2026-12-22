@@ -3,7 +3,7 @@
 
 A **candidate** is a module offset that some evidence makes worth a look: a
 direct call, a code pointer, an exported symbol, or the start of the code
-interval.  A candidate is **bounded** when a return or a reviewed terminal
+interval.  The entries of a `switch` jump table are labels, not candidates.  A candidate is **bounded** when a return or a reviewed terminal
 transfer ends its body, including the delay slot, with only zero padding
 before the next candidate.
 
@@ -40,6 +40,7 @@ TARGET = ROOT / "config/target.json"
 WORD = struct.Struct("<I")
 CODE_START = 0x80
 JR_RA = 0x03E00008
+SWITCH_WINDOW = 24              # instructions searched before the `jr` of a switch
 
 # Branch forms of the R5900 that can reach a local address.
 #   0x04/0x05/0x06/0x07   beq / bne / blez / bgtz
@@ -152,6 +153,51 @@ def control_flow(data: bytes, code_end: int) -> tuple[set[int], set[int], list[t
     return returns, edges
 
 
+def switch_labels(data: bytes, code_end: int, relocs: dict[int, tuple],
+                  boundaries: list[int]) -> set[int]:
+    """Return the case labels of the compiled `switch` statements.
+
+    A jump table is a run of code pointers in the data, so its entries look
+    like function pointers although they are labels inside one function.  A
+    table is accepted only when the code reads it the way the compiler does:
+    a `sltiu` bound, the address of the table built by a relocated
+    `lui`/`addiu` pair, then `jr` on a register other than `ra`; and only when
+    every entry the bound allows is a relocated pointer that stays between
+    the same two boundaries (called or exported addresses) as the `jr`.
+    """
+    header = HEADER.unpack_from(data)
+    pairs = {row.low_site: row.site
+             for row in iter_packed_relocations(data, header[13], header[1])
+             if row.kind == 1 and row.low_site is not None}
+    labels: set[int] = set()
+    for site in range(CODE_START, code_end, 4):
+        word = WORD.unpack_from(data, site)[0]
+        if word & 0xFC1FFFFF != 0x00000008 or word == JR_RA:
+            continue
+        floor = max(CODE_START, site - 4 * SWITCH_WINDOW)
+        low = next((at for at in range(site - 4, floor - 4, -4) if at in pairs), None)
+        bound = next((at for at in range(site - 4, floor - 4, -4)
+                      if WORD.unpack_from(data, at)[0] >> 26 == 0x0B), None)
+        if low is None or bound is None:
+            continue
+        table = ((WORD.unpack_from(data, pairs[low])[0] & 0xFFFF) << 16) \
+            + signed16(WORD.unpack_from(data, low)[0])
+        count = WORD.unpack_from(data, bound)[0] & 0xFFFF
+        if table < code_end or table % 4 or not count or table + 4 * count > len(data):
+            continue
+        index = bisect.bisect_right(boundaries, site)
+        first = boundaries[index - 1] if index else CODE_START
+        last = boundaries[index] if index < len(boundaries) else code_end
+        entries = []
+        for at in range(table, table + 4 * count, 4):
+            if relocs.get(at) != ("local", 3, "", 0):
+                break
+            entries.append(WORD.unpack_from(data, at)[0])
+        if len(entries) == count and all(first < target < last for target in entries):
+            labels.update(entries)
+    return labels
+
+
 def masked_body(body: bytes, start: int, relocs: dict[int, tuple],
                 sites: list[int]) -> tuple[str, int]:
     """Hash a body with its relocation fields removed; a lead, not an identity."""
@@ -229,6 +275,9 @@ def module_rows(module: str, data: bytes, code_end: int) -> list[dict]:
     exports = export_names(data)
     pointers = {target for target in pointers
                 if CODE_START <= target < code_end and target % 4 == 0}
+    boundaries = sorted(address for address in {*calls, *exports}
+                        if CODE_START <= address < code_end)
+    pointers -= switch_labels(data, code_end, relocs, boundaries)
     returns, edges = control_flow(data, code_end)
     starts = sorted({CODE_START, *calls, *pointers, *exports})
     sites = sorted(relocs)

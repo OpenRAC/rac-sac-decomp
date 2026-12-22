@@ -15,6 +15,8 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -27,6 +29,38 @@ import versions  # noqa: E402
 import version_check  # noqa: E402
 import gen_progress_report  # noqa: E402
 from c_source_policy import policy_errors  # noqa: E402
+
+
+class SwitchLabelsTest(unittest.TestCase):
+    """The entries of a jump table are labels, a table of functions is not."""
+
+    TABLE = 0x200
+    CODE_END = 0x180
+
+    def labels(self, targets, bound=None, jump=0x00800008, relocated=None, boundaries=(0x80,)):
+        words = [0] * 0xA0
+        code = [0x2C820000 | (len(targets) if bound is None else bound),  # sltiu v0,a0,N
+                0x3C020000, 0x24420000 | self.TABLE,                      # lui/addiu v0,table
+                0x8C440000, jump, 0]                                      # lw a0,0(v0); jr a0
+        words[0x80 // 4:0x80 // 4 + len(code)] = code
+        words[self.TABLE // 4:self.TABLE // 4 + len(targets)] = targets
+        data = struct.pack(f"<{len(words)}I", *words)
+        sites = range(len(targets)) if relocated is None else relocated
+        relocs = {self.TABLE + 4 * index: ("local", 3, "", 0) for index in sites}
+        rows = [SimpleNamespace(kind=1, site=0x84, low_site=0x88)]
+        with mock.patch.object(inventory, "iter_packed_relocations", return_value=rows):
+            return inventory.switch_labels(data, self.CODE_END, relocs, list(boundaries))
+
+    def test_case_labels(self):
+        self.assertEqual(self.labels([0xA0, 0xB0, 0xA0]), {0xA0, 0xB0})
+
+    def test_bound_limits_the_table(self):
+        self.assertEqual(self.labels([0xA0, 0xB0, 0xC0], bound=2), {0xA0, 0xB0})
+
+    def test_rejected_tables(self):
+        self.assertEqual(self.labels([0xA0, 0x120], boundaries=(0x80, 0x100)), set())
+        self.assertEqual(self.labels([0xA0, 0xB0], relocated=[0]), set())
+        self.assertEqual(self.labels([0xA0, 0xB0], jump=inventory.JR_RA), set())
 
 
 class TerminalBoundsTest(unittest.TestCase):

@@ -1,17 +1,17 @@
 {
   "rule": "One unit per function: the level functions are identified across the modules (symbol or rank, size and relocation-masked shape) and counted once; a unit is matched when one source is linked at every placement. Zero alignment padding is not code.",
   "levels": {
-    "units": 25383,
-    "functions": 25377,
-    "code_bytes": 7358732,
-    "matched_functions": 12532,
-    "matched_bytes": 1377116,
+    "units": 22931,
+    "functions": 22925,
+    "code_bytes": 7505896,
+    "matched_functions": 12518,
+    "matched_bytes": 1557236,
     "partial_functions": 0,
-    "placements": 366340,
-    "matched_placements": 208025,
-    "shared_functions": 17853,
-    "code_bytes_by_placement": 68944592,
-    "zero_padding_bytes": 538928
+    "placements": 329493,
+    "matched_placements": 206111,
+    "shared_functions": 16115,
+    "code_bytes_by_placement": 68945020,
+    "zero_padding_bytes": 538500
   },
   "boot": {
     "units": 3833,
@@ -22,9 +22,9 @@
     "zero_padding_bytes": 6928
   },
   "tables": {
-    "config/levels/bodies.tsv": "56ad09a68746c397ef8947fbd4f3291e14d5c1e030ada2edd3f8528c7ae14403",
+    "config/levels/bodies.tsv": "0037db6f16138dbfdcd6a807817924b2064005477e09081ed5a4c8b8293afe68",
     "config/boot/bodies.tsv": "34bbe9e7cf70145bcb0e761f95226b4aa91a84f2a2dd0bd987f2d5d5b92672ab",
-    "config/levels/units.tsv": "6a2843b19978f08703536d56e65f111fbb0259b11d3b8b005b9265d8cc76124c",
+    "config/levels/units.tsv": "39d455d9e3462f2e73252967a9dc7faea89cd9b943ff585ee26ea021c1e9e472",
     "config/boot/units.tsv": "173ba88f144dc65c80cd21172c6589ca11bb94f5cb4b8aa43db68fd3458221a3"
   }
 }
