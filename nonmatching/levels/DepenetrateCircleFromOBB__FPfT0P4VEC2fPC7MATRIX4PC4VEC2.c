@@ -1,13 +1,16 @@
-/* FE.REL 0x049928, gnu-ee-20261015:-O2 -G0.
- * First differing byte at 0x049930 (656 bytes linked). Recover the original
- * source form for the first differing operation before retrying.
+/* DepenetrateCircleFromOBB__FPfT0P4VEC2fPC7MATRIX4PC4VEC2 -- 688 bytes. FE.REL:0x049928 (31 placements).
+ *
+ * Not a match. Profile gnu-ee-20261015:-O2 -G0.
+ * 0x049930 (656 bytes linked)
+ *
+ * Ported from src/levels/04_metalis/LEVEL_04_129AE8.c; the two bodies are
+ * identical byte for byte.
+ *
+ * Reopen by recovering the source form of the body: the port keeps the
+ * donor's order of the data references and the donor's types, and the retail
+ * body differs there.
  */
 
-/* Adapted from OpenRAC/rac5-sm-decomp, 6772c31caa36.
- * src/levels/04_metalis/LEVEL_04_129AE8.c
- */
-
-/* LEVEL_04:0x129AE8 -- pushes a circle out of an oriented box and reports the contact normal. */
 typedef struct {
     float ax;
     char pad4[4];

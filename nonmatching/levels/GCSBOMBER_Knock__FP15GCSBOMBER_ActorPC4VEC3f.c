@@ -1,18 +1,16 @@
-/* GCSBOMBER_Knock__FP15GCSBOMBER_ActorPC4VEC3f -- 360 bytes. LEVEL24.REL 0x0C7018 (2 placements).
+/* GCSBOMBER_Knock__FP15GCSBOMBER_ActorPC4VEC3f -- 360 bytes. LEVEL24.REL:0x0C7018 (2 placements).
  *
- * Not a match under AGENTS.md. Profile divpad:-O2 -G0. This form links
- * exactly at every placement, but only through a construct the rules do not
- * accept: dead store / redundant copy:: cp = &v[2].x; CopyVec(cp, &c->x);
- * copies c into v[2], which is never read afterwards. Without it: first
- * difference at body byte 0x0, 79 word(s) differ (copy moved before the
- * call, or removed).
+ * Not a match. Profile gnu-ee-20261015:-O2 -G0.
+ * 0x0C70C4 (352 bytes linked)
  *
- * Ported from OpenRAC/rac5-sm-decomp
- * src/levels/15_giant_clank_metalis/LEVEL_15_100B78.c (commit 3470a58cb).
+ * Ported from src/levels/15_giant_clank_metalis/LEVEL_15_100B78.c; the two
+ * bodies are identical byte for byte.
  *
- * Reopen with a source form that links exactly without that construct (see
- * the attempts described above).
+ * Reopen by recovering the source form of the body: the port keeps the
+ * donor's order of the data references and the donor's types, and the retail
+ * body differs there.
  */
+
 typedef struct {
     float x;
     float y;

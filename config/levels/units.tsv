@@ -6294,7 +6294,7 @@ shared	func_L01_018A98	func_L01_018A98	function	412	30	30	30	LEVEL1.REL:0x018A98
 shared	DYNAGRID_Init__Ff	DYNAGRID_Init__Ff	function	664	30	30	30	LEVEL1.REL:0x018C38	src/levels/shared/DYNAGRID_Init__Ff.c
 shared	DYNAGRID_Reset__Fv	DYNAGRID_Reset__Fv	function	84	30	30	30	LEVEL1.REL:0x018ED0	src/levels/shared/DYNAGRID_Reset__Fv.c
 shared	DYNAGRID_Disable__Fv	DYNAGRID_Disable__Fv	function	16	30	30	30	LEVEL1.REL:0x018F28	src/levels/shared/DYNAGRID_Disable__Fv.c
-shared	DYNAGRID_Enabled__Fv	DYNAGRID_Enabled__Fv	function	40	30	0	30	LEVEL1.REL:0x018F38	
+shared	DYNAGRID_Enabled__Fv	DYNAGRID_Enabled__Fv	function	40	30	30	30	LEVEL1.REL:0x018F38	src/levels/shared/DYNAGRID_Enabled__Fv.c
 shared	DynaGridMobyBounded_Setup__FP19DynaGridMobyBoundedP4Moby25DynaGridMobyBoundedRotatei	DynaGridMobyBounded_Setup__FP19DynaGridMobyBoundedP4Moby25DynaGridMobyBoundedRotatei	function	372	30	30	30	LEVEL1.REL:0x018F60	src/levels/shared/DynaGridMobyBounded_Setup__FP19DynaGridMobyBoundedP4Moby25DynaGridMobyBoundedRotatei.c
 shared	GU_CopySpring_V4__FP9SPRING_V4T0b	GU_CopySpring_V4__FP9SPRING_V4T0b	function	156	30	30	30	LEVEL1.REL:0x0190D8	src/levels/shared/GU_CopySpring_V4__FP9SPRING_V4T0b.c
 shared	GU_SwapSpring_V4__FP9SPRING_V4T0	GU_SwapSpring_V4__FP9SPRING_V4T0	function	88	30	30	30	LEVEL1.REL:0x019178	src/levels/shared/GU_SwapSpring_V4__FP9SPRING_V4T0.c
@@ -7241,7 +7241,7 @@ shared	MOBY_InitShrubLink__FP9ShrubLink	MOBY_InitShrubLink__FP9ShrubLink	functio
 shared	MOBY_GetLocalCollisionRadius__FPC4Moby	MOBY_GetLocalCollisionRadius__FPC4Moby	function	48	30	30	30	LEVEL1.REL:0x05C580	src/levels/shared/MOBY_GetLocalCollisionRadius__FPC4Moby.c
 shared	MOBY_GetLocalCollisionRadius__FPC8MobyForm	MOBY_GetLocalCollisionRadius__FPC8MobyForm	function	448	30	0	30	LEVEL1.REL:0x05C5B0	
 shared	MOBY_GetLocalCollisionSphere__FP6SpherePC8MobyForm	MOBY_GetLocalCollisionSphere__FP6SpherePC8MobyForm	function	492	30	0	30	LEVEL1.REL:0x05C770	
-shared	MOBY_GetCollisionCenter__FP4VEC3PC4Moby	MOBY_GetCollisionCenter__FP4VEC3PC4Moby	function	124	30	0	30	LEVEL1.REL:0x05C960	
+shared	MOBY_GetCollisionCenter__FP4VEC3PC4Moby	MOBY_GetCollisionCenter__FP4VEC3PC4Moby	function	124	30	30	30	LEVEL1.REL:0x05C960	src/levels/shared/MOBY_GetCollisionCenter__FP4VEC3PC4Moby.c
 shared	MOBY_GetCollisionAABBLocalRotating__FP4VEC3T0PC4Moby	MOBY_GetCollisionAABBLocalRotating__FP4VEC3T0PC4Moby	function	536	30	0	30	LEVEL1.REL:0x05C9E0	
 shared	MOBY_GetCollisionAABBLocalUpRotating__FP4VEC3T0PC4Moby	MOBY_GetCollisionAABBLocalUpRotating__FP4VEC3T0PC4Moby	function	536	30	0	30	LEVEL1.REL:0x05CBF8	
 shared	MOBY_GetCollisionAABB__FP4VEC3T0PC4MobyPC7MATRIX4	MOBY_GetCollisionAABB__FP4VEC3T0PC4MobyPC7MATRIX4	function	632	30	0	30	LEVEL1.REL:0x05CE10	
@@ -14846,7 +14846,7 @@ shared	DeathSparkles_Start__FPC4MobyPC19DeathSparklesParamsPC24DeathSparklesGhos
 shared	Electric_Init__Fv	Electric_Init__Fv	function	88	13	13	13	LEVEL3.REL:0x1449F8	src/levels/shared/Electric_Init__Fv.c
 shared	Electric_GetPooledData__Fv	Electric_GetPooledData__Fv	function	64	13	13	13	LEVEL3.REL:0x144A50	src/levels/shared/Electric_GetPooledData__Fv.c
 shared	Electric_FreePooledData__FP13Electric_Data	Electric_FreePooledData__FP13Electric_Data	function	12	13	13	13	LEVEL3.REL:0x144A90	src/levels/shared/Electric_FreePooledData__FP13Electric_Data.c
-shared	Electric_Start__FP13Electric_DataPC15Electric_ConfigPC4VEC3N22	Electric_Start__FP13Electric_DataPC15Electric_ConfigPC4VEC3N22	function	172	13	0	13	LEVEL3.REL:0x144AA0	
+shared	Electric_Start__FP13Electric_DataPC15Electric_ConfigPC4VEC3N22	Electric_Start__FP13Electric_DataPC15Electric_ConfigPC4VEC3N22	function	172	13	13	13	LEVEL3.REL:0x144AA0	src/levels/shared/Electric_Start__FP13Electric_DataPC15Electric_ConfigPC4VEC3N22.c
 shared	Electric_Update__FP13Electric_Data	Electric_Update__FP13Electric_Data	function	1336	13	0	13	LEVEL3.REL:0x144B50	
 shared	Electric_Stop__FP13Electric_Data	Electric_Stop__FP13Electric_Data	function	28	13	13	13	LEVEL3.REL:0x145088	src/levels/shared/Electric_Stop__FP13Electric_Data.c
 shared	Electric_RegisterSystem__FUi	Electric_RegisterSystem__FUi	function	4096	13	0	13	LEVEL3.REL:0x1450A8	
@@ -22931,7 +22931,7 @@ shared	GCSBOMBER_FleeStateEnter__FPv	GCSBOMBER_FleeStateEnter__FPv	function	448	
 shared	GCSBOMBER_FleeStateUpdate__FPv	GCSBOMBER_FleeStateUpdate__FPv	function	656	2	0	2	LEVEL24.REL:0x0C8F08	
 shared	GCSBOMBER_IdleStateEnter__FPv	GCSBOMBER_IdleStateEnter__FPv	function	224	2	2	2	LEVEL24.REL:0x0C9198	src/levels/shared/GCSBOMBER_IdleStateEnter__FPv.c
 shared	GCSBOMBER_IdleStateUpdate__FPv	GCSBOMBER_IdleStateUpdate__FPv	function	400	2	0	2	LEVEL24.REL:0x0C9278	
-shared	GCSBOMBER_IdleStatePostAnimate__FPv	GCSBOMBER_IdleStatePostAnimate__FPv	function	116	2	0	2	LEVEL24.REL:0x0C9408	
+shared	GCSBOMBER_IdleStatePostAnimate__FPv	GCSBOMBER_IdleStatePostAnimate__FPv	function	116	2	2	2	LEVEL24.REL:0x0C9408	src/levels/shared/GCSBOMBER_IdleStatePostAnimate__FPv.c
 shared	GCSBOMBER_EvadeRefreshConfig__FP26GCSBOMBER_EvadeStateConfig	GCSBOMBER_EvadeRefreshConfig__FP26GCSBOMBER_EvadeStateConfig	function	252	2	0	2	LEVEL24.REL:0x0C9480	
 shared	GCSBOMBER_EvadeStateCreate__FPv	GCSBOMBER_EvadeStateCreate__FPv	function	56	2	2	2	LEVEL24.REL:0x0C9580	src/levels/shared/GCSBOMBER_EvadeStateCreate__FPv.c
 shared	GCSBOMBER_EvadeStateEnter__FPv	GCSBOMBER_EvadeStateEnter__FPv	function	116	2	2	2	LEVEL24.REL:0x0C95B8	src/levels/shared/GCSBOMBER_EvadeStateEnter__FPv.c

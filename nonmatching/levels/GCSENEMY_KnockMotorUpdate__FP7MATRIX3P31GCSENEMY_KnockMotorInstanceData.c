@@ -1,19 +1,16 @@
-/* GCSENEMY_KnockMotorUpdate__FP7MATRIX3P31GCSENEMY_KnockMotorInstanceData -- 428 bytes. LEVEL24.REL 0x0C3B38 (2 placements).
+/* GCSENEMY_KnockMotorUpdate__FP7MATRIX3P31GCSENEMY_KnockMotorInstanceData -- 428 bytes. LEVEL24.REL:0x0C3B38 (2 placements).
  *
- * Not a match under AGENTS.md. Profile divpad:-O2 -G0. This form links
- * exactly at every placement, but only through a construct the rules do not
- * accept: redundant aliases and copies:: float *p,*q,*r aliases, q[1..3]
- * indexing into the struct fields, s1..s6 hoisted copies of struct fields,
- * array indexing of the output. Without it: retail s0=&s->a (dir), s1=s,
- * s2=out; mine s0=s, s1=dir, s2=out (register-number swap only); 83 words
- * differ, size now 428 = retail.
+ * Not a match. Profile gnu-ee-20261015:-O2 -G0.
+ * 0x0C3B44 (420 bytes linked)
  *
- * Ported from OpenRAC/rac5-sm-decomp
- * src/levels/15_giant_clank_metalis/LEVEL_15_0FDA50.c (commit 3470a58cb).
+ * Ported from src/levels/15_giant_clank_metalis/LEVEL_15_0FDA50.c; the two
+ * bodies are identical byte for byte.
  *
- * Reopen with a source form that links exactly without that construct (see
- * the attempts described above).
+ * Reopen by recovering the source form of the body: the port keeps the
+ * donor's order of the data references and the donor's types, and the retail
+ * body differs there.
  */
+
 typedef struct {
     char pad0[8];
     float c2;

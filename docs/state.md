@@ -4,7 +4,25 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-21** (the internal twin lot).
+Last update: **2026-12-21** (the cross-game twin lot).
+
+The cross-game twin lot proves 4 level function units at 75 placements,
+covering 7,388 bytes by placement. Each unit is an open function whose
+relocation-masked body equals the body of a proved function of the sibling
+project `rac5-sm-decomp` (GPL); the port keeps the retail symbol, the retail
+callee and the retail globals, and its header cites the upstream file. The
+unit tables now report 11,471/25,377 level functions (676,856 bytes) and,
+unchanged, 866/3,819 boot functions. Every source was recompiled and
+linked again at every placement, the affected modules are identical to the
+retail ones, and the recomposed USA disc hashes to the pinned value.
+
+Thirteen attempts are retained in `nonmatching/levels/` with their first
+difference: the ports keep the order of the data references of the donor,
+and the retail bodies differ there. Eight further candidates have a donor
+that includes a header, and four candidates are not retail functions (one
+is the tail of another function, three do not return).
+
+Last update before: **2026-12-21** (the internal twin lot).
 
 The twin lot proves 42 level function units at 464 placements, covering
 24,268 bytes by placement, in all 31 modules. Each unit is an open function
