@@ -1,0 +1,121 @@
+/* HUDPROMQ_Update__FUi -- 640 bytes.
+ *
+ * One source for every placement of this function in the level modules;
+ * the placements are listed in config/levels/bodies.tsv.
+ *
+ * Per-frame update of the prompt queue: shows the next queued prompt once the current one has run
+ * out and the memory card allows it, refreshes the overlay while a prompt is up, and handles the
+ * button that dismisses it.
+ */
+
+typedef struct PromptNode {
+    int style;                              /* 0x00 */
+    int text;                               /* 0x04 */
+    int answer;                             /* 0x08 */
+} PromptNode;
+
+typedef struct PromptQueue {
+    PromptNode items[8];                    /* 0x00 */
+    int first;                              /* 0x60 */
+    int count;                              /* 0x64 */
+} PromptQueue;
+
+typedef struct McpGlobals {
+    char pad_00[0x1C018];
+    PromptQueue prompts;                    /* 0x1C018 */
+    char pad_1C080[4];
+    int mutex;                              /* 0x1C084 */
+} McpGlobals;
+
+typedef struct McpGlobalsRef { McpGlobals *instance; } McpGlobalsRef;
+typedef struct MutexTracker { int mutex[4]; } MutexTracker;
+
+typedef struct PromptStyle {
+    unsigned int frame;                     /* 0x00 */
+    unsigned int frameColor;                /* 0x04 */
+    unsigned int icon;                      /* 0x08 */
+    unsigned int answer;                    /* 0x0C */
+    unsigned int pad_10[2];
+} PromptStyle;
+
+extern unsigned char HUDPROMQ_G_OkToShow;
+extern unsigned char G_autosaveForce;
+extern unsigned char G_NetworkSupressingMemcard;
+extern McpGlobalsRef g_pMcpGlobals;
+extern int D_FE_000FC82C;
+extern int D_FE_000FC844;
+extern int D_FE_000FC820;
+extern int D_FE_000FC834;
+extern int D_FE_000FC84C;
+extern PromptStyle D_FE_000FC850[];
+extern char D_FE_001BEAC0[];
+extern void __12MutexTrackeri(MutexTracker *self, int mutex);
+extern void _$_12MutexTracker(MutexTracker *self, int mode);
+extern void HUDPROMQ_Terminate__Fb(int silent);
+extern PromptNode *PeekLast__t5Queue2Z14tHUDPROMQ_NODEUi8(PromptQueue *queue);
+extern int DeQueWithMemsetZero__t5Queue2Z14tHUDPROMQ_NODEUi8P14tHUDPROMQ_NODE(PromptQueue *queue, PromptNode *node);
+extern int MEMCARDCLIENT_MemcardIsBusy__Fb(int wait);
+extern int MEMCARDCLIENT_IsAutoSaveSlotSet__Fv(void);
+extern void HUDPROMQ_Show__Fii(int text, int answer);
+extern void HUDPROMQ_PauseModeKick__Fv(void);
+extern void HUDDIAG_RefreshHide__FUi(unsigned int frames);
+extern void FADEOVERLAYOBJ_Refresh__FP12tFADEOVERLAYUiUcUcUcb(void *overlay, unsigned int color, int in, int out, int frames, int additive);
+extern int HUD_SetWidgetVisibility__FUib(unsigned int widget, int visible);
+extern int HUDSOUND_Play__F9eHUDSOUND(int sound);
+extern void HUDPROMQ_ShowFor__FUi(unsigned int frames);
+static __inline__ int IsEmpty(const PromptQueue *queue) { return queue->first == queue->count; }
+
+void HUDPROMQ_Update__FUi(unsigned int buttons)
+{
+    if (!HUDPROMQ_G_OkToShow) {
+        return;
+    }
+    D_FE_000FC844 = 0;
+    if (D_FE_000FC82C == 0 && IsEmpty(&g_pMcpGlobals.instance->prompts)) {
+        return;
+    }
+    if (D_FE_000FC82C == 0 || --D_FE_000FC82C == 0) {
+        MutexTracker lock;
+
+        if (IsEmpty(&g_pMcpGlobals.instance->prompts)) {
+            HUDPROMQ_Terminate__Fb(0);
+            return;
+        }
+        __12MutexTrackeri(&lock, g_pMcpGlobals.instance->mutex);
+        if (!G_autosaveForce || PeekLast__t5Queue2Z14tHUDPROMQ_NODEUi8(&g_pMcpGlobals.instance->prompts)->text != 0x63A) {
+            G_autosaveForce = 0;
+        }
+        if ((!G_NetworkSupressingMemcard && !MEMCARDCLIENT_MemcardIsBusy__Fb(0)) || G_autosaveForce) {
+            PromptNode node;
+
+            G_autosaveForce = 0;
+            DeQueWithMemsetZero__t5Queue2Z14tHUDPROMQ_NODEUi8P14tHUDPROMQ_NODE(&g_pMcpGlobals.instance->prompts, &node);
+            if ((node.text != 0xB2A && node.text != 0xB2D && node.text != 0x63E && node.text != 0xB2E)
+                || !MEMCARDCLIENT_IsAutoSaveSlotSet__Fv()) {
+                D_FE_000FC820 = node.style;
+                HUDPROMQ_Show__Fii(node.text, node.answer);
+                HUDPROMQ_PauseModeKick__Fv();
+            }
+            _$_12MutexTracker(&lock, 2);
+            return;
+        }
+        _$_12MutexTracker(&lock, 2);
+    } else {
+        HUDDIAG_RefreshHide__FUi(5);
+        FADEOVERLAYOBJ_Refresh__FP12tFADEOVERLAYUiUcUcUcb(D_FE_001BEAC0, 0xB0000000, 0x20, 0x20, 3, 0);
+    }
+    if (D_FE_000FC834) {
+        D_FE_000FC834--;
+        return;
+    }
+    HUD_SetWidgetVisibility__FUib(D_FE_000FC850[D_FE_000FC84C].icon, 1);
+    if (D_FE_000FC820) {
+        if (buttons & 0x80) {
+            D_FE_000FC844 = 1;
+            HUDSOUND_Play__F9eHUDSOUND(1);
+            D_FE_000FC82C = 1;
+        } else {
+            HUDPROMQ_ShowFor__FUi(5);
+        }
+    }
+}

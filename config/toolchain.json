@@ -311,6 +311,46 @@
       "reproduce": "the patches and the build scripts are in the private kit, work/E0/toolchains/loopalign-div"
     },
     {
+      "id": "retail4",
+      "scope": "the bodies of the level modules",
+      "provenance": "The loopalign-div compiler with five changes (expr.c, loop.c, config/mips/mips.c), and the loopalign assembler with one more change in mips_emit_delays and its caller (gas/config/tc-mips.c).  External binaries: pinned by hash, never rebuilt here and never committed.",
+      "toolchain": {
+        "cc1_sha256": "2385520d016d2f5f074d7257ce91106111d6f75cea94d31e7b8f602888d341b0",
+        "as_sha256": "0098d837983e021e7bcf6eebce53623c3b18b18a989d5ebc935c09807381bb74"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0"
+        ]
+      },
+      "measured_cause": "Five differences measured on families that did not match: clear_storage passes the address and the size of memset through fresh registers; a class aggregate is always cleared before it is initialised; the invariant motion threshold of the loop pass is larger by 14 (a fitted value: the families measured need between 13 and 14); a variadic function saves its registers in descending order; a division that follows a barrier takes two nops.  And the retail assembler leaves the labels in front of the hazard nop of a mtc1 or of a floating point comparison.",
+      "regression_control": "The 12 064 proved sources of the level modules were compiled with the route and with loopalign-div.  The route reproduces 11 825 of them, the reference 11 826: 6 are gained and 7 are lost.",
+      "verdict": "route accepted for the bodies that need it, and not as a replacement: it loses 7 bodies (four SOUND_Init, three GENPAR_QwarkBlasterSmokeRingEmit).  The loop threshold is a fitted constant, not a claim about the retail compiler's sources.",
+      "reproduce": "the patches and the build scripts are in the private kit, work/E0/toolchains/retail4"
+    },
+    {
+      "id": "retail4-div",
+      "scope": "the bodies of the level modules",
+      "provenance": "The retail4 compiler with the paddings of the divisions decided before the second scheduling pass instead of after it, and without the class aggregate rule; same assembler.  External binaries: pinned by hash, never rebuilt here and never committed.",
+      "toolchain": {
+        "cc1_sha256": "5ddc3b2728b6c909a72e6c32f2c13c5e86d3563cd75162aebfbb750654e95668",
+        "as_sha256": "0098d837983e021e7bcf6eebce53623c3b18b18a989d5ebc935c09807381bb74"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0"
+        ]
+      },
+      "measured_cause": "The instruction that decides the padding of a div.s is, in many bodies, the one that precedes it before the second scheduling pass, not the one that precedes it in the final code.",
+      "regression_control": "The 12 064 proved sources of the level modules were compiled with the route and with loopalign-div.  The route reproduces 11 840 of them, the reference 11 826: 42 are gained and 28 are lost.",
+      "verdict": "route accepted for the bodies that need it, and not as a replacement: it loses 28 bodies, so the rule is still an incomplete model.  A body proved with it is byte-exact.",
+      "reproduce": "the patches and the build scripts are in the private kit, work/E0/toolchains/retail4-div"
+    },
+    {
       "id": "boot-astragf",
       "scope": "the bodies of the boot whose frame saves a callee-saved floating-point register",
       "provenance": "The ASTRA tree, copied, with the three deviations of the RAC2 patch undone.  External binary: pinned by hash, never rebuilt here and never committed.",

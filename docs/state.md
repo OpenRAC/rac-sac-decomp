@@ -4,7 +4,27 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-21** (the second per-level variants lot).
+Last update: **2026-12-21** (the third per-level variants lot).
+
+The third variants lot proves 468 level function units: the two-dimensional
+mesh readers, the HUD animations, the particle emitters and their inlined
+update functions, the moby draw helpers.  Most are again variants of the same
+functions, one body per module, and each body counts as its own unit.  The
+tables now report 12,532/25,377 level functions (1,377,116 bytes) and
+874/3,819 boot functions; the report gives 18.10% of the code.
+
+Two compiler routes were added to `config/toolchain.json`: `retail4` (memset
+arguments, class aggregates, invariant motion threshold, variadic saves, and
+labels in front of the hazard nops) gains 6 bodies and loses 7 on the control
+over the 12,064 sources proved before this lot; `retail4-div` (padding of the
+divisions decided before the second scheduling pass) gains 42 and loses 28.
+Neither replaces the other routes: each is used only for the bodies that need
+it.
+
+Every source was compiled and linked at every one of its placements. The full
+disc was not recomposed for this lot.
+
+Last update before: **2026-12-21** (the second per-level variants lot).
 
 The second variants lot proves 143 level function units: the remaining draw
 manager bodies, the front end and level start functions, the rocket and smoke
