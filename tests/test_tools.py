@@ -306,6 +306,35 @@ class VersionsTest(unittest.TestCase):
         self.assertEqual(us_progs[0][0], "boot")
         self.assertEqual(pal_progs[0][0], "boot")
 
+    def test_read_disc_falls_back_to_the_dump(self) -> None:
+        import dataclasses
+        import hashlib
+        boot = b"\x7fELF synthetic boot"
+        modules = {"BIN/A.REL": b"first", "BIN/B.REL": b"second"}
+        v = dataclasses.replace(versions.get("pal"), boot_size=len(boot),
+                                exe_sha256=hashlib.sha256(boot).hexdigest())
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(versions, "ROOT", Path(tmp)), \
+                mock.patch.object(versions, "MODULE_COUNT", 2), \
+                mock.patch.object(versions, "find_disc", return_value=None):
+            with self.assertRaises(SystemExit):  # neither disc nor dump
+                versions.read_disc(v)
+            base = Path(tmp) / "baserom" / v.key
+            (base / "BIN").mkdir(parents=True)
+            (base / v.exe).write_bytes(boot)
+            for path, data in modules.items():
+                (base / path).write_bytes(data)
+            (base / "manifest.json").write_text(json.dumps({"modules": {
+                path: hashlib.sha256(data).hexdigest() for path, data in modules.items()}}))
+            self.assertEqual(versions.read_disc(v), (boot, modules))
+            (base / "BIN/B.REL").write_bytes(b"changed")
+            with self.assertRaises(SystemExit):  # a module changed since the dump
+                versions.read_disc(v)
+            (base / "BIN/B.REL").write_bytes(b"second")
+            (base / v.exe).write_bytes(b"another boot")
+            with self.assertRaises(SystemExit):  # not this version's boot executable
+                versions.read_disc(v)
+
     def test_compare_code_spans(self) -> None:
         # Exact match
         code1 = b"\x27\xbd\xff\xf0\xff\xb0\x00\x00"

@@ -5,7 +5,8 @@ The releases of the game this repository builds, and their programs (docs/setup/
   python3 tools/versions.py                         # the table of versions
   python3 tools/versions.py dump [--version K]      # programs from the disc image into baserom/
   python3 tools/versions.py config [--version K]    # config/versions/<K>/programs.tsv from the dump
-  python3 tools/versions.py check [--version K]     # the dump against the committed programs.tsv
+  python3 tools/versions.py check [--version K]     # the disc, or without it the dump, against
+                                                    # the committed programs.tsv
 
 Every version is one disc image in baserom/ (named as in VERSIONS; hard-link it from wherever
 your discs live, never commit it). Its programs are the boot executable and the 31 SNR2
@@ -153,11 +154,41 @@ def find_disc(v: Version, user_path: Path | None = None) -> Path | None:
     return None
 
 
+def read_dump(v: Version) -> tuple[bytes, dict[str, bytes]] | None:
+    """V's programs as dump wrote them in baserom/<key>/, or None when there is no dump.
+
+    The boot executable must be V's, and each module must still have the SHA-256 that
+    dump recorded in manifest.json: a damaged or partial dump stops here."""
+    base = ROOT / "baserom" / v.key
+    manifest_path = base / "manifest.json"
+    if not manifest_path.is_file():
+        return None
+    where = base.relative_to(ROOT)
+    try:
+        modules = json.loads(manifest_path.read_text())["modules"]
+        boot = (base / v.exe).read_bytes()
+        rels = {path: (base / rel.MODULE_DIR / Path(path).name).read_bytes() for path in modules}
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        sys.exit(f"{where}: unreadable dump ({e}); dump it again from the disc")
+    if len(boot) != v.boot_size or hashlib.sha256(boot).hexdigest() != v.exe_sha256:
+        sys.exit(f"{where}/{v.exe} is not {v.label}'s boot executable; dump it again from the disc")
+    if len(rels) != MODULE_COUNT:
+        sys.exit(f"{where}: expected {MODULE_COUNT} modules, found {len(rels)}; dump it again from the disc")
+    for path, data in rels.items():
+        if hashlib.sha256(data).hexdigest() != modules[path]:
+            sys.exit(f"{where}/{rel.MODULE_DIR}/{Path(path).name} changed since the dump; dump it again")
+    return boot, rels
+
+
 def read_disc(v: Version, image_path: Path | None = None) -> tuple[bytes, dict[str, bytes]]:
-    """Return (boot_bytes, {rel_path: rel_bytes}) from V's disc."""
+    """Return (boot_bytes, {rel_path: rel_bytes}) from V's disc, or without it from its dump."""
     disc_path = find_disc(v, image_path)
     if not disc_path:
-        sys.exit(f"missing disc image for {v.label} (looked in baserom/{v.iso}; see docs/setup/versions.md)")
+        dumped = read_dump(v)
+        if dumped:
+            return dumped
+        sys.exit(f"missing disc image for {v.label} (looked in baserom/{v.iso}, and for a dump in "
+                 f"baserom/{v.key}/; see docs/setup/versions.md)")
     with IsoDisc(disc_path) as disc:
         info = disc.inspect()
         if info["boot_file"] != v.exe:
@@ -353,7 +384,7 @@ def check(v: Version, image_path: Path | None = None) -> bool:
     for r in bad[:10]:
         print(f"  {v.key}: differs: {r}")
     disc_p = find_disc(v, image_path)
-    loc_str = str(disc_p) if disc_p else "unknown location"
+    loc_str = str(disc_p) if disc_p else f"the dump in baserom/{v.key}/"
     if not bad:
         prog_count = sum(1 for r in want if r[1] == "-")
         print(f"{v.key} ({v.label}): disc image matches committed programs.tsv ({prog_count} programs, {len(want)} sections) [source: {loc_str}]")
