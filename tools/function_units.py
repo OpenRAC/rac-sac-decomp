@@ -421,6 +421,12 @@ def defined_function(text: str) -> str:
     return next((name for static, name in reversed(found) if not static), found[-1][1])
 
 
+def missing_sources(sources, root: Path = ROOT) -> list[str]:
+    """Sources named by a placement table that are not in the repository."""
+    return [f"{source}: carries placements, but the file does not exist"
+            for source in sorted(sources) if not (root / source).is_file()]
+
+
 def invariants() -> list[str]:
     """Problems of the published tables and sources against the unit tables."""
     problems = []
@@ -431,6 +437,7 @@ def invariants() -> list[str]:
         if unit["source"]:
             by_source[unit["source"]].append(unit)
     placed = Counter(row["source"] for row in records(BODIES))
+    problems += missing_sources(placed)
     for source, count in placed.items():
         units = by_source.get(source, [])
         if len(units) != 1:

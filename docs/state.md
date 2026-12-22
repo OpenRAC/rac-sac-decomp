@@ -4,12 +4,27 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-22** (fifth lot, close of the campaign).
+Last update: **2026-12-22** (correction of the published figures, and the
+vendor screen).
+
+**The figures of the fifth lot were too high.** The placement table still held
+the rows of 28 sources that were not in the repository: 20 withdrawn or held
+back, and the 8 variants of `SCRNVENDOR_Render`. The report gave 24.90%; the
+repository then held 23.73% (1,934,372 bytes). The rows are removed, and
+`tools/function_units.py --check` now fails when a placement names a source
+that does not exist.
+
+`SCRNVENDOR_Render` (8 variants, 33,616 bytes, 30 placements) is added with the
+maintainer's agreement: twice, the two branches of a test have the same body,
+as in the retail code. The tables now report 12,770/22,925 level functions
+(1,896,488 bytes) and 874/3,819 boot functions; the report gives 24.15%.
+
+Last update before: **2026-12-22** (fifth lot, close of the campaign).
 
 252 sources are added: the start-up function of 30 level modules, the particle
 system set-up, 79 small functions with a `switch`, particle emitters and the
-enemy vehicles. The tables now report 12,790/22,925 level functions (1,957,700
-bytes) and 874/3,819 boot functions; the report gives 24.90% of the code. Many
+enemy vehicles. This lot first published 12,790 level functions and
+24.90% of the code; those figures were wrong and are corrected above. Many
 of the sources are variants of one function that differ by module, and the
 tables count each body. Every source was compiled and linked at every one of
 its placements; the full disc was not recomposed.

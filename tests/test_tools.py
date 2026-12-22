@@ -23,12 +23,24 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import disc  # noqa: E402
 import function_inventory as inventory  # noqa: E402
+import function_units  # noqa: E402
 import lot_table  # noqa: E402
 import mangle  # noqa: E402
 import versions  # noqa: E402
 import version_check  # noqa: E402
 import gen_progress_report  # noqa: E402
 from c_source_policy import policy_errors  # noqa: E402
+
+
+class MissingSourcesTest(unittest.TestCase):
+    """A placement whose source was removed must not be counted in silence."""
+
+    def test_only_the_absent_source_is_reported(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "kept.c").write_text("int kept;\n", encoding="utf-8")
+            problems = function_units.missing_sources(["kept.c", "removed.c"], Path(folder))
+        self.assertEqual(len(problems), 1)
+        self.assertIn("removed.c", problems[0])
 
 
 class SwitchLabelsTest(unittest.TestCase):
