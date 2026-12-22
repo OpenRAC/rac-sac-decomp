@@ -4,7 +4,24 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-18** (the twins, near-twin and authored-wave branch).
+Last update: **2026-12-21** (the internal twin lot).
+
+The twin lot proves 42 level function units at 464 placements, covering
+24,268 bytes by placement, in all 31 modules. Each unit is an open function
+whose relocation-masked body equals the body of an already proved function
+of this repository; the port keeps the retail symbol, the retail callee and
+the retail globals, and its header cites the source it was ported from. The
+unit tables now report 11,467/25,377 level functions (676,404 bytes) and,
+unchanged, 866/3,819 boot functions. Every source was recompiled and
+linked again at every placement, the 31 rebuilt modules are identical to
+the retail ones, and the recomposed USA disc hashes to the pinned
+`128abfa2fb8eb4dc253513d3beb9029dfb8698966ecc7b8266230e8739b8e908`. One
+attempt is retained in `nonmatching/levels/`: the body of
+`RATCHET_UpdateDeathCamera__FP6PLAYER` carries one more local data
+reference than the donor's source can name, and its five placements stay
+open until that reference is named in every module.
+
+Last update before: **2026-12-18** (the twins, near-twin and authored-wave branch).
 
 The branch `match/rac5-twins-and-wave1` adds 2,144 level function units
 at 40,443 placements, covering 6,078,236 bytes by placement in all 31
