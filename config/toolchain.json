@@ -371,6 +371,49 @@
       "reproduce": "the patches and the build scripts are in the private kit, work/E0/toolchains/retail4-init"
     },
     {
+      "id": "linelabels",
+      "scope": "the bodies of the level modules",
+      "provenance": "The pinned compiler and assembler sources with 32 further changes, made and built independently of the retail4 routes: the rules of wideargs, gprfirst, loopalign and retail4 written again, the -fline-labels option, and the removal of additions that the Cygnus tree received in 1998 and 1999.  External binaries: pinned by hash, never committed.  The full difference is docs/toolchains/linelabels.patch.",
+      "toolchain": {
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1_sha256": "4264339d75ba1b121ee75c0279a7ef912443b66d131b0023975a5b6e162b394d",
+        "as_sha256": "fecf259cbb7aaac2675cc2e127ede37c90b7552f6768fb54db22daf34642c777"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0"
+        ]
+      },
+      "measured_cause": "The retail middle end lacks passes that the pinned Cygnus tree has: deletion of null pointer checks, code hoisting under -Os, reduction of expression tree depth, recombination and derivation of induction variables, block merging, tail recursion for call statements.  And the retail objects carry the line and block labels of a -g compilation, which stop the assembler and the delay slot pass from moving instructions; -fline-labels emits those labels without the debug information.  zlib is linked into the game and its source is public: inflate, inflate_fast and crc32 are exact at -Os with these changes and not without them.",
+      "regression_control": "The 17 267 proved sources of the level modules were compiled with the route and with a build of the pinned sources, all at -O2 -G0.  The route reproduces 16 870 of them, the reference 14 763.  The other 397 belong to other routes, 75 of them to the pinned one, and keep their route.",
+      "verdict": "route accepted for the bodies that need it, and not as a replacement of the pinned chain.  Two changes are less certain than the others: without reduce_expression_tree_depth (fold-const.c) and without the conversion of biv increments (loop.c), six sources of this lot had to be written differently.  Both are kept because crc32 needs the two together.  The rules are models of the retail output, not claims about the retail compiler's sources.",
+      "variants": "-Os -G0 for zlib only; -fno-sqrt-line for six bodies in which a square root carries no line label.",
+      "reproduce": "apply docs/toolchains/linelabels.patch to the pinned compiler and assembler sources"
+    },
+    {
+      "id": "linelabels-init",
+      "scope": "the static initialisers of the level modules, and DamCow_Update__FP4Mobyf",
+      "provenance": "The linelabels sources with the changes of the retail4-init route written again (rtl.def, c-typeck.c, expr.c, config/mips/mips.c and mips.md) and one more in flow.c.  It is not the binary of retail4-init, which stays pinned as it was.  External binaries: pinned by hash, never committed.  The full difference is docs/toolchains/linelabels-init.patch.",
+      "toolchain": {
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1_sha256": "dc22ef31b6c73951c0b9577cca2eb5fd2a599a1d10de52023b1f7230db48faaa",
+        "as_sha256": "f43004312b0d556a6530703309a36cb320a2f6b537e4c490e9b24889d2cd2bcd"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0"
+        ]
+      },
+      "measured_cause": "The causes recorded for retail4-init, and one more: when the register usage is counted again after the combine pass, a register that only a lone USE mentions is not counted.  The start-up functions that build an ApeArray, whose flags word is a structure of two bit-fields, show it.",
+      "regression_control": "The 17 267 proved sources of the level modules were compiled with the route and with linelabels, all at -O2 -G0.  The route reproduces 16 868 of them, linelabels 16 870.  All sources recorded for retail4-init or for this route are exact with it.",
+      "verdict": "route accepted for the bodies that need it, and not as a replacement of linelabels: the order of the rtl codes loses ordinary bodies.",
+      "reproduce": "apply docs/toolchains/linelabels-init.patch to the pinned compiler and assembler sources"
+    },
+    {
       "id": "boot-astragf",
       "scope": "the bodies of the boot whose frame saves a callee-saved floating-point register",
       "provenance": "The ASTRA tree, copied, with the three deviations of the RAC2 patch undone.  External binary: pinned by hash, never rebuilt here and never committed.",

@@ -1,0 +1,30 @@
+/* HUD_ShowAmmoCounter__Fi -- 104 bytes.
+ *
+ * One source for every placement of this function in the level modules;
+ * the placements are listed in config/levels/bodies.tsv.
+ *
+ * Requests that the ammo counter be shown for the given number of frames,
+ * unless the element is locked.
+ */
+
+typedef struct HUD_MainHudElementData {
+    unsigned int state;         /* 0x00 */
+    char pad_04[4];
+    int request;                /* 0x08 */
+    char pad_0C[4];
+    int locked;                 /* 0x10 */
+    char pad_14[0xC];
+    unsigned int showTime;      /* 0x20 */
+} HUD_MainHudElementData;
+
+extern HUD_MainHudElementData HUD_AmmoCounterData;
+
+void HUD_ShowAmmoCounter__Fi(int frames)
+{
+    HUD_MainHudElementData *data = &HUD_AmmoCounterData;
+
+    if (data->locked == 0) {
+        data->request = 2;
+        data->showTime = (unsigned int)(frames * 0.016667f * 30.0f);
+    }
+}

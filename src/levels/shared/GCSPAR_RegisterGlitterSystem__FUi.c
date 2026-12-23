@@ -1,0 +1,37 @@
+/* GCSPAR_RegisterGlitterSystem__FUi -- 84 bytes.
+ *
+ * One source for every placement of this function in the level modules;
+ * the placements are listed in config/levels/bodies.tsv.
+ *
+ * Sets the vertex format and the primitive type of the material, then creates and
+ * registers the particle system of the glitter.
+ */
+
+struct PAR_Group;
+struct PAR_UpdateAndTesselateContext;
+
+/* What a particle system is made of; only the particle module looks inside. */
+typedef struct PAR_System {
+    int words[8];                           /* 0x00 */
+} PAR_System;
+
+typedef void PAR_ClearFunc(struct PAR_Group *group);
+typedef int PAR_UpdateAndTesselateFunc(void *unused, int unusedCount, const struct PAR_Group *group, const struct PAR_UpdateAndTesselateContext *context);
+
+extern unsigned int DRAW_SetMaterialVertFormat__FUi15DRAW_VertFormat(unsigned int material, int format);
+extern unsigned int DRAW_SetMaterialPrimType__FUi13DRAW_PrimType(unsigned int material, int prim);
+extern void PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(PAR_System *system,
+    unsigned int material, PAR_UpdateAndTesselateFunc *update, int size, int first, int kind, PAR_ClearFunc *clear);
+extern void PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
+extern int GCSPAR_GlitterUpdateAndTesselate__FPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext(void *unused, int unusedCount, const struct PAR_Group *group, const struct PAR_UpdateAndTesselateContext *context);
+
+void GCSPAR_RegisterGlitterSystem__FUi(unsigned int material)
+{
+    PAR_System system;
+
+    material = DRAW_SetMaterialVertFormat__FUi15DRAW_VertFormat(material, 1);
+    material = DRAW_SetMaterialPrimType__FUi13DRAW_PrimType(material, 3);
+    PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(&system,
+        material, GCSPAR_GlitterUpdateAndTesselate__FPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext, 0x14, 0, -1, 0);
+    PAR_RegisterSystem__FPC10PAR_System(&system);
+}

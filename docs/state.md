@@ -4,7 +4,39 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-22** (correction of the published figures, and the
+Last update: **2026-12-22** (4,497 more level functions, and two compiler
+routes).
+
+4,497 level sources are added. The tables report 17,267/22,925 level functions
+(4,215,644 bytes) and, unchanged, 874/3,819 boot functions; the report gives
+52.60% of the code, from 24.15%. Every source was compiled and linked at every
+one of its placements. 242 records of `nonmatching/levels/` are removed because
+their function is now proved. Many of the sources are per-module variants of
+one function, and the tables count each body.
+
+**Two routes are added, `linelabels` and `linelabels-init`.** The pinned tree has
+passes that the retail compiler lacks, most of them added by Cygnus in 1998 and
+1999, and the retail objects carry the line and block labels of a `-g`
+compilation, which stop the assembler and the delay slot pass from moving
+instructions. With those differences removed, one compiler reproduces 16,870 of
+the 17,267 level sources at `-O2 -G0`; the pinned one reproduces 14,763. zlib is
+the independent check, because its source is public: `inflate`, `inflate_fast`
+and `crc32` are exact at `-Os` with this compiler, and not with the pinned one. 495 sources of this lot
+use the two routes; the others keep the route they were proved on. The patches
+are in `docs/toolchains/`, the measurements in `config/toolchain.json`.
+
+**245 matching functions (391,628 bytes) are held back** and listed in
+`docs/held-level-bodies.md`. Nearly all of them match only with an unread or
+overwritten value, a repeated test or two equal branches that the retail code
+itself contains. Six are static initialisers (160,848 bytes): five need a counter
+that nothing reads, one writes to an object declared const.
+
+`tools/check_repository.py` allows `config/levels/body_sources.tsv` up to 8 MiB:
+the table has one row per source and passed the 4 MiB limit. Thirteen source
+hashes in the two source tables were out of date after comment changes, two of
+them before this lot; they are corrected. No object hash changed.
+
+Last update before: **2026-12-22** (correction of the published figures, and the
 vendor screen).
 
 **The figures of the fifth lot were too high.** The placement table still held
@@ -819,3 +851,7 @@ If a session is interrupted:
   `rac5-sdk991111sync` may serve level bodies. Each needs a measured cause
   and a regression control over the proved bodies; the candidates are the
   records in `nonmatching/levels/` that name a route.
+- Whether a source may keep a redundant operation that the retail code performs
+  (`docs/held-level-bodies.md`).
+- Whether `linelabels` should replace the older level routes. It reproduces most
+  of their sources, but 397 sources still need another route.

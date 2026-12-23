@@ -1,0 +1,1066 @@
+diff --git a/gas/config/tc-mips.c b/gas/config/tc-mips.c
+index a920cf6..6098b44 100644
+--- a/gas/config/tc-mips.c
++++ b/gas/config/tc-mips.c
+@@ -721,7 +721,6 @@ rac2_div_code_distance ()
+ }
+ 
+ 
+-static int rac2_mtc1_nop_ok PARAMS ((struct mips_cl_insn *ip));
+ 
+ static int insn_uses_reg PARAMS ((struct mips_cl_insn *ip,
+ 				  unsigned int reg, enum mips_regclass class));
+@@ -1569,7 +1568,9 @@ append_insn (place, ip, address_expr, reloc_type, unmatched_hi)
+       if (! mips_opts.mips16
+ 	  && mips_opts.isa < 4
+ 	  && (((prev_pinfo & INSN_LOAD_COPROC_DELAY)
+-               && ! cop_interlocks)
++               && ! cop_interlocks
++               && ! (mips_cpu == 5900
++                     && strcmp (prev_insn.insn_mo->name, "mfc1") == 0))
+ 	      || (! gpr_interlocks
+ 		  && (prev_pinfo & INSN_LOAD_MEMORY_DELAY))))
+ 	{
+@@ -1612,20 +1613,18 @@ append_insn (place, ip, address_expr, reloc_type, unmatched_hi)
+              user specified delays!  */
+ 	  if (prev_pinfo & INSN_WRITE_FPR_T)
+ 	    {
+-	      if ((mips_optimize == 0
++	      if (mips_optimize == 0
+ 		  || insn_uses_fpr_exact (ip,
+-					   ((prev_insn.insn_opcode >> OP_SH_FT)
+-					    & OP_MASK_FT)))
+-					   && rac2_mtc1_nop_ok (ip))
++					  ((prev_insn.insn_opcode >> OP_SH_FT)
++					   & OP_MASK_FT)))
+ 		++nops;
+ 	    }
+ 	  else if (prev_pinfo & INSN_WRITE_FPR_S)
+ 	    {
+-	      if ((mips_optimize == 0
++	      if (mips_optimize == 0
+ 		  || insn_uses_fpr_exact (ip,
+-					   ((prev_insn.insn_opcode >> OP_SH_FS)
+-					    & OP_MASK_FS)))
+-					   && rac2_mtc1_nop_ok (ip))
++					  ((prev_insn.insn_opcode >> OP_SH_FS)
++					   & OP_MASK_FS)))
+ 		++nops;
+ 	    }
+ 	  else
+@@ -1708,33 +1707,6 @@ append_insn (place, ip, address_expr, reloc_type, unmatched_hi)
+ 	    nops += 1;
+ 	}
+ 
+-      /* RAC2: require two emitted slots between a code label and a division-
+-   family operation. This is a minimum, not an addition: an existing
+-   coprocessor hazard nop contributes to the floor. No observed code
+-   label means no label-driven padding.
+-
+-
+-
+-
+-
+-
+-    */
+-      if (rac2_div_label_defined
+-	  && ! mips_opts.mips16
+-	  && rac2_div_erratum_p (ip)
+-	  && rac2_div_code_label_segment == now_seg
+-	  && rac2_div_code_distance () < 2)
+-	{
+-	  int rac2_need = 2 - rac2_div_code_distance ();
+-	  if (nops < rac2_need)
+-	    nops = rac2_need;
+-
+-	  /* A division label denotes the inserted padding, as in the oracle. */
+-	  if (insn_labels != NULL && ! mips_opts.noreorder
+-	      && ! prev_insn_unreordered)
+-	    rac2_div_keep_labels = 1;
+-	}
+-
+       /* RAC2: an immediately preceding sync.p also requires one nop before
+    this COP1 family. Match the exact mnemonic: sync and sync.l share
+    INSN_SYNC but do not trigger the measured rule. This is another
+@@ -1755,6 +1727,28 @@ append_insn (place, ip, address_expr, reloc_type, unmatched_hi)
+       if (prev_insn_unreordered)
+ 	nops = 0;
+ 
++      /* RAC2: require two emitted slots between a code label and a division-
++   family operation. This is a minimum, not an addition: an existing
++   coprocessor hazard nop contributes to the floor. No observed code
++   label means no label-driven padding.  Like the branch floor below, this
++   comes after the noreorder reset: a label that follows a filled delay slot
++   counts.  */
++      if (rac2_div_label_defined
++	  && ! mips_opts.mips16
++	  && rac2_div_erratum_p (ip)
++	  && rac2_div_code_label_segment == now_seg
++	  && rac2_div_code_distance () < 2)
++	{
++	  int rac2_need = 2 - rac2_div_code_distance ();
++	  if (nops < rac2_need)
++	    nops = rac2_need;
++
++	  /* A division label denotes the inserted padding, as in the oracle. */
++	  if (insn_labels != NULL && ! mips_opts.noreorder
++	      && ! prev_insn_unreordered)
++	    rac2_div_keep_labels = 1;
++	}
++
+       /* RAC2: the floor also starts at the end of a branch group.  This test
+    runs after the noreorder reset on purpose: the measured site keeps its
+    branch and delay slot inside a compiler .set noreorder block and its
+@@ -1845,6 +1839,11 @@ append_insn (place, ip, address_expr, reloc_type, unmatched_hi)
+ 	      frag_grow (40);
+ 	    }
+ 
++	  /* The retail R5900 assembler leaves the labels in front of the nops:
++	     a branch to the label also runs them.  */
++	  if (mips_cpu == 5900)
++	    rac2_div_keep_labels = 1;
++
+ 	  for (l = rac2_div_keep_labels ? NULL : insn_labels; l != NULL; l = l->next)
+ 	    {
+ 	      assert (S_GET_SEGMENT (l->label) == now_seg);
+@@ -2514,8 +2513,8 @@ mips_emit_delays (insns)
+ 	   && mips_opts.isa < 4
+ 	   && (! cop_interlocks
+                && (prev_insn.insn_mo->pinfo
+-                   & (INSN_LOAD_COPROC_DELAY
+-                      | INSN_COPROC_MOVE_DELAY
++                   & ((insns
++		       ? (INSN_LOAD_COPROC_DELAY | INSN_COPROC_MOVE_DELAY) : 0)
+                       | INSN_WRITE_COND_CODE))))
+ 	  || (! hilo_interlocks
+ 	      && (prev_insn.insn_mo->pinfo
+@@ -2583,7 +2582,8 @@ mips_emit_delays (insns)
+ 	      frag_new (0);
+ 	    }
+ 
+-	  for (l = insn_labels; l != NULL; l = l->next)
++	  /* As in append_insn, the labels stay in front of the nops.  */
++	  for (l = mips_cpu == 5900 ? NULL : insn_labels; l != NULL; l = l->next)
+ 	    {
+ 	      assert (S_GET_SEGMENT (l->label) == now_seg);
+ 	      l->label->sy_frag = frag_now;
+@@ -2628,32 +2628,6 @@ insn_uses_fpr_exact (ip, reg)
+   return 0;
+ }
+ 
+-/* Private compatibility restricted to measured producer/consumer roles.
+-   Cleared history is not a function boundary. No game name/address policy. */
+-static int
+-rac2_mtc1_nop_ok (ip)
+-     struct mips_cl_insn *ip;
+-{
+-  unsigned int gpr, fpr;
+-  if (prev_insn.insn_mo == 0 || strcmp (prev_insn.insn_mo->name, "mtc1") != 0)
+-    return 1;
+-  if (prev_prev_insn.insn_mo != 0 && prev_prev_insn.insn_mo != &dummy_opcode)
+-    return 1;
+-  gpr = (prev_insn.insn_opcode >> OP_SH_RT) & OP_MASK_RT;
+-  fpr = (prev_insn.insn_opcode >> OP_SH_FS) & OP_MASK_FS;
+-  if (fpr != 0 || ip->insn_mo == 0)
+-    return 1;
+-  if (gpr == 4 && strcmp (ip->insn_mo->name, "cvt.s.w") == 0
+-      && ((ip->insn_opcode >> OP_SH_FS) & OP_MASK_FS) == 0
+-      && ((ip->insn_opcode >> OP_SH_FD) & OP_MASK_FD) == 0)
+-    return 0;
+-  if (gpr == 0 && strcmp (ip->insn_mo->name, "c.lt.s") == 0
+-      && ((ip->insn_opcode >> OP_SH_FS) & OP_MASK_FS) == 12
+-      && ((ip->insn_opcode >> OP_SH_FT) & OP_MASK_FT) == 0)
+-    return 0;
+-  return 1;
+-}
+-
+ static void
+ macro_build (char *place,
+ 	     int *counter,
+@@ -3326,30 +3300,77 @@ load_register (counter, reg, ep, dbl)
+ 
+          0x0005353535353106 -> ori 0xa6a6 ; dsll 16 ; ori 0xa6a6 ; dsll 11 ;
+          ori 0x106, and 0x000000ff000000ff -> ori 0xff00 ; dsll 24 ; ori 0xff.
+-         Every multi-instruction 64-bit constant in the game's expected
+-         listings follows this rule, including the zero-middle GS masks the
+-         first version of this change handled and values the generic search
+-         below would build with lui/dsll32.  Two shapes keep their existing
+-         expansion because the listings show them that way: a plain low mask
+-         2^n - 1 (li -1 ; dsrl) and values whose high word is all ones.  */
++         A value that starts with ones has two shorter forms, tried first:
++
++         - ones from bit 63 down to bit N, then zeros: li -1 ; dsll N, the
++           mirror of the li -1 ; dsrl of a low mask 2^n - 1 (which is left
++           to the code below).  0x8000000000000000 -> li -1 ; dsll32 31.
++         - at least 17 leading ones: shifting right by at most 16 bits
++           leaves a sign-extended 32-bit value, so lui and ori build the
++           top and one more ori the bits that were shifted out.  The
++           smallest shift that works is the one that brings the highest
++           clear bit down to bit 30.
++           0xfffffffeffffffff -> lui 0xbfff ; ori 0xffff ; dsll 2 ; ori 3.
++
++         Every 64-bit constant of the retail code built with this assembler
++         follows these rules; the prebuilt SDK and libgcc objects have the
++         generic GNU expansion.  */
+       {
+         unsigned long long wide = ((unsigned long long) (unsigned long)
+                                    (hi32.X_add_number & 0xffffffff)) << 32
+           | (unsigned long long) (unsigned long)
+             (lo32.X_add_number & 0xffffffff);
+ 
+-        if ((hi32.X_add_number & 0xffffffff) != 0xffffffff
+-            && (wide & (wide + 1)) != 0)
++        if ((wide & (wide + 1)) != 0)
+           {
+             expressionS field;
+             int top, cur, next, amount;
+             unsigned long long rest;
+ 
++            field.X_op = O_constant;
++
++            /* The highest clear bit; there is one, since -1 is a 16 bit
++               value.  */
++            top = 63;
++            while (((wide >> top) & 1) != 0)
++              top--;
++
++            if ((~wide & (~wide + 1)) == 0)
++              {
++                field.X_add_number = (offsetT) -1;
++                macro_build ((char *) NULL, counter, &field, "addiu", "t,r,j",
++                             reg, 0, (int) BFD_RELOC_LO16);
++                amount = top + 1;
++                macro_build ((char *) NULL, counter, NULL,
++                             (amount >= 32) ? "dsll32" : "dsll", "d,w,<",
++                             reg, reg, (amount >= 32) ? amount - 32 : amount);
++                return;
++              }
++
++            if (top <= 46)
++              {
++                amount = top - 30;
++                field.X_add_number = (valueT) (offsetT)
++                  ((wide >> amount) & 0xffffffff);
++                macro_build ((char *) NULL, counter, &field, "lui", "t,u",
++                             reg, (int) BFD_RELOC_HI16);
++                if ((field.X_add_number & 0xffff) != 0)
++                  macro_build ((char *) NULL, counter, &field, "ori", "t,r,i",
++                               reg, reg, (int) BFD_RELOC_LO16);
++                macro_build ((char *) NULL, counter, NULL, "dsll", "d,w,<",
++                             reg, reg, amount);
++                field.X_add_number = (valueT) (offsetT)
++                  (wide & ((1ULL << amount) - 1));
++                if (field.X_add_number != 0)
++                  macro_build ((char *) NULL, counter, &field, "ori", "t,r,i",
++                               reg, reg, (int) BFD_RELOC_LO16);
++                return;
++              }
++
+             top = 63;
+             while (((wide >> top) & 1) == 0)
+               top--;
+             cur = top - 15;
+-            field.X_op = O_constant;
+             field.X_add_number = (valueT) (offsetT) (wide >> cur);
+             macro_build ((char *) NULL, counter, &field, "ori", "t,r,i",
+                          reg, 0, (int) BFD_RELOC_LO16);
+@@ -3505,8 +3526,14 @@ load_register (counter, reg, ep, dbl)
+ 
+       if ((freg == 0) && (lo32.X_add_number == 0xffffffff))
+         {
+-	  macro_build ((char *) NULL, counter, &lo32, "lui", "t,u", reg,
+-		       (int) BFD_RELOC_HI16);
++	  expressionS tmp;
++
++	  /* li -1 ; dsrl32 0, as for the longer low masks above.  The
++	     SDK objects have lui 0xffff here.  */
++	  tmp.X_op = O_constant;
++	  tmp.X_add_number = (offsetT) -1;
++	  macro_build ((char *) NULL, counter, &tmp, "addiu", "t,r,j", reg, 0,
++		       (int) BFD_RELOC_LO16);
+           macro_build ((char *) NULL, counter, NULL, "dsrl32", "d,w,<", reg,
+                        reg, 0);
+           return;
+diff --git a/gcc/c-decl.c b/gcc/c-decl.c
+index c9af003..18a0de2 100644
+--- a/gcc/c-decl.c
++++ b/gcc/c-decl.c
+@@ -3561,7 +3561,9 @@ init_decl_processing ()
+       builtin_function ("memcpy", memcpy_ftype, BUILT_IN_MEMCPY, NULL_PTR);
+       builtin_function ("memcmp", int_ftype_cptr_cptr_sizet, BUILT_IN_MEMCMP,
+ 			NULL_PTR);
+-      builtin_function ("memset", memset_ftype, BUILT_IN_MEMSET, NULL_PTR);
++      /* The C++ front end, which compiled the retail, has no builtin called
++	 memset, only __builtin_memset: a call the user wrote stays a call and
++	 does not go through clear_storage.  */
+       builtin_function ("strcmp", int_ftype_string_string, BUILT_IN_STRCMP,
+ 			NULL_PTR);
+       builtin_function ("strcpy", string_ftype_ptr_ptr, BUILT_IN_STRCPY,
+diff --git a/gcc/calls.c b/gcc/calls.c
+index 1ca9546..512d47d 100644
+--- a/gcc/calls.c
++++ b/gcc/calls.c
+@@ -1926,9 +1926,13 @@ expand_call (exp, target, ignore)
+ 
+      ?!? Future work.  We could peel the last iteration off the loop to
+      provide another potential tail recursion site.  It would probably help
+-     GCC optimize itself.  */
++     GCC optimize itself.
++
++     This belongs to the sibling call pass, which the compiler of the retail
++     does not have.  `return f (...)' in f is a jump without it (stmt.c).  */
+   currently_expanding_call++;
+   if (optimize
++      && mips_astra_sibcall
+       && ! flag_exceptions
+       && stmt_loop_nest_empty ()
+       && currently_expanding_call == 1
+diff --git a/gcc/config/mips/mips.c b/gcc/config/mips/mips.c
+index 621f978..4925e4c 100644
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -3307,8 +3307,9 @@ expand_block_move (operands)
+   if (constp && bytes <= 0)
+     return;
+ 
+-  if (align > UNITS_PER_WORD)
+-    align = UNITS_PER_WORD;
++  /* The r5900 moves 16 aligned bytes with lq and sq.  */
++  if (align > (TARGET_MIPS5900 ? 16 : UNITS_PER_WORD))
++    align = TARGET_MIPS5900 ? 16 : UNITS_PER_WORD;
+ 
+   /* Move the address into scratch registers.  */
+   dest_reg = copy_addr_to_reg (XEXP (orig_dest, 0));
+@@ -3318,7 +3319,7 @@ expand_block_move (operands)
+     block_move_call (dest_reg, src_reg, bytes_rtx);
+ 
+   else if (constp && bytes <= 2 * MAX_MOVE_BYTES
+-	   && align == UNITS_PER_WORD)
++	   && align >= UNITS_PER_WORD)
+     move_by_pieces (orig_dest, orig_src, bytes, align);
+ 	
+   else if (constp && bytes <= 2 * MAX_MOVE_BYTES)
+@@ -3541,7 +3542,19 @@ output_block_move (insn, operands, num_regs, move_type)
+     {
+       load_store[num].offset = offset;
+ 
+-      if (TARGET_64BIT && bytes >= 8 && align >= 8)
++      if (TARGET_MIPS5900 && bytes >= 16 && align >= 16)
++	{
++	  load_store[num].load = "lq\t%0,%1";
++	  load_store[num].load_nop = "lq\t%0,%1%#";
++	  load_store[num].store = "sq\t%0,%1";
++	  load_store[num].last_store = "sq\t%0,%1";
++	  load_store[num].final = 0;
++	  load_store[num].mode = TImode;
++	  offset += 16;
++	  bytes -= 16;
++	}
++
++      else if (TARGET_64BIT && bytes >= 8 && align >= 8)
+ 	{
+ 	  load_store[num].load = "ld\t%0,%1";
+ 	  load_store[num].load_nop = "ld\t%0,%1%#";
+@@ -4697,12 +4710,8 @@ override_options ()
+ 			|| (regno == MD_REG_FIRST
+ 			    && size == 2 * UNITS_PER_WORD)));
+ 
+-	  else if (MD1_REG_P (regno))
+-	    temp = (class == MODE_INT
+-		    && (size <= UNITS_PER_WORD
+-			|| (regno == MD1_REG_FIRST
+-			    && size == 2 * UNITS_PER_WORD)));
+-
++	  /* The second hilo register is never allocated: see
++	     CONDITIONAL_REGISTER_USAGE.  */
+ 	  else
+ 	    temp = 0;
+ 
+@@ -5929,6 +5938,23 @@ compute_frame_size (size)
+ 
+   total_size = var_size + args_size + extra_size;
+ 
++  /* wideargs: a function whose incoming arguments use the stack (more than
++     eight integer arguments, or a variable argument list) saves its general
++     registers in their full 128-bit width, in 16-byte slots.  $ra has a slot
++     of the same size but only its low 64 bits are saved.  mips_reg_mode[0]
++     is the size of a slot, the others are the modes of the moves.  */
++  if (TARGET_MIPS5900 && TARGET_64BIT)
++    {
++      int wide = (current_function_args_size > 0
++		  || current_function_pretend_args_size > 0
++		  || current_function_varargs
++		  || current_function_stdarg);
++
++      if (wide != (mips_reg_mode[0] == TImode))
++	for (regno = GP_REG_FIRST; regno < GP_REG_FIRST + 31; regno++)
++	  mips_reg_mode[regno] = wide ? TImode : DImode;
++    }
++
+   /* Calculate space needed for gp registers.  */
+   for (regno = GP_REG_FIRST; regno <= GP_REG_LAST; regno++)
+     {
+@@ -6193,7 +6219,7 @@ save_restore_insns (store_p, large_reg, large_offset, file)
+     base_offset = 0;
+     for (rac2_save_pass = 0; rac2_save_pass < 2; rac2_save_pass++)
+       {
+-        if ((store_p != 0) == (rac2_save_pass == 0))
++        if (rac2_save_pass == 1)  /* gprfirst: GPR saves and restores both precede the FPR ones */
+           {
+             /* Save floating point registers if needed.  */
+             if (fmask)
+@@ -6346,6 +6372,8 @@ save_restore_insns (store_p, large_reg, large_offset, file)
+             /* Save GP registers if needed.  */
+             if (mask)
+               {
++                int gp_inc = GET_MODE_SIZE (mips_reg_mode[0]);
++
+                 /* Pick which pointer to use as a base register.  For small frames, just
+           	 use the stack pointer.  Otherwise, use a temporary register.  Save 2
+           	 cycles if the save area is near the end of a large frame, by reusing
+@@ -6469,8 +6497,14 @@ save_restore_insns (store_p, large_reg, large_offset, file)
+           	for (rr_rac2 = GP_REG_FIRST; rr_rac2 <= GP_REG_LAST; rr_rac2++)
+           	  if (BITSET_P (mask, rr_rac2 - GP_REG_FIRST))
+           	    n_rac2++;
+-          	if (n_rac2 > 1)
+-          	  gp_offset -= GET_MODE_SIZE (mips_reg_mode[0]) * (n_rac2 - 1);
++          	/* A variadic function has the area the other way round: the
++          	   walk is the same, but $s0 has the highest slot and $ra the
++          	   lowest one.  */
++          	if (TARGET_MIPS5900
++          	    && (current_function_stdarg || current_function_varargs))
++          	  gp_inc = - gp_inc;
++          	else if (n_rac2 > 1)
++          	  gp_offset -= gp_inc * (n_rac2 - 1);
+                 }
+                 for (regno = GP_REG_FIRST; regno <= GP_REG_LAST; regno++)
+           	if (BITSET_P (mask, regno - GP_REG_FIRST))
+@@ -6572,7 +6606,7 @@ save_restore_insns (store_p, large_reg, large_offset, file)
+           		  }
+ 
+           	      }
+-          	    gp_offset += GET_MODE_SIZE (mips_reg_mode[0]);
++          	    gp_offset += gp_inc;
+           	  }
+               }
+             else
+@@ -8951,6 +8985,85 @@ mips_r5900_lengthen_loops (first)
+     }
+ }
+ 
++/* Return the number of machine words of a block move insn, the way
++   output_block_move cuts it, or 1 for any other insn.  The length attribute
++   of these patterns is only an upper bound (20).  */
++
++static int
++mips_block_move_words (insn)
++     rtx insn;
++{
++  rtx pat = PATTERN (insn);
++  int bytes, align, words = 0, code = recog_memoized (insn);
++
++  if (code != CODE_FOR_movstrsi_internal
++      && code != CODE_FOR_movstrsi_internal2)
++    return 1;
++
++  bytes = INTVAL (XEXP (XVECEXP (pat, 0, 5), 0));
++  align = INTVAL (XEXP (XVECEXP (pat, 0, 6), 0));
++  while (bytes > 0)
++    {
++      int size = (TARGET_MIPS5900 && bytes >= 16 && align >= 16 ? 16
++		  : TARGET_64BIT && bytes >= 8 ? 8 : bytes >= 4 ? 4
++		  : bytes >= 2 && align >= 2 ? 2 : 1);
++
++      /* A load and a store, or two of each when they are unaligned.  */
++      words += size >= 4 && align < size ? 4 : 2;
++      bytes -= size;
++    }
++
++  /* The last store of movstrsi_internal2 is a separate insn.  */
++  return code == CODE_FOR_movstrsi_internal2 ? words - 1 : words;
++}
++
++/* Return the number of machine words the assembler makes of INSN, an INSN
++   that is not a SEQUENCE.  One insn that loads a constant can be a macro:
++   li.s is lui, ori and mtc1 for most values.  */
++
++static int
++mips_insn_words (insn)
++     rtx insn;
++{
++  rtx pat = PATTERN (insn), src;
++  HOST_WIDE_INT value;
++  int words = 1;
++
++  if (GET_CODE (pat) == PARALLEL)
++    return mips_block_move_words (insn);
++  if (GET_CODE (pat) != SET || GET_CODE (SET_DEST (pat)) != REG)
++    return 1;
++
++  src = SET_SRC (pat);
++  if (GET_CODE (src) == CONST_DOUBLE && GET_MODE (src) == SFmode)
++    {
++      REAL_VALUE_TYPE d;
++      long l;
++
++      if (src == CONST0_RTX (SFmode))
++	return 1;
++      REAL_VALUE_FROM_CONST_DOUBLE (d, src);
++      REAL_VALUE_TO_TARGET_SINGLE (d, l);
++      value = l & 0xffffffff;
++      /* The value goes through $at to a floating point register.  */
++      if (FP_REG_P (REGNO (SET_DEST (pat))))
++	words = 2;
++    }
++  else if (GET_CODE (src) == CONST_INT
++	   && GET_MODE_SIZE (GET_MODE (SET_DEST (pat))) <= UNITS_PER_WORD)
++    value = INTVAL (src);
++  else if (GET_CODE (src) == SYMBOL_REF || GET_CODE (src) == LABEL_REF
++	   || GET_CODE (src) == CONST)
++    return 2;
++  else
++    return 1;
++
++  if (! SMALL_INT_UNSIGNED (GEN_INT (value)) && ! SMALL_INT (GEN_INT (value))
++      && (value & 0xffff) != 0)
++    words++;
++  return words;
++}
++
+ /* ASTRA P19: the retail R5900 assembler lengthens every loop shorter than
+    seven instructions (counted from the loop label through the branch and
+    its delay slot) with NOPs placed immediately before the branch.  The pass
+@@ -9016,7 +9129,8 @@ mips_r5900_pad_loops (first)
+ 	  if (pat == USE || pat == CLOBBER)
+ 	    continue;
+ 	  /* Use the MD word count for a division-guard expansion. */
+-	  n += pat == TRAP_IF ? get_attr_length (insn) : 1;
++	  n += (pat == TRAP_IF ? get_attr_length (insn)
++		: mips_insn_words (insn));
+ 	}
+       else if (code == JUMP_INSN
+ 	       && (GET_CODE (PATTERN (insn)) == ADDR_VEC
+diff --git a/gcc/config/mips/mips.h b/gcc/config/mips/mips.h
+index 099fe8d..aefe46a 100644
+--- a/gcc/config/mips/mips.h
++++ b/gcc/config/mips/mips.h
+@@ -743,10 +743,23 @@ do									\
+ 	fixed_regs[27] = call_used_regs[27] = 1;                        \
+ 	fixed_regs[30] = call_used_regs[30] = 1;                        \
+       }									\
+-    /* The r5900 has a second hilo register (mult1/div1).  The retail	\
+-       game code never uses it - 436 multiplies, none on pipeline 1 -	\
+-       so it stays fixed and the allocators keep every product in the	\
+-       first pair.  */							\
++    /* The loop pass of the retail weighs the invariants with 71 non	\
++       fixed registers (70 and 72 both lose level bodies): on the r5900	\
++       neither the condition codes nor the second hilo register are	\
++       fixed.  No insn can ask for a condition code but the first, and	\
++       the retail never uses the second hilo register - 436 multiplies,	\
++       none on pipeline 1 -, so no mode is OK for it (override_options)	\
++       and the allocators keep every product in the first pair.  */	\
++    if (TARGET_MIPS5900)						\
++      {									\
++	int regno;							\
++									\
++	for (regno = ST_REG_FIRST; regno <= ST_REG_LAST; regno++)	\
++	  fixed_regs[regno] = 0;					\
++	fixed_regs[HI1_REGNUM] = 0;					\
++	fixed_regs[LO1_REGNUM] = 0;					\
++	fixed_regs[HILO1_REGNUM] = 0;					\
++      }									\
+     SUBTARGET_CONDITIONAL_REGISTER_USAGE				\
+   }									\
+ while (0)
+diff --git a/gcc/config/mips/mips.md b/gcc/config/mips/mips.md
+index 8a1f953..e57a17c 100644
+--- a/gcc/config/mips/mips.md
++++ b/gcc/config/mips/mips.md
+@@ -90,7 +90,7 @@
+ ;;   The 3900, is (mostly) mips1, but does not have a manditory load delay
+ ;;   slot. 
+ (define_attr "dslot" "no,yes"
+-  (if_then_else (ior (eq_attr "type" "branch,jump,call,xfer,hilo,fcmp")
++  (if_then_else (ior (eq_attr "type" "branch,jump,call,xfer,hilo,fcmp,fdiv,fsqrt,frsqrt")
+ 		     (and (eq_attr "type" "load")
+ 			  (and (eq (symbol_ref "mips_isa") (const_int 1))
+ 			       (and (eq (symbol_ref "mips16") (const_int 0))
+diff --git a/gcc/expr.c b/gcc/expr.c
+index 3f7a99b..67c0e1f 100644
+--- a/gcc/expr.c
++++ b/gcc/expr.c
+@@ -2493,6 +2493,12 @@ clear_storage (object, size, align)
+ 	  pop_obstacks ();
+ 	}
+ 
++      /* Pass the address and the size through fresh pseudos, so that the
++	 expansion of the call never sees the address expression itself.  */
++      object = copy_to_mode_reg (Pmode, XEXP (object, 0));
++      size = copy_to_mode_reg (TYPE_MODE (sizetype),
++			       convert_to_mode (TYPE_MODE (sizetype), size, 1));
++
+       /* We need to make an argument list for the function call. 
+ 
+ 	 memset has three arguments, the first is a void * addresses, the
+@@ -2501,7 +2507,7 @@ clear_storage (object, size, align)
+       arg_list
+ 	= build_tree_list (NULL_TREE,
+ 			    make_tree (build_pointer_type (void_type_node),
+-				       XEXP (object, 0)));
++				       object));
+       TREE_CHAIN (arg_list)
+ 	= build_tree_list (NULL_TREE,
+ 			   make_tree (integer_type_node, const0_rtx));
+@@ -4048,10 +4054,13 @@ store_constructor (exp, target, cleared)
+ 
+       /* If the constructor has fewer fields than the structure
+ 	 or if we are initializing the structure to mostly zeros,
+-	 clear the whole structure first.  */
+-      else if ((list_length (CONSTRUCTOR_ELTS (exp))
+-		!= list_length (TYPE_FIELDS (type)))
+-	       || mostly_zeros_p (exp))
++	 clear the whole structure first.
++
++	 The C++ front end chains the injected name of the class, a
++	 TYPE_DECL, to the fields of every class (build_self_reference), so
++	 there the structure always has one field more than the constructor
++	 and is always cleared.  Do the same for the C input.  */
++      else
+ 	{
+ 	  if (! cleared)
+ 	    clear_storage (target, expr_size (exp),
+@@ -4059,9 +4068,6 @@ store_constructor (exp, target, cleared)
+ 
+ 	  cleared = 1;
+ 	}
+-      else
+-	/* Inform later passes that the old value is dead.  */
+-	emit_insn (gen_rtx_CLOBBER (VOIDmode, target));
+ 
+       /* Store each element of the constructor into
+ 	 the corresponding field of TARGET.  */
+@@ -8859,7 +8865,11 @@ expand_builtin (exp, target, subtarget, mode, ignore)
+       /* Output the entire sequence.  */
+       insns = get_insns ();
+       end_sequence ();
++      if (flag_sqrt_line && write_symbols != NO_DEBUG)
++	emit_note ("sqrt", 1);
+       emit_insns (insns);
++      if (flag_sqrt_line && write_symbols != NO_DEBUG)
++	emit_note (input_filename, lineno);
+  
+       return target;
+ 
+diff --git a/gcc/final.c b/gcc/final.c
+index 461eb77..e9da178 100644
+--- a/gcc/final.c
++++ b/gcc/final.c
+@@ -2248,7 +2248,7 @@ final_scan_insn (insn, file, optimize, prescan, nopeepholes)
+ 	    xcoffout_begin_block (file, last_linenum, next_block_index);
+ #endif
+ #ifdef DBX_DEBUGGING_INFO
+-	  if (write_symbols == DBX_DEBUG)
++	  if (write_symbols == DBX_DEBUG || write_symbols == LABEL_DEBUG)
+ 	    ASM_OUTPUT_INTERNAL_LABEL (file, "LBB", next_block_index);
+ #endif
+ #ifdef DWARF_DEBUGGING_INFO
+@@ -2282,7 +2282,7 @@ final_scan_insn (insn, file, optimize, prescan, nopeepholes)
+ 				pending_blocks[block_depth].number);
+ #endif
+ #ifdef DBX_DEBUGGING_INFO
+-	  if (write_symbols == DBX_DEBUG)
++	  if (write_symbols == DBX_DEBUG || write_symbols == LABEL_DEBUG)
+ 	    ASM_OUTPUT_INTERNAL_LABEL (file, "LBE",
+ 				       pending_blocks[block_depth].number);
+ #endif
+@@ -3094,6 +3094,12 @@ output_source_line (file, insn)
+ 	}
+ #endif
+ 
++      if (write_symbols == LABEL_DEBUG)
++	{
++	  static int line_label;
++	  ASM_OUTPUT_INTERNAL_LABEL (file, "LM", ++line_label);
++	}
++
+ #if defined (DBX_DEBUGGING_INFO)
+       if (write_symbols == DBX_DEBUG)
+ 	dbxout_source_line (file, filename, NOTE_LINE_NUMBER (insn));
+diff --git a/gcc/flags.h b/gcc/flags.h
+index bb1cca9..f68dd79 100644
+--- a/gcc/flags.h
++++ b/gcc/flags.h
+@@ -28,7 +28,8 @@ enum debug_info_type
+   SDB_DEBUG,	    /* Write COFF for (old) SDB (using sdbout.c).  */
+   DWARF_DEBUG,	    /* Write Dwarf debug info (using dwarfout.c).  */
+   DWARF2_DEBUG,	    /* Write Dwarf v2 debug info (using dwarf2out.c).  */
+-  XCOFF_DEBUG	    /* Write IBM/Xcoff debug info (using dbxout.c).  */
++  XCOFF_DEBUG,	    /* Write IBM/Xcoff debug info (using dbxout.c).  */
++  LABEL_DEBUG	    /* Write only the line and block labels of DBX_DEBUG.  */
+ };
+ 
+ /* Specify which kind of debugging info to generate.  */
+@@ -492,6 +493,17 @@ extern int flag_instrument_function_entry_exit;
+ /* CYGNUS LOCAL peephole2 */
+ /* Perform a peephole pass before sched2. */
+ extern int flag_peephole2;
++
++/* Nonzero means emit the labels that -g puts in the code (one per source
++   line, one at each end of a lexical block), and nothing else of -g.  */
++extern int flag_line_labels;
++
++/* Nonzero means move a block behind its only predecessor when that ends in an
++   unconditional jump to it (cygnus_merge_blocks).  */
++extern int flag_merge_blocks;
++
++/* Nonzero means a square root builtin has a source line of its own.  */
++extern int flag_sqrt_line;
+ /* END CYGNUS LOCAL */
+ 
+ /* Other basic status info about current function.  */
+diff --git a/gcc/flow.c b/gcc/flow.c
+index 9910a67..b42dbdd 100644
+--- a/gcc/flow.c
++++ b/gcc/flow.c
+@@ -4517,8 +4517,6 @@ compute_preds_succs (s_preds, s_succs, num_preds, num_succs, split_edges)
+ 	  for (e = bb->succ; e ; e = e->succ_next)
+ 	    if (e->flags & EDGE_CRITICAL)
+ 	      {
+-		edge e2;
+-
+ 		/* Don't touch abnormal edges.  */
+ 		if (e->flags & EDGE_ABNORMAL)
+ 		  continue;
+@@ -4534,20 +4532,11 @@ compute_preds_succs (s_preds, s_succs, num_preds, num_succs, split_edges)
+ 		    continue;
+ 		  }
+ 
+-		/* If the target of the edge can only be reached via jumps,
+-		   then we can split the edge without having to add a jump
+-		   for the fallthru case.  */
+-		for (e2 = e->dest->pred; e2 ; e2 = e2->pred_next)
+-		  if (e2->flags & EDGE_FALLTHRU)
+-		    break;
+-		if (e2 == NULL)
+-		  {
+-		    split_edge (e);
+-		    /* Don't get confused with changing indicies.  */
+-		    i = bb->index;
+-		    changed = 1;
+-		    continue;
+-		  }
++		/* An edge whose target can only be reached via jumps could
++		   be split here too, without a jump for the fallthru case.
++		   The compiler of the retail does not do it: an expression
++		   that is redundant after a join stays at the end of the
++		   predecessors, it never gets a block of its own.  */
+ 	      }
+ 
+ 	  if (++i >= n_basic_blocks)
+@@ -5382,7 +5371,11 @@ cygnus_merge_blocks (f)
+ 
+   if (flag_exceptions)
+     return;
+-  
++
++  /* The compiler of the retail does not have this pass.  */
++  if (! flag_merge_blocks)
++    return;
++
+   /* First break the program into basic blocks.  */
+   find_basic_blocks (f, max_reg_num (), NULL, 1);
+ 
+diff --git a/gcc/fold-const.c b/gcc/fold-const.c
+index 378bbfe..d1986c6 100644
+--- a/gcc/fold-const.c
++++ b/gcc/fold-const.c
+@@ -5177,7 +5177,7 @@ fold (expr)
+ 
+ 	 Do not do this on floating point types, unless -ffast-math is
+ 	 enabled.  And even then only do so for multiplies.  */
+-      if (optimize && flag_schedule_insns
++      if (0 && optimize && flag_schedule_insns
+ 	  /* ??? reduce_expression_tree_depth doesn't handle MINUS correctly.
+ 	     It doesn't change MINUS to PLUS when necessary.  For instance
+ 	     a - b - b - b needs to be changed to (a - b) - (b + b).  */
+diff --git a/gcc/gcse.c b/gcc/gcse.c
+index 57407f3..2d6fa5f 100644
+--- a/gcc/gcse.c
++++ b/gcc/gcse.c
+@@ -874,7 +874,7 @@ gcse_main (f, file)
+       /* It does not make sense to run code hoisting unless we optimizing
+ 	 for code size -- it rarely makes programs faster, and can make
+ 	 them bigger if we did partial redundancy elimination.  */
+-      if (optimize_size)
++      if (0 && optimize_size)
+ 	{
+ 	  max_gcse_regno = max_reg_num ();
+ 	  alloc_gcse_mem (f);
+@@ -1387,9 +1387,10 @@ mems_conflict_for_gcse_p (dest, setter)
+       return;
+     }
+ 
+-  if (true_dependence (dest, GET_MODE (dest), gcse_mem_operand,
+-		       rtx_addr_varies_p))
+-    gcse_mems_conflict_p = 1;
++  /* Any store kills every load, whatever the two addresses are.  Asking
++     true_dependence, as a Cygnus change of January 1999 does, lets loads
++     move over stores that the retail reloads after.  */
++  gcse_mems_conflict_p = 1;
+ }
+ 
+ /* Return nonzero if the expression in X (a memory reference) is killed
+diff --git a/gcc/jump.c b/gcc/jump.c
+index 2f47324..490e62a 100644
+--- a/gcc/jump.c
++++ b/gcc/jump.c
+@@ -2672,7 +2672,7 @@ duplicate_loop_exit_test (loop_start)
+      this restriction should not be necessary, copying an insn with
+      ASM_OPERANDS can confuse asm_noperands in some cases.
+ 
+-     Also, don't do this if the exit code is more than LOOP_TEST_THRESHOLD
++     Also, don't do this if the exit code is more than 20
+      insns.  */
+ 
+   for (insn = exitcode;
+@@ -2716,7 +2716,7 @@ duplicate_loop_exit_test (loop_start)
+ 	     so get rid of them here.  */
+ 	  while ((p = find_reg_note (insn, REG_WAS_0, NULL_RTX)) != 0)
+ 	    remove_note (insn, p);
+-	  if (++num_insns > LOOP_TEST_THRESHOLD
++	  if (++num_insns > 20
+ 	      || find_reg_note (insn, REG_RETVAL, NULL_RTX)
+ 	      || find_reg_note (insn, REG_LIBCALL, NULL_RTX)
+ 	      || asm_noperands (PATTERN (insn)) > 0)
+diff --git a/gcc/loop.c b/gcc/loop.c
+index 6608e85..b555baa 100644
+--- a/gcc/loop.c
++++ b/gcc/loop.c
+@@ -4114,7 +4114,7 @@ strength_reduce (scan_start, end, loop_top, insn_count,
+ 
+   /* If the loop contains volatile memory references do not allow any
+      replacements to take place, since this could loose the volatile markers.  */
+-  if (n_extra_increment && ! loop_has_volatile)
++  if (0 && n_extra_increment && ! loop_has_volatile)
+     {
+       int nregs = first_increment_giv + n_extra_increment;
+ 
+@@ -4731,7 +4731,8 @@ strength_reduce (scan_start, end, loop_top, insn_count,
+ 	  VARRAY_GROW (reg_iv_type, nregs);
+ 	  VARRAY_GROW (reg_iv_info, nregs);
+ 	}
+-      recombine_givs (bl, loop_start, loop_end, unroll_p);
++      if (0)
++	recombine_givs (bl, loop_start, loop_end, unroll_p);
+ 
+       /* Reduce each giv that we decided to reduce.  */
+ 
+@@ -7362,100 +7363,11 @@ recombine_givs (bl, loop_start, loop_end, unroll_p)
+ 
+   qsort (stats, giv_count, sizeof(*stats), cmp_recombine_givs_stats);
+ 
+-  /* Try to derive DEST_REG givs from previous DEST_REG givs with the
+-     same mult_val and non-overlapping lifetime.  This reduces register
+-     pressure.
+-     Once we find a DEST_REG giv that is suitable to derive others from,
+-     we set last_giv to this giv, and try to derive as many other DEST_REG
+-     givs from it without joining overlapping lifetimes.  If we then
+-     encounter a DEST_REG giv that we can't derive, we set rescan to the
+-     index for this giv (unless rescan is already set).
+-     When we are finished with the current LAST_GIV (i.e. the inner loop
+-     terminates), we start again with rescan, which then becomes the new
+-     LAST_GIV.  */
+-  for (i = giv_count - 1; i >= 0; i = rescan)
+-    {
+-      int life_start, life_end;
+-
+-      for (last_giv = 0, rescan = -1; i >= 0; i--)
+-	{
+-	  rtx sum;
+-
+-	  v = giv_array[stats[i].giv_number];
+-	  if (v->giv_type != DEST_REG || v->derived_from || v->same)
+-	    continue;
+-	  if (! last_giv)
+-	    {
+-	      /* Don't use a giv that's likely to be dead to derive
+-		 others - that would be likely to keep that giv alive.  */
+-	      if (! v->maybe_dead || v->combined_with)
+-		{
+-		  last_giv = v;
+-		  life_start = stats[i].start_luid;
+-		  life_end = stats[i].end_luid;
+-		}
+-	      continue;
+-	    }
+-	  /* Use unsigned arithmetic to model loop wrap around.  */
+-	  if (((unsigned) stats[i].start_luid - life_start
+-	       >= (unsigned) life_end - life_start)
+-	      && ((unsigned) stats[i].end_luid - life_start
+-		  > (unsigned) life_end - life_start)
+-	      /*  Check that the giv insn we're about to use for deriving
+-		  precedes all uses of that giv.  Note that initializing the
+-		  derived giv would defeat the purpose of reducing register
+-		  pressure.
+-		  ??? We could arrange to move the insn.  */
+-	      && ((unsigned) stats[i].end_luid - INSN_LUID (loop_start)
+-                  > (unsigned) stats[i].start_luid - INSN_LUID (loop_start))
+-	      && rtx_equal_p (last_giv->mult_val, v->mult_val)
+-	      /* ??? Could handle libcalls, but would need more logic.  */
+-	      && ! find_reg_note (v->insn, REG_RETVAL, NULL_RTX)
+-	      /* We would really like to know if for any giv that v
+-		 is combined with, v->insn or any intervening biv increment
+-		 dominates that combined giv.  However, we
+-		 don't have this detailed control flow information.
+-		 N.B. since last_giv will be reduced, it is valid
+-		 anywhere in the loop, so we don't need to check the
+-		 validity of last_giv.
+-		 We rely here on the fact that v->always_executed implies that
+-		 there is no jump to someplace else in the loop before the
+-		 giv insn, and hence any insn that is executed before the
+-		 giv insn in the loop will have a lower luid.  */
+-	      && (v->always_executed || ! v->combined_with)
+-	      && (sum = express_from (last_giv, v))
+-	      /* Make sure we don't make the add more expensive.  ADD_COST
+-		 doesn't take different costs of registers and constants into
+-		 account, so compare the cost of the actual SET_SRCs.  */
+-	      && (rtx_cost (sum, SET)
+-		  <= rtx_cost (SET_SRC (single_set (v->insn)), SET))
+-	      /* ??? unroll can't understand anything but reg + const_int
+-		 sums.  It would be cleaner to fix unroll.  */
+-	      && ((GET_CODE (sum) == PLUS
+-		   && GET_CODE (XEXP (sum, 0)) == REG
+-		   && GET_CODE (XEXP (sum, 1)) == CONST_INT)
+-		  || ! unroll_p)
+-	      && validate_change (v->insn, &PATTERN (v->insn),
+-				  gen_rtx_SET (VOIDmode, v->dest_reg, sum), 0))
+-	    {
+-	      v->derived_from = last_giv;
+-	      life_end = stats[i].end_luid;
+-
+-	      if (loop_dump_stream)
+-		{
+-		  fprintf (loop_dump_stream,
+-			   "giv at %d derived from %d as ",
+-			   INSN_UID (v->insn), INSN_UID (last_giv->insn));
+-		  print_rtl (loop_dump_stream, sum);
+-		  putc ('\n', loop_dump_stream);
+-		}
+-	    }
+-	  else if (rescan < 0)
+-	    rescan = i;
+-	}
+-    }
++  /* The givs are not derived from one another here (one reduced register
++     and constant additions for the rest): the compiler of the retail gives
++     each of them its own register.  */
+ }
+-
++
+ /* EMIT code before INSERT_BEFORE to set REG = B * M + A.  */
+ 
+ void
+diff --git a/gcc/reload1.c b/gcc/reload1.c
+index 0ec2a92..d883240 100644
+--- a/gcc/reload1.c
++++ b/gcc/reload1.c
+@@ -5903,6 +5903,9 @@ choose_reload_regs (chain)
+ 		      && reg_reloaded_contents[i] == regno
+ 		      && TEST_HARD_REG_BIT (reg_reloaded_valid, i)
+ 		      && HARD_REGNO_MODE_OK (i, reload_mode[r])
++		      && ! (single_set (insn)
++			    && GET_CODE (SET_DEST (single_set (insn))) == REG
++			    && REGNO (SET_DEST (single_set (insn))) == i)
+ 		      && (TEST_HARD_REG_BIT (reg_class_contents[(int) class], i)
+ 			  /* Even if we can't use this register as a reload
+ 			     register, we might use it for reload_override_in,
+@@ -10036,8 +10039,7 @@ reload_cse_move2add (first)
+ 		{
+ 		  int success = 0;
+ 		  rtx new_src
+-		    = gen_mode_int (GET_MODE (reg),
+-				    INTVAL (src) - INTVAL (reg_offset[regno]));
++		    = GEN_INT (INTVAL (src) - INTVAL (reg_offset[regno]));
+ 		  /* (set (reg) (plus (reg) (const_int 0))) is not canonical;
+ 		     use (set (reg) (reg)) instead.
+ 		     We don't delete this insn, nor do we convert it into a
+@@ -10083,9 +10085,7 @@ reload_cse_move2add (first)
+ 		    {
+ 		      rtx src3 = XEXP (SET_SRC (set), 1);
+ 		      rtx new_src
+-			= gen_mode_int (GET_MODE (reg),
+-					INTVAL (src3)
+-					- INTVAL (reg_offset[regno]));
++			= GEN_INT (INTVAL (src3) - INTVAL (reg_offset[regno]));
+ 		      int success = 0;
+ 
+ 		      if (new_src == const0_rtx)
+diff --git a/gcc/toplev.c b/gcc/toplev.c
+index 5729f6b..71e6131 100644
+--- a/gcc/toplev.c
++++ b/gcc/toplev.c
+@@ -810,6 +810,21 @@ int flag_instrument_function_entry_exit = 0;
+ /* CYGNUS LOCAL peephole2 */
+ /* This will perform a peephole pass before sched2. */
+ int flag_peephole2 = 0;
++
++/* Nonzero means emit the labels that -g puts in the code, without the debug
++   information.  The assembler keeps a division two instructions away from
++   the last label, so the retail, which was compiled with -g, has nops that
++   depend on the line structure of its sources.  */
++int flag_line_labels = 1;
++
++/* Nonzero means move a block behind its only predecessor when that ends in an
++   unconditional jump to it (cygnus_merge_blocks).  Off: the compiler of the
++   retail does not have the pass.  */
++int flag_merge_blocks = 0;
++
++/* Nonzero means a square root builtin has a source line of its own, as when
++   it is called through the inline overload of a header.  */
++int flag_sqrt_line = 1;
+ /* END CYGNUS LOCAL peephole2 */
+ 
+ /* Table of supported debugging formats.  */
+@@ -1045,6 +1060,12 @@ lang_independent_options f_options[] =
+   {"leading-underscore", &flag_leading_underscore, 1,
+    "External symbols have a leading underscore" },
+   /* CYGNUS LOCAL peephole2 */
++  { "line-labels", &flag_line_labels, 1,
++    "Emit the line and block labels of -g without the debug information" },
++  { "merge-blocks", &flag_merge_blocks, 1,
++    "Move a block behind its only predecessor" },
++  { "sqrt-line", &flag_sqrt_line, 1,
++    "Give a square root builtin a source line of its own" },
+   { "peephole2", &flag_peephole2, 1,
+     "Enables an rtl peephole pass run before sched2" },
+   /* END CYGNUS LOCAL */
+@@ -2746,6 +2767,11 @@ compile_file (name)
+   init_tree_codes ();
+   name = init_parse (name);
+   init_rtl ();
++  if (flag_line_labels && write_symbols == NO_DEBUG)
++    {
++      write_symbols = LABEL_DEBUG;
++      debug_info_level = DINFO_LEVEL_NORMAL;
++    }
+   init_emit_once (debug_info_level == DINFO_LEVEL_NORMAL
+ 		  || debug_info_level == DINFO_LEVEL_VERBOSE
+ 		  || flag_test_coverage);
+@@ -3862,7 +3888,6 @@ rest_of_compilation (decl)
+   /* CYGNUS LOCAL law */
+   if (optimize > 1)
+     {
+-      TIMEVAR (jump_time, delete_null_pointer_checks (get_insns ()));
+       TIMEVAR (jump_time, cygnus_merge_blocks (insns));
+     }
+   /* END CYGNUS LOCAL */
+@@ -3904,8 +3929,7 @@ rest_of_compilation (decl)
+ 					     !JUMP_AFTER_REGSCAN));
+ 	  if (optimize > 1)
+ 	    {
+-	      TIMEVAR (jump_time, delete_null_pointer_checks (get_insns ()));
+-	      TIMEVAR (jump_time, cygnus_merge_blocks (insns));
++		      TIMEVAR (jump_time, cygnus_merge_blocks (insns));
+ 	    }
+ 	}
+       /* END CYGNUS LOCAL */

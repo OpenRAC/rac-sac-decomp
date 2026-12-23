@@ -1,0 +1,142 @@
+/* PlayAnim__17ApeAnimCompositorUiP15ApeAnimTreeNode -- 380 bytes.
+ *
+ * One source for every placement of this function in the level modules;
+ * the placements are listed in config/levels/bodies.tsv.
+ *
+ * Puts a node under a label. The node that holds the label now is replaced and
+ * removed; if the label is not in use yet, the node becomes a new child.
+ */
+
+typedef struct ApeTArray {
+    struct ApeAnimTreeNode **items; /* 0x00 */
+    unsigned short count;           /* 0x04 */
+    unsigned short capacity;        /* 0x06 */
+    void *allocator;                /* 0x08 */
+    short itemSize;                 /* 0x0C */
+    int flags;                      /* 0x10 */
+} ApeTArray;
+
+/* One virtual method: the adjustment of the object pointer, then the function. */
+typedef struct VMethod {
+    short delta;
+    short index;
+    void (*func)();
+} VMethod;
+
+typedef struct ApeAnimTreeNode {
+    unsigned int label;             /* 0x00 */
+    struct ApeAnimTreeNode *parent; /* 0x04 */
+    void *channelMap;               /* 0x08 */
+    ApeTArray children;             /* 0x0C */
+    void *channels;                 /* 0x20 */
+    const VMethod *vtable;          /* 0x24 */
+} ApeAnimTreeNode;
+
+typedef struct LabelEntry {
+    unsigned int key;               /* 0x0 */
+    ApeAnimTreeNode *value;         /* 0x4 */
+} LabelEntry;
+
+typedef struct LabelMap {
+    unsigned short count;           /* 0x00 */
+    unsigned short capacity;        /* 0x02 */
+    char pad_04[0xC];
+    LabelEntry *items;              /* 0x10 */
+    int flags;                      /* 0x14 */
+    char pad_18[4];
+    int lastIndex;                  /* 0x1C */
+} LabelMap;
+
+typedef struct ApeAnimCompositor {
+    ApeAnimTreeNode node;           /* 0x00 */
+    char pad_28[0x28];
+    LabelMap labels;                /* 0x50 */
+    void *instance;                 /* 0x70 */
+} ApeAnimCompositor;
+
+/* The profiling bar shared by all tree nodes. */
+typedef struct ProfileBarHolder {
+    void *bar;
+} ProfileBarHolder;
+
+extern ProfileBarHolder _15ApeAnimTreeNode$s_profileBar;
+
+extern int FindIndex__t10ApeTBinMap2ZUiZP15ApeAnimTreeNodeRCUiRi(LabelMap *map, const unsigned int *key,
+                                                                 int *index);
+extern void Add__t10ApeTBinMap2ZUiZP15ApeAnimTreeNodeRCUiP15ApeAnimTreeNode(LabelMap *map,
+                                                                           const unsigned int *key,
+                                                                           ApeAnimTreeNode *node);
+extern void RemoveLabel__17ApeAnimCompositorUi(ApeAnimCompositor *self, unsigned int label);
+extern void Append__t9ApeTArray1ZP15ApeAnimTreeNodeRCP15ApeAnimTreeNode(ApeTArray *self,
+                                                                       ApeAnimTreeNode *const *value);
+
+/* The object pointer adjusted for virtual method n. */
+#define VTHIS(obj, n) ((char *)(obj) + (obj)->vtable[n].delta)
+
+static __inline__ void ProfileBegin(void)
+{
+    if (_15ApeAnimTreeNode$s_profileBar.bar == 0)
+        _15ApeAnimTreeNode$s_profileBar.bar = 0;
+}
+
+static __inline__ void ProfileEnd(void)
+{
+    if (_15ApeAnimTreeNode$s_profileBar.bar == 0)
+        _15ApeAnimTreeNode$s_profileBar.bar = 0;
+}
+
+static __inline__ ApeAnimTreeNode *Find(LabelMap *map, const unsigned int *key)
+{
+    int index = FindIndex__t10ApeTBinMap2ZUiZP15ApeAnimTreeNodeRCUiRi(map, key, &map->lastIndex);
+
+    if (index == -1)
+        return 0;
+    map->lastIndex = index;
+    return map->items[index].value;
+}
+
+static __inline__ ApeAnimTreeNode *FindNode(ApeAnimCompositor *self, unsigned int label)
+{
+    return Find(&self->labels, &label);
+}
+
+static __inline__ void AddLabel(ApeAnimCompositor *self, unsigned int label, ApeAnimTreeNode *node)
+{
+    RemoveLabel__17ApeAnimCompositorUi(self, label);
+    Add__t10ApeTBinMap2ZUiZP15ApeAnimTreeNodeRCUiP15ApeAnimTreeNode(&self->labels, &label, node);
+    node->label = label;
+}
+
+static __inline__ void RemoveChild(ApeAnimTreeNode *self, ApeAnimTreeNode *child, int destroy)
+{
+    self->vtable[5].func(VTHIS(self, 5), child, destroy);
+}
+
+static __inline__ void AddChild(ApeAnimTreeNode *self, ApeAnimTreeNode *child)
+{
+    Append__t9ApeTArray1ZP15ApeAnimTreeNodeRCP15ApeAnimTreeNode(&self->children, &child);
+    if (child != 0)
+        child->parent = self;
+}
+
+ApeAnimTreeNode *PlayAnim__17ApeAnimCompositorUiP15ApeAnimTreeNode(ApeAnimCompositor *self, unsigned int label,
+                                                                  ApeAnimTreeNode *node)
+{
+    ApeAnimTreeNode *current;
+    ApeAnimTreeNode *parent;
+
+    ProfileBegin();
+    current = FindNode(self, label);
+    if (current == 0) {
+        AddChild(&self->node, node);
+        AddLabel(self, label, node);
+        ProfileEnd();
+        return node;
+    }
+    parent = current->parent;
+    AddChild(parent, node);
+    AddLabel(self, label, node);
+    RemoveChild(parent, current, 1);
+    ProfileEnd();
+    return node;
+}

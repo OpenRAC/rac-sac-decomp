@@ -39,6 +39,9 @@ LARGE_TRACKED = {
     # One unit per candidate function; a matched unit also lists its function.
     "progress/report.json": 16 * 1024 * 1024,
     "config/levels/units.tsv": 6 * 1024 * 1024,
+    # One row per proved source (path, hashes, profile), about 6.5 MB once
+    # every level function has C.
+    "config/levels/body_sources.tsv": 8 * 1024 * 1024,
     # One row per placement: a function linked in 31 modules has 31 rows,
     # about 27 MB once every level function has C.
     "config/levels/bodies.tsv": 32 * 1024 * 1024,

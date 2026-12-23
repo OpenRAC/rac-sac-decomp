@@ -1,0 +1,58 @@
+/* GetLevelNum__11ApeLevelDef -- 156 bytes.
+ *
+ * One source for every placement of this function in the level modules;
+ * the placements are listed in config/levels/bodies.tsv.
+ *
+ * Counts the level definitions by walking through the sorted map of them.
+ */
+
+typedef struct ApeLevelDef {
+    char name[0x80];                        /* 0x00 */
+} ApeLevelDef;
+
+typedef struct LevelDefEntry {
+    unsigned int key;                       /* 0x00 */
+    ApeLevelDef *value;                     /* 0x04 */
+} LevelDefEntry;
+
+typedef struct LevelDefMap {
+    unsigned short count;                   /* 0x00 */
+    unsigned short capacity;                /* 0x02 */
+    char pad_04[0xC];
+    LevelDefEntry *items;                   /* 0x10 */
+    int flags;                              /* 0x14 */
+    int f18;                                /* 0x18 */
+    int current;                            /* 0x1C */
+} LevelDefMap;
+
+extern LevelDefMap _11ApeLevelDef$s_levelDef;
+
+extern void Sort__t10ApeTBinMap2ZUiZP11ApeLevelDef(LevelDefMap *self);
+
+static __inline__ void First(LevelDefMap *map)
+{
+    map->current = 0;
+    Sort__t10ApeTBinMap2ZUiZP11ApeLevelDef(map);
+}
+
+static __inline__ int IsDone(LevelDefMap *map)
+{
+    return map->current >= map->count;
+}
+
+static __inline__ void Next(LevelDefMap *map)
+{
+    if (map->current < map->count) {
+        map->current++;
+    }
+}
+
+int GetLevelNum__11ApeLevelDef(void)
+{
+    int num = 0;
+
+    for (First(&_11ApeLevelDef$s_levelDef); !IsDone(&_11ApeLevelDef$s_levelDef); Next(&_11ApeLevelDef$s_levelDef)) {
+        num++;
+    }
+    return num;
+}

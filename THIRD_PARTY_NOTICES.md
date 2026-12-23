@@ -68,6 +68,10 @@ Copyright Free Software Foundation, Inc., licensed under the GNU General
 Public License version 2 or later with the libgcc linking exception; that
 licence and its copyright are retained for the parts that come from them.
 
+Three more bodies follow GCC sources under the same licence: `sitofp.c`
+(`fp-bit.c`), `__sjpopnthrow.c` (`libgcc2.c`) and `func_FE_0D7548.c`
+(`execute_cfa_insn` of `frame.c`).
+
 ## newlib
 
 These bodies of `src/boot/` follow the form of newlib's
@@ -93,6 +97,50 @@ Permission to use, copy, modify, and distribute this
 software is freely granted, provided that this notice
 is preserved.
 ```
+
+The level bodies `__ieee754_acos.c`, `__ieee754_exp.c`, `__ieee754_rem_pio2.c`,
+`__kernel_cos.c`, `__kernel_sin.c`, `__kernel_rem_pio2.c`, `acos.c` and `exp.c`
+of `src/levels/shared/` follow the double-precision routines of newlib's
+`libm/math`, under the same fdlibm notice.
+
+## zlib
+
+The level modules link zlib 1.2.3. The bodies of `src/levels/shared/` whose
+header names zlib follow its public source: `inflate.c`, `inflate_fast.c`,
+`inflateCopy.c`, `inflateInit_.c`, `inflateInit2_.c`, `inflatePrime.c`,
+`inflateSetDictionary.c`, `inflateSync.c`, `inflateSyncPoint.c`, `adler32.c`,
+`crc32_combine.c`, `func_FE_0C2060.c` (crc32), `func_FE_0C2968.c`
+(`gf2_matrix_times`), `func_FE_0C2D48.c` (`fixedtables`), `func_FE_0C2D78.c`
+(`updatewindow`) and `func_FE_0C4A80.c` (`syncsearch`). They are altered
+versions: each was rewritten as one self-contained function to match the game.
+zlib is Copyright (C) 1995-2005 Jean-loup Gailly and Mark Adler, and its notice
+is:
+
+```text
+This software is provided 'as-is', without any express or implied
+warranty.  In no event will the authors be held liable for any damages
+arising from the use of this software.
+
+Permission is granted to anyone to use this software for any purpose,
+including commercial applications, and to alter it and redistribute it
+freely, subject to the following restrictions:
+
+1. The origin of this software must not be misrepresented; you must not
+   claim that you wrote the original software. If you use this software
+   in a product, an acknowledgment in the product documentation would be
+   appreciated but is not required.
+2. Altered source versions must be plainly marked as such, and must not be
+   misrepresented as being the original software.
+3. This notice may not be removed or altered from any source distribution.
+```
+
+## dlmalloc
+
+The bodies of `src/levels/shared/` whose header names dlmalloc or Doug Lea's
+malloc (`dl_mspace_malloc.c`, `dl_mspace_free.c`, `func_FE_0A9B20.c`,
+`func_FE_0A9F08.c`, `func_FE_0AA898.c`, `func_FE_0AAEC8.c`, `func_FE_0AB238.c`
+and `func_FE_0AB650.c`) follow version 2.8 of that allocator, which its author
+released to the public domain.
 
 ## Not included
 

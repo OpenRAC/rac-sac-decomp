@@ -1,0 +1,93 @@
+/* NextSibling__C9TiXmlNode -- 212 bytes.
+ *
+ * One source for every placement of this function in the level modules;
+ * the placements are listed in config/levels/bodies.tsv.
+ *
+ * Returns the node after this one in a binary document, wrapped in a scratch
+ * element of the document, or null when it was the last.
+ */
+
+typedef struct TiXmlBinNode {
+    unsigned int hash;                      /* 0x00 */
+    char pad_04[8];
+    unsigned short numChildren;             /* 0x0C */
+    struct TiXmlBinNode **children;         /* 0x10 */
+} TiXmlBinNode;
+
+typedef struct TiXmlBinBuffer {
+    char pad_00[0x10];
+    unsigned short numChildren;             /* 0x10 */
+    TiXmlBinNode *children[1];              /* 0x14 */
+} TiXmlBinBuffer;
+
+typedef struct TiXmlNode {
+    char pad_00[4];
+    int type;                               /* 0x04 */
+    char pad_08[8];
+    struct TiXmlNode *parent;               /* 0x10 */
+    unsigned int hash;                      /* 0x14 */
+    unsigned int isBinary : 1;              /* 0x18 */
+    unsigned int unk_bits : 7;
+    unsigned int depth : 8;                 /* 0x19 */
+    unsigned int index : 16;                /* 0x1A */
+    TiXmlBinNode *binParent;                /* 0x1C */
+} TiXmlNode;
+
+typedef struct TiXmlElement {
+    char pad_00[4];
+    TiXmlNode node;                         /* 0x04 */
+} TiXmlElement;
+
+typedef struct TiXmlDocument {
+    char pad_00[4];
+    TiXmlNode node;                         /* 0x04 */
+    char pad_24[0xC];
+    TiXmlBinBuffer *binary;                 /* 0x30 */
+} TiXmlDocument;
+
+extern TiXmlElement *GetDummyElement__13TiXmlDocumentUi(TiXmlDocument *self, unsigned int slot);
+
+/* The node is the second base of the document and of the element. */
+static __inline__ TiXmlDocument *NodeToDocument(TiXmlNode *node)
+{
+    return node ? (TiXmlDocument *)((char *)node - 4) : 0;
+}
+
+static __inline__ TiXmlNode *ElementToNode(TiXmlElement *element)
+{
+    return element ? &element->node : 0;
+}
+
+TiXmlNode *NextSibling__C9TiXmlNode(const TiXmlNode *self)
+{
+    TiXmlDocument *document;
+    TiXmlBinNode **children;
+    TiXmlBinNode *child;
+    TiXmlElement *element;
+    unsigned int count;
+    unsigned int index;
+
+    if (self->isBinary) {
+        document = NodeToDocument(self->parent);
+        if (self->binParent) {
+            children = self->binParent->children;
+            count = self->binParent->numChildren;
+        } else {
+            children = document->binary->children;
+            count = document->binary->numChildren;
+        }
+        index = self->index + 1;
+        if (index < count) {
+            child = children[index];
+            element = GetDummyElement__13TiXmlDocumentUi(document, self->depth);
+            element->node.isBinary = 1;
+            element->node.depth = self->depth;
+            element->node.binParent = self->binParent;
+            element->node.index = index;
+            element->node.hash = child->hash;
+            element->node.parent = self->parent;
+            return ElementToNode(element);
+        }
+    }
+    return 0;
+}

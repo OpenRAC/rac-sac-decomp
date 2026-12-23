@@ -1,0 +1,21 @@
+/* Arena4_SnapshotRachet__Fv -- 72 bytes.
+ *
+ * One source for every placement of this function in the level modules;
+ * the placements are listed in config/levels/bodies.tsv.
+ *
+ * Starts a 120-frame snapshot and counts it. Returns 0 while one is running and
+ * fewer than three have been taken, 1 when a new one starts.
+ */
+
+extern int D_L21_0028D1A4;
+extern unsigned int D_L21_0028D1A8;
+
+int Arena4_SnapshotRachet__Fv(void)
+{
+    if (D_L21_0028D1A4 != 0 && D_L21_0028D1A8 < 3) {
+        return 0;
+    }
+    D_L21_0028D1A4 = 120;
+    D_L21_0028D1A8++;
+    return 1;
+}

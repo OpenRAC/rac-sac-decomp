@@ -1,0 +1,53 @@
+/* Reset__13GooSplashType -- 132 bytes.
+ *
+ * One source for every placement of this function in the level modules;
+ * the placements are listed in config/levels/bodies.tsv.
+ *
+ * Kills every goo splash that is still active and detaches it from its moby.
+ */
+
+struct Moby;
+
+typedef struct GooSplashVtable {
+    char pad_00[0x8];
+    short postAnimDelta;        /* 0x08 */
+    short postAnimIndex;
+    void (*postAnim)(void *self, struct Moby *moby);
+    short killDelta;            /* 0x10 */
+    short killIndex;
+    void (*kill)(void *self, struct Moby *moby);
+    char pad_18[0x8];
+    short detachDelta;          /* 0x20 */
+    short detachIndex;
+    int (*detach)(void *self, struct Moby *moby);
+} GooSplashVtable;
+
+typedef struct GooSplash {
+    int unk_00;
+    int unk_04;
+    const GooSplashVtable *vtable; /* 0x08 */
+    char pad_0C[0x50];
+    int life;                   /* 0x5C */
+    struct Moby *moby;          /* 0x60 */
+} GooSplash;
+
+extern GooSplash D_L03_003DB248[30];
+
+static __inline__ int IsActive(const GooSplash *self)
+{
+    return self->life != 0;
+}
+
+void Reset__13GooSplashType(void)
+{
+    unsigned int i;
+
+    for (i = 0; i < 30; i++) {
+        if (IsActive(&D_L03_003DB248[i])) {
+            GooSplash *splash = &D_L03_003DB248[i];
+
+            splash->vtable->kill((char *)splash + splash->vtable->killDelta, splash->moby);
+            splash->vtable->detach((char *)splash + splash->vtable->detachDelta, splash->moby);
+        }
+    }
+}
