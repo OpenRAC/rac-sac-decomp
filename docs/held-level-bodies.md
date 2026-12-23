@@ -1,6 +1,6 @@
 # Matching level bodies held back
 
-These 245 functions (391,628 bytes) have a C source that links exactly at every
+These 240 functions (388,596 bytes) have a C source that links exactly at every
 placement, but the source is not in the repository: it needs a form that the
 project does not accept, or not without the maintainer's agreement. In almost
 all of them the retail code itself performs the operation, so the source states
@@ -103,7 +103,6 @@ notes and is a guide, not a measurement; one function can have several forms.
 | `DamPowerup_UpdateType__FP8MobyType` | 1,024 | value overwritten before a read; value never read |
 | `Update__16ArenaWindUpMeleef` | 1,020 | repeated or always-true test; value never read |
 | `Nefarious_Init__FP4Moby` | 1,020 | value overwritten before a read |
-| `GU_GetPathOfs__FP4VEC3PC5CurvefPfPiT3b` | 1,016 | repeated or always-true test |
 | `Initialize__16AglRenderListMgr` | 1,004 | value never read |
 | `Update__20CasinoGuard_GoToPostf` | 992 | value overwritten before a read |
 | `EnemyController_RecomputeAttackAngles__FP22EnemyControllerContentP20EnemyControllerPvarsPC4VEC4` | 988 | value never read |
@@ -115,7 +114,6 @@ notes and is a guide, not a measurement; one function can have several forms.
 | `IKLEG_ReadJointPositions__FP11IKLEG_StateP4MobyfP7MATRIX4f` | 964 | value never read |
 | `Level06LabController_FirstUpdate__FP4Moby` | 964 | equal branches; repeated or always-true test |
 | `ShockRocketShotGroundFX_Init__FP4Moby` | 948 | repeated or always-true test; value overwritten before a read |
-| `DUST_EmitWaveInCircle__FiUiPC16DUST_WaveEmitterPC4VEC3f` | 944 | value overwritten before a read |
 | `ZillaBotNinja_Spawn__FP4VEC3bT1_L05` | 940 | value overwritten before a read |
 | `SCRNMP_IGSAVE_Update__Fv` | 920 | equal branches |
 | `Update__24BoltThief_FallIntoCombatf` | 912 | value overwritten before a read |
@@ -139,7 +137,6 @@ notes and is a guide, not a measurement; one function can have several forms.
 | `MOBYCOLL_CollideOrDamageRayWithGrid__FPfP15CollSurfaceInfoPP4MobyPC4VEC3T3fiiUi` | 768 | value never read |
 | `LWMODEL_FileCreateFromPart__FP12LWMODEL_FilePC10ApeGeomDefi` | 744 | repeated or always-true test; value overwritten before a read |
 | `Ps2BinkBufferBlit__8AglMovieP13PS2BINKBUFFER` | 740 | value stored again unchanged |
-| `func_L01_02AF60` | 712 | value never read |
 | `HandleDamage__19ArenaAmoeboidPorkedf14MobyDamageType18MobyDamageStrengthPC4VEC4T4P4Moby` | 700 | repeated or always-true test |
 | `GU_ClosestPointOnPathToPoint_slow__FP4VEC3P5CurvePC4VEC3T2PfPiT4` | 696 | value overwritten before a read |
 | `GuardLaser_Init__FP4Moby` | 688 | repeated or always-true test |
@@ -216,7 +213,6 @@ notes and is a guide, not a measurement; one function can have several forms.
 | `ArenaAmoeboidSmall_Term__FP4Moby` | 308 | repeated or always-true test |
 | `PostAnimCallback__15ArenaCartSiphonP4Moby` | 300 | repeated or always-true test |
 | `func_L01_1B8240` | 296 | value stored again unchanged |
-| `HUD_DrawScreen__FUiUif` | 292 | repeated or always-true test |
 | `GLOBALVARS_SelectNextWeaponWithAmmo__FUii_L01` | 272 | undefined order of evaluation |
 | `SetTargetPos__15AlertSuspicious` | 272 | value overwritten before a read |
 | `IMSporeFakeMoby_Update__FP4Mobyf` | 272 | value never read |
@@ -257,7 +253,6 @@ notes and is a guide, not a measurement; one function can have several forms.
 | `SetGridDim__25AglPostProcScreenWarpBaseUcUc` | 80 | value never read |
 | `func_FE_0AD490` | 72 | empty loop |
 | `aglPs2RenderSetMtlState__FP13sceVif1PacketRC15AglPs2BlitState` | 72 | value never read |
-| `GAMEMAP_IsMapLoaded__Fv` | 68 | repeated or always-true test |
 | `crc32` | 44 | repeated or always-true test |
 | `__register_frame_info` | 40 | libgcc text, origin to confirm |
 | `__register_frame_info_table` | 40 | libgcc text, origin to confirm |

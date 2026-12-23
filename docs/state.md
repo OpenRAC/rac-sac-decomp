@@ -4,7 +4,33 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-22** (45 compiler labels corrected, and the ruling on
+Last update: **2026-12-23** (163 functions ported from rac5-sm-decomp).
+
+163 level sources are added. The tables report 17,430/22,925 level functions
+(4,281,828 bytes) and, unchanged, 874/3,819 boot functions; the report gives
+53.42% of the code, from 52.60%. Every source was compiled and linked at every
+one of its placements.
+
+**The two games share code, and the sibling project had already matched it.** A
+comparison of the open functions with the matched ones of
+`OpenRAC/rac5-sm-decomp`, with relocations masked, found 187 candidates: 71
+with the same instructions and 116 that differ only in constants or field
+offsets. The second group needs this game's own structure layouts: the
+collision mesh has one more word before its cell counts, the player and moby
+fields moved, and some limits are two or four times larger. Each source names
+the file it comes from.
+
+Five of them were in `docs/held-level-bodies.md` for a redundant operation that
+the retail code performs; the source now says so. Seven records of
+`nonmatching/levels/` are removed because their function is now proved.
+
+Candidates left out: `COL_FindClosestFloorTriangle__FRC4VEC3Pf` and
+`func_L01_02BE88` match only with a loop that runs once, added to steer the
+compiler; `__register_frame_info_table` still waits for the decision on its
+origin; nine have a C++ source; the others do not match with a route of this
+project or need a larger change.
+
+Last update before: **2026-12-22** (45 compiler labels corrected, and the ruling on
 redundant operations).
 
 45 sources of the last lot named the wrong compiler route: 33 `loopalign` and
