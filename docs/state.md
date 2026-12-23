@@ -4,8 +4,22 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-22** (4,497 more level functions, and two compiler
-routes).
+Last update: **2026-12-22** (45 compiler labels corrected, and the ruling on
+redundant operations).
+
+45 sources of the last lot named the wrong compiler route: 33 `loopalign` and
+12 `wideargs`. None of them is exact with the route it named. All are exact
+with `linelabels`, whose object is the one the table records, so only the
+`profile` column changes. The check was an independent rebuild of the
+`linelabels` tools from `docs/toolchains/linelabels.patch`, at one placement
+per source.
+
+The maintainer accepted redundant operations that the retail code itself
+performs; the rule and its two conditions are in `AGENTS.md`. The held back
+functions that need only this can now be proposed.
+
+Last update before: **2026-12-22** (4,497 more level functions, and two
+compiler routes).
 
 4,497 level sources are added. The tables report 17,267/22,925 level functions
 (4,215,644 bytes) and, unchanged, 874/3,819 boot functions; the report gives
@@ -21,7 +35,7 @@ compilation, which stop the assembler and the delay slot pass from moving
 instructions. With those differences removed, one compiler reproduces 16,870 of
 the 17,267 level sources at `-O2 -G0`; the pinned one reproduces 14,763. zlib is
 the independent check, because its source is public: `inflate`, `inflate_fast`
-and `crc32` are exact at `-Os` with this compiler, and not with the pinned one. 495 sources of this lot
+and `crc32` are exact at `-Os` with this compiler, and not with the pinned one. 540 sources of this lot
 use the two routes; the others keep the route they were proved on. The patches
 are in `docs/toolchains/`, the measurements in `config/toolchain.json`.
 

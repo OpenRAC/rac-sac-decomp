@@ -114,6 +114,13 @@ checks; cite their rule in the pull request. The rulings they share:
 - A nonempty `do { ... } while (0)` group around real operations is
   accepted. Empty loops, dummy values, false tests, extra accesses and
   changed call contracts stay forbidden.
+- A redundant operation that the retail code itself performs is accepted
+  (maintainer's decision for this repository, 2026-12-22): a value that is
+  never read, a store that is overwritten, a repeated test, an empty branch,
+  two branches with the same body. Two conditions apply. The operation must
+  be present in the retail instructions of that function, and the source or
+  `docs/held-level-bodies.md` must say so. An operation that the retail code
+  does not show, added only to steer the compiler, stays forbidden.
 - Declarations of one function may differ across sources when the EE ABI is
   preserved. Each register bank must keep its order, count and widths, and
   the stack arguments, the return contract and the side effects must match.
