@@ -12,6 +12,11 @@ A function held back only for that reason can now be added, once its source is
 reviewed against both conditions. A function held back for another reason, such
 as the origin of a library text, still needs its own decision.
 
+On 2026-12-24 the maintainer accepted, under the same two conditions, an empty
+loop that the retail code itself performs. The functions listed below with only
+that form can now be proposed, once each source is reviewed against both
+conditions; they stay in the table until their source is added.
+
 The third column names the form. It was sorted by keywords from the review
 notes and is a guide, not a measurement; one function can have several forms.
 

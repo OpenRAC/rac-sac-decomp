@@ -931,7 +931,5 @@ If a session is interrupted:
   `rac5-sdk991111sync` may serve level bodies. Each needs a measured cause
   and a regression control over the proved bodies; the candidates are the
   records in `nonmatching/levels/` that name a route.
-- Whether a source may keep a redundant operation that the retail code performs
-  (`docs/held-level-bodies.md`).
 - Whether `linelabels` should replace the older level routes. It reproduces most
   of their sources, but 397 sources still need another route.
