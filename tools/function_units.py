@@ -27,7 +27,8 @@ modules and writes one row per function:
 
 The boot executable is one linked program: every candidate interval of its
 ``.text`` (``tools/boot_inventory.py``) is its own function, without its zero
-alignment padding.
+alignment padding.  The control flow says which code addresses in the data are
+labels inside a function and not functions (``tools/boot_bounds.py``).
 
 The units are candidate functions, not a reviewed function catalogue.
 
@@ -53,12 +54,17 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 from level_names import SHARED, module_dir, module_order, module_tag  # noqa: E402
+from placement_table import is_cxx  # noqa: E402
 
 LEVEL_UNITS = ROOT / "config/levels/units.tsv"
 BOOT_UNITS = ROOT / "config/boot/units.tsv"
 SUMMARY = ROOT / "config/units_summary.json"
 BODIES = ROOT / "config/levels/bodies.tsv"
 BOOT_BODIES = ROOT / "config/boot/bodies.tsv"
+BODY_SOURCES = ROOT / "config/levels/body_sources.tsv"
+BOOT_BODY_SOURCES = ROOT / "config/boot/body_sources.tsv"
+TOOLCHAIN = ROOT / "config/toolchain.json"
+SOURCE_SUFFIXES = (".c", ".cc")     # a unit has one source, in C or in C++
 LEVEL_FIELDS = ["home", "file", "name", "kind", "size", "placements", "matched_placements",
                 "modules", "canonical", "source"]
 BOOT_FIELDS = ["name", "kind", "address", "size", "matched", "source"]
@@ -153,22 +159,18 @@ def identify(rows: list[dict]) -> None:
                 row["key"] = f"{kind[0]}|{size}|{masked}|{rank}"
 
 
-def boot_pieces(path: Path) -> list[dict]:
-    """Pieces of the boot .text, one candidate interval each."""
-    from boot_inventory import candidates, entry_point, pointers, rows, text_section
-    from elf import inspect_elf
+def boot_pieces(path: Path, accepted: list[tuple[int, int]]) -> list[dict]:
+    """Pieces of the boot .text, one candidate function each."""
+    from boot_inventory import inventory
 
-    report = inspect_elf(path)
-    base, text = text_section(path)
-    calls, returns, _branches = candidates(text, base)
-    entry = entry_point(path)
-    if base <= entry < base + len(text):
-        calls.add(entry)
-    data_pointers = pointers(report["sections"], path.read_bytes(), base, base + len(text))
+    found = inventory(path, accepted)
+    for address in sorted(found["bounds"].accepted_inside):
+        print(f"boot 0x{address:08X}: accepted C at the middle of a function; "
+              "its unit stays cut there", file=sys.stderr)
     out = []
-    for row in rows(base, text, calls | data_pointers, returns, data_pointers):
-        for kind, left, right, _name in split_interval(text, row["start"], row["limit"],
-                                                       row["body_end"], "", base):
+    for row in found["rows"]:
+        for kind, left, right, _name in split_interval(found["text"], row["start"], row["limit"],
+                                                       row["body_end"], "", found["base"]):
             out.append({"start": left, "size": right - left, "kind": kind})
     return out
 
@@ -204,7 +206,7 @@ def c_identifier(name: str) -> str:
 
 
 def file_stem(name: str) -> str:
-    """The file name of a unit's source, without `.c`.
+    """The file name of a unit's source, without `.c` or `.cc`.
 
     It is the C name, cut to 120 characters (the end replaced by `_` and 8
     digits of the symbol's SHA-1) so that a checkout path stays under the
@@ -290,7 +292,8 @@ def boot_units(pieces: list[dict], accepted: list[dict[str, str]]) -> list[dict]
             # is the placed one: an upstream file such as fp-bit.c defines
             # every routine of the file under its own #if.
             text = (ROOT / source).read_text(encoding="utf-8")
-            found = [item for static, item in definitions(text) if not static]
+            found = [item for static, item in definitions(text, is_cxx(source))
+                     if not static]
             title = TITLE.match(text)
             if title and title.group(1) in found:
                 name = title.group(1)
@@ -355,22 +358,34 @@ TITLE = re.compile(r"\s*/\*\s*([A-Za-z_$][\w$]*)\s+--")
 # helper's body before the next definition) backtracks exponentially.
 KR_DECLARATIONS = re.compile(r"\)\s*(?:[^;{}()\s][^;{}()]*;\s*)+$")
 ATTRIBUTE = re.compile(r"__attribute__\s*\(\(.*?\)\)", re.S)
+LINKAGE = re.compile(r'\bextern\s*"C"\s*\Z')
+STARTUP = re.compile(r"\bstatic\s+void\s+__static_initialization_and_destruction_0\s*"
+                     r"\(\s*int\b[^(){};]*,\s*int\b[^(){};]*\)\s*"
+                     r'__asm__\s*\(\s*"([^"]+)"\s*\)\s*;')
 PREPROCESSOR = re.compile(r"^[ \t]*#(?:[^\n]*\\\n)*[^\n]*$", re.M)
 
 
-def definitions(text: str) -> list[tuple[bool, str]]:
+def definitions(text: str, cxx: bool = False) -> list[tuple[bool, str]]:
     """(is static, name) of each top-level function definition of a C text.
 
     Old-style (K&R) definitions count too: their parameter declarations sit
-    between the closing parenthesis and the body.
+    between the closing parenthesis and the body.  In C++ (`cxx`), what stands
+    inside `extern "C" { ... }` is at the top level too.
     """
     # Preprocessor lines go first: newlib writes `#ifdef __STDC__ ... #else
     # <old-style head> #endif` between a definition's head and its body.
     text = PREPROCESSOR.sub("", ATTRIBUTE.sub(" ", COMMENT.sub(" ", text)))
     found, depth = [], 0
+    linkage = 0                     # `extern "C" {` blocks that are open
     for brace in re.finditer(r"[{}]", text):
         if brace.group() == "}":
-            depth -= 1
+            if linkage and depth == 0:
+                linkage -= 1
+            else:
+                depth -= 1
+            continue
+        if cxx and depth == 0 and LINKAGE.search(text[:brace.start()]):
+            linkage += 1
             continue
         if depth == 0:
             head = text[:brace.start()].rstrip()
@@ -408,9 +423,47 @@ def definitions(text: str) -> list[tuple[bool, str]]:
     return found
 
 
-def defined_names(text: str) -> set[str]:
+def defined_names(text: str, cxx: bool = False) -> set[str]:
     """The names of the functions a body source defines."""
-    return {name for _static, name in definitions(text)}
+    return {name for _static, name in definitions(text, cxx)}
+
+
+def startup_name(text: str) -> str:
+    """The unit a C++ source gives its start-up function to.
+
+    The compiler writes that function for the static objects of the file; a
+    declaration at file scope labels it with the symbol of the unit.
+    """
+    text = PREPROCESSOR.sub("", COMMENT.sub(" ", text))
+    found = [match for match in STARTUP.finditer(text)
+             if text.count("{", 0, match.start()) == text.count("}", 0, match.start())]
+    return found[0].group(1) if len(found) == 1 else ""
+
+
+def source_problems(sources: dict[str, str], cxx_profiles: set[str], on_disk: set[str]) -> list[str]:
+    """Units with a .c and a .cc, and sources whose profile is for the other language.
+
+    `sources` maps the placed sources to their profile cells.
+    """
+    problems = []
+    for source, cell in sorted(sources.items()):
+        profile = cell.split(":")[0]
+        if is_cxx(source) and profile not in cxx_profiles:
+            problems.append(f"{source}: its profile {profile} names no cc1plus")
+        elif not is_cxx(source) and profile in cxx_profiles:
+            problems.append(f"{source}: its profile {profile} is a C++ one")
+    known = on_disk | set(sources)
+    for path in sorted(known):
+        if is_cxx(path) and path[:-1] in known:
+            problems.append(f"{path}: the unit has a .c source too (one source per unit)")
+    return problems
+
+
+def cxx_profiles() -> set[str]:
+    """The profiles of config/toolchain.json that pin a cc1plus."""
+    toolchain = json.loads(TOOLCHAIN.read_text(encoding="utf-8"))
+    return {item["id"] for item in toolchain["profiles"]
+            if "cc1plus_sha256" in item.get("toolchain", {})}
 
 
 def defined_function(text: str) -> str:
@@ -448,14 +501,16 @@ def invariants() -> list[str]:
         if int(unit["matched_placements"]) != count:
             problems.append(f"{source}: {count} placements, its unit records "
                             f"{unit['matched_placements']}")
-        expected = f"src/levels/{unit['home']}/{unit['file']}.c"
-        if source != expected:
-            problems.append(f"{source}: should be {expected}")
+        expected = f"src/levels/{unit['home']}/{unit['file']}"
+        if source not in {expected + suffix for suffix in SOURCE_SUFFIXES}:
+            problems.append(f"{source}: should be {expected}.c")
         path = ROOT / source
         if path.is_file():
             text = path.read_text(encoding="utf-8")
             name = c_identifier(unit["name"])
-            if name not in defined_names(text):
+            if is_cxx(source) and startup_name(text) == unit["name"]:
+                continue
+            if name not in defined_names(text, is_cxx(source)):
                 problems.append(f"{source}: should define {name}")
             elif name != unit["name"] and f'__asm__("{unit["name"]}")' not in text:
                 problems.append(f"{source}: should label {name} with "
@@ -473,14 +528,18 @@ def invariants() -> list[str]:
         source = unit["source"]
         if not source:
             continue
-        expected = f"src/boot/func_{int(unit['address'], 16):08X}.c"
-        if source != expected:
-            problems.append(f"{source}: should be {expected}")
+        expected = f"src/boot/func_{int(unit['address'], 16):08X}"
+        if source not in {expected + suffix for suffix in SOURCE_SUFFIXES}:
+            problems.append(f"{source}: should be {expected}.c")
         path = ROOT / source
-        if path.is_file() and unit["name"] not in defined_names(path.read_text(encoding="utf-8")):
+        if path.is_file() and unit["name"] not in defined_names(
+                path.read_text(encoding="utf-8"), is_cxx(source)):
             problems.append(f"{source}: should define {unit['name']}")
     on_disk = {path.relative_to(ROOT).as_posix() for tree in ("src/levels", "src/boot")
-               for path in (ROOT / tree).rglob("*.c")}
+               for path in (ROOT / tree).rglob("*") if path.suffix in SOURCE_SUFFIXES}
+    problems += source_problems({row["source"]: row["profile"]
+                                 for table in (BODY_SOURCES, BOOT_BODY_SOURCES)
+                                 for row in records(table)}, cxx_profiles(), on_disk)
     for path in sorted(on_disk - set(placed) - set(boot_placed)):
         problems.append(f"{path}: not placed (retained attempts belong in nonmatching/)")
     return problems
@@ -519,8 +578,9 @@ def write(modules: Path, boot: Path, placements: Path | None) -> int:
         rows.extend(pieces)
     identify(rows)
     level = level_units(rows, records(BODIES))
-    pieces = boot_pieces(boot)
-    boot_rows = boot_units(pieces, records(BOOT_BODIES))
+    accepted = records(BOOT_BODIES)
+    pieces = boot_pieces(boot, [(int(row["offset"], 0), int(row["size"])) for row in accepted])
+    boot_rows = boot_units(pieces, accepted)
     LEVEL_UNITS.write_text(render(LEVEL_NOTE, LEVEL_FIELDS, level), encoding="utf-8",
                            newline="\n")
     BOOT_UNITS.write_text(render(BOOT_NOTE, BOOT_FIELDS, boot_rows), encoding="utf-8",

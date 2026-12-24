@@ -6,9 +6,11 @@
  * Ported from OpenRAC/rac5-sm-decomp src/levels/frontend/FRONTEND_0036D8.c.
  */
 
-void VehicleEnemy_GetVehicleEnemy__FP4Moby(void);
+typedef struct Moby Moby;
 
-void SkierLaser_GetVehicle__FP4Moby(void)
+void *VehicleEnemy_GetVehicleEnemy__FP4Moby(Moby *moby);
+
+void *SkierLaser_GetVehicle__FP4Moby(Moby *moby)
 {
-    VehicleEnemy_GetVehicleEnemy__FP4Moby();
+    return VehicleEnemy_GetVehicleEnemy__FP4Moby(moby);
 }

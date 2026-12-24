@@ -173,10 +173,10 @@ class ProfileCellTest(unittest.TestCase):
         self.assertEqual(cell_flags("divpad:-O2 -G0 -fno-gcse", "x"), "-quiet -O2 -G0 -fno-gcse")
         self.assertEqual(cell_flags("divpad", "-quiet -O2 -G0"), "-quiet -O2 -G0")
         profiles = {"p": {"cpp": "c", "cc1": "k", "as": "a", "flags": "-quiet -O2 -G0", "work": "w"}}
-        self.assertEqual(harness_options("p:-O2 -G0 -fno-gcse", profiles),
+        self.assertEqual(harness_options("a.c", "p:-O2 -G0 -fno-gcse", profiles),
                          ["--cpp", "c", "--cc1", "k", "--flags", "-quiet -O2 -G0 -fno-gcse",
                           "--work", "w", "--as", "a"])
-        self.assertEqual(harness_options("unknown:-O2", profiles), [])
+        self.assertEqual(harness_options("a.c", "unknown:-O2", profiles), [])
 
 
 class RepositoryTest(unittest.TestCase):

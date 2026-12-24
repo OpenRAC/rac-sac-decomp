@@ -60,7 +60,7 @@ extern int func_00195A10(s32);
 extern int func_00195B38(void);
 extern int func_00195D40(void);
 extern struct SifFileSlot *func_00195418(void);
-extern int func_00195A40(void);
+extern void func_00195A40(void);
 extern int func_00190D60(struct SemaphoreParameters *);
 extern int func_00190D70(s32);
 extern int func_00190DA0(s32);

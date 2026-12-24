@@ -5,6 +5,7 @@
  *
  * Creates the particle system of the smoke with its own material. The second function moves and
  * draws the particles of the next system for a frame: falling puffs in one level, bouncing sparks in the others.
+ * The registration returns the index of the registered system.
  */
 
 typedef struct { float x, y, z; } VEC3;
@@ -63,11 +64,11 @@ extern unsigned int DRAW_SetMaterialVertFormat__FUi15DRAW_VertFormat(unsigned in
 extern void PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(PAR_System *system,
     unsigned int material, PAR_UpdateAndTesselateFunc *update, int size, int first, int kind, PAR_ClearFunc *clear);
 
-extern void PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
+extern int PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
 extern void PAR_Translate__H1Z13SmokeParticle_P9PAR_GroupPC4VEC3_v(PAR_Group *group, const VEC3 *offset);
 extern int func_L01_151F70(void *unused, int unusedCount, PAR_Group *group, const PAR_UpdateAndTesselateContext *context);
 
-void Smoke_RegisterParticleSystem__FUi(unsigned int material)
+int Smoke_RegisterParticleSystem__FUi(unsigned int material)
 {
     PAR_System system;
 
@@ -75,7 +76,7 @@ void Smoke_RegisterParticleSystem__FUi(unsigned int material)
         DRAW_SetMaterialPrimType__FUi13DRAW_PrimType(DRAW_SetMaterialVertFormat__FUi15DRAW_VertFormat(material, 10), 0),
         func_L01_151F70, 0x54, 0, -1, 0);
     system.translate = PAR_Translate__H1Z13SmokeParticle_P9PAR_GroupPC4VEC3_v;
-    PAR_RegisterSystem__FPC10PAR_System(&system);
+    return PAR_RegisterSystem__FPC10PAR_System(&system);
 }
 
 extern unsigned int *PAR_GetSystemMaterialFormat__Fi(int index);

@@ -8,12 +8,13 @@
  */
 
 extern int func_149098(int a, int *out);
-extern void func_1490F0(int a, float b);
+extern int func_1490F0(int a, float b);
 
-void func_00148DE8(int a, float b)
+int func_00148DE8(int a, float b)
 {
     int local;
-    if (func_149098(a, &local))
-        return;
-    func_1490F0(local, b);
+    int result = func_149098(a, &local);
+
+    if (result) return result;
+    return func_1490F0(local, b);
 }

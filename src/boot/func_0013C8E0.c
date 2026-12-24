@@ -3,20 +3,21 @@
  * A function of the boot executable at 0x0013C8E0; its placement is
  * listed in config/boot/bodies.tsv.
  *
- * Calls func_13DB70(self, &local); if the result is non-zero the function
- * returns, otherwise it calls func_13DE30(local, ptr, 1). The frame uses
+ * Calls func_13DB70(self, &local) and returns its result if it is non-zero.
+ * Otherwise returns the result of func_13DE30(local, flag, 1). The frame uses
  * 16-byte slots.
  */
 
 extern int func_13DB70(void *self, int *out);
-extern void func_13DE30(int value, void *ptr, int flag);
+extern int func_13DE30(int value, int flag, int store);
 
-void func_0013C8E0(void *self, void *ptr)
+int func_0013C8E0(void *self, int flag)
 {
     int local;
+    int result = func_13DB70(self, &local);
 
-    if (func_13DB70(self, &local) != 0) {
-        return;
+    if (result != 0) {
+        return result;
     }
-    func_13DE30(local, ptr, 1);
+    return func_13DE30(local, flag, 1);
 }

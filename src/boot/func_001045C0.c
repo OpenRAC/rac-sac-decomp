@@ -4,11 +4,11 @@ typedef struct BootObj {
     int  field_64;
 } BootObj;
 
-extern void func_103598(BootObj *self);
+extern void func_103598(BootObj *self, int flag);
 extern int g_boot_001FB748;
 
-void func_001045C0(BootObj *self)
+void func_001045C0(BootObj *self, int flag)
 {
     self->field_64 = (int)&g_boot_001FB748;
-    func_103598(self);
+    func_103598(self, flag);
 }

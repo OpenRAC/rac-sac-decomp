@@ -5,6 +5,7 @@
  *
  * Removes everything that belonged to the chase, turns the map back on, stops the
  * flying cars and hands over to the simple gondola ride.
+ * Returns the last car of that ride.
  */
 
 typedef struct {
@@ -74,9 +75,9 @@ extern void MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int flag1, int flag2, int 
 extern MobyType *MOBY_GetType__FUi(unsigned int id);
 extern int SCRNMAP_EnableMapView__Fb(int enable);
 extern int FlyingCarSpawner_Disable__FP4Moby(Moby *spawner);
-extern int Lvl04SimpleGondolaCtrl_StartAndReturnLastCar__FP4MobyUi(Moby *ctrl, unsigned int count);
+extern Moby *Lvl04SimpleGondolaCtrl_StartAndReturnLastCar__FP4MobyUi(Moby *ctrl, unsigned int count);
 
-void Lvl04GondolaChaseCtrl_CleanupAfterComplete__FP4Moby(Moby *self)
+Moby *Lvl04GondolaChaseCtrl_CleanupAfterComplete__FP4Moby(Moby *self)
 {
     ChaseCtrlParams *params = (ChaseCtrlParams *)self->params;
     MobyType *type;
@@ -113,5 +114,5 @@ void Lvl04GondolaChaseCtrl_CleanupAfterComplete__FP4Moby(Moby *self)
     }
     SCRNMAP_EnableMapView__Fb(1);
     FlyingCarSpawner_Disable__FP4Moby(params->carSpawner);
-    Lvl04SimpleGondolaCtrl_StartAndReturnLastCar__FP4MobyUi(params->simpleGondolaCtrl, 2);
+    return Lvl04SimpleGondolaCtrl_StartAndReturnLastCar__FP4MobyUi(params->simpleGondolaCtrl, 2);
 }

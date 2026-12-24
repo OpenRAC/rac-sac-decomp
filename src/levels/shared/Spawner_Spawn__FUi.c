@@ -6,9 +6,11 @@
  * Ported from OpenRAC/rac5-sm-decomp src/levels/frontend/FRONTEND_0036D8.c.
  */
 
-void LEVEL_CloneMoby__FUi(void);
+typedef struct Moby Moby;
 
-void Spawner_Spawn__FUi(void)
+Moby *LEVEL_CloneMoby__FUi(unsigned int id);
+
+Moby *Spawner_Spawn__FUi(unsigned int id)
 {
-    LEVEL_CloneMoby__FUi();
+    return LEVEL_CloneMoby__FUi(id);
 }

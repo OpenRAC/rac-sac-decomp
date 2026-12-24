@@ -18,7 +18,7 @@ Every doc of this repository. New here? Read [state.md](state.md), then [buildin
 
 | Path | Description |
 |---|---|
-| `src/` | Accepted authored C/C++ definitions, one per function |
+| `src/` | Accepted authored C/C++ definitions, one per function (`.c`, or `.cc` for C++) |
 | `src/levels/shared/` | Level functions found in several modules: one source each, linked at every placement |
 | `src/levels/<NN_name>/` | Level functions of one module only (`frontend/`, `01_museum/` ... `32_credits/`) |
 | `src/boot/` | Functions of the boot executable, one file per address (`func_<address>.c`) |

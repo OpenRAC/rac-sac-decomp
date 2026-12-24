@@ -5,6 +5,7 @@
  *
  * Creates the material and the particle system of the enemy bolts and
  * registers the system.
+ * Returns the index of the system.
  */
 
 typedef struct PAR_Group PAR_Group;
@@ -21,9 +22,9 @@ extern void PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_U
     PAR_System *system, unsigned int material,
     int (*tesselate)(void *out, int count, const PAR_Group *group, const PAR_UpdateAndTesselateContext *context),
     int particleSize, int first, int second, void (*update)(PAR_Group *group));
-extern void PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
+extern int PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
 
-void GCSPAR_RegisterEnemyBoltSystem__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode14DRAW_BloomMode14DRAW_BlendMode(
+int GCSPAR_RegisterEnemyBoltSystem__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode14DRAW_BloomMode14DRAW_BlendMode(
     int layer, int texture, int zwrite, int colorKey, int bloom, int blend)
 {
     PAR_System system;
@@ -34,5 +35,5 @@ void GCSPAR_RegisterEnemyBoltSystem__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_Color
     PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(
         &system, material, GCSPAR_EnemyBoltUpdateAndTesselate__FPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext,
         0x24, 0, -1, GCSPAR_EnemyBoltUpdateOnly__FP9PAR_Group);
-    PAR_RegisterSystem__FPC10PAR_System(&system);
+    return PAR_RegisterSystem__FPC10PAR_System(&system);
 }

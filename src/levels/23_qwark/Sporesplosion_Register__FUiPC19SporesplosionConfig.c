@@ -5,6 +5,7 @@
  *
  * Sets the vertex format and the primitive type of the material, then creates and
  * registers the particle system of the spore explosions.
+ * Returns the index of the system. The parameter `config` is ignored.
  */
 
 struct PAR_Group;
@@ -24,10 +25,10 @@ extern unsigned int DRAW_SetMaterialVertFormat__FUi15DRAW_VertFormat(unsigned in
 extern unsigned int DRAW_SetMaterialPrimType__FUi13DRAW_PrimType(unsigned int material, int prim);
 extern void PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(PAR_System *system,
     unsigned int material, PAR_UpdateAndTesselateFunc *update, int size, int first, int kind, PAR_ClearFunc *clear);
-extern void PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
+extern int PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
 extern int D_L23_00102558(void *unused, int unusedCount, const struct PAR_Group *group, const struct PAR_UpdateAndTesselateContext *context);
 
-void Sporesplosion_Register__FUiPC19SporesplosionConfig(unsigned int material, const struct SporesplosionConfig *config)
+int Sporesplosion_Register__FUiPC19SporesplosionConfig(unsigned int material, const struct SporesplosionConfig *config)
 {
     PAR_System system;
 
@@ -35,5 +36,5 @@ void Sporesplosion_Register__FUiPC19SporesplosionConfig(unsigned int material, c
     material = DRAW_SetMaterialPrimType__FUi13DRAW_PrimType(material, 2);
     PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(&system,
         material, D_L23_00102558, 0x4C, 0, 2, 0);
-    PAR_RegisterSystem__FPC10PAR_System(&system);
+    return PAR_RegisterSystem__FPC10PAR_System(&system);
 }

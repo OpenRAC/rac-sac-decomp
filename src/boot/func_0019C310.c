@@ -19,7 +19,7 @@ extern Type1 *D_002958C0;
 extern int func_0019B728(void);
 extern void func_0019BDF8(int, int, void *, Type1 *);
 extern void func_0019B9A0(int);
-extern void func_0019C180(void);
+extern unsigned long func_0019C180(int timer, unsigned long time, unsigned long now, Type1 *alarm);
 
 static inline Type1 *var1(void) {
     Type1 *n = D_002958C0;

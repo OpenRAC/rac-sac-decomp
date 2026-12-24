@@ -5,6 +5,7 @@
  *
  * Sets the vertex format and the primitive type of the material, then creates and
  * registers the particle system of the faster spark sprites.
+ * Returns the index of the system.
  *
  * Adapted from rac-sac-decomp src/levels/shared/Smoke_RegisterParticleSystem__FUi_L01.c.
  */
@@ -27,11 +28,11 @@ extern unsigned int DRAW_SetMaterialVertFormat__FUi15DRAW_VertFormat(unsigned in
 extern unsigned int DRAW_SetMaterialPrimType__FUi13DRAW_PrimType(unsigned int material, int prim);
 extern void PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(PAR_System *system,
     unsigned int material, PAR_UpdateAndTesselateFunc *update, int size, int first, int kind, PAR_ClearFunc *clear);
-extern void PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
+extern int PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
 extern void PAR_Translate__H1Z26SparkSprite_FasterParticle_P9PAR_GroupPC4VEC3_v(struct PAR_Group *group, const struct VEC3 *offset);
 extern int D_L01_00165978(void *unused, int unusedCount, const struct PAR_Group *group, const struct PAR_UpdateAndTesselateContext *context);
 
-void SparkSprite_RegisterFasterSystem__FUi(unsigned int material)
+int SparkSprite_RegisterFasterSystem__FUi(unsigned int material)
 {
     PAR_System system;
 
@@ -40,5 +41,5 @@ void SparkSprite_RegisterFasterSystem__FUi(unsigned int material)
     PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(&system,
         material, D_L01_00165978, 0x2C, 0, -1, 0);
     system.translate = PAR_Translate__H1Z26SparkSprite_FasterParticle_P9PAR_GroupPC4VEC3_v;
-    PAR_RegisterSystem__FPC10PAR_System(&system);
+    return PAR_RegisterSystem__FPC10PAR_System(&system);
 }

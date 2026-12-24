@@ -41,6 +41,23 @@ relocation tables, and compares **every byte** with the retail body.
   site. Imported and exported names resolve by name everywhere. An untagged
   address name (`func_049CA0`) holds in every module, so it only suits a
   function that sits at the same offset everywhere.
+- **C++ sources.** A `<unit>.cc` source is preprocessed with `-lang-c++` and
+  compiled with the `cc1plus` of its profile. In the private profile table
+  such a profile has the key `cc1plus` instead of `cc1`; the gates hand its
+  path to the harness as `--cc1`. The object must define the unit under its
+  symbol, so a missing `extern "C"` is refused.
+- **Start-up objects.** The object of a C++ file with static objects holds
+  more than the unit: the objects as zero-filled data, the constructors the
+  compiler made, and `_GLOBAL_$I$...`. The harness cannot place these, so the
+  three gates below compile and compare such an object themselves, with
+  `tools/startup_object.py`, at every placement. It compares every word and
+  every relocation of the unit, the constructors, and the function that calls
+  the unit. Each data object carries the module tag of the unit (or a retail
+  name) and must lie at the address its name says, on zero
+  bytes, without an exported symbol inside and without bytes behind it that
+  nothing in the module refers to. It refuses everything else. When the
+  module leaves the size of an object open, the placement gate prints a note.
+  Alignment hides a difference of less than 8 bytes.
 - The negative control lives in `work/E0/preuves/neg/`: a body that differs
   by one constant is refused, and the report names the exact byte.
 

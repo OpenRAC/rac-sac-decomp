@@ -8,9 +8,9 @@
 
 extern char D_FE_0012E288[];
 
-void GenerateHash32__7ApeHashPCc(void *);
+unsigned int GenerateHash32__7ApeHashPCc(void *);
 
-void GetDefaultLibraryHash__19ApeAnimationLibrary(float a, float b, float c, float d)
+unsigned int GetDefaultLibraryHash__19ApeAnimationLibrary(void)
 {
-    GenerateHash32__7ApeHashPCc(D_FE_0012E288);
+    return GenerateHash32__7ApeHashPCc(D_FE_0012E288);
 }

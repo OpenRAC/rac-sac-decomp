@@ -3,7 +3,7 @@
  * One source for every placement of this function in the level modules;
  * the placements are listed in config/levels/bodies.tsv.
  *
- * Plays one of the two sounds of the owner at a position.
+ * Plays one of the two sounds of the owner at a position and returns the result.
  */
 
 typedef struct SOUND_ASSET_HANDLE {
@@ -32,8 +32,8 @@ extern int SOUND_PlayPositionalSound__FRC18SOUND_ASSET_HANDLEPC4VEC3ffbfff(
     const SOUND_ASSET_HANDLE *sound, const VEC3 *pos, float volume, float pitch,
     int restart, float minDistance, float maxDistance, float falloff);
 
-void func_L01_124DE0(SoundOwner *self, int index, const VEC3 *pos)
+int func_L01_124DE0(SoundOwner *self, int index, const VEC3 *pos)
 {
-    SOUND_PlayPositionalSound__FRC18SOUND_ASSET_HANDLEPC4VEC3ffbfff(
+    return SOUND_PlayPositionalSound__FRC18SOUND_ASSET_HANDLEPC4VEC3ffbfff(
         &self->sounds[index].handle, pos, 1.0f, 1.0f, 1, 1.0f, 1.0f, 1.0f);
 }

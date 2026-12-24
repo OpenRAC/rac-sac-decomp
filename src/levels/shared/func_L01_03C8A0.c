@@ -5,6 +5,7 @@
  *
  * Creates the material and the particle system of the particles, then registers
  * the system.
+ * Returns the index of the registered system.
  */
 
 struct PAR_Group;
@@ -22,10 +23,10 @@ extern unsigned int DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_Colo
     int texture, int zWrite, int colorKey, int alphaKey, int wrap, int bloom, int blend, int vertFormat, int primType);
 extern void PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(PAR_System *system,
     unsigned int material, PAR_UpdateAndTesselateFunc *update, int size, int first, int kind, PAR_ClearFunc *clear);
-extern void PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
+extern int PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
 extern int D_L01_0003C318(void *unused, int unusedCount, const struct PAR_Group *group, const struct PAR_UpdateAndTesselateContext *context);
 
-void func_L01_03C8A0(int layer, int texture, int zWrite, int colorKey, int bloom, int blend)
+int func_L01_03C8A0(int layer, int texture, int zWrite, int colorKey, int bloom, int blend)
 {
     PAR_System system;
     unsigned int material = DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(layer,
@@ -33,5 +34,5 @@ void func_L01_03C8A0(int layer, int texture, int zWrite, int colorKey, int bloom
 
     PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(&system,
         material, D_L01_0003C318, 0x38, 0, -1, 0);
-    PAR_RegisterSystem__FPC10PAR_System(&system);
+    return PAR_RegisterSystem__FPC10PAR_System(&system);
 }

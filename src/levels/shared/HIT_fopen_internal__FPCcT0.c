@@ -3,12 +3,16 @@
  * One source for every placement of this function in the level modules;
  * the placements are listed in config/levels/bodies.tsv.
  *
+ * Opens the file in the given mode and returns it.
+ *
  * Ported from OpenRAC/rac5-sm-decomp src/levels/frontend/FRONTEND_0036D8.c.
  */
 
-void Open__7ApeFilePCcT1(void);
+struct ApeFile;
 
-void HIT_fopen_internal__FPCcT0(void)
+extern struct ApeFile *Open__7ApeFilePCcT1(const char *name, const char *mode);
+
+struct ApeFile *HIT_fopen_internal__FPCcT0(const char *name, const char *mode)
 {
-    Open__7ApeFilePCcT1();
+    return Open__7ApeFilePCcT1(name, mode);
 }

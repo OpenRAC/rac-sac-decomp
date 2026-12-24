@@ -5,6 +5,7 @@
  *
  * Sets the vertex format and the primitive type of the material, then creates and
  * registers the particle system of the fire smoke.
+ * Returns the index of the system.
  */
 
 struct PAR_Group;
@@ -22,10 +23,10 @@ extern unsigned int DRAW_SetMaterialVertFormat__FUi15DRAW_VertFormat(unsigned in
 extern unsigned int DRAW_SetMaterialPrimType__FUi13DRAW_PrimType(unsigned int material, int prim);
 extern void PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(PAR_System *system,
     unsigned int material, PAR_UpdateAndTesselateFunc *update, int size, int first, int kind, PAR_ClearFunc *clear);
-extern void PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
+extern int PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
 extern int GCS_FIRESMOKE_UpdateAndTesselate__FPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext(void *unused, int unusedCount, const struct PAR_Group *group, const struct PAR_UpdateAndTesselateContext *context);
 
-void GCS_FIRESMOKE_RegisterSystem__FUi(unsigned int material)
+int GCS_FIRESMOKE_RegisterSystem__FUi(unsigned int material)
 {
     PAR_System system;
 
@@ -33,5 +34,5 @@ void GCS_FIRESMOKE_RegisterSystem__FUi(unsigned int material)
     material = DRAW_SetMaterialPrimType__FUi13DRAW_PrimType(material, 2);
     PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(&system,
         material, GCS_FIRESMOKE_UpdateAndTesselate__FPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext, 0x38, 0, -1, 0);
-    PAR_RegisterSystem__FPC10PAR_System(&system);
+    return PAR_RegisterSystem__FPC10PAR_System(&system);
 }

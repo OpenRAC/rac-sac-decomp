@@ -3,18 +3,21 @@
  * A function of the boot executable at 0x0013B800; its placement is
  * listed in config/boot/bodies.tsv.
  *
- * Calls func_143A10; if it returns non-zero the function returns, otherwise it
- * calls func_144468 with the local value and the second argument.
+ * Calls func_143A10; if it returns a non-zero error code the function returns
+ * that code, otherwise it calls func_144468 with the local value and the
+ * second argument, and returns the result of that call.
  */
 
 extern int func_143A10(unsigned int packed, int *out);
-extern int func_144468(int value, int *out);
+extern int func_144468(int object, unsigned int value);
 
-void func_0013B800(unsigned int packed, int *a1)
+int func_0013B800(unsigned int packed, unsigned int value)
 {
     int local;
+    int result;
 
-    if (func_143A10(packed, &local))
-        return;
-    func_144468(local, a1);
+    result = func_143A10(packed, &local);
+    if (result)
+        return result;
+    return func_144468(local, value);
 }

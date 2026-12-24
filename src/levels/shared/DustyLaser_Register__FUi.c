@@ -5,6 +5,7 @@
  *
  * Prepares the material for the dusty laser beams and registers their
  * particle system.
+ * Returns the index of the registered system.
  */
 
 typedef struct PAR_System {
@@ -25,9 +26,9 @@ extern unsigned int DRAW_SetMaterialTexWrap__FUi16DRAW_TexWrapMode(unsigned int 
 extern void PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(
     PAR_System *system, unsigned int material, PAR_UpdateAndTesselateFunc *update, int size, int first, int second,
     PAR_ClearFunc *clear);
-extern void PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
+extern int PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
 
-void DustyLaser_Register__FUi(unsigned int material)
+int DustyLaser_Register__FUi(unsigned int material)
 {
     PAR_System system;
 
@@ -36,5 +37,5 @@ void DustyLaser_Register__FUi(unsigned int material)
     material = DRAW_SetMaterialTexWrap__FUi16DRAW_TexWrapMode(material, 0);
     PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(
         &system, material, D_L01_00141DC0, 0x1C, 0, -1, 0);
-    PAR_RegisterSystem__FPC10PAR_System(&system);
+    return PAR_RegisterSystem__FPC10PAR_System(&system);
 }

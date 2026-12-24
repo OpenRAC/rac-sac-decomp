@@ -6,6 +6,7 @@
  * Finishes a loaded shrub class: resolves its mesh, creates a geometry instance
  * with the matrix and scale of every shrub that is not ignored, and loads the
  * collision mesh of the class.
+ * The parameter `levelName` is ignored.
  */
 
 typedef struct { float x, y, z; } VEC3;
@@ -170,7 +171,7 @@ static __inline__ void SetOwner(ShrubClass *self)
     }
 }
 
-void func_L01_1B8770(ShrubClass *self)
+void func_L01_1B8770(ShrubClass *self, const char *levelName)
 {
     short index = 0;
 

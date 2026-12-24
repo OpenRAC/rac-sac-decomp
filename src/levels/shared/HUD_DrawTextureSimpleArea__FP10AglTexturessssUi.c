@@ -6,6 +6,7 @@
  * Draws a sub-area of a texture at the given position and size, taking the
  * texture's two stored half-word dimensions as the source extent and a zero
  * origin.
+ * Returns the draw object.
  */
 
 struct AglTextureHUD {
@@ -14,13 +15,15 @@ struct AglTextureHUD {
     unsigned short height36;    /* 0x36 */
 };
 
-extern void HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(
+struct DrawObj;
+
+extern struct DrawObj *HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(
     void *texture,
     short a, short b, short c, short d,
     unsigned short e, unsigned short f, unsigned short g, unsigned short h,
     unsigned int i);
 
-void HUD_DrawTextureSimpleArea__FP10AglTexturessssUi(struct AglTextureHUD *texture, short x, short y, short w, short h, unsigned int color)
+struct DrawObj *HUD_DrawTextureSimpleArea__FP10AglTexturessssUi(struct AglTextureHUD *texture, short x, short y, short w, short h, unsigned int color)
 {
-    HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(texture, x, y, w, h, 0, 0, texture->width34, texture->height36, color);
+    return HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(texture, x, y, w, h, 0, 0, texture->width34, texture->height36, color);
 }

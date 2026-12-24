@@ -5,6 +5,7 @@
  *
  * Sets the vertex format and primitive type of the material, then creates and
  * registers a circle particle system sized by the segment count of the configuration.
+ * Returns the index of the registered system.
  */
 
 typedef struct PAR_Group PAR_Group;
@@ -25,10 +26,10 @@ extern void PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_U
     PAR_System *system, unsigned int material,
     int (*update)(void *data, int count, const PAR_Group *group, const PAR_UpdateAndTesselateContext *context),
     int size, int first, int vertices, void (*init)(PAR_Group *group));
-extern void PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
+extern int PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
 extern int D_L04_00151710(void *data, int count, const PAR_Group *group, const PAR_UpdateAndTesselateContext *context);
 
-void Circle_Register__FUiPC12CircleConfig(unsigned int material, const CircleConfig *config)
+int Circle_Register__FUiPC12CircleConfig(unsigned int material, const CircleConfig *config)
 {
     PAR_System system;
 
@@ -36,5 +37,5 @@ void Circle_Register__FUiPC12CircleConfig(unsigned int material, const CircleCon
     material = DRAW_SetMaterialPrimType__FUi13DRAW_PrimType(material, 1);
     PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(
         &system, material, D_L04_00151710, 0x30, 0, config->segments + 2, 0);
-    PAR_RegisterSystem__FPC10PAR_System(&system);
+    return PAR_RegisterSystem__FPC10PAR_System(&system);
 }

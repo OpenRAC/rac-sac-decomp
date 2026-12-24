@@ -4,9 +4,10 @@
  * the placements are listed in config/levels/bodies.tsv.
  *
  * Returns the constant 38.0f.
+ * The parameter `level` is ignored.
  */
 
-float func_L01_01E6D8(void)
+float func_L01_01E6D8(int level)
 {
     return 38.0f;
 }

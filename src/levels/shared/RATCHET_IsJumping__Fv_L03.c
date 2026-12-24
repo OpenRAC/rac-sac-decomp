@@ -7,8 +7,8 @@
  */
 
 extern void *g_pRatchetPlayer;
-extern void RATCHET_IsJumping__FP7RATCHET(void *value);
+extern int RATCHET_IsJumping__FP7RATCHET(void *value);
 
-void RATCHET_IsJumping__Fv(void) {
-    RATCHET_IsJumping__FP7RATCHET(g_pRatchetPlayer);
+int RATCHET_IsJumping__Fv(void) {
+    return RATCHET_IsJumping__FP7RATCHET(g_pRatchetPlayer);
 }

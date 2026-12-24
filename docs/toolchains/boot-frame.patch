@@ -1,0 +1,248 @@
+boot-frame.patch: the register save area and the loop padding of the retail boot program
+=======================================================================================
+
+Applies with patch -p1 to the public GNU EE tree (SSXModding/ps2-ee-toolchain, GCC 2.9-ee
+sources) after the sibling project's 0000 base patch and
+0061-rac5-sn-code-generation.patch (rac5-sm-decomp, tools/compiler/patches), without
+0001-rac5-short-loop-six.patch, whose padding the assembler does here.  Changed files:
+gcc/config/mips/mips.c and mips.h.
+
+Written from the bytes of the boot program only (SCUS_976.23); no foreign compiler was run
+or looked at.  Two compilers of one family are visible in it, by address:
+
+  up    0x133208-0x174dd8.  Every general register, $ra too, is saved with sq in a 16-byte
+        slot; $s0 has the lowest slot and $ra the highest; the area is written from the
+        highest slot down (seen in the restores: ra, s3, s2, s1, s0, f21, f20).  Float
+        registers lie above it, as in 0061.
+        A conditional branch that closes a loop without another branch or call in it is
+        preceded by nops until the loop has seven instructions.
+  down  0x100380-0x113c28, 0x174f60-0x176448, 0x185528-0x190880.  sq in 16-byte slots, $s0
+        highest, $ra lowest and saved with sd.  The assembler pads the loops, to six.
+
+New option: -mboot-frame=up (default), down or none.  "none" is the frame of 0061.
+Integer division is checked by the existing code; the "down" code also exists without the
+check, which is the existing -mno-check-zero-division.
+
+Assemblers used with it: the EE SDK's own (ee-gcc2.9-991111-01) for "up", r5900-loop6 for
+"down".
+
+What each rule rests on (282 accepted and 58 new sources of the "up" region):
+the order of the saves and sq for $ra carry 81 exact functions each, the length seven of
+the loops 18 (6, 8 or no padding lose the same 18; all 73 padded straight loops of the
+region have seven words).  The word count of large constants and addresses in
+mips_boot_insn_words is not tested by any exact function yet.
+
+diff -ru a/gcc/config/mips/mips.c b/gcc/config/mips/mips.c
+--- a/gcc/config/mips/mips.c
++++ b/gcc/config/mips/mips.c
+@@ -252,6 +252,13 @@
+ /* ASTRA 0049: run the Cygnus sibcall pass's CFG cleanup without a
+    CALL_PLACEHOLDER (the pre-0049 behavior) per unit.  */
+ char *mips_astra_cygnus_cfg;
++/* BOOT: the retail boot program was built by two compilers of the same family.
++   Both save the general registers in their full width, with sq in 16-byte slots.
++     up    $s0 has the lowest slot and $ra, also saved with sq, the highest one
++     down  $s0 has the highest slot and $ra, saved with sd, the lowest one
++     none  the frame of the level compilers.  */
++char *mips_boot_frame_string;
++int mips_boot_frame = 1;
+ char *mips_cpu_string;		/* for -mcpu=<xxx> */
+ char *mips_isa_string;		/* for -mips{1,2,3,4} */
+ char *mips_abi_string;		/* for -mabi={32,n32,64,eabi} */
+@@ -4727,6 +4734,15 @@
+       mips_reg_mode[regno] = TARGET_64BIT ? DImode : SImode;
+     }
+ 
++  if (mips_boot_frame_string == 0 || ! strcmp (mips_boot_frame_string, "up"))
++    mips_boot_frame = 1;
++  else if (! strcmp (mips_boot_frame_string, "down"))
++    mips_boot_frame = -1;
++  else if (! strcmp (mips_boot_frame_string, "none"))
++    mips_boot_frame = 0;
++  else
++    error ("bad value (%s) for -mboot-frame= switch", mips_boot_frame_string);
++
+   /* Saves/restores of general purpose registers on the r5900 use
+      a mode wider than word_mode.  */
+   if (0 && TARGET_MIPS5900) /* RAC2 : ancre TImode neutralisee */
+@@ -5943,7 +5959,15 @@
+      registers in their full 128-bit width, in 16-byte slots.  $ra has a slot
+      of the same size but only its low 64 bits are saved.  mips_reg_mode[0] is
+      the size of a slot, the others are the modes of the moves.  */
+-  if (TARGET_MIPS5900 && TARGET_64BIT)
++  /* BOOT: every general register is saved in its full width.  mips_reg_mode[0]
++     is the size of a slot, the others are the modes of the moves.  */
++  if (TARGET_MIPS5900 && TARGET_64BIT && mips_boot_frame)
++    {
++      for (regno = GP_REG_FIRST; regno < GP_REG_FIRST + 31; regno++)
++	mips_reg_mode[regno] = TImode;
++      mips_reg_mode[GP_REG_FIRST + 31] = mips_boot_frame > 0 ? TImode : DImode;
++    }
++  else if (TARGET_MIPS5900 && TARGET_64BIT)
+     {
+       int wide = (current_function_args_size > 0
+ 		  || current_function_pretend_args_size > 0
+@@ -6500,12 +6524,16 @@
+           	/* A variadic function has the area the other way round: $s0
+           	   has the highest slot and $ra the lowest one.  */
+           	if (TARGET_MIPS5900
+-          	    && (current_function_stdarg || current_function_varargs))
++          	    && (mips_boot_frame != 0
++          		|| current_function_stdarg || current_function_varargs))
+           	  gp_inc = - gp_inc;
+           	else if (n_rac2 > 1)
+           	  gp_offset -= gp_inc * (n_rac2 - 1);
+                 }
+-                for (regno = GP_REG_FIRST; regno <= GP_REG_LAST; regno++)
++                /* BOOT: both boot frames are written from the highest slot down.  */
++                for (regno = mips_boot_frame > 0 ? GP_REG_LAST : GP_REG_FIRST;
++          	   regno >= GP_REG_FIRST && regno <= GP_REG_LAST;
++          	   regno += mips_boot_frame > 0 ? -1 : 1)
+           	if (BITSET_P (mask, regno - GP_REG_FIRST))
+           	  {
+           	    if (file == 0)
+@@ -9083,6 +9111,114 @@
+     }
+ }
+ 
++/* BOOT: the number of machine words the assembler makes of INSN, which is not
++   a SEQUENCE.  A constant or an address can take two or three.  */
++
++static int
++mips_boot_insn_words (insn)
++     rtx insn;
++{
++  rtx pat = PATTERN (insn), src, dest;
++  HOST_WIDE_INT value;
++  int fp;
++
++  if (GET_CODE (pat) != SET)
++    return recog_memoized (insn) >= 0 ? get_attr_length (insn) : 1;
++  src = SET_SRC (pat);
++  dest = SET_DEST (pat);
++  if ((GET_CODE (src) == MEM && CONSTANT_P (XEXP (src, 0)))
++      || (GET_CODE (dest) == MEM && CONSTANT_P (XEXP (dest, 0))))
++    return 2;
++  if (GET_CODE (dest) != REG)
++    return 1;
++  fp = FP_REG_P (REGNO (dest));
++  if (GET_CODE (src) == CONST_DOUBLE && GET_MODE (src) == SFmode)
++    {
++      REAL_VALUE_TYPE d;
++      long l;
++
++      if (src == CONST0_RTX (SFmode))
++	return 1;
++      REAL_VALUE_FROM_CONST_DOUBLE (d, src);
++      REAL_VALUE_TO_TARGET_SINGLE (d, l);
++      value = l & 0xffffffff;
++    }
++  else if (GET_CODE (src) == CONST_INT
++	   && GET_MODE_SIZE (GET_MODE (dest)) <= UNITS_PER_WORD)
++    value = INTVAL (src);
++  else
++    return CONSTANT_P (src) && GET_CODE (src) != CONST_DOUBLE
++	   && GET_CODE (src) != CONST_INT ? 2 : 1;
++  return (SMALL_INT_UNSIGNED (GEN_INT (value)) || SMALL_INT (GEN_INT (value))
++	  || (value & 0xffff) == 0 ? 1 : 2) + fp;
++}
++
++/* BOOT: the retail boot code of the "up" frame has no loop shorter than seven
++   instructions (the branch and its delay slot counted) unless there is another
++   branch or a call in it: nops stand in front of the branch that closes it.
++   Runs after the delay slots are filled.  Loops of the "down" frame are padded
++   to six by the assembler.  */
++
++void
++mips_boot_pad_loops (first)
++     rtx first;
++{
++  rtx insn;
++  int i, n = 0, max_uid = get_max_uid ();
++  int *start = (int *) alloca (sizeof (int) * (max_uid + 1));
++
++  if (! TARGET_MIPS5900 || mips_boot_frame <= 0)
++    return;
++
++  for (i = 0; i <= max_uid; i++)
++    start[i] = -1;
++
++  for (insn = first; insn; insn = NEXT_INSN (insn))
++    {
++      enum rtx_code code = GET_CODE (insn);
++      rtx branch = insn, label;
++      int length = 2;
++
++      if (code == CODE_LABEL)
++	{
++	  start[INSN_UID (insn)] = n;
++	  continue;
++	}
++      if (code != INSN && code != JUMP_INSN && code != CALL_INSN)
++	continue;
++      if (GET_CODE (PATTERN (insn)) == USE
++	  || GET_CODE (PATTERN (insn)) == CLOBBER
++	  || GET_CODE (PATTERN (insn)) == ADDR_VEC
++	  || GET_CODE (PATTERN (insn)) == ADDR_DIFF_VEC)
++	continue;
++      if (GET_CODE (PATTERN (insn)) == SEQUENCE)
++	{
++	  branch = XVECEXP (PATTERN (insn), 0, 0);
++	  length = XVECLEN (PATTERN (insn), 0);
++	}
++      else if (code == INSN)
++	{
++	  n += mips_boot_insn_words (insn);
++	  continue;
++	}
++
++      if (GET_CODE (branch) == JUMP_INSN && condjump_p (branch)
++	  && ! simplejump_p (branch))
++	{
++	  label = condjump_label (branch);
++	  if (label != 0 && GET_CODE (label) == LABEL_REF
++	      && start[INSN_UID (XEXP (label, 0))] >= 0)
++	    for (i = n - start[INSN_UID (XEXP (label, 0))] + length; i < 7; i++)
++	      emit_insn_before (gen_nop (), insn);
++	}
++
++      /* A loop that contains this branch or call is not padded.  */
++      n = 0;
++      for (i = 0; i <= max_uid; i++)
++	start[i] = -1;
++    }
++}
++
+ /* ASTRA P25: opt-in.  The retail compiler annuls a conditional branch
+    when its delay-slot instruction writes the register the branch tests
+    and that register is dead on the not-taken path (the branch-likely
+diff -ru a/gcc/config/mips/mips.h b/gcc/config/mips/mips.h
+--- a/gcc/config/mips/mips.h
++++ b/gcc/config/mips/mips.h
+@@ -607,6 +607,9 @@
+ extern char *mips_astra_sibcall;
+ /* ASTRA 0049: opt back into the Cygnus sibcall pass's CFG cleanup.  */
+ extern char *mips_astra_cygnus_cfg;
++/* BOOT: the save area of the general registers (-mboot-frame=up, down or none).  */
++extern char *mips_boot_frame_string;
++extern int mips_boot_frame;
+ 
+ #define TARGET_OPTIONS							\
+ {									\
+@@ -614,6 +617,7 @@
+   { "astra-no-sibcall", &mips_astra_no_sibcall },\
+   { "astra-sibcall", &mips_astra_sibcall },\
+   { "astra-cygnus-cfg", &mips_astra_cygnus_cfg },\
++  { "boot-frame=", &mips_boot_frame_string },\
+   { "cpu=",	&mips_cpu_string	},				\
+   { "ips",	&mips_isa_string	},				\
+   { "entry",	&mips_entry_string	},				\
+@@ -4858,6 +4862,8 @@
+ /* RAC5: MACHINE_DEPENDENT_REORG_AFTER_DBR is not defined: the SN compiler does
+    not pad short loops, its assembler does (r5900-loop6 here).  */
+ extern void mips_r5900_pad_loops ();
++#define MACHINE_DEPENDENT_REORG_AFTER_DBR(X) mips_boot_pad_loops (X)
++extern void mips_boot_pad_loops ();
+ 
+ /* We need to use a special set of functions to handle hard floating
+    point code in mips16 mode.  */

@@ -1,9 +1,11 @@
 /* func_0015C6A8 -- 8 bytes.
  *
  * Boot function in SCUS_976.23.
+ *
+ * Returns the constant 50. The argument is ignored.
  */
 
-int func_0015C6A8(void)
+int func_0015C6A8(void *object)
 {
     return 50;
 }

@@ -4,7 +4,47 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-23** (163 functions ported from rac5-sm-decomp).
+Last update: **2026-12-24** (1,923 more level functions, 1,669 more boot
+functions, and real bounds for the boot functions).
+
+The tables report 19,353/22,925 level functions (5,486,828 bytes) and
+2,543/3,333 boot functions (420,832 of 643,888 bytes); the report gives 72.49%
+of the code, from 53.42%. Many level sources are per-module variants of one
+function, and the tables count each body. The compiler routes added here are
+in `config/toolchain.json`, their patches in `docs/toolchains/`.
+
+C++ sources are accepted beside the C ones; the level directories hold 9.
+
+173 accepted level definitions are corrected: most were `void` although the
+retail callers read their result. Three with the same fault are not:
+`LevelUpBolt_RegisterSystem` and two variants of
+`RatchetShipExhaust_RegisterParticleSystem`. About 3,000 other level
+definitions have other parameters than their symbol, nearly all of them fewer;
+about 1,600 have an empty body. They are exact and are not changed here.
+
+`docs/held-level-bodies.md` lists the 67 level and two boot functions still held back.
+
+The boot table cut functions wherever a data word looked like a code address:
+at every label of a `switch`, at the rows of the exception table, and at plain
+numbers in tables of constants. `tools/boot_bounds.py` now reads the control
+flow. Direct call targets, the entry point and the 3,045 code symbols that the
+boot exports to the modules always start a function. Any other address is
+joined to the function before it when a branch, a jump table or an exception
+row spans it, when it is a delay slot, or when the code before it runs on into
+it. In the other direction, code after a return that nothing connects with the
+code before it is a function of its own (`func_00191A60` is one), so a joined function does not swallow its neighbour.
+
+100 functions are now whole that were 652 units before. The boot holds 3,333
+functions instead of 3,819; every accepted body keeps its unit, and .text is
+still 650,932 bytes. The candidate code goes from 644,004 to 643,888 bytes:
+alignment between functions that shared a unit now counts as padding.
+
+Two accepted boot bodies are the last eight bytes of a longer function, not
+functions: `src/boot/func_00132000.c` (of `func_00131F38`) and
+`src/boot/func_001444AC.c` (of `func_00144498`). Their units stay cut until a
+review withdraws them; `config/boot/summary.json` lists them.
+
+Last update before: **2026-12-23** (163 functions ported from rac5-sm-decomp).
 
 163 level sources are added. The tables report 17,430/22,925 level functions
 (4,281,828 bytes) and, unchanged, 874/3,819 boot functions; the report gives

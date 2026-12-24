@@ -1,8 +1,8 @@
 /* Forward the operation to the existing handler. */
 
-extern unsigned long long func_00103648(float, unsigned long long);
+extern void *func_00103648(void *self, float scale);
 
-unsigned long long func_001047D0(unsigned long long argument1, float input)
+void *func_001047D0(void *self, float scale)
 {
-    return func_00103648(input, argument1);
+    return func_00103648(self, scale);
 }

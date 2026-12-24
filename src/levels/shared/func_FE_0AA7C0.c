@@ -5,6 +5,7 @@
  *
  * The system allocation fallback of the heap, which has no memory source and
  * reports ENOMEM, followed by the walk that would release unused segments.
+ * The parameters m and nb of the first function are ignored.
  */
 
 #define ENOMEM 12
@@ -24,7 +25,7 @@ typedef struct MallocState {
 extern int func_FE_0A9A10(void);
 extern int *__errno(void);
 
-void *func_FE_0AA7C0(void)
+void *func_FE_0AA7C0(MallocState *m, unsigned int nb)
 {
     func_FE_0A9A10();
     *__errno() = ENOMEM;

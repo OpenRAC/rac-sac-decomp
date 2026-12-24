@@ -8,6 +8,8 @@
  * shared record and DECAL_RampSystemRegister__FUiPFP9PAR_Group_v with the
  * argument and a fixed second one.
  *
+ * Returns the index of the registered system.
+ *
  * Ported from OpenRAC/rac5-sm-decomp src/levels/01_pokitaru/LEVEL_01_1DD2D0.c.
  */
 
@@ -19,7 +21,7 @@ extern void DECAL_ConfigRefresh__FP18DECAL_CSRampConfig(void *p);
 extern void DECAL_VolumeRefresh__FP18DECAL_CircleVolume(void *p);
 extern int DECAL_RampSystemRegister__FUiPFP9PAR_Group_v(void *first, void *second);
 
-void AcidSplat_Register__FUi(void *a0)
+int AcidSplat_Register__FUi(void *a0)
 {
     unsigned int i;
     unsigned int j;
@@ -29,5 +31,5 @@ void AcidSplat_Register__FUi(void *a0)
             DECAL_ConfigRefresh__FP18DECAL_CSRampConfig(D_L30_0025E958 + i * 0x60 + j * 0x20);
     }
     DECAL_VolumeRefresh__FP18DECAL_CircleVolume(D_L30_0025EA18);
-    DECAL_RampSystemRegister__FUiPFP9PAR_Group_v(a0, AcidSplat_DecalUpdateOnly__FP9PAR_Group);
+    return DECAL_RampSystemRegister__FUiPFP9PAR_Group_v(a0, AcidSplat_DecalUpdateOnly__FP9PAR_Group);
 }

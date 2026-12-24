@@ -42,6 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 from coverage import bounds_rows, records  # noqa: E402
+import startup_object  # noqa: E402
 from placement_table import harness_options, join  # noqa: E402
 from module_gate import baseline_interval, rebuild_boot, rebuild_image  # noqa: E402
 
@@ -137,12 +138,19 @@ def main() -> int:
             offset = int(entry["offset"], 0)
             size = int(entry["size"])
             source = ROOT / entry["source"]
+            started = startup_object.measure(path, entry, source, profiles)
+            if started is not None:
+                if started.problems:
+                    problems.append(f"{module} {entry['offset']}: the start-up object is refused")
+                else:
+                    rebuilt[offset:offset + size] = started.linked
+                continue
             with tempfile.TemporaryDirectory() as directory:
                 emit = Path(directory) / "body.bin"
                 command = [sys.executable, str(args.harness), module,
                            entry["offset"], str(source), "--one-line",
                            "--emit", str(emit)]
-                command += harness_options(entry.get("profile") or "", profiles)
+                command += harness_options(entry["source"], entry.get("profile") or "", profiles)
                 result = subprocess.run(command, capture_output=True, text=True)
                 if "\tEXACT\t" not in result.stdout:
                     problems.append(f"{module} {entry['offset']}: the body is refused")

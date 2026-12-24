@@ -7,7 +7,9 @@ A source that carries its own instructions -- inline assembly, a global
 evidence, whatever it compiles to.
 
 An external assembler-name label on a file-scope declaration is allowed: it
-only names an ELF symbol, it emits no instruction.
+only names an ELF symbol, it emits no instruction.  The name of a section or an
+alias reaches the assembler unescaped, so it must be a plain name, and nothing
+may be put into the code section by hand.
 
 A reviewed public runtime-library target primitive (GCC longlong.h's __mips__
 umul_ppmm) is accepted only in its exact upstream form: its template and
@@ -31,6 +33,9 @@ SYMBOL = re.compile(r'"[A-Za-z_][A-Za-z0-9_.$]*"\Z')
 # A directive that hands bytes to the assembler.
 DIRECTIVE = re.compile(r"(?<![\w.])\.\s*(word|byte|half|short|long|dword|4byte|2byte)\b",
                        re.I)
+# Attributes whose string the compiler copies into the assembly as it stands.
+NAMED_ATTRIBUTES = {"section", "__section__", "alias", "__alias__"}
+PLAIN_NAME = re.compile(r'"(?!\.text)[A-Za-z0-9_.$]+"\Z')
 # Public runtime-library target primitives retained unchanged from their upstream
 # source, as AGENTS.md allows: (template, output constraints, input constraints).
 # GCC longlong.h's __mips__ umul_ppmm is one multu that writes LO and HI.
@@ -90,6 +95,25 @@ def runtime_primitive(tokens: list, index: int) -> bool:
     return False
 
 
+def plain_attribute(tokens: list, index: int) -> bool:
+    """Whether each string of the attribute at TOKENS[INDEX] is one plain section or alias name."""
+    depth = 0
+    for at in range(index + 1, len(tokens)):
+        value = tokens[at][0]
+        if tokens[at].lastgroup == "string":
+            around = [item[0] for item in tokens[at - 2:at + 2]]
+            if (around[0] not in NAMED_ATTRIBUTES or around[1] != "(" or around[3:] != [")"]
+                    or not PLAIN_NAME.fullmatch(value)):
+                return False
+        elif value == "(":
+            depth += 1
+        elif value == ")":
+            depth -= 1
+        if depth <= 0:
+            break
+    return True
+
+
 def policy_errors(source: str) -> list[str]:
     """Return source-line diagnostics, ignoring comments and literal contents."""
     # C joins escaped newlines before tokenization, including inside identifiers.
@@ -113,7 +137,8 @@ def policy_errors(source: str) -> list[str]:
             # Only a declaration's assembler label, never a global asm statement,
             # local asm, volatile asm, extended operands or a register variable.
             symbol_label = (
-                depth == 0 and len(prefix) >= 2 and "register" not in prefix
+                depth == 0 and len([item for item in prefix if item != "__extension__"]) >= 2
+                and "register" not in prefix
                 and "#" not in prefix and prefix[-1] not in ("=", ",", ":")
                 and len(suffix) == 4 and suffix[0] == "(" and suffix[2:] == [")", ";"]
                 and SYMBOL.fullmatch(suffix[1]) is not None
@@ -126,8 +151,16 @@ def policy_errors(source: str) -> list[str]:
             line = text.count('\n', 0, match.start()) + 1
             problems.append(f"line {line}: a register variable is a fixed-register "
                             "binding, not C evidence")
+        if value in ("__attribute__", "__attribute") and not plain_attribute(tokens, index):
+            line = text.count('\n', 0, match.start()) + 1
+            problems.append(f"line {line}: an attribute string that is not a plain section or "
+                            "alias name, or that names the code section, is not C evidence")
         if match.lastgroup != "other":
             continue
+        if text[match.start():match.start() + 2] in ("<%", "%>"):
+            # The compiler reads these as braces: they would hide a function body.
+            line = text.count('\n', 0, match.start()) + 1
+            problems.append(f"line {line}: write a brace, not its digraph")
         if value == "{":
             depth += 1
         elif value == "}":

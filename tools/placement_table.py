@@ -51,12 +51,29 @@ def cell_flags(cell: str, default: str) -> str:
     return flags if flags.split()[0] == "-quiet" else f"-quiet {flags}"
 
 
-def harness_options(cell: str, profiles: dict[str, dict]) -> list[str]:
-    """Harness options for a source whose profile cell is `cell` (empty when unknown)."""
+def is_cxx(name: str) -> bool:
+    """Whether a source is C++: `<unit>.cc` beside the `<unit>.c` ones."""
+    return name.endswith(".cc")
+
+
+def compiler_key(name: str) -> str:
+    """The entry of a profile that compiles a source: cc1, or cc1plus for C++."""
+    return "cc1plus" if is_cxx(name) else "cc1"
+
+
+def harness_options(source: str, cell: str, profiles: dict[str, dict]) -> list[str]:
+    """Harness options for a source whose profile cell is `cell` (empty when unknown).
+
+    The profile must name the compiler of the source's language; only a .c
+    source may fall back on the default tools of the harness.
+    """
     profile = profiles.get(cell.split(":")[0])
-    if not profile:
+    if not profile and not is_cxx(source):
         return []
-    options = ["--cpp", profile["cpp"], "--cc1", profile["cc1"],
+    compiler = (profile or {}).get(compiler_key(source))
+    if not compiler:
+        raise ValueError(f"{source}: its profile names no {compiler_key(source)}")
+    options = ["--cpp", profile["cpp"], "--cc1", compiler,
                "--flags", cell_flags(cell, profile["flags"]), "--work", profile["work"]]
     if profile.get("as"):
         options += ["--as", profile["as"]]

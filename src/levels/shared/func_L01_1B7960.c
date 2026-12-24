@@ -6,6 +6,7 @@
  * Connects a loaded moby class to its entry in the moby table: copies the
  * callbacks of the entry, then resolves the mesh, animation, collision and
  * extra data of each of its forms from asset signatures to loaded data.
+ * The name of the asset is ignored.
  */
 
 #define NO_MESH 0xFFFFFFFF
@@ -233,7 +234,7 @@ static __inline__ void GetFormName(char *name, const struct MobyClass *cls, cons
     }
 }
 
-void func_L01_1B7960(struct MobyClass *self)
+void func_L01_1B7960(struct MobyClass *self, const char *assetName)
 {
     char name[256];
     struct MobyTableEntry *entry;

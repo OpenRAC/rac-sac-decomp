@@ -3,18 +3,21 @@
  * A function of the boot executable at 0x0013BEA0; its placement is
  * listed in config/boot/bodies.tsv.
  *
- * Asks func_143A10 for an object (written through the second argument); when
- * the call fails (returns 0), the object is handed to func_141F80 together
- * with the incoming floats.
+ * Asks func_143A10 for an object (written through the second argument) and
+ * returns the error code when that call gives one. Otherwise hands the object
+ * to func_141F80 with the incoming floats and returns the result of that call.
  */
 
 int func_143A10(int self, int *out);
-void func_141F80(int object, float value, float value2);
+int func_141F80(int object, float value, float value2);
 
-void func_0013BEA0(int self, float value, float value2)
+int func_0013BEA0(int self, float value, float value2)
 {
     int out;
+    int result;
 
-    if (func_143A10(self, &out) == 0)
-        func_141F80(out, value, value2);
+    result = func_143A10(self, &out);
+    if (result)
+        return result;
+    return func_141F80(out, value, value2);
 }

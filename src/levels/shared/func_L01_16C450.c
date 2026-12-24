@@ -3,9 +3,11 @@
  * One source for every placement of this function in the level modules;
  * the placements are listed in config/levels/bodies.tsv.
  *
+ * Does nothing: the item is ignored.
+ *
  * Ported from OpenRAC/rac5-sm-decomp src/levels/shared/FRONTEND_001E08.c.
  */
 
-void func_L01_16C450(void)
+void func_L01_16C450(void *item)
 {
 }

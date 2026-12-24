@@ -4,16 +4,16 @@
  * the placements are listed in config/levels/bodies.tsv.
  *
  * Forwards the question to the global fade overlay object (the global
- * tFADEOVERLAY instance).
+ * tFADEOVERLAY instance) and returns its answer.
  */
 
 typedef struct tFADEOVERLAY tFADEOVERLAY;
 
-extern tFADEOVERLAY g_FADEOVERLAY;
+extern tFADEOVERLAY D_FE_00144C40;
 
 extern int FADEOVERLAYOBJ_IsAtFinalUpAlpha__FP12tFADEOVERLAY(tFADEOVERLAY *self);
 
-void FADEOVERLAY_IsAtFinalUpAlpha__Fv(void)
+int FADEOVERLAY_IsAtFinalUpAlpha__Fv(void)
 {
-    FADEOVERLAYOBJ_IsAtFinalUpAlpha__FP12tFADEOVERLAY(&g_FADEOVERLAY);
+    return FADEOVERLAYOBJ_IsAtFinalUpAlpha__FP12tFADEOVERLAY(&D_FE_00144C40);
 }

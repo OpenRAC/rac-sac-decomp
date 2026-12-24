@@ -5,6 +5,7 @@
  *
  * Sets the vertex format and primitive type of the material, then creates
  * the drip particle system with it and registers the system.
+ * Returns the index of the system.
  */
 
 typedef struct PAR_System {
@@ -22,9 +23,9 @@ extern void PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_U
     PAR_System *system, unsigned int material,
     void (*update)(void *, int, const struct PAR_Group *, const struct PAR_UpdateAndTesselateContext *),
     int size, int first, int second, void (*finish)(struct PAR_Group *));
-extern void PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
+extern int PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
 
-void Drip_Register__FUi(unsigned int material)
+int Drip_Register__FUi(unsigned int material)
 {
     PAR_System system;
 
@@ -32,5 +33,5 @@ void Drip_Register__FUi(unsigned int material)
     material = DRAW_SetMaterialPrimType__FUi13DRAW_PrimType(material, 0);
     PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(
         &system, material, D_L07_0012F290, 0x3C, 0, 2, 0);
-    PAR_RegisterSystem__FPC10PAR_System(&system);
+    return PAR_RegisterSystem__FPC10PAR_System(&system);
 }

@@ -32,6 +32,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
+import startup_object  # noqa: E402
 from placement_table import SOURCE_FIELDS, harness_options, join  # noqa: E402
 
 SOURCE_HEADER = [
@@ -92,6 +93,7 @@ def main() -> int:
     bytes_covered = 0
     sources: set[str] = set()
     hashed: dict[str, str] = {}
+    startups: set[str] = set()
     occupied: dict[str, list[tuple[int, int, str]]] = {}
 
     for row in rows + boot_rows:
@@ -145,13 +147,30 @@ def main() -> int:
             problems.append(f"{module} {row['offset']}: missing source {row['source']}")
             continue
         name = row["source"]
-        if not args.full and name in hashed:
+        if not args.full and name in hashed and name not in startups:
             # The body of a family is the same bytes everywhere and the object
             # hash depends on the source: one measurement per source is enough.
             if args.refresh:
                 row["object_sha256"] = hashed[name]
                 row["source_sha256_lf"] = hashlib.sha256(
                     source.read_bytes()).hexdigest()
+            continue
+        started = None if is_boot else startup_object.measure(args.modules / module, row,
+                                                              source, profiles)
+        if started is not None:
+            # The data around a start-up function differs from module to module:
+            # every placement is measured.
+            startups.add(name)
+            hashed[name] = started.object_sha256
+            problems += [f"{module} {row['offset']}: {item}" for item in started.problems]
+            if args.refresh and not started.problems:
+                row["object_sha256"] = hashed[name]
+                row["source_sha256_lf"] = hashlib.sha256(
+                    source.read_bytes()).hexdigest()
+            if not args.quiet and not started.problems:
+                print(f"  proved {module} {row['offset']} ({size} bytes)")
+                for item in started.notes:
+                    print(f"    note: {item}")
             continue
         harness = args.boot_harness if is_boot else args.harness
         if harness is None:
@@ -163,7 +182,7 @@ def main() -> int:
         else:
             command = [sys.executable, str(harness), module, row["offset"],
                        str(source), "--one-line"]
-        command += harness_options(row.get("profile") or "", profiles)
+        command += harness_options(row["source"], row.get("profile") or "", profiles)
         result = subprocess.run(command, capture_output=True, text=True)
         if "\tEXACT\t" not in result.stdout:
             problems.append(f"{module} {row['offset']}: the harness refuses the body"

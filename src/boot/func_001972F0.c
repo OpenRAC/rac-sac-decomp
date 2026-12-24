@@ -32,12 +32,12 @@ extern int D_00292F40[];
 extern int D_00292480[];
 extern char D_002059A0[];
 
-extern void func_00195A10(int);
+extern int func_00195A10(int);
 extern void func_00195B38(void);
 extern int func_00190D60(struct SemaParam *);
 extern int func_00190D70(int);
 extern int func_00190DA0(int);
-extern int func_00195A40(void);
+extern void func_00195A40(void);
 extern int func_001954A0(void *, int, int, void *, int, void *, int, void *, void *,
                        void *);
 

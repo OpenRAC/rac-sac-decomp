@@ -5,15 +5,16 @@
  *
  * Forwards the question to the global fade overlay object, calling
  * FADEOVERLAYOBJ_IsIdle.
+ * Returns its answer.
  */
 
 typedef struct tFADEOVERLAY tFADEOVERLAY;
 
-extern tFADEOVERLAY g_FADEOVERLAY;
+extern tFADEOVERLAY D_FE_00144C40;
 
 extern int FADEOVERLAYOBJ_IsIdle__FP12tFADEOVERLAY(tFADEOVERLAY *self);
 
-void FADEOVERLAY_IsIdle__Fv(void)
+int FADEOVERLAY_IsIdle__Fv(void)
 {
-    FADEOVERLAYOBJ_IsIdle__FP12tFADEOVERLAY(&g_FADEOVERLAY);
+    return FADEOVERLAYOBJ_IsIdle__FP12tFADEOVERLAY(&D_FE_00144C40);
 }

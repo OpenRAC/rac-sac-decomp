@@ -4,18 +4,20 @@
  * the placements are listed in config/levels/bodies.tsv.
  *
  * Initializes the manager on first use, then creates a shadow caster for the topology.
+ * Returns the shadow caster.
  */
 
 struct AglTopology;
+struct AglShadowCaster;
 
 extern unsigned char _19AglStencilShadowMgr$s_initialized;
 
 extern void Initialize__19AglStencilShadowMgr(void);
-extern void CreateShadowCaster__23AglStencilShadowMgrBaseP11AglTopology(struct AglTopology *topology);
+extern struct AglShadowCaster *CreateShadowCaster__23AglStencilShadowMgrBaseP11AglTopology(struct AglTopology *topology);
 
-void CreateShadowCaster__19AglStencilShadowMgrP11AglTopology(struct AglTopology *topology)
+struct AglShadowCaster *CreateShadowCaster__19AglStencilShadowMgrP11AglTopology(struct AglTopology *topology)
 {
     if (!_19AglStencilShadowMgr$s_initialized)
         Initialize__19AglStencilShadowMgr();
-    CreateShadowCaster__23AglStencilShadowMgrBaseP11AglTopology(topology);
+    return CreateShadowCaster__23AglStencilShadowMgrBaseP11AglTopology(topology);
 }

@@ -1,0 +1,129 @@
+--- a/gcc/cp/decl2.c
++++ b/gcc/cp/decl2.c
+@@ -3035,6 +3035,91 @@
+   expand_start_bindings (0);
+ }
+ 
++/* The start-up function of GCC 2.95: the initializations of one file are in
++   a function of their own with two parameters, and the function that the
++   constructor table names calls it with (1, 65535).  The retail objects have
++   this form (tests of the priority first, then of __initialize_p).  */
++
++#define SSDF_IDENTIFIER "__static_initialization_and_destruction_0"
++
++static void
++start_static_initialization_function ()
++{
++  tree parms, specs;
++
++  /* finish_file works in C context; this function has C++ linkage, so that a
++     file can give it an assembler name with an ordinary declaration.  */
++  push_lang_context (lang_name_cplusplus);
++  specs = build_decl_list (NULL_TREE, integer_type_node);
++  parms = void_list_node;
++  parms = tree_cons (NULL_TREE,
++		     build_tree_list (specs, get_identifier ("__priority")),
++		     parms);
++  parms = tree_cons (NULL_TREE,
++		     build_tree_list (specs, get_identifier ("__initialize_p")),
++		     parms);
++  TREE_PARMLIST (parms) = 1;
++  start_function (decl_tree_cons (NULL_TREE, void_type_node,
++				  build_decl_list (NULL_TREE,
++						   ridpointers[(int) RID_STATIC])),
++		  make_call_declarator (get_identifier (SSDF_IDENTIFIER),
++					parms, NULL_TREE, NULL_TREE),
++		  NULL_TREE, 0);
++  store_parm_decls ();
++  pushlevel (0);
++  clear_last_expr ();
++  push_momentary ();
++  expand_start_bindings (0);
++
++  /* One test serves all objects.  */
++  expand_start_cond
++    (build_binary_op
++     (TRUTH_ANDIF_EXPR,
++      build_binary_op (EQ_EXPR, lookup_name (get_identifier ("__priority"), 0),
++		       build_int_2 (DEFAULT_INIT_PRIORITY, 0), 1),
++      lookup_name (get_identifier ("__initialize_p"), 0), 1), 0);
++}
++
++static tree start_up_function;
++static void finish_objects PROTO((int, int));
++
++/* End that function.  */
++
++static void
++finish_static_initialization_function ()
++{
++  tree fndecl = current_function_decl;
++
++  expand_end_cond ();
++  expand_end_bindings (getdecls (), 1, 0);
++  poplevel (1, 0, 0);
++  pop_momentary ();
++  finish_function (lineno, 0, 0);
++  pop_lang_context ();
++  start_up_function = fndecl;
++}
++
++/* Write the function that calls it.  As in GCC 2.95 this comes last, behind
++   the inline functions and the constructors that the compiler made.  */
++
++static void
++call_static_initialization_function ()
++{
++  if (! start_up_function)
++    return;
++  push_lang_context (lang_name_c);
++  start_objects ('I', DEFAULT_INIT_PRIORITY);
++  mark_used (start_up_function);
++  expand_expr_stmt
++    (build_function_call (start_up_function,
++			  tree_cons (NULL_TREE, integer_one_node,
++				     build_tree_list (NULL_TREE,
++						      build_int_2 (DEFAULT_INIT_PRIORITY, 0)))));
++  finish_objects ('I', DEFAULT_INIT_PRIORITY);
++  permanent_allocation (1);
++  pop_lang_context ();
++}
++
+ /* Finish the process of running a particular set of global constructors
+    or destructors.  Subroutine of do_[cd]tors.  */
+ 
+@@ -3211,7 +3296,12 @@
+ 						|| DECL_WEAK (decl)));
+ 
+ 	  if (! current_function_decl)
+-	    start_objects ('I', initp);
++	    {
++	      if (initp == DEFAULT_INIT_PRIORITY)
++		start_static_initialization_function ();
++	      else
++		start_objects ('I', initp);
++	    }
+ 
+ 	  /* Set these global variables so that GDB at least puts
+ 	     us near the declaration which required the initialization.  */
+@@ -3271,7 +3361,10 @@
+ 	my_friendly_abort (22);
+     }
+ 
+-  finish_objects ('I', initp);
++  if (initp == DEFAULT_INIT_PRIORITY && current_function_decl)
++    finish_static_initialization_function ();
++  else
++    finish_objects ('I', initp);
+ }
+ 
+ /* This routine is called from the last rule in yyparse ().
+@@ -3526,6 +3619,8 @@
+       }
+   }
+ 
++  call_static_initialization_function ();
++
+   /* Now delete from the chain of variables all virtual function tables.
+      We output them all ourselves, because each will be treated specially.  */
+ 

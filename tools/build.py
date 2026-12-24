@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 from c_source_policy import require_c_source  # noqa: E402
-from placement_table import cell_flags  # noqa: E402
+from placement_table import cell_flags, compiler_key, is_cxx  # noqa: E402
 
 TABLE = ROOT / "config/levels/bodies.tsv"
 SOURCES = ROOT / "config/levels/body_sources.tsv"
@@ -44,6 +44,48 @@ def records(path: Path) -> list[dict[str, str]]:
     with path.open(encoding="utf-8", newline="") as handle:
         return list(csv.DictReader((line for line in handle
                                     if not line.startswith("#")), delimiter="\t"))
+
+
+def compile_source(source: Path, name: str, cell: str, profiles: dict[str, dict],
+                   pinned: dict[str, str] | None = None) -> bytes:
+    """The object of one source, built with the profile of its cell.
+
+    A .c source whose profile is not in the table takes the pinned tools.  A
+    .cc source needs a profile that names a cc1plus.
+    """
+    require_c_source(source.read_text(encoding="utf-8"), name)
+    tools = profiles.get(cell.split(":")[0]) or pinned
+    if not tools:
+        raise ValueError(f"{name}: no compiler profile for {cell or 'this source'}")
+    compiler = tools.get(compiler_key(source.name))
+    if not compiler:
+        raise ValueError(f"{name}: its profile names no {compiler_key(source.name)}")
+    flags = tools["flags"] if tools is pinned else cell_flags(cell, tools["flags"])
+    assembler = tools.get("as") or (pinned or {}).get("as")
+    if not assembler:
+        raise ValueError(f"{name}: its profile names no assembler")
+    language = ["-lang-c++"] if is_cxx(source.name) else []
+    with tempfile.TemporaryDirectory() as directory:
+        work = Path(directory)
+        (work / source.name).write_bytes(source.read_bytes())
+        with (work / f"{source.stem}.i").open("wb") as handle:
+            result = subprocess.run([tools["cpp"], *language, source.name], cwd=work,
+                                    stdout=handle, stderr=subprocess.PIPE,
+                                    timeout=300)
+        if result.returncode:
+            raise ValueError(f"{name}: cpp failed")
+        require_c_source((work / f"{source.stem}.i").read_text(
+            encoding="utf-8", errors="replace"), f"{name} preprocessed input")
+        for command, what in (
+                ([compiler, *flags.split(), f"{source.stem}.i",
+                  "-o", f"{source.stem}.s"], "cc1plus" if language else "cc1"),
+                ([assembler, "-o", f"{source.stem}.o", f"{source.stem}.s"], "as")):
+            done = subprocess.run([str(item) for item in command], cwd=work,
+                                  capture_output=True, text=True, timeout=300)
+            if done.returncode:
+                raise ValueError(f"{name}: {what} failed: "
+                                 f"{(done.stdout + done.stderr)[-300:]}")
+        return (work / f"{source.stem}.o").read_bytes()
 
 
 def main() -> int:
@@ -73,6 +115,8 @@ def main() -> int:
         sources.setdefault(row["source"], row["object_sha256"])
         source_profile.setdefault(row["source"], row.get("profile", ""))
 
+    pinned = {"cpp": str(args.cpp), "cc1": str(args.cc1), "as": str(args.assembler),
+              "flags": " ".join(flags)}
     problems: list[str] = []
     built = 0
     output = Path(args.out) if args.out else None
@@ -85,55 +129,17 @@ def main() -> int:
             problems.append(f"{name}: missing")
             continue
         try:
-            require_c_source(source.read_text(encoding="utf-8"), name)
+            data = compile_source(source, name, source_profile.get(name) or "", profiles, pinned)
         except ValueError as error:
             problems.append(str(error))
             continue
-        with tempfile.TemporaryDirectory() as directory:
-            work = Path(directory)
-            (work / source.name).write_bytes(source.read_bytes())
-            tools = {"cpp": str(args.cpp), "cc1": str(args.cc1),
-                     "assembler": str(args.assembler), "flags": " ".join(flags)}
-            cell = source_profile.get(name) or ""
-            chosen = profiles.get(cell.split(":")[0])
-            if chosen:
-                tools = {"cpp": chosen["cpp"], "cc1": chosen["cc1"],
-                         "assembler": chosen.get("as", str(args.assembler)),
-                         "flags": cell_flags(cell, chosen["flags"])}
-            with (work / f"{source.stem}.i").open("wb") as handle:
-                result = subprocess.run([tools["cpp"], source.name], cwd=work,
-                                        stdout=handle, stderr=subprocess.PIPE,
-                                        timeout=300)
-            if result.returncode:
-                problems.append(f"{name}: cpp failed")
-                continue
-            try:
-                require_c_source((work / f"{source.stem}.i").read_text(
-                    encoding="utf-8", errors="replace"),
-                    f"{name} preprocessed input")
-            except ValueError as error:
-                problems.append(str(error))
-                continue
-            for command, what in (
-                    ([tools["cc1"], *tools["flags"].split(), f"{source.stem}.i",
-                      "-o", f"{source.stem}.s"], "cc1"),
-                    ([tools["assembler"], "-o", f"{source.stem}.o", f"{source.stem}.s"],
-                     "as")):
-                done = subprocess.run([str(item) for item in command], cwd=work,
-                                      capture_output=True, text=True, timeout=300)
-                if done.returncode:
-                    problems.append(f"{name}: {what} failed: "
-                                    f"{(done.stdout + done.stderr)[-300:]}")
-                    break
-            else:
-                obj = work / f"{source.stem}.o"
-                digest = hashlib.sha256(obj.read_bytes()).hexdigest()
-                built += 1
-                if args.check and expected and digest != expected:
-                    problems.append(f"{name}: object SHA-256 {digest} differs from "
-                                    f"the table ({expected})")
-                if output:
-                    (output / f"{source.stem}.o").write_bytes(obj.read_bytes())
+        digest = hashlib.sha256(data).hexdigest()
+        built += 1
+        if args.check and expected and digest != expected:
+            problems.append(f"{name}: object SHA-256 {digest} differs from "
+                            f"the table ({expected})")
+        if output:
+            (output / f"{source.stem}.o").write_bytes(data)
 
     print(f"{built} source(s) compiled with the pinned profile "
           f"({' '.join(flags)})")

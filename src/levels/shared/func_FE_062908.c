@@ -6,6 +6,7 @@
  * Loads a compressed WAD file: reads and checks its header, places the archive
  * at the caller's buffer or in a new allocation, unpacks it in place and turns
  * its offsets into pointers. Returns 1 when the archive is ready.
+ * The flag is ignored.
  */
 
 typedef struct WAD_HEADER {
@@ -36,7 +37,7 @@ extern unsigned int TJZIP_Decompress__FPUcT0UiPUiT0PFPUc_PUc(unsigned char *src,
     unsigned int srcSize, unsigned int *checksum, unsigned char *work, unsigned char *(*refill)(unsigned char *));
 extern void WAD_OffsetsToPointers__FP10WAD_HEADER(WAD_HEADER *archive);
 
-int func_FE_062908(const char *name, WAD_HEADER **archive, unsigned char **buf)
+int func_FE_062908(const char *name, WAD_HEADER **archive, unsigned char **buf, int flag)
 {
     WAD_HEADER header;
     unsigned int checksum;

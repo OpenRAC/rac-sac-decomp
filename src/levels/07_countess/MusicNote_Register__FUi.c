@@ -5,6 +5,7 @@
  *
  * Sets the vertex format, primitive type and texture wrap mode of the material, then creates
  * the music note particle system with it and registers the system.
+ * Returns the index of the registered system.
  */
 
 typedef struct PAR_System {
@@ -23,9 +24,9 @@ extern void PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_U
     PAR_System *system, unsigned int material,
     int (*update)(void *, int, const struct PAR_Group *, const struct PAR_UpdateAndTesselateContext *),
     int size, int first, int second, void (*finish)(struct PAR_Group *));
-extern void PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
+extern int PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
 
-void MusicNote_Register__FUi(unsigned int material)
+int MusicNote_Register__FUi(unsigned int material)
 {
     PAR_System system;
 
@@ -34,5 +35,5 @@ void MusicNote_Register__FUi(unsigned int material)
     material = DRAW_SetMaterialTexWrap__FUi16DRAW_TexWrapMode(material, 0);
     PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(
         &system, material, D_L07_001418A0, 0x10, 0, -1, 0);
-    PAR_RegisterSystem__FPC10PAR_System(&system);
+    return PAR_RegisterSystem__FPC10PAR_System(&system);
 }

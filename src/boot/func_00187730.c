@@ -1,8 +1,15 @@
-/* Forward the operation to the existing handler. */
+/* func_00187730 -- 28 bytes.
+ *
+ * A function of the boot executable at 0x00187730; its placement is
+ * listed in config/boot/bodies.tsv.
+ *
+ * Converts a string to a double: calls func_001895C8 without asking for the
+ * end of the number.
+ */
 
-extern void func_001895C8(unsigned long long, unsigned long long);
+extern double func_001895C8(const char *str, char **endptr);
 
-void func_00187730(unsigned long long argument1)
+double func_00187730(const char *str)
 {
-    func_001895C8(argument1, 0U);
+    return func_001895C8(str, 0);
 }

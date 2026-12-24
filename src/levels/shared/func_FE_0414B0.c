@@ -4,6 +4,7 @@
  * the placements are listed in config/levels/bodies.tsv.
  *
  * Parses a boolean word from a string into a byte; returns 1 when recognised.
+ * The parameter `context` is ignored.
  *
  * Ported from OpenRAC/rac5-sm-decomp src/levels/frontend/FRONTEND_01CC80.c.
  */
@@ -17,7 +18,7 @@ extern char D_FE_00124A80[];
 extern int strcasecmp(const char *a, const char *b);
 extern void func_FE_041170(const char *src, char *buf);
 
-int func_FE_0414B0(const char *src, char *out)
+int func_FE_0414B0(const char *src, char *out, int context)
 {
     char buf[0x200];
 

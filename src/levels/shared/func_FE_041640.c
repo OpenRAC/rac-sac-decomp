@@ -4,6 +4,7 @@
  * the placements are listed in config/levels/bodies.tsv.
  *
  * Parses four floats from strings into a vector and clamps each to a range.
+ * The context is ignored.
  *
  * Ported from OpenRAC/rac5-sm-decomp src/levels/frontend/SHARED/Config/config/FRONTEND_01CE10.c.
  */
@@ -18,7 +19,7 @@ typedef struct Vec4 {
 extern char D_FE_00124A50[];
 extern int sscanf(const char *s, const char *fmt, ...);
 
-int func_FE_041640(const char *a, const char *b, const char *c, const char *d, Vec4 *out, float lo, float hi)
+int func_FE_041640(const char *a, const char *b, const char *c, const char *d, Vec4 *out, int context, float lo, float hi)
 {
     Vec4 v;
     int n;

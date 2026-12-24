@@ -4,9 +4,10 @@
  * the placements are listed in config/levels/bodies.tsv.
  *
  * Returns -1.
+ * The parameter cls is ignored.
  */
 
-int func_L01_0398E0(void)
+int func_L01_0398E0(void *cls)
 {
     return -1;
 }

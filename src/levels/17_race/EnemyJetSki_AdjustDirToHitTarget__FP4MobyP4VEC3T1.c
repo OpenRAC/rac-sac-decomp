@@ -1,0 +1,108 @@
+/* EnemyJetSki_AdjustDirToHitTarget__FP4MobyP4VEC3T1 -- 672 bytes.
+ *
+ * One source for every placement of this function in the level modules;
+ * the placements are listed in config/levels/bodies.tsv.
+ *
+ * Looks for the other vehicle of the formation as a target: when the player is not
+ * in the line of fire and the target nearly is, the shot is aimed at the target.
+ * Returns the target, or null.
+ *
+ * Adapted from rac-sac-decomp src/levels/08_snowboard/Skier_AdjustDirToHitTarget__FP4MobyP4VEC3T1.c.
+ */
+
+typedef struct VEC3 { float x, y, z; } VEC3;
+typedef struct VEC2 { float x, y; } VEC2;
+
+typedef struct Formation {
+    char pad_00[0xD];
+    unsigned char singleFile;   /* 0x0D */
+} Formation;
+
+typedef struct Moby {
+    char pad_00[0x30];
+    VEC3 pos;                   /* 0x30 */
+    char pad_3C[0x18];
+    Formation *data;            /* 0x54 */
+    struct EnemyJetSki *vars;         /* 0x58 */
+    char pad_5C[8];
+    unsigned int flags;         /* 0x64 */
+} Moby;
+
+typedef struct EnemyJetSki {
+    char pad_00[0x18C];
+    Moby *link;                 /* 0x18C */
+} EnemyJetSki;
+
+extern Moby *g_cvPMoby;
+extern Moby *VehicleFormation_GetOtherVehicle__FP4MobyT0(Moby *formation, Moby *vehicle);
+extern float sqrtf(float x);
+
+static __inline__ float Vec2Normalize(VEC2 *out, const VEC2 *v)
+{
+    float one = 1.0f;
+    float scale = v->x * v->x + v->y * v->y;
+    float length;
+
+    if (scale < 9.5367431640625e-7f)
+        return 0.0f;
+    length = sqrtf(scale);
+    scale = one / length;
+    out->x = scale * v->x;
+    out->y = scale * v->y;
+    return length;
+}
+
+static __inline__ float FlatNormalize(VEC2 *out, const VEC3 *v)
+{
+    float one = 1.0f;
+    float scale = v->x * v->x + v->z * v->z;
+    float length;
+
+    if (scale < 9.5367431640625e-7f)
+        return 0.0f;
+    length = sqrtf(scale);
+    scale = one / length;
+    out->x = scale * v->x;
+    out->y = scale * v->z;
+    return length;
+}
+
+static __inline__ void FlatSubtract(VEC2 *out, const VEC3 *a, const VEC3 *b)
+{
+    out->x = a->x - b->x;
+    out->y = a->z - b->z;
+}
+
+static __inline__ float Vec2Dot(const VEC2 *a, const VEC2 *b)
+{
+    return a->x * b->x + a->y * b->y;
+}
+
+Moby *EnemyJetSki_AdjustDirToHitTarget__FP4MobyP4VEC3T1(Moby *self, VEC3 *pos, VEC3 *dir)
+{
+    Moby *formation = self->vars->link;
+    Moby *target;
+    VEC2 toPlayer, flatDir, toTarget;
+
+    if (formation->data->singleFile) {
+        return 0;
+    }
+    target = VehicleFormation_GetOtherVehicle__FP4MobyT0(formation, self);
+    if (target == 0 || (target->flags & 8)) {
+        return 0;
+    }
+    FlatSubtract(&toPlayer, &g_cvPMoby->pos, pos);
+    Vec2Normalize(&toPlayer, &toPlayer);
+    FlatNormalize(&flatDir, dir);
+    if (Vec2Dot(&flatDir, &toPlayer) >= 0.9f) {
+        return 0;
+    }
+    FlatSubtract(&toTarget, &target->pos, pos);
+    Vec2Normalize(&toTarget, &toTarget);
+    if (Vec2Dot(&toTarget, &flatDir) >= 0.87f) {
+        dir->x = toTarget.x;
+        dir->z = toTarget.y;
+        dir->y = 0.0f;
+    }
+    return target;
+}

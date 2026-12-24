@@ -6,9 +6,9 @@
  * Ported from OpenRAC/rac5-sm-decomp src/levels/frontend/FRONTEND_0036D8.c.
  */
 
-void MakeFileName__7ApeFilePCc(void);
+const char *MakeFileName__7ApeFilePCc(const char *text);
 
-void MakeDeviceName__10ApeZipFilePCc(void)
+const char *MakeDeviceName__10ApeZipFilePCc(const char *text)
 {
-    MakeFileName__7ApeFilePCc();
+    return MakeFileName__7ApeFilePCc(text);
 }

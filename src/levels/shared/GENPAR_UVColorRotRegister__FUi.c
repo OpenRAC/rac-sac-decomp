@@ -4,15 +4,16 @@
  * the placements are listed in config/levels/bodies.tsv.
  *
  * Creates a particle system from a static parameter block and registers it.
+ * Returns the index of the registered system.
  * Adapted from rac-sac-decomp src/levels/04_skyscrapers/GENPAR_UVColorRotVelRegister__FUi.c.
  */
 
 extern char D_L23_000F7B20[];
 extern void PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(void *sys, unsigned int arg, const void *data, int size, int first, int second, int third);
-extern void PAR_RegisterSystem__FPC10PAR_System(const void *sys);
+extern int PAR_RegisterSystem__FPC10PAR_System(const void *sys);
 
-void GENPAR_UVColorRotRegister__FUi(unsigned int arg) {
+int GENPAR_UVColorRotRegister__FUi(unsigned int arg) {
     char local[32];
     PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(local, arg, D_L23_000F7B20, 36, 0, 6, 0);
-    PAR_RegisterSystem__FPC10PAR_System(local);
+    return PAR_RegisterSystem__FPC10PAR_System(local);
 }

@@ -118,7 +118,7 @@ def level_units() -> list[dict[str, object]]:
     units = []
     for row in read_tsv(LEVEL_UNITS):
         placements, matched = int(row["placements"]), int(row["matched_placements"])
-        source = f"src/levels/{row['home']}/{row['file']}.c" if matched else ""
+        source = row["source"] if matched else ""
         units.append(unit(f"levels/{row['home']}/{row['file']}", int(row["size"]),
                           matched / placements, row["kind"] == "function", row["home"],
                           source, row["name"]))

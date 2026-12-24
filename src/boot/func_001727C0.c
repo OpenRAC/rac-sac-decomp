@@ -3,13 +3,12 @@
  * A function of the boot executable at 0x001727C0; its placement is
  * listed in config/boot/bodies.tsv.
  *
- * rac5-sm-decomp names this body UMD_checkState__Fb.
+ * Ignores its arguments and returns 0. The same bytes are named
+ * UMD_checkState__Fb in rac5-sm-decomp; that signature does not apply here.
  * Ported from OpenRAC/rac5-sm-decomp src/boot/UMD_checkState__Fb.c.
  */
 
-/* Mangling __Fb: the parameter is a 1-byte bool in this binary (see the
- byte stores of the other __Fb setters). It is unused here. */
-int func_001727C0(unsigned char state) {
-    (void)state;
+/* func_00170A60 passes its object and a time; both are ignored here. */
+int func_001727C0(void *self, int delta) {
     return 0;
 }

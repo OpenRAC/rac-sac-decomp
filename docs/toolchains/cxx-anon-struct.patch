@@ -1,0 +1,83 @@
+--- a/gcc/cp/class.c
++++ b/gcc/cp/class.c
+@@ -3131,7 +3131,8 @@
+ 	continue;
+ 
+       if (DECL_NAME (field) == NULL_TREE
+-	  && TREE_CODE (TREE_TYPE (field)) == UNION_TYPE)
++	  && (TREE_CODE (TREE_TYPE (field)) == UNION_TYPE
++	      || ANON_UNION_TYPE_P (TREE_TYPE (field))))
+ 	{
+ 	  tree* uelt = &TYPE_FIELDS (TREE_TYPE (field));
+ 	  for (; *uelt; uelt = &TREE_CHAIN (*uelt))
+@@ -3312,8 +3313,8 @@
+   int empty = 1;
+   int has_pointers = 0;
+ 
+-  if (warn_anon && code != UNION_TYPE && ANON_AGGRNAME_P (TYPE_IDENTIFIER (t)))
+-    pedwarn ("anonymous class type not used to declare any objects");
++  /* An anonymous struct is a member of the class around it; check_tag_decl
++     complains when there is none.  */
+ 
+   if (TYPE_SIZE (t))
+     {
+--- a/gcc/cp/decl.c
++++ b/gcc/cp/decl.c
+@@ -6771,7 +6771,12 @@
+   /* Check for an anonymous union.  We're careful
+      accessing TYPE_IDENTIFIER because some built-in types, like
+      pointer-to-member types, do not have TYPE_NAME.  */
+-  else if (t && TREE_CODE (t) == UNION_TYPE
++  else if (t && IS_AGGR_TYPE_CODE (TREE_CODE (t))
++	   && TYPE_NAME (t)
++	   && ANON_AGGRNAME_P (TYPE_IDENTIFIER (t))
++	   && TREE_CODE (t) != UNION_TYPE && ! current_class_type)
++    pedwarn ("anonymous class type not used to declare any objects");
++  else if (t && IS_AGGR_TYPE_CODE (TREE_CODE (t))
+ 	   && TYPE_NAME (t)
+ 	   && ANON_AGGRNAME_P (TYPE_IDENTIFIER (t)))
+     {
+--- a/gcc/cp/search.c
++++ b/gcc/cp/search.c
+@@ -530,7 +530,8 @@
+ #endif /* GATHER_STATISTICS */
+       my_friendly_assert (TREE_CODE_CLASS (TREE_CODE (field)) == 'd', 0);
+       if (DECL_NAME (field) == NULL_TREE
+-	  && TREE_CODE (TREE_TYPE (field)) == UNION_TYPE)
++	  && (TREE_CODE (TREE_TYPE (field)) == UNION_TYPE
++	      || ANON_UNION_TYPE_P (TREE_TYPE (field))))
+ 	{
+ 	  tree temp = lookup_field_1 (TREE_TYPE (field), name);
+ 	  if (temp)
+@@ -2970,7 +2971,8 @@
+ 
+       /* Recurse into anonymous unions.  */
+       if (DECL_NAME (fields) == NULL_TREE
+-	  && TREE_CODE (TREE_TYPE (fields)) == UNION_TYPE)
++	  && (TREE_CODE (TREE_TYPE (fields)) == UNION_TYPE
++	      || ANON_UNION_TYPE_P (TREE_TYPE (fields))))
+ 	{
+ 	  dfs_pushdecls (TYPE_BINFO (TREE_TYPE (fields)), data);
+ 	  continue;
+@@ -3216,7 +3218,8 @@
+ 
+       TREE_USED (fields) = 0;
+       if (DECL_NAME (fields) == NULL_TREE
+-	  && TREE_CODE (TREE_TYPE (fields)) == UNION_TYPE)
++	  && (TREE_CODE (TREE_TYPE (fields)) == UNION_TYPE
++	      || ANON_UNION_TYPE_P (TREE_TYPE (fields))))
+ 	unuse_fields (TREE_TYPE (fields));
+     }
+ 
+--- a/gcc/cp/typeck.c
++++ b/gcc/cp/typeck.c
+@@ -1999,7 +1999,8 @@
+ 
+       /* Otherwise, it could be nested, search harder.  */
+       if (DECL_NAME (field) == NULL_TREE
+-	  && TREE_CODE (TREE_TYPE (field)) == UNION_TYPE)
++	  && (TREE_CODE (TREE_TYPE (field)) == UNION_TYPE
++	      || ANON_UNION_TYPE_P (TREE_TYPE (field))))
+ 	{
+ 	  tree subfield = lookup_anon_field (TREE_TYPE (field), type);
+ 	  if (subfield)

@@ -7,6 +7,7 @@
  * are brought into the space of the cylinder, a box that lies wholly outside
  * is rejected, and the three faces that look down are tried for the nearest
  * hit.
+ * The flag is ignored.
  */
 
 typedef struct VEC3 {
@@ -55,7 +56,7 @@ static __inline__ void Set(VEC3 *v, float x, float y, float z)
 }
 
 int func_L01_015448(float *dist, VEC3 *point, VEC3 *normal, const OrientedBox *box, const MATRIX3 *frame,
-                    float height, float f13, float radius, float f15, float f16)
+                    int flag, float height, float f13, float radius, float f15, float f16)
 {
     VEC3 corner[8];
     MATRIX4 local;

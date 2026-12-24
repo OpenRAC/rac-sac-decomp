@@ -3,10 +3,10 @@
  * A function of the boot executable at 0x001455A8; its placement is
  * listed in config/boot/bodies.tsv.
  *
- * Calls func_148778(self, &local) and returns if the result is non-zero.
+ * Calls func_148778(self, &local) and returns its result if it is non-zero.
  * Otherwise it makes a virtual call through the object's sub-table at +0x18,
- * passing the adjusted object pointer and 1. The callee returns an int, so the
- * return register is reserved by the caller.
+ * passing the adjusted object pointer and 1, and returns the result of that
+ * call.
  */
 
 typedef struct {
@@ -22,17 +22,18 @@ typedef struct {
 
 extern int func_148778(void *self, int *out);
 
-void func_001455A8(void *self)
+int func_001455A8(void *self)
 {
     int local;
+    int result = func_148778(self, &local);
 
-    if (func_148778(self, &local) != 0) {
-        return;
+    if (result != 0) {
+        return result;
     }
     {
         Base_001455A8 *base = (Base_001455A8 *)local;
         Vtbl_001455A8 *vt = (Vtbl_001455A8 *)base->sub_18;
 
-        vt->fn_34((char *)base + vt->offset_30, 1);
+        return vt->fn_34((char *)base + vt->offset_30, 1);
     }
 }

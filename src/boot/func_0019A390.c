@@ -8,7 +8,7 @@
 
 /* PS2 SDK sceSifSyncIop, (80 bytes). */
 extern int func_00191170(int no);
-extern int func_001911E0(void);
+extern void func_001911E0(void);
 extern int func_0019C6D8(int no, int mode);
 
 int sceSifSyncIop(void) {

@@ -3,18 +3,21 @@
  * A function of the boot executable at 0x0013C7C0; its placement is
  * listed in config/boot/bodies.tsv.
  *
- * Asks func_13DB70 for an object (written through the second argument); when
- * the call fails (returns 0), the object is handed to func_13DC58 together
- * with the incoming float.
+ * Asks func_13DB70 for an object (written through the second argument) and
+ * returns the error code when that call gives one. Otherwise hands the object
+ * to func_13DC58 with the incoming float and returns the result of that call.
  */
 
 int func_13DB70(int self, int *out);
-void func_13DC58(int object, float value);
+int func_13DC58(int object, float value);
 
-void func_0013C7C0(int self, float value)
+int func_0013C7C0(int self, float value)
 {
     int out;
+    int result;
 
-    if (func_13DB70(self, &out) == 0)
-        func_13DC58(out, value);
+    result = func_13DB70(self, &out);
+    if (result)
+        return result;
+    return func_13DC58(out, value);
 }

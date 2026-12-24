@@ -393,6 +393,31 @@
       "reproduce": "apply docs/toolchains/linelabels.patch to the pinned compiler and assembler sources"
     },
     {
+      "id": "linelabels-cxx",
+      "scope": "C++ sources (.cc) of the level modules",
+      "provenance": "The C++ compiler (cc1plus) and preprocessor of the linelabels sources with two patches of the C++ front end, docs/toolchains/cxx-startup.patch and docs/toolchains/cxx-anon-struct.patch, and the assembler of linelabels.  External binaries: pinned by hash, never committed.",
+      "toolchain": {
+        "cpp_sha256": "ed032297288a7bb4e3b0bbf961c8068781ac439311410245d62a0e9e462231b8",
+        "cc1plus_sha256": "242a6b51248f0a4da5864b7cc2ecb4012076b9775d84dfa9a36a61df802efb65",
+        "as_sha256": "fecf259cbb7aaac2675cc2e127ede37c90b7552f6768fb54db22daf34642c777"
+      },
+      "flags": {
+        "cpp": [
+          "-lang-c++"
+        ],
+        "cc1plus": [
+          "-quiet",
+          "-O2",
+          "-G0",
+          "-fno-exceptions"
+        ]
+      },
+      "measured_cause": "This tree's C++ front end is older than GCC 2.95 and puts the initialisation of static objects straight into _GLOBAL_$I$...  The retail has the form of 2.95: a function with the parameters __initialize_p and __priority, and a _GLOBAL_$I$... behind the compiler-made constructors that calls it with (1, 65535).  cxx-startup.patch adds that form; cxx-anon-struct.patch accepts anonymous structs in classes and unions.",
+      "regression_control": "Both patches change gcc/cp only: cc1 built from the same tree has the same hash with and without them.  No accepted C source uses this profile.",
+      "verdict": "route accepted for .cc sources only.",
+      "reproduce": "apply docs/toolchains/linelabels.patch, cxx-startup.patch and cxx-anon-struct.patch to the pinned compiler sources and build cc1plus with -DBOOL_TYPE_SIZE=8 (a one-byte bool)"
+    },
+    {
       "id": "linelabels-init",
       "scope": "the static initialisers of the level modules, and DamCow_Update__FP4Mobyf",
       "provenance": "The linelabels sources with the changes of the retail4-init route written again (rtl.def, c-typeck.c, expr.c, config/mips/mips.c and mips.md) and one more in flow.c.  It is not the binary of retail4-init, which stays pinned as it was.  External binaries: pinned by hash, never committed.  The full difference is docs/toolchains/linelabels-init.patch.",
@@ -412,6 +437,31 @@
       "regression_control": "The 17 267 proved sources of the level modules were compiled with the route and with linelabels, all at -O2 -G0.  The route reproduces 16 868 of them, linelabels 16 870.  All sources recorded for retail4-init or for this route are exact with it.",
       "verdict": "route accepted for the bodies that need it, and not as a replacement of linelabels: the order of the rtl codes loses ordinary bodies.",
       "reproduce": "apply docs/toolchains/linelabels-init.patch to the pinned compiler and assembler sources"
+    },
+    {
+      "id": "linelabels-start-cxx",
+      "scope": "C++ sources (.cc) of the start-up functions of the level modules, and nothing else",
+      "provenance": "The C++ compiler (cc1plus) and preprocessor of the pinned sources with docs/toolchains/linelabels-start.patch and two patches of the C++ front end, docs/toolchains/cxx-startup.patch and docs/toolchains/cxx-anon-struct.patch, and the assembler of linelabels.  linelabels-start.patch is linelabels-init.patch without its change to c-typeck.c and without its two changes to the constructor code of expr.c (store_constructor_field and the test for zero members in store_constructor).  Two clean builds gave the same hashes.  External binaries: pinned by hash, never committed.",
+      "toolchain": {
+        "cpp_sha256": "fd12cca29f8c7605e36d2429c6da8947a1e270e5e64dcceb2a1be5592446982b",
+        "cc1plus_sha256": "5aa3295a5eef5435ea5b02c616e881d4fd76e02c5dd8e0ef5a7c1a630b308293",
+        "as_sha256": "fecf259cbb7aaac2675cc2e127ede37c90b7552f6768fb54db22daf34642c777"
+      },
+      "flags": {
+        "cpp": [
+          "-lang-c++"
+        ],
+        "cc1plus": [
+          "-quiet",
+          "-O2",
+          "-G0",
+          "-fno-exceptions"
+        ]
+      },
+      "measured_cause": "Six start-up functions of 22 108 to 40 164 bytes are exact with it.  With linelabels-cxx one of them is exact (func_L01_174BB0); func_L09_183AE8 differs in 4 words, func_L21_17F560 in 10, func_L16_165C28 in 76, func_L29_16D470 in 241, and func_L11_171528 has another length.  Three rules of linelabels-init account for them, measured on intermediate builds.  A register that only a lone USE mentions is not counted after the combine pass (flow.c): func_L16_165C28 is exact with this rule alone, and 195 words of func_L29_16D470 are left.  The rtl codes that only the generator programs read come last (rtl.def): their place enters the hash values of the global common subexpression pass and so the order of the stack slots; func_L29_16D470 is then exact and func_L11_171528 has 6 words left.  The load of a symbol address is split at its use after reload (mips.c, mips.h, mips.md, toplev.c): these are the 6 words.  The changes of linelabels-init to constructors were made for C sources: with the compiler and assembler of linelabels-init, func_L11_171528, func_L16_165C28 and func_L29_16D470 come out 4 192 to 4 360 bytes too long.",
+      "regression_control": "Not a replacement of linelabels for C.  The cc1 of the same tree and the cc1 of linelabels compiled 5 218 accepted C sources of level bodies, all 718 whose profile starts with linelabels and 4 500 others at random, each with the flags of its profile, compared at one placement.  This tree reproduces 5 038 of them, linelabels 5 049: 4 are gained and 15 are lost.  No accepted C source uses this profile.",
+      "verdict": "route accepted for start-up functions in .cc sources only; other C++ bodies take linelabels-cxx.  It was chosen on the six functions it reproduces, and four further start-up functions (func_L03_185C48, func_L14_1855D8, func_L19_1670C8, func_L25_189C58) are not exact with it.  The rules are models of the retail output, not claims about the retail compiler's sources.",
+      "reproduce": "apply docs/toolchains/linelabels-start.patch, cxx-startup.patch and cxx-anon-struct.patch to the pinned compiler sources and build cc1plus with -DBOOL_TYPE_SIZE=8 (a one-byte bool); docs/toolchains/linelabels.patch for the assembler"
     },
     {
       "id": "boot-astragf",
@@ -691,6 +741,113 @@
       "regression_control": "The previous span5 profile remains selected by its accepted sources. The full-ELF and disc proofs replay the new source at its native extent.",
       "verdict": "accepted for the source at 0x0018E2E8",
       "reproduce": "Pinned ProDG 2.95.3 front end, span5b assembler with -G0, and the original ELF data placements."
+    },
+    {
+      "id": "boot-frame-up",
+      "scope": "bodies of the boot executable, mainly between 0x133208 and 0x174dd8, and func_00131E68 and func_00132690",
+      "provenance": "The public GNU EE sources with the 0000 base patch and 0061-rac5-sn-code-generation.patch of the sibling project (rac5-sm-decomp, tools/compiler/patches), without 0001, and docs/toolchains/boot-frame.patch, written from the bytes of the boot executable. Assembler: the one of sdk991111-ee-sdk-as, run with -G0. External binaries: pinned by hash, never committed.",
+      "toolchain": {
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1_sha256": "1a0b3db9249b0ef8a2450a80b0f668c510f87edcd7b5e31a0bccb39c0980014f",
+        "as_sha256": "296af123052ee39d175e5b3254102aafca105d4f6e975b351a13867f59b04019"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0",
+          "-mboot-frame=up"
+        ]
+      },
+      "measured_cause": "Every saved general register, $ra included, is stored with sq in a 16-byte slot, $s0 lowest and $ra highest, from the highest slot down. A conditional branch that closes a loop without another branch or call is preceded by nops until the loop has seven instructions. The assembler puts no hazard nops around the float moves and compares, as in the executable; r5900-mfc1 does. The word count of large constants and addresses inside such a loop is not tested by an exact body.",
+      "regression_control": "A new route, chosen per source: no accepted body changes. The compiler does not replace the others: with both frames it reproduces 848 of the 1,157 accepted boot sources, against 1,065 with the routes used so far, because the library regions use other frames. With -mboot-frame=none its assembly text equals that of the compiler without boot-frame.patch for all 1,157.",
+      "verdict": "route accepted for the bodies that need it. A body may add -mno-check-zero-division.",
+      "reproduce": "apply docs/toolchains/boot-frame.patch as its header says"
+    },
+    {
+      "id": "boot-frame-down",
+      "scope": "bodies of the boot executable, mainly at 0x100380-0x113c28, 0x174f60-0x176448 and 0x185528-0x190880, and func_00114BF0, func_00191420 and func_00195A10",
+      "provenance": "The public GNU EE sources with the 0000 base patch and 0061-rac5-sn-code-generation.patch of the sibling project (rac5-sm-decomp, tools/compiler/patches), without 0001, and docs/toolchains/boot-frame.patch, written from the bytes of the boot executable. Assembler: the r5900-loop6 build of GNU as of the sibling project (0059 and 0062). External binaries: pinned by hash, never committed.",
+      "toolchain": {
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1_sha256": "1a0b3db9249b0ef8a2450a80b0f668c510f87edcd7b5e31a0bccb39c0980014f",
+        "as_sha256": "e1aad988e676a211250bc77ca3e12936ae9eb45bbe74762436bd3e6af3a91b63"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0",
+          "-mboot-frame=down"
+        ]
+      },
+      "measured_cause": "The general registers are stored with sq in 16-byte slots, $s0 highest, and $ra lowest with sd. Short loops are padded to six instructions by the assembler.",
+      "regression_control": "A new route, chosen per source: no accepted body changes. The compiler does not replace the others: with both frames it reproduces 848 of the 1,157 accepted boot sources, against 1,065 with the routes used so far, because the library regions use other frames. With -mboot-frame=none its assembly text equals that of the compiler without boot-frame.patch for all 1,157.",
+      "verdict": "route accepted for the bodies that need it.",
+      "reproduce": "apply docs/toolchains/boot-frame.patch as its header says"
+    },
+    {
+      "id": "rac5-stack-slots-loop6",
+      "scope": "level bodies that linelabels does not reproduce, and the movie library of the boot executable",
+      "provenance": "The compiler gnu-ee-trial-stack-slots (0000 and 0061) and the assembler r5900-loop6 (0059 and 0062) of the sibling project (rac5-sm-decomp, tools/compiler/patches), built from the public GNU EE sources. External binaries: pinned by hash, never committed.",
+      "toolchain": {
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1_sha256": "c6aa9e81ac4bde9a0e6f7261d6affc455071dc18b1d477d061a9b14cfbd0a46e",
+        "as_sha256": "e1aad988e676a211250bc77ca3e12936ae9eb45bbe74762436bd3e6af3a91b63"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0"
+        ]
+      },
+      "measured_cause": "The code generation of the SN compiler as the sibling project wrote it into the GNU compiler. The movie library was built with -mno-check-zero-division, most of it with -fstrict-aliasing.",
+      "regression_control": "Measured on 1,500 accepted level bodies chosen at random: this route reproduces 1,392, linelabels 1,456. It is chosen per source, so no accepted body changes.",
+      "verdict": "route accepted for the bodies that need it, and not as a replacement of linelabels.",
+      "reproduce": "tools/compiler/build_gnu_ee.sh of rac5-sm-decomp, selectors gnu-ee-trial-stack-slots and r5900-loop6"
+    },
+    {
+      "id": "linelabels-loop6",
+      "scope": "Update__7CPEnterf",
+      "provenance": "The compiler of linelabels and the assembler r5900-loop6 of the sibling project (0059 and 0062). External binaries: pinned by hash, never committed.",
+      "toolchain": {
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1_sha256": "4264339d75ba1b121ee75c0279a7ef912443b66d131b0023975a5b6e162b394d",
+        "as_sha256": "e1aad988e676a211250bc77ca3e12936ae9eb45bbe74762436bd3e6af3a91b63"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0"
+        ]
+      },
+      "measured_cause": "The body has the compiler output of linelabels and the loop padding of the other assembler.",
+      "regression_control": "Chosen for one source: no accepted body changes.",
+      "verdict": "route accepted for the body that needs it.",
+      "reproduce": "docs/toolchains/linelabels.patch for the compiler, build_gnu_ee.sh of rac5-sm-decomp, selector r5900-loop6, for the assembler"
+    },
+    {
+      "id": "rac5-sdk991111-delay-swap",
+      "scope": "three SDK bodies of the boot executable",
+      "provenance": "The SDK compiler built from public sources and the assembler ee-delay-swap of the sibling project (0063-rac5-gas-delay-slot-swap.patch). External binaries: pinned by hash, never committed.",
+      "toolchain": {
+        "cpp_sha256": "9a1f3503c336929fd296d599a552b980132d3ed5e7d889a09125ea357ad67b98",
+        "cc1_sha256": "39b7c7b61dfc84346381d56ec179b62532af0474f606535d6cc61c9f142a4bca",
+        "as_sha256": "6f2dec2bc1533fea1f5bf8337c10748efa127989a0510828a961d7962f23930d"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0"
+        ]
+      },
+      "measured_cause": "The assembler may move an instruction into the delay slot of the jump behind it, as in these bodies.",
+      "regression_control": "Chosen for three sources: no accepted body changes.",
+      "verdict": "route accepted for the ported boot sources that need it.",
+      "reproduce": "tools/compiler/build_gnu_ee.sh of rac5-sm-decomp, selectors sdk991111 and ee-delay-swap"
     }
   ],
   "trials": [
