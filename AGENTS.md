@@ -134,6 +134,11 @@ checks; cite their rule in the pull request. The rulings they share:
   function, and the source or `docs/held-level-bodies.md` says so. An empty
   loop that leaves no loop in the retail code, such as an empty
   `do { } while (0)`, stays forbidden.
+- A read or a copy of a value that the retail code itself leaves unset is
+  accepted under the same two conditions (maintainer's decision for this
+  repository, 2026-12-25): the retail instructions of that function read the
+  unset value, and the source or `docs/held-level-bodies.md` says so. A
+  variable left unset only to steer the compiler stays forbidden.
 - Declarations of one function may differ across sources when the EE ABI is
   preserved. Each register bank must keep its order, count and widths, and
   the stack arguments, the return contract and the side effects must match.

@@ -17,6 +17,10 @@ loop that the retail code itself performs. The functions listed below with only
 that form can now be proposed, once each source is reviewed against both
 conditions; they stay in the table until their source is added.
 
+On 2026-12-25 the maintainer accepted, under the same two conditions, a read or
+a copy of a value that the retail code itself leaves unset. The level and boot
+functions listed below with only that form can now be proposed in the same way.
+
 The third column names the form. It was sorted by keywords from the review
 notes and is a guide, not a measurement; one function can have several forms.
 
