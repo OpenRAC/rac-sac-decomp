@@ -59,6 +59,14 @@ The level bodies `sceGsSetDefClear.c`, `sceGsSetDefDBuff.c`,
 rac5-sm-decomp wrote for these routines. They hold no SDK source, header or
 sample.
 
+## Sources adapted from rac3-decomp and rac4-decomp
+
+The later games of the series link the same Sony, newlib and engine library
+routines. Sources whose header names a file of `OpenRAC/rac3-decomp` or
+`OpenRAC/rac4-decomp` are adapted from the C of that project (GPL-3.0). The
+adaptation gives each source this game's names and its own proof here. The
+copyright and licence of those projects are retained.
+
 ## GCC runtime library (libgcc)
 
 These bodies of `src/levels/shared/` reproduce routines of GCC's runtime
@@ -177,7 +185,8 @@ notice of its upstream file:
 - `libc/stdlib/mprec.c`: `func_0018FA60.c` (`s2b`), by David M. Gay
   (Copyright (c) 1991 by AT&T).
 - `libc/stdlib/strtod.c`: `func_001895C8.c` (`strtod`) and `func_001895F8.c`
-  (its float wrapper), by the same author under the same notice.
+  (its float wrapper), by the same author under the same notice. The body
+  of the conversion is `func_001886D0.c`, adapted from `OpenRAC/rac4-decomp`.
 - `libc/reent`: `func_0018EEF0.c` (`closer.c`), `func_0018EF48.c`
   (`fstatr.c`) and `func_0018F0C8.c` (`sbrkr.c`).
 - `libc/stdlib/mbtowc_r.c`: `func_00187870.c`.

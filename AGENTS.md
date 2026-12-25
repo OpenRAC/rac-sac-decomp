@@ -154,7 +154,7 @@ checks; cite their rule in the pull request. The rulings they share:
 
 The game reaches some instructions of the R5900 that C cannot name: the
 floating-point accumulator, `rsqrt.s`, the VU0 vector unit, the system
-control registers. Its engine also takes the absolute value and the square
+control registers, the data cache, the global pointer. Its engine also takes the absolute value and the square
 root through its own small assembly functions. A source may use a helper for
 them under these conditions:
 

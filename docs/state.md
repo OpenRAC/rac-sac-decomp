@@ -4,7 +4,30 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-25** (181 more level functions, 184 more boot
+Last update: **2026-12-25** (143 more level functions, 62 more boot functions,
+and five compiler routes).
+
+The tables report 22,065/22,925 level functions (6,453,468 of 7,505,896 bytes)
+and 3,159/3,331 boot functions (564,508 of 643,888 bytes); the report gives
+86.11% of the code, from 83.49%, and 83.10% without the sources that use an
+instruction helper.
+
+The boot functions that waited for a compiler with the frame of
+`boot-frame-down` and the nops of `linelabels` have one:
+`docs/toolchains/linelabels-boot-frame.patch`. The other four routes pair a
+compiler and an assembler that other routes already use. Two groups of the boot
+have a clear pair now: the sound library matches with `prodg2952+ee-sdk-as`,
+the video library with the `rac5-prodg2953` routes and `-fopt-stack`.
+
+Three functions of the video library (`func_00124B40`, `func_00128DA8`,
+`func_00129478`) match only with `-g`. The object then holds the path of the
+working directory, so its hash cannot be checked elsewhere; they wait.
+
+Four more instruction helpers are in the list: a data cache operation, the
+cache tag, the status of the vector units, and the store of `$gp` that a
+library keeps for its callbacks.
+
+Last update before: **2026-12-25** (181 more level functions, 184 more boot
 functions, and instruction helpers).
 
 The tables report 21,922/22,925 level functions (6,296,856 of 7,505,896 bytes)

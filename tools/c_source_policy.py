@@ -72,6 +72,12 @@ INSTRUCTION_HELPERS = {
     "EeCount": (True, '"mfc0 %0,$9"', ('"=r"',), ()),
     "EeStatus": (True, '"mfc0 %0,$12"', ('"=r"',), ()),
     "EeSyscall": (True, r'"li $3,%0\n\tsyscall"', (), ('"i"',)),
+    # One operation of the data cache, the tag it reads, and the status of the vector units.
+    "EeCache": (True, '"cache %0,%1(%2)"', (), ('"i"', '"i"', '"r"')),
+    "EeTagLo": (True, '"mfc0 %0,$28"', ('"=r"',), ()),
+    "EeVectorStatus": (True, '"cfc2.ni %0,$vi29"', ('"=r"',), ()),
+    # The global pointer of the caller, kept for a callback; C cannot name the register.
+    "EeStoreGp": (True, '"sw $28,%0"', ('"=m"',), ()),
 }
 
 

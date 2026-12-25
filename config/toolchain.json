@@ -848,6 +848,110 @@
       "regression_control": "Chosen for three sources: no accepted body changes.",
       "verdict": "route accepted for the ported boot sources that need it.",
       "reproduce": "tools/compiler/build_gnu_ee.sh of rac5-sm-decomp, selectors sdk991111 and ee-delay-swap"
+    },
+    {
+      "id": "linelabels-boot-frame-down",
+      "scope": "bodies of the boot executable with the save area of boot-frame-down that contain a square root, a division or a checked division",
+      "provenance": "The sources of the linelabels route with docs/toolchains/linelabels-boot-frame.patch: the save area of boot-frame.patch and one rule of the delay slot pass, written from the bytes of the boot executable. Preprocessor and assembler: the ones of boot-frame-down. External binaries: pinned by hash, never committed.",
+      "toolchain": {
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1_sha256": "b7040e19be1ee56db3c3a6cdf3e4b849bcf5ffdfae84978fe0ab4b5c5cf8ee2e",
+        "as_sha256": "e1aad988e676a211250bc77ca3e12936ae9eb45bbe74762436bd3e6af3a91b63"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0",
+          "-mboot-frame=down"
+        ]
+      },
+      "measured_cause": "These functions have the register save area of the boot program and also the nops before sqrt.s and div.s that the line labels of the linelabels route leave. Neither route has both. The rule of the delay slot pass rests on one function, func_00104908.",
+      "regression_control": "The 1,695 sources accepted on boot-frame-up and boot-frame-down were compiled with the accepted compiler and with this one: 1,683 have the same code. The other 12 keep their route. With -mboot-frame=none the 7 boot sources of the linelabels route have the same code. The rule of the delay slot pass changes none of the 1,702. The profile is chosen per source, so no accepted body changes.",
+      "verdict": "route accepted for the bodies that need it.",
+      "reproduce": "apply docs/toolchains/linelabels.patch, then docs/toolchains/linelabels-boot-frame.patch; the binary of this profile was built from them"
+    },
+    {
+      "id": "rac5-prodg2953-loop6",
+      "scope": "boot bodies ported from rac5-sm-decomp sources",
+      "provenance": "SN ProDG 3.01 ee-gcc 2.95.3 (cpp.exe and cc1.exe), a private build tool on this workstation; rac5-sm-decomp calls this compiler prodg2953 and pins the same hashes in its config/boot/compiler_trial.json. Assembler: the r5900-loop6 build of GNU as of boot-frame-down. External binaries: pinned by hash, never committed.",
+      "toolchain": {
+        "cpp_sha256": "b9c50aa66f9cf5dbd80b2affe9874ec7674b7328965c629476f6ad7c77943154",
+        "cc1_sha256": "0393bcd31f91a6b9f0255db97f1cc99eba78ee8fc003e9a04dfabed1ae1d522e",
+        "as_sha256": "e1aad988e676a211250bc77ca3e12936ae9eb45bbe74762436bd3e6af3a91b63"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0"
+        ]
+      },
+      "measured_cause": "The code of the compiler is right and the short loops are padded to six instructions, which this assembler does. The video library was built with -fopt-stack -g -mno-check-zero-division, most of it also with -fstrict-aliasing, as measured by rac5-sm-decomp; its sources name these flags in their profile.",
+      "regression_control": "A new pair of a compiler and an assembler that other profiles already use. The profile is chosen per source, so no accepted body changes.",
+      "verdict": "route accepted for the boot sources that need it.",
+      "reproduce": "the private profile table, work/E0/profiles.json"
+    },
+    {
+      "id": "rac5-prodg2953-ee-sdk-as",
+      "scope": "boot bodies ported from rac5-sm-decomp sources",
+      "provenance": "SN ProDG 3.01 ee-gcc 2.95.3 (cpp.exe and cc1.exe), a private build tool on this workstation; rac5-sm-decomp calls this compiler prodg2953 and pins the same hashes in its config/boot/compiler_trial.json. Assembler: the one of sdk991111-ee-sdk-as, run with -G0. External binaries: pinned by hash, never committed.",
+      "toolchain": {
+        "cpp_sha256": "b9c50aa66f9cf5dbd80b2affe9874ec7674b7328965c629476f6ad7c77943154",
+        "cc1_sha256": "0393bcd31f91a6b9f0255db97f1cc99eba78ee8fc003e9a04dfabed1ae1d522e",
+        "as_sha256": "296af123052ee39d175e5b3254102aafca105d4f6e975b351a13867f59b04019"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0"
+        ]
+      },
+      "measured_cause": "The code of the compiler is right and the short loops are padded as this assembler does. The video library was built with -fopt-stack -g -mno-check-zero-division, most of it also with -fstrict-aliasing, as measured by rac5-sm-decomp; its sources name these flags in their profile.",
+      "regression_control": "A new pair of a compiler and an assembler that other profiles already use. The profile is chosen per source, so no accepted body changes.",
+      "verdict": "route accepted for the boot sources that need it.",
+      "reproduce": "the private profile table, work/E0/profiles.json"
+    },
+    {
+      "id": "rac5-prodg2953-ps2eeas301",
+      "scope": "boot bodies ported from rac5-sm-decomp sources",
+      "provenance": "SN ProDG 3.01 ee-gcc 2.95.3 (cpp.exe and cc1.exe), a private build tool on this workstation; rac5-sm-decomp calls this compiler prodg2953 and pins the same hashes in its config/boot/compiler_trial.json. Assembler: the Ps2EeAs.exe of the same SN ProDG 3.01. External binaries: pinned by hash, never committed.",
+      "toolchain": {
+        "cpp_sha256": "b9c50aa66f9cf5dbd80b2affe9874ec7674b7328965c629476f6ad7c77943154",
+        "cc1_sha256": "0393bcd31f91a6b9f0255db97f1cc99eba78ee8fc003e9a04dfabed1ae1d522e",
+        "as_sha256": "cb5adda955e64626564212ef7e0c1434708c4e1ef423344a92ec8033306ed3aa"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0"
+        ]
+      },
+      "measured_cause": "The code of the compiler is right and the sequence of the loads and pads is the one of this assembler. The video library was built with -fopt-stack -g -mno-check-zero-division, most of it also with -fstrict-aliasing, as measured by rac5-sm-decomp; its sources name these flags in their profile.",
+      "regression_control": "A new pair of a compiler and an assembler that other profiles already use. The profile is chosen per source, so no accepted body changes.",
+      "verdict": "route accepted for the boot sources that need it.",
+      "reproduce": "the private profile table, work/E0/profiles.json"
+    },
+    {
+      "id": "prodg2952+ee-sdk-as",
+      "scope": "boot bodies of the sound library",
+      "provenance": "SN ProDG ee-gcc 2.95.2 with the assembler of the PS2.  External binaries: pinned by hash, never rebuilt here and never committed. Assembler: the one of sdk991111-ee-sdk-as, run with -G0. External binaries: pinned by hash, never committed.",
+      "toolchain": {
+        "as_sha256": "296af123052ee39d175e5b3254102aafca105d4f6e975b351a13867f59b04019"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0"
+        ]
+      },
+      "measured_cause": "The frame is the one of this compiler. Its own assembler leaves out the nops before div.s that the retail code has.",
+      "regression_control": "A new pair of a compiler and an assembler that other profiles already use. The profile is chosen per source, so no accepted body changes.",
+      "verdict": "route accepted for the boot sources that need it.",
+      "reproduce": "the private profile table, work/E0/profiles.json"
     }
   ],
   "trials": [

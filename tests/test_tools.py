@@ -268,6 +268,10 @@ class PolicyTest(unittest.TestCase):
         "EeCount": '__asm__ __volatile__("mfc0 %0,$9" : "=r"(r));',
         "EeStatus": '__asm__ __volatile__("mfc0 %0,$12" : "=r"(r));',
         "EeSyscall": '__asm__ __volatile__("li $3,%0\\n\\tsyscall" : : "i"(n));',
+        "EeCache": '__asm__ __volatile__("cache %0,%1(%2)" : : "i"(n), "i"(n), "r"(n));',
+        "EeTagLo": '__asm__ __volatile__("mfc0 %0,$28" : "=r"(r));',
+        "EeVectorStatus": '__asm__ __volatile__("cfc2.ni %0,$vi29" : "=r"(r));',
+        "EeStoreGp": '__asm__ __volatile__("sw $28,%0" : "=m"(*p));',
     }
 
     def test_instruction_helpers_are_allowed_and_named(self) -> None:
