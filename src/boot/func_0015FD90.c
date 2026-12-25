@@ -25,7 +25,8 @@ extern Settings *D_001B7E90;
 extern int func_0015D730(void);
 extern Heap *func_0015F168(void *base, unsigned int size);
 
-Heap *func_0015FD90(void *base, unsigned int size)
+/* One caller, func_00138BE0, sets a third argument to 0. It is unused here. */
+Heap *func_0015FD90(void *base, unsigned int size, int locked)
 {
     Heap *heap = 0;
     unsigned int headerSize = 464;

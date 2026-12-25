@@ -4,7 +4,30 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-24** (1,923 more level functions, 1,669 more boot
+Last update: **2026-12-24** (2,388 more level functions and 372 more boot
+functions).
+
+The tables report 21,741/22,925 level functions (6,154,336 of 7,505,896 bytes)
+and 2,913/3,331 boot functions (501,172 of 643,888 bytes); the report gives
+81.66% of the code, from 72.49%. No new compiler route is needed.
+
+The two boot bodies that were only the end of a longer function are gone:
+`func_00131F38` and `func_00144498` are now proved whole, in place of
+`func_00132000` and `func_001444AC`. The boot holds 3,331 functions.
+
+Ten accepted boot definitions are corrected. Seven ignored an argument that a
+caller passes or gave it another type, two returned 32 bits of a 64-bit result
+and one returned 64 bits for an `int`. Their bytes do not change.
+
+`docs/held-level-bodies.md` lists the 109 level and 16 boot functions that
+match but are held back, with the reason for each. Of the functions still open,
+several hundred use instructions that no C form of the compilers here gives
+(`vu0` macro instructions, multimedia instructions, system calls and the `$gp`
+register). About 40 boot functions have finished C and wait for a small
+difference of the compiler: hazard nops before `div.s` together with the frame
+of `boot-frame-down`, and divisions in branch delay slots.
+
+Last update before: **2026-12-24** (1,923 more level functions, 1,669 more boot
 functions, and real bounds for the boot functions).
 
 The tables report 19,353/22,925 level functions (5,486,828 bytes) and
@@ -22,8 +45,6 @@ retail callers read their result. Three with the same fault are not:
 definitions have other parameters than their symbol, nearly all of them fewer;
 about 1,600 have an empty body. They are exact and are not changed here.
 
-`docs/held-level-bodies.md` lists the 67 level and two boot functions still held back.
-
 The boot table cut functions wherever a data word looked like a code address:
 at every label of a `switch`, at the rows of the exception table, and at plain
 numbers in tables of constants. `tools/boot_bounds.py` now reads the control
@@ -39,10 +60,8 @@ functions instead of 3,819; every accepted body keeps its unit, and .text is
 still 650,932 bytes. The candidate code goes from 644,004 to 643,888 bytes:
 alignment between functions that shared a unit now counts as padding.
 
-Two accepted boot bodies are the last eight bytes of a longer function, not
-functions: `src/boot/func_00132000.c` (of `func_00131F38`) and
-`src/boot/func_001444AC.c` (of `func_00144498`). Their units stay cut until a
-review withdraws them; `config/boot/summary.json` lists them.
+Two accepted boot bodies were the last eight bytes of a longer function, not
+functions; the update above replaces them.
 
 Last update before: **2026-12-23** (163 functions ported from rac5-sm-decomp).
 

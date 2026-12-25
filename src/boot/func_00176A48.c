@@ -12,7 +12,8 @@ extern int *func_00176740(void);
 extern long long func_00191280(void);
 extern void func_001911F0();
 
-s32 func_00176A48(void)
+/* The callers pass 0. The parameter is unused here. */
+s32 func_00176A48(int mode)
 {
     u8 *p;
     p = (u8 *)func_00176740();

@@ -1,0 +1,49 @@
+/* OperaTicketManager_NotifyFakeQwarkHit__Fv -- 176 bytes.
+ *
+ * One source for every placement of this function in the level modules;
+ * the placements are listed in config/levels/bodies.tsv.
+ *
+ * Takes 150 points away for hitting the fake Qwark and shows the penalty above the
+ * player.
+ */
+
+typedef struct VEC3 {
+    float x;
+    float y;
+    float z;
+} VEC3;
+
+struct Moby;
+
+typedef struct PLAYER {
+    char pad_000[0x260];
+    struct Moby *moby; /* 0x260 */
+} PLAYER;
+
+extern VEC3 g_zeroVec3;
+extern PLAYER *g_pActivePlayer;
+extern const char D_L18_0024D190[]; /* "%s  %+i" */
+extern int OperaTicketManager_AwardPoints__Fib(int points, int scaleByVerse);
+extern void OperaTicketManager_AddFloatingText__FPCcPC4VEC3UiP4Moby(const char *text, const VEC3 *offset, unsigned int color, struct Moby *moby);
+extern char *GetStr__Fi(int id);
+extern int sprintf(char *out, const char *format, ...);
+
+/* The place of a floating text above the player. */
+static __inline__ void SetTextOffset(VEC3 *offset, float height)
+{
+    offset->x = g_zeroVec3.x;
+    offset->y = g_zeroVec3.y + height;
+    offset->z = g_zeroVec3.z;
+}
+
+void OperaTicketManager_NotifyFakeQwarkHit__Fv(void)
+{
+    VEC3 offset;
+    char text[64];
+    int points;
+
+    points = OperaTicketManager_AwardPoints__Fib(-150, 1);
+    SetTextOffset(&offset, 3.0f);
+    sprintf(text, D_L18_0024D190, GetStr__Fi(0x391), points);
+    OperaTicketManager_AddFloatingText__FPCcPC4VEC3UiP4Moby(text, &offset, 0xFF3333FF, g_pActivePlayer->moby);
+}

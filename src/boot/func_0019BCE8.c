@@ -6,10 +6,10 @@ typedef int s32;
 /* C adapted from rac3-decomp func_001259F0 (NTSC-U func_001259F0, commit 403f30a9) */
 extern int func_0019A4F0(void);
 extern int func_0019A540(void);
-extern s32 func_0019BCA0(s32);
-int func_0019BCE8(int id) {
+extern long func_0019BCA0(s32);
+long func_0019BCE8(int id) {
     s32 s = func_0019A4F0();
-    s32 r = func_0019BCA0(id);
+    long r = func_0019BCA0(id);
     if (s) {
         func_0019A540();
     }

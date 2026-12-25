@@ -103,6 +103,16 @@ of `libgcc2.c` (`L_eh`) under the same licence and keep its notice:
 `src/boot/func_001171A8.c` follows `__cp_pop_exception` of GCC's
 `cp/exception.cc`.
 
+More boot sources follow the same files under the same licence and keep the
+notice: `func_00114BB8.c` (`__negdf2`), `func_00114E18.c` (`_fpadd_parts`),
+`func_00115050.c` (`fpadd`), `func_001150A8.c` (`fpsub`), `func_00115110.c`
+(`fpmul`), `func_00115308.c` (`fpdiv`), `func_00115580.c` (`fpcmp`),
+`func_001155D0.c` (`sitofp`) and `func_00115688.c` (`fptosi`) of `fp-bit.c`;
+`func_00118270.c` (`__register_frame_info`), `func_00118298.c`
+(`__register_frame`), `func_001182F0.c` (`__register_frame_table`) and
+`func_00118398.c` (`__deregister_frame`) of `frame.c`; `func_00116828.c`
+(`throw_helper`) and `func_0019DC30.c` (`__floatdisf`) of `libgcc2.c`.
+
 ## newlib
 
 These bodies of `src/boot/` follow the form of newlib's
@@ -172,6 +182,23 @@ notice of its upstream file:
   (`fstatr.c`) and `func_0018F0C8.c` (`sbrkr.c`).
 - `libc/stdlib/mbtowc_r.c`: `func_00187870.c`.
 
+These boot bodies were written from knowledge of the library, not ported, and
+keep the notice of the upstream file they follow:
+
+- `libc/stdio`: `func_00185528.c` (`fclose.c`), `func_00185748.c` and
+  `func_001857C0.c` (`findfp.c`), `func_00185930.c` (`fopen.c`),
+  `func_00186028.c` (`ftell.c`), `func_001861C8.c` (`fwrite.c`),
+  `func_00186318.c` (`printf.c`), `func_00186458.c` (`puts.c`),
+  `func_00186480.c` (`refill.c`), `func_001866B0.c` (`sprintf.c`),
+  `func_001874C8.c` (`__sccl` of `vfscanf.c`) and `func_0018F230.c`
+  (`fvwrite.c`). Copyright (c) 1990 The Regents of the University of
+  California.
+- `libc/stdlib/mprec.c`: `func_00190810.c` (`_mprec_log10`), by David M. Gay
+  (Copyright (c) 1991 by AT&T).
+
+`func_0017A7B8.c` (`s_cos.c`) and `func_0018E730.c` (`e_log.c`) of `src/boot/`
+follow newlib's `libm/math` under the fdlibm notice above.
+
 ## zlib
 
 The level modules link zlib 1.2.3. The bodies of `src/levels/shared/` whose
@@ -207,8 +234,10 @@ freely, subject to the following restrictions:
 
 The bodies of `src/levels/shared/` whose header names dlmalloc or Doug Lea's
 malloc (`dl_mspace_malloc.c`, `dl_mspace_free.c`, `func_FE_0A9B20.c`,
-`func_FE_0A9F08.c`, `func_FE_0AA898.c`, `func_FE_0AAEC8.c`, `func_FE_0AB238.c`
-and `func_FE_0AB650.c`) follow version 2.8 of that allocator, which its author
+`dl_mspace_calloc.c`, `dl_mspace_independent_calloc.c`, `dl_mspace_realloc.c`,
+`func_FE_0A9F08.c`, `func_FE_0AA820.c`, `func_FE_0AA898.c`, `func_FE_0AAEC8.c`,
+`func_FE_0AB238.c`, `func_FE_0AB410.c`, `func_FE_0AB650.c` and
+`destroy_mspace__17ApePs2MemHeapCodePv.c`) follow version 2.8 of that allocator, which its author
 released to the public domain.
 
 These bodies of `src/boot/` follow the same version: `func_0015D730.c`
@@ -221,18 +250,87 @@ These bodies of `src/boot/` follow the same version: `func_0015D730.c`
 (`mspace_calloc`), `func_0015FE98.c` (`mspace_realloc`), `func_0015FEE8.c` and
 `func_0015FF10.c` (`mspace_independent_calloc` and
 `mspace_independent_comalloc`), `func_0015FF30.c` (`mspace_trim`),
-`func_0015FF98.c` (`mspace_mallinfo`) and `func_0015FFC0.c` (`mspace_mallopt`).
+`func_0015FF98.c` (`mspace_mallinfo`), `func_0015FFC0.c` (`mspace_mallopt`),
+`func_0015D7B8.c` (`internal_mallinfo`), `func_0015D980.c` (`prepend_alloc`)
+and `func_0015DE50.c` (`add_segment`).
 
 The boot bodies `func_0018C5F8.c` (`malloc_extend_top`), `func_0018C860.c`
-(`malloc`), `func_0018CF90.c` (`free`) and `func_00190880.c` (`calloc`) follow
-version 2.6.4 as in newlib's `libc/stdlib/mallocr.c`, which its author also
+(`malloc`), `func_0018CF90.c` (`free`), `func_0018D3F8.c` (`realloc`) and
+`func_00190880.c` (`calloc`) follow version 2.6.4 as in newlib's `libc/stdlib/mallocr.c`, which its author also
 released to the public domain.
+
+## C++ standard template library
+
+The sort and heap bodies of `src/levels/shared/` whose symbols are instances of
+the library templates (`__adjust_heap__H…`, `__final_insertion_sort__H…`,
+`__insertion_sort__H…`, `__introsort_loop__H…`, `__make_heap__H…`,
+`__partial_sort__H…`, `__push_heap__H…`, `__unguarded_…__H…` and
+`sort_heap__H…`) follow the algorithms of `stl_algo.h` and `stl_heap.h`, which
+GCC 2.95 ships. They are C written for these instances, not copies of the
+headers. The notice of those files is:
+
+> Copyright (c) 1994
+> Hewlett-Packard Company
+>
+> Permission to use, copy, modify, distribute and sell this software
+> and its documentation for any purpose is hereby granted without fee,
+> provided that the above copyright notice appear in all copies and
+> that both that copyright notice and this permission notice appear
+> in supporting documentation.  Hewlett-Packard Company makes no
+> representations about the suitability of this software for any
+> purpose.  It is provided "as is" without express or implied warranty.
+>
+> Copyright (c) 1996
+> Silicon Graphics Computer Systems, Inc.
+>
+> Permission to use, copy, modify, distribute and sell this software
+> and its documentation for any purpose is hereby granted without fee,
+> provided that the above copyright notice appear in all copies and
+> that both that copyright notice and this permission notice appear
+> in supporting documentation.  Silicon Graphics makes no
+> representations about the suitability of this software for any
+> purpose.  It is provided "as is" without express or implied warranty.
+
+## DDS Library
+
+`src/levels/shared/func_FE_089070.c` (`DDSGetColorBlockColors`) and
+`src/levels/shared/func_FE_089448.c` (`DDSDecodeAlpha3BitLinear`) follow
+`libs/ddslib/ddslib.c` of GtkRadiant, which is based on code from Nvidia's DDS
+example. Its notice is:
+
+> Copyright (c) 2003 Randy Reddig
+> All rights reserved.
+>
+> Redistribution and use in source and binary forms, with or without modification,
+> are permitted provided that the following conditions are met:
+>
+> Redistributions of source code must retain the above copyright notice, this list
+> of conditions and the following disclaimer.
+>
+> Redistributions in binary form must reproduce the above copyright notice, this
+> list of conditions and the following disclaimer in the documentation and/or
+> other materials provided with the distribution.
+>
+> Neither the names of the copyright holders nor the names of its contributors may
+> be used to endorse or promote products derived from this software without
+> specific prior written permission.
+>
+> THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+> ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+> WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+> DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+> ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+> (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+> LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+> ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+> (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+> SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## Takuya Ooura FFT package
 
 The boot bodies `func_0012E190.c` (`bitrv2`), `func_0012E480.c`
-(`bitrv2conj`), `func_00131E68.c` (`rftfsub`) and `func_00132690.c`
-(`dctsub`) have the structure of the routines of those names in the public
+(`bitrv2conj`), `func_00131E68.c` (`rftfsub`), `func_00131F38.c` (`rftbsub`)
+and `func_00132690.c` (`dctsub`) have the structure of the routines of those names in the public
 [FFT package](https://www.kurims.kyoto-u.ac.jp/~ooura/fft.html) of Takuya
 Ooura; the transforms from `func_001308E8.c` to `func_001324C0.c` appear to
 belong to it too. They are ported from the single-precision reconstructions of
@@ -240,6 +338,33 @@ belong to it too. They are ported from the single-precision reconstructions of
 The package is copyright Takuya Ooura, 1996-2001. It permits use, copying,
 modification and distribution for any purpose without a fee and requests a
 reference to the package for modified versions.
+
+## Lombyte
+
+Sources whose header names [Lombyte](https://github.com/lombyte-project/Lombyte)
+are adapted from the C of that project, some of them through rac1-decomp,
+rac2-decomp and rac5-sm-decomp. `src/boot/func_00194270.c` is one. Lombyte is
+under the MIT License, Copyright (c) 2026 Mateusz Kłysz:
+
+```text
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ## Not included
 

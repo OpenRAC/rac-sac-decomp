@@ -4,7 +4,7 @@
   "sha256": "1341f13c11e54e57748e963a5d49c28a571c4b87f98998687e1b1741c39f7911",
   "text_address": "0x00100000",
   "text_bytes": 650932,
-  "entry_intervals": 3334,
+  "entry_intervals": 3332,
   "call_targets": 1665,
   "exported_symbols": 3045,
   "data_pointers": 3620,
@@ -12,20 +12,17 @@
     "fall": 16,
     "frame": 1,
     "slot": 3,
-    "span": 529
+    "span": 531
   },
   "unreferenced_starts": 62,
-  "accepted_bodies_inside_functions": [
-    "0x00132000",
-    "0x001444AC"
-  ],
+  "accepted_bodies_inside_functions": [],
   "returns": 3699,
   "boundary_status_counts": {
-    "bounded_candidate": 3276,
-    "no_return": 57,
+    "bounded_candidate": 3275,
+    "no_return": 56,
     "nonzero_tail": 1
   },
-  "bounded_candidate_body_bytes": 637380,
+  "bounded_candidate_body_bytes": 637580,
   "named_symbols": 0,
   "name_note": "The boot executable carries no ELF symbol table: the candidates are measured, not named. The symbols it exports to the modules serve as evidence for a start.",
   "overall_percent": null

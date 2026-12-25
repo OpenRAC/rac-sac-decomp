@@ -1,6 +1,6 @@
 # Matching level bodies held back
 
-These 67 functions (116,484 bytes) have a C source that links exactly at every
+These 109 functions (144,568 bytes) have a C source that links exactly at every
 placement, but the source is not in the repository: it needs a form that the
 project does not accept, or not without the maintainer's agreement. The
 functions whose redundant operation is visible in the retail code were added
@@ -42,57 +42,116 @@ notes and is a guide, not a measurement; one function can have several forms.
 | `__14DrawObjManager_L04` | 1,948 | empty loop that the retail code performs |
 | `Arena4Controller_Update__FP4Mobyf` | 1,916 | branch with equal bodies that leaves no test in the retail code |
 | `ZillaBotWave_Update__FP4Mobyf` | 1,776 | repeated or always-true test |
+| `EnemyEliteCar_PostAnimCallback__FP4Moby` | 1,572 | self-copy in a helper, without a retail instruction |
+| `ExplosiveBee_Spawn__FP4MobyT0P4VEC4T2UiUi16ExplosiveBeeType_L03` | 1,536 | self-copy in a helper, without a retail instruction |
+| `Kingpin_DrawDistanceMeter__FPv` | 1,520 | callee declared against its definition |
+| `HoloKnuckles_UpdateHolo__FP4MobyRUiRUcRfPC20ClankPunchAnimConfigP16ANIM_ManipulatorT5_L01` | 1,448 | reads the entry before a list, as in the retail code |
 | `WEAPON_Update__FP6PLAYERf` | 1,428 | equal branches; repeated or always-true test |
 | `SetRenderState__15AglRenderTarget` | 1,300 | empty loop that the retail code performs |
+| `RENDEREFFECT_DoFilmNoise__Fv` | 1,200 | empty loop of the retail code, and an access past an array |
+| `Update__20ChuuninStealthAppearf` | 1,144 | unset value read, as in the retail code |
 | `WrenchShared_UpdateSpheres__FP12WrenchSharedP4VEC3P4Moby` | 1,092 | unused array element that only the stack frame shows |
 | `CollisionController_HandleObstacles__FP19ColCtrlr_UpdateDataUi` | 1,036 | unused local that only the stack frame shows |
+| `Update__20CasinoGuard_GetClankf` | 1,028 | self-copy in a helper, without a retail instruction |
 | `BoltThiefBomb_Update__FP4Mobyf` | 1,024 | self-copy in a helper, without a retail instruction |
 | `GBEmitter_Update__FP4Mobyf` | 1,008 | empty loop that the retail code performs |
 | `ArenaAmoeboidSmall_Bud__FP4MobyPC4VEC3T1P8NavigateT0_L03` | 980 | read of an unset vector component, as in the retail code |
 | `Evaluate__18ApePointMassSolverif` | 964 | empty loop that the retail code performs |
 | `LoadTableColorsIFFCB__20AglEmitPropertiesMgrRQ23IFF7CReaderPv` | 932 | empty loop that the retail code performs |
 | `PiggyMeat_EatMeat__FP4MobyP6PLAYER` | 908 | operation without a retail instruction |
+| `BOLTACTOR_ActorAnimate__FP12ACTOR_Troupe` | 896 | extra parameter without a trace in the retail code |
+| `PostAnimCallback__9CardShootP4Moby` | 896 | unset value read, as in the retail code |
+| `PostAnimCallback__9MobyFlameP4Moby` | 864 | unset value read, as in the retail code |
+| `YetiBoulder_DrawCallback__FP4Moby` | 852 | unset value read, as in the retail code |
+| `UpdateFireSubstate__24ExpatGuardState_EngagingP4Moby` | 848 | unset value read, as in the retail code |
+| `OperaMothra_GetShootPos__FP4MobyUi` | 784 | unset value read, as in the retail code |
 | `AmoeboidSmall_RemoveIntro__FP4Moby_L16` | 768 | read of an unset vector component, as in the retail code |
 | `Amoeboid_RemoveIntro__FP4Moby_L16` | 768 | read of an unset vector component, as in the retail code |
+| `GetDesiredSubState__16StrafeController` | 768 | unset value read, as in the retail code |
 | `MOBYCOLL_CollideOrDamageRayWithGrid__FPfP15CollSurfaceInfoPP4MobyPC4VEC3T3fiiUi` | 768 | value never read |
 | `HUDDIAG_Update__FUi` | 756 | empty loop that the retail code performs |
+| `Update__16WaitressSurprisef` | 728 | self-copy in a helper, without a retail instruction |
+| `Update__17GemGuard_Surprisef` | 728 | self-copy in a helper, without a retail instruction |
+| `Update__20CasinoGuard_Surprisef` | 728 | self-copy in a helper, without a retail instruction |
+| `Arena3Dodgeball_Update__FP4Mobyf` | 720 | unset value read, as in the retail code |
+| `Update__18CasinoGuard_GetHitf` | 692 | self-copy in a helper, without a retail instruction |
+| `Update__21CasinoTouristSurprisef` | 692 | self-copy in a helper, without a retail instruction |
+| `LASERBOLTBASE_ReflectInSphere__FPC4VEC3f` | 688 | self-copy in a helper, without a retail instruction |
 | `func_L01_016A08` | 688 | unset pointer copied, as in the retail code |
 | `Begin__11EnemyPatrol` | 684 | self-copy in a helper, without a retail instruction |
+| `EnemyEliteCar_AdjustDirToHitTarget__FP4MobyP4VEC3T1` | 680 | unset value read, as in the retail code |
+| `EnemyCar_AdjustDirToHitTarget__FP4MobyP4VEC3T1` | 672 | unset value read, as in the retail code |
+| `EnemyCycle_AdjustDirToHitTarget__FP4MobyP4VEC3T1` | 672 | unset value read, as in the retail code |
+| `EnemySpeedBoat_AdjustDirToHitTarget__FP4MobyP4VEC3T1` | 672 | unset value read, as in the retail code |
 | `MOBYCOLL_CollideRayWithWorldFilterMoby__FPfP15CollSurfaceInfoPC4VEC3T2fiiP4Moby` | 648 | C++; unused empty object that only the stack frame shows |
 | `MOBYCOLL_CollideDownRayWithWorldFilterMoby__FPfP15CollSurfaceInfoPC4VEC3fiiP4Moby` | 644 | C++; unused empty object that only the stack frame shows |
 | `TieSlider_Update__FP4Mobyf` | 632 | value always replaced before use |
+| `Lvl08ThornsSpawner_GetRadialPosition__FP4MobyP4VEC3T1` | 584 | extra parameter without a trace in the retail code |
+| `DRAW_FormGridQuarterUV__FP16DRAW_VertexUVPosiii` | 540 | conversion of a negative float to unsigned, undefined in C, as in the retail code |
+| `Begin__23SensorDogState_JumpDown` | 492 | unset value read, as in the retail code |
 | `MOBYCOLL_FindMobysInSphereSorted__FP14MobyCollResultiPC4VEC3fiii25MobyFormCollisionCategory` | 492 | C++; unused empty object that only the stack frame shows |
+| `NefariousBomb_Launching__FP4Moby` | 492 | unset value read, as in the retail code |
 | `MOBYCOLL_FindMobysWithSphere__FPP4MobyiPC4VEC3fiii25MobyFormCollisionCategory` | 488 | C++; unused empty object that only the stack frame shows |
+| `readTexPSMT8__FiiiiiiPvT6` | 448 | credit to a public source not yet verified |
 | `MobyOffsetGlow_Update__FP8Particle` | 436 | value never read |
+| `PostAnim__17GCSHIP_DeathState` | 432 | extra parameter without a trace in the retail code |
 | `BeginMaterial__Q217Shader_ScreenWarp20AglShader_ScreenWarpP11AglMaterial` | 428 | empty loop that the retail code performs |
 | `MOBYCOLL_FindMobysWithRay__FPP4MobyiPC4VEC3T2fiii25MobyFormCollisionCategory` | 424 | C++; unused empty object that only the stack frame shows |
 | `MOBYCOLL_FindMobyWithRay__FPC4VEC3T0fiii25MobyFormCollisionCategory` | 384 | C++; unused empty object that only the stack frame shows |
 | `__19AglRenderTargetBaseP10AglTexture` | 372 | empty loop that the retail code performs |
+| `GetStr__Fi_L01` | 368 | reads past the end of a table, as in the retail code |
 | `__19AglRenderTargetBase20AglRenderTargetEType` | 364 | empty loop that the retail code performs |
 | `func_L01_1B8240` | 296 | operation without a retail instruction |
+| `GetAnimationLibrary__19ApeAnimationLibraryUi` | 292 | unset value read, as in the retail code |
 | `__8AglLight` | 284 | empty loop that the retail code performs |
+| `Spawn__16ContagiousChargeP4MobyPC22ContagiousChargeConfigUiT1` | 280 | unset value read, as in the retail code |
 | `GLOBALVARS_SelectNextWeaponWithAmmo__FUii_L01` | 272 | two writes without a sequence point |
 | `JackChaseBomb_Explode__FP4Moby` | 256 | address of a local taken without a trace in the retail code |
 | `adler32_combine` | 244 | library text without its notice |
 | `HUDHEALTHBAR_Render__Fv` | 236 | empty loop that the retail code performs |
 | `SecurityLaserRotating_Goop__FP4Moby_L01` | 224 | callee declared void against its definition |
+| `CreateIconFile__14MemCardManagerPCcN21` | 216 | callee declared against its definition |
+| `PostAnimCallback__10GBM_AttackP4Moby` | 216 | extra parameter without a trace in the retail code |
+| `OperaShared_InitMoby__FP4MobyP22OperaSharedExposedData` | 204 | two branches with one body that the retail code holds once |
 | `sceGszbufaddr` | 200 | `volatile` on memory whose other writer is not shown |
 | `Spore_InitType__FP8MobyType` | 196 | callee declared void against its definition |
 | `_sceCdSC` | 176 | `volatile` on memory whose other writer is not shown |
+| `PLAYER_GetBaseMeleeDamage__FP6PLAYER` | 164 | two cases with one body that the retail code holds once |
+| `GetDesiredState__14GadgetBotSwing` | 156 | two branches with one body that the retail code holds once |
 | `GetBoneMtxArray__11ApeSkeleton` | 128 | empty loop that the retail code performs |
 | `Skier_Moved__FP4Moby` | 124 | empty loop that the retail code performs |
 | `Snowmobile_Moved__FP4Moby` | 124 | empty loop that the retail code performs |
+| `Begin__10NoWalkFall` | 104 | self-copy in a helper, without a retail instruction |
 | `aglPs2RenderSetMtlState__FP13sceVif1PacketRC15AglPs2BlitState` | 72 | unused local that only the stack frame shows |
 | `func_FE_0AD490` | 72 | empty loop that the retail code performs |
 | `HUD_UpdateForcedModeCounter__Fv` | 68 | two writes without a sequence point |
 | `_$_17AglPtlConstrainer` | 48 | operation without a retail instruction |
+| `GetCollisionInstance__10ApePhysicsUi` | 40 | empty endless loop in the retail code, written as a self call |
 | `__register_frame_info` | 40 | libgcc text, origin to confirm |
 | `__register_frame_info_table` | 40 | libgcc text, origin to confirm |
+| `LOADER_LoadGdeFile__FP15WAD_FILE_HEADERb_L01` | 28 | helper without evidence in the retail code |
 | `OperaShared_Init__Fv` | 28 | `volatile` on memory whose other writer is not shown |
 
-Two boot functions are held back as well: `func_00166290` (1,568 bytes) and
-`func_00166CF8` (708 bytes). Each needs two `switch` cases with the same body
-where the retail code holds one copy.
+These 16 boot functions (12,640 bytes) are held back as well:
+
+| Function | Bytes | Form |
+| --- | ---: | --- |
+| `func_00187C50` | 2,524 | newlib text (`qsort.c`), notice to confirm |
+| `func_00153B38` | 2,236 | two branches with one body that the retail code holds once |
+| `func_00166290` | 1,568 | two cases with one body that the retail code holds once |
+| `func_00163250` | 1,508 | two cases with one body that the retail code holds once |
+| `func_00149590` | 1,164 | matches only with the compiler of `boot-frame-up` and the assembler of `rac5-pinned-mfc1`, a pair without a profile |
+| `func_00183228` | 764 | empty loop that the retail code performs |
+| `func_00166CF8` | 708 | two cases with one body that the retail code holds once |
+| `func_0011CBC8` | 636 | unset value read when a part of the picture is empty, as in the retail code |
+| `func_0018DDD0` | 464 | newlib text (`locale.c`), notice to confirm |
+| `func_0016C028` | 328 | unset value read, as in the retail code |
+| `func_00113B68` | 192 | unset value read, as in the retail code |
+| `func_00148860` | 168 | base table store without a retail instruction |
+| `func_00174C28` | 124 | base table store without a retail instruction |
+| `func_00162BF8` | 116 | always-false test without a retail instruction |
+| `func_00162C70` | 88 | always-false test without a retail instruction |
+| `func_0015E1A0` | 52 | list walk without another effect, as in the retail code |
 
 ## Published sources with a similar form
 

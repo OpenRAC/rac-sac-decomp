@@ -6,6 +6,8 @@
  * Empty function.
  */
 
-void func_00113A00(void)
+/* The caller, func_001004C0, passes an address. It is unused here. */
+void func_00113A00(void *object)
 {
+    (void)object;
 }
