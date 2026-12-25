@@ -18,6 +18,10 @@ gives a partial (fuzzy) match. The headline measures are the sums of the units,
 so the map, the categories and the totals agree. These are candidate functions,
 not a reviewed function catalogue.
 
+The category "pure_c" has the same total and counts only the functions whose
+source is C alone. The other matched functions use an instruction helper of
+AGENTS.md rule 8 (tools/c_source_policy.py holds the closed list).
+
 The PAL release has no gate yet: its report keeps the US denominator per
 directory and no matched C.
 
@@ -41,6 +45,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import versions  # noqa: E402
+from c_source_policy import instruction_helpers  # noqa: E402
 from level_names import LEVEL_NAMES, MODULE_DIRS, SHARED  # noqa: E402
 
 LEVEL_UNITS = ROOT / "config/levels/units.tsv"
@@ -143,6 +148,19 @@ def category(category_id: str, name: str, units: list[dict[str, object]]) -> dic
     return {"id": category_id, "name": name, "measures": totals(units)}
 
 
+def pure_c(units: list[dict[str, object]]) -> list[dict[str, object]]:
+    """The same units, where a source with an instruction helper earns no match."""
+    out = []
+    for item in units:
+        source = item["metadata"].get("source_path", "")
+        if source and instruction_helpers((ROOT / source).read_text(encoding="utf-8")):
+            m = item["measures"]
+            item = {**item, "measures": {key: m[key] for key in ("total_code", "total_functions")
+                                         if key in m}}
+        out.append(item)
+    return out
+
+
 def directory_titles() -> dict[str, tuple[str, str]]:
     """Directory -> (category id, title) of each module."""
     out = {}
@@ -175,7 +193,9 @@ def generate_report(v: versions.Version) -> dict[str, object]:
                    "metadata": {"progress_categories": [home]}}
                   for home, (code, functions) in sorted(sizes.items())]
     categories = [category("boot", f"Boot executable ({v.exe})", boot),
-                  category("levels", "Level modules (each function counted once)", levels)]
+                  category("levels", "Level modules (each function counted once)", levels),
+                  category("pure_c", "Whole program, sources without an instruction helper",
+                           pure_c(boot + levels))]
     by_home: dict[str, list[dict[str, object]]] = defaultdict(list)
     for item in levels:
         by_home[item["metadata"]["progress_categories"][0]].append(item)

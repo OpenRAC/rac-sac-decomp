@@ -4,7 +4,25 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-24** (2,388 more level functions and 372 more boot
+Last update: **2026-12-25** (181 more level functions, 184 more boot
+functions, and instruction helpers).
+
+The tables report 21,922/22,925 level functions (6,296,856 of 7,505,896 bytes)
+and 3,097/3,331 boot functions (507,300 of 643,888 bytes); the report gives
+83.49% of the code, from 81.66%. No new compiler route is needed.
+
+**Instruction helpers.** The maintainer accepts small assembly helpers for the
+instructions that C cannot name, and for the absolute value and the square root
+of the engine's own math library (AGENTS.md, "Instruction helpers"). The list
+is closed: `tools/c_source_policy.py` holds the exact text of each. A function
+whose source uses one is a match but not pure C, and the report counts it apart:
+the category `pure_c` gives 82.08%. The helpers opened the solid and textured
+drawing functions of the HUD, whose fast sine takes its absolute value through
+`EeAbs`, and the kernel calls of the boot. This lifts the rule that closed the
+class "The vector bodies are not reproducible in pure C" below: the helpers for
+the vector unit are still to be written and reviewed.
+
+Last update before: **2026-12-24** (2,388 more level functions and 372 more boot
 functions).
 
 The tables report 21,741/22,925 level functions (6,154,336 of 7,505,896 bytes)

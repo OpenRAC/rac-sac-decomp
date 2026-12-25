@@ -2,7 +2,7 @@
 """Build every published source with the pinned chain, and check the objects.
 
 The published sources are the written part of the project: this tool proves
-that they still are pure C, that they still compile with the pinned profile,
+that they still hold only C and the reviewed statements of AGENTS.md rule 8, that they still compile with the pinned profile,
 and that each object is the one the placement table records.  It is the
 reproducible build of ``src/``.
 
@@ -149,7 +149,7 @@ def main() -> int:
             print(f"  {problem}")
         return 1
     if args.check:
-        print("every published source is pure C and every object matches the "
+        print("every published source respects the source policy and every object matches the "
               "placement table")
     return 0
 

@@ -29,7 +29,8 @@ import mangle  # noqa: E402
 import versions  # noqa: E402
 import version_check  # noqa: E402
 import gen_progress_report  # noqa: E402
-from c_source_policy import policy_errors  # noqa: E402
+from c_source_policy import (INSTRUCTION_HELPERS, instruction_helpers,  # noqa: E402
+                             policy_errors)
 
 
 class MissingSourcesTest(unittest.TestCase):
@@ -252,6 +253,52 @@ class PolicyTest(unittest.TestCase):
         self.assertTrue(policy_errors(
             f'void f(void) {{ __asm__ ("multu %2,%3" {operands}); __asm__ ("nop"); }}'))
         self.assertTrue(policy_errors(self.UMUL_PPMM.replace('"multu', '"nop\\n\\tmultu')))
+
+    HELPERS = {
+        "EeAbs": '__asm__ __volatile__("abs.s %0,%1" : "=f"(r) : "f"(x));',
+        "EeSqrt": '__asm__ __volatile__("nop\\n\\tnop\\n\\tsqrt.s %0,%1" : "=f"(r) : "f"(x));',
+        "EeRsqrt": ('__asm__ __volatile__("nop\\n\\tnop\\n\\trsqrt.s %0,%1,%2" '
+                    ': "=f"(r) : "f"(n), "f"(x));'),
+        "EeDot3": ('__asm__("mula.s %1,%4\\n\\tmadda.s %2,%5\\n\\tmadd.s %0,%3,%6" : "=f"(r) '
+                   ': "f"(ax), "f"(ay), "f"(az), "f"(bx), "f"(by), "f"(bz));'),
+        "EeSync": '__asm__ __volatile__("sync");',
+        "EeSyncP": '__asm__ __volatile__("sync.p");',
+        "EeEnableInterrupts": '__asm__ __volatile__("ei");',
+        "EeDisableInterrupts": '__asm__ __volatile__("di");',
+        "EeCount": '__asm__ __volatile__("mfc0 %0,$9" : "=r"(r));',
+        "EeStatus": '__asm__ __volatile__("mfc0 %0,$12" : "=r"(r));',
+        "EeSyscall": '__asm__ __volatile__("li $3,%0\\n\\tsyscall" : : "i"(n));',
+    }
+
+    def test_instruction_helpers_are_allowed_and_named(self) -> None:
+        self.assertEqual(set(self.HELPERS), set(INSTRUCTION_HELPERS))
+        for name, statement in self.HELPERS.items():
+            with self.subTest(name=name):
+                source = f"float f(float x) {{ float r; {statement} return r; }}"
+                self.assertEqual(policy_errors(source), [])
+                self.assertEqual(instruction_helpers(source), {name})
+        self.assertEqual(instruction_helpers('int f(void) __asm__("g");\n/* asm */\n'), set())
+        self.assertEqual(instruction_helpers(self.UMUL_PPMM), set())
+
+    def test_rejects_every_other_form_of_an_instruction_helper(self) -> None:
+        absolute = self.HELPERS["EeAbs"]
+        for statement in (
+            absolute.replace("__volatile__", ""),
+            absolute.replace("abs.s", "mov.s"),
+            absolute.replace("%1", "$f12"),
+            absolute.replace('"f"(x)', '"f"(x) : "memory"'),
+            absolute.replace('"=f"', '"=&f"'),
+            absolute.replace('%1"', '%1\\n\\tnop"'),
+            self.HELPERS["EeSqrt"].replace("nop\\n\\tnop", "nop"),
+            self.HELPERS["EeDot3"].replace("__asm__", "__asm__ __volatile__"),
+            self.HELPERS["EeSync"].replace('"sync"', '""'),
+            self.HELPERS["EeSync"].replace('"sync"', '"sync" : : : "memory"'),
+            self.HELPERS["EeSyscall"].replace("$3", "$4"),
+            self.HELPERS["EeStatus"].replace("$12", "$14"),
+        ):
+            with self.subTest(statement=statement):
+                self.assertTrue(policy_errors(f"float f(float x) {{ {statement} }}"))
+        self.assertTrue(policy_errors(absolute))  # outside a function
 
 
 class LotTableTest(unittest.TestCase):

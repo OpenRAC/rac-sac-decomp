@@ -1,0 +1,135 @@
+/* LightContainerIFFCB__19ApeLightInstanceMgrRQ23IFF7CReaderPv -- 380 bytes.
+ *
+ * One source for every placement of this function in the level modules;
+ * the placements are listed in config/levels/bodies.tsv.
+ *
+ * Reads a light instance from a level file: takes a new light from the free list of its class, announces
+ * it to the listener of the registry before and after reading its chunks, and attaches it to its parent, if any.
+ */
+
+typedef unsigned int u32;
+
+typedef struct ApeLList {
+    void *head;                             /* 0x00 */
+    void *tail;                             /* 0x04 */
+    int count;                              /* 0x08 */
+} ApeLList;
+
+typedef struct ApeFreeList ApeFreeList;
+
+/* One virtual method: the adjustment of `this`, then the function. */
+typedef struct VMethod {
+    short delta;
+    short index;
+    void (*func)();
+} VMethod;
+
+struct ApeFreeList {
+    ApeLList used;                          /* 0x00 */
+    ApeLList free;                          /* 0x0C */
+    ApeLList blocks;                        /* 0x18 */
+    int f24;                                /* 0x24 */
+    int f28, f2C, f30;
+    const char *name;                       /* 0x34 */
+    const VMethod *vtbl;                    /* 0x38 */
+};
+
+/* The registry of every live object of one class. */
+typedef struct WorldMgr {
+    ApeFreeList *allocator;                 /* 0x00 */
+    int count;                              /* 0x04 */
+    void (*notify)();                       /* 0x08 */
+    void *notifyArg;                        /* 0x0C */
+} WorldMgr;
+
+typedef struct WorldMgrRef {
+    WorldMgr *instance;
+} WorldMgrRef;
+
+typedef struct ApeBaseObj {
+    short refCount;                         /* 0x00 */
+    u32 type : 6;                           /* 0x02 */
+    u32 id : 22;                            /* 0x04 */
+    u32 flags : 4;
+    void *tag;                              /* 0x08 */
+    const VMethod *vtbl;                    /* 0x0C */
+} ApeBaseObj;
+
+extern void *_Alloc__6ApeMemUi10ApeMemPooli(u32 size, int pool, int align);
+extern void Reset__8ApeLList(ApeLList *list);
+extern void Create__11ApeFreeListUiUiP12ApeAllocatorb(ApeFreeList *list, u32 size, u32 count, void *parent, int fixed);
+extern const VMethod _vt$11ApeFreeList[];
+
+static __inline__ void InitFreeList(ApeFreeList *list, const char *name)
+{
+    list->vtbl = _vt$11ApeFreeList;
+    Reset__8ApeLList(&list->used);
+    Reset__8ApeLList(&list->free);
+    Reset__8ApeLList(&list->blocks);
+    list->name = name;
+    list->f24 = 0;
+}
+
+typedef struct CReader CReader;
+extern WorldMgrRef _t12ApeTWorldMgr1Z16ApeLightInstance$s_pInst;
+extern const VMethod _vt$t12ApeTFreeList1Z16ApeLightInstance[];
+extern const char L_133EE8[];
+
+static __inline__ void ConstructTFreeList(ApeFreeList *list, u32 count, const char *name)
+{
+    InitFreeList(list, name);
+    list->vtbl = _vt$t12ApeTFreeList1Z16ApeLightInstance;
+    Create__11ApeFreeListUiUiP12ApeAllocatorb(list, 0x160, count, 0, 0);
+}
+
+/* The free list of the class, created on first use. */
+static __inline__ ApeFreeList *GetAllocator(WorldMgr *mgr)
+{
+    if (mgr->allocator == 0) {
+        ApeFreeList *list = _Alloc__6ApeMemUi10ApeMemPooli(sizeof(ApeFreeList), 0, 16);
+
+        ConstructTFreeList(list, mgr->count, L_133EE8);
+        mgr->allocator = list;
+    }
+    return mgr->allocator;
+}
+
+typedef struct ApeInstance {
+    ApeBaseObj base;                        /* 0x000 */
+} ApeInstance;
+
+extern ApeInstance *__16ApeLightInstance(ApeInstance *self);
+extern void Process__Q23IFF7CReaderPv(CReader *reader, void *object);
+extern ApeBaseObj *ApeBaseObjCastInstance__H1Z11ApeInstance_Pv_PX01(void *object);
+
+/* Allocates an object of the class from its free list. */
+static __inline__ ApeInstance *NewApeLightInstance(void)
+{
+    ApeFreeList *list = GetAllocator(_t12ApeTWorldMgr1Z16ApeLightInstance$s_pInst.instance);
+    ApeInstance *self = ((ApeInstance *(*)(void *))list->vtbl[3].func)((char *)list + list->vtbl[3].delta);
+
+    if (self != 0) {
+        self = __16ApeLightInstance(self);
+    }
+    return self;
+}
+
+static __inline__ void Announce(WorldMgr *mgr, void *object, int loaded)
+{
+    if (mgr->notify != 0) mgr->notify(object, mgr->notifyArg, loaded);
+}
+
+int LightContainerIFFCB__19ApeLightInstanceMgrRQ23IFF7CReaderPv(CReader *reader, void *parent)
+{
+    ApeInstance *self = NewApeLightInstance();
+
+    Announce(_t12ApeTWorldMgr1Z16ApeLightInstance$s_pInst.instance, self, 0);
+    Process__Q23IFF7CReaderPv(reader, self);
+    Announce(_t12ApeTWorldMgr1Z16ApeLightInstance$s_pInst.instance, self, 1);
+    if (parent != 0) {
+        ApeBaseObj *owner = ApeBaseObjCastInstance__H1Z11ApeInstance_Pv_PX01(parent);
+
+        owner->vtbl[5].func((char *)owner + owner->vtbl[5].delta, self, 0);
+    }
+    return 1;
+}

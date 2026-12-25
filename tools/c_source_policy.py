@@ -16,6 +16,11 @@ umul_ppmm) is accepted only in its exact upstream form: its template and
 constraints are fixed and its operands are plain C expressions. The build
 checks the preprocessed input too, so a macro cannot hide anything else.
 
+The instruction helpers of AGENTS.md rule 8 are accepted in the same way: a
+closed list of small assembly statements, each in one fixed text. A source that
+uses one is a match but not pure C: ``instruction_helpers`` names the helpers of
+a source, and the progress report counts those functions apart.
+
 Adapted from ``OpenRAC/rac5-sm-decomp`` (GPL-3.0); see
 ``THIRD_PARTY_NOTICES.md``.
 """
@@ -42,6 +47,32 @@ PLAIN_NAME = re.compile(r'"(?!\.text)[A-Za-z0-9_.$]+"\Z')
 RUNTIME_PRIMITIVES = (
     ('"multu %2,%3"', ('"=l"', '"=h"'), ('"d"', '"d"')),
 )
+
+# The instruction helpers of AGENTS.md rule 8, each in its only accepted text:
+# name -> (volatile, template, output constraints, input constraints). They hold
+# instructions of the R5900 that no compiler route of this project emits from C,
+# and the absolute value and the square root of the engine's own math library. The
+# number of a kernel call goes with its syscall, which reads it from $3.
+INSTRUCTION_HELPERS = {
+    # abs.s; retail does not move code across it, as it would across fabsf.
+    "EeAbs": (True, r'"abs.s %0,%1"', ('"=f"',), ('"f"',)),
+    # sqrt.s without the comparison and the library call that follow it in sqrtf.
+    "EeSqrt": (True, r'"nop\n\tnop\n\tsqrt.s %0,%1"', ('"=f"',), ('"f"',)),
+    # rsqrt.s, a division by a square root.
+    "EeRsqrt": (True, r'"nop\n\tnop\n\trsqrt.s %0,%1,%2"', ('"=f"',), ('"f"', '"f"')),
+    # A dot product through the floating-point accumulator.
+    "EeDot3": (False, r'"mula.s %1,%4\n\tmadda.s %2,%5\n\tmadd.s %0,%3,%6"',
+               ('"=f"',), ('"f"',) * 6),
+    # The system instructions of the libraries: memory and pipeline barriers of the
+    # processor, the interrupt switch, two system control registers, a kernel call.
+    "EeSync": (True, '"sync"', (), ()),
+    "EeSyncP": (True, '"sync.p"', (), ()),
+    "EeEnableInterrupts": (True, '"ei"', (), ()),
+    "EeDisableInterrupts": (True, '"di"', (), ()),
+    "EeCount": (True, '"mfc0 %0,$9"', ('"=r"',), ()),
+    "EeStatus": (True, '"mfc0 %0,$12"', ('"=r"',), ()),
+    "EeSyscall": (True, r'"li $3,%0\n\tsyscall"', (), ('"i"',)),
+}
 
 
 def _operand_end(tokens: list, at: int) -> int | None:
@@ -80,19 +111,46 @@ def _operands_end(tokens: list, at: int, constraints: tuple[str, ...]) -> int | 
     return at
 
 
+def _fixed_statement(tokens: list, at: int, template: str, outputs: tuple[str, ...],
+                     inputs: tuple[str, ...]) -> bool:
+    """Whether TOKENS[AT] opens an asm statement of exactly this template and these constraints."""
+    text = [item[0] for item in tokens[at:at + 3]]
+    if text == ["(", template, ")"]:
+        return not outputs and not inputs
+    if text != ["(", template, ":"]:
+        return False
+    end = _operands_end(tokens, at + 3, outputs)
+    if end is None or end >= len(tokens):
+        return False
+    if not inputs:
+        return bool(outputs) and tokens[end][0] == ")"
+    if tokens[end][0] != ":":
+        return False
+    end = _operands_end(tokens, end + 1, inputs)
+    return end is not None and end < len(tokens) and tokens[end][0] == ")"
+
+
 def runtime_primitive(tokens: list, index: int) -> bool:
     """Whether the asm word at TOKENS[INDEX] starts a reviewed upstream primitive."""
-    for template, outputs, inputs in RUNTIME_PRIMITIVES:
-        at = index + 1
-        if [item[0] for item in tokens[at:at + 3]] != ["(", template, ":"]:
-            continue
-        end = _operands_end(tokens, at + 3, outputs)
-        if end is None or end >= len(tokens) or tokens[end][0] != ":":
-            continue
-        end = _operands_end(tokens, end + 1, inputs)
-        if end is not None and end < len(tokens) and tokens[end][0] == ")":
-            return True
-    return False
+    return any(_fixed_statement(tokens, index + 1, *form) for form in RUNTIME_PRIMITIVES)
+
+
+def instruction_helper(tokens: list, index: int) -> str:
+    """The name of the instruction helper that the asm word at TOKENS[INDEX] starts, or ""."""
+    volatile = index + 1 < len(tokens) and tokens[index + 1][0] == "__volatile__"
+    for name, (is_volatile, *form) in INSTRUCTION_HELPERS.items():
+        if volatile == is_volatile and _fixed_statement(tokens, index + 1 + volatile, *form):
+            return name
+    return ""
+
+
+def instruction_helpers(source: str) -> set[str]:
+    """The names of the instruction helpers that SOURCE holds; empty for pure C."""
+    if "asm" not in source:
+        return set()
+    tokens = [m for m in TOKEN.finditer(source) if m.lastgroup != "comment"]
+    return {name for index, match in enumerate(tokens) if match[0] in ASM_NAMES
+            for name in [instruction_helper(tokens, index)] if name}
 
 
 def plain_attribute(tokens: list, index: int) -> bool:
@@ -143,7 +201,8 @@ def policy_errors(source: str) -> list[str]:
                 and len(suffix) == 4 and suffix[0] == "(" and suffix[2:] == [")", ";"]
                 and SYMBOL.fullmatch(suffix[1]) is not None
             )
-            if not symbol_label and not runtime_primitive(tokens, index):
+            if not (symbol_label or runtime_primitive(tokens, index)
+                    or (depth and instruction_helper(tokens, index))):
                 line = text.count('\n', 0, match.start()) + 1
                 problems.append(f"line {line}: inline/global assembly or "
                                 "fixed-register binding is not C evidence")
@@ -173,7 +232,7 @@ def policy_errors(source: str) -> list[str]:
 
 
 def require_c_source(source: str, label: str) -> None:
-    """Raise when a source is not pure C."""
+    """Raise when a source holds anything but C and the reviewed statements."""
     problems = policy_errors(source)
     if problems:
         raise ValueError(f"{label}: " + "; ".join(problems))

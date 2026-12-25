@@ -37,8 +37,8 @@ does **not** adopt their compilers, their formats or their boundaries.
 6. **Original behavior.** Preserve original behavior, including bugs, in
    matching work. Do not add purposeless C tricks to steer code generation.
    Bug fixes and PC platform adaptations belong in explicitly separate work
-   and earn no matching credit. This does not relax the strict
-   no-instruction-assembly rule.
+   and earn no matching credit. This does not relax the limits of rule 8
+   on assembly.
 7. **Public hygiene.** Keep scratch directories, probes, generated lists and
    raw reports private. This includes instruction listings inside C
    comments. Index useful alternatives by function in `nonmatching/`.
@@ -55,6 +55,9 @@ does **not** adopt their compilers, their formats or their boundaries.
    accepts each reviewed primitive only in its exact upstream form, in the
    source and in its preprocessed text. A primitive is not a match: its
    compiled bytes are checked at every linked place.
+   Instruction helpers are the one other exception (maintainer's decision for
+   this repository, 2026-12-25, after the practice of `OpenRAC/rac3-decomp`):
+   see "Instruction helpers" below.
 9. **Authored form, not steered codegen.** When the compiled bytes do not
    match, the answer is the *source*, not the compiler's mood. Recover the
    authentic form of the routine: where the values live, how many are live at
@@ -146,6 +149,32 @@ checks; cite their rule in the pull request. The rulings they share:
   context writes.
 - Compiler routes and flags are chosen per source, with the evidence the
   profile rules require (rule 3).
+
+## Instruction helpers
+
+The game reaches some instructions of the R5900 that C cannot name: the
+floating-point accumulator, `rsqrt.s`, the VU0 vector unit, the system
+control registers. Its engine also takes the absolute value and the square
+root through its own small assembly functions. A source may use a helper for
+them under these conditions:
+
+- The helper is a `static __inline__` function around one statement of the
+  closed list in `tools/c_source_policy.py` (`INSTRUCTION_HELPERS`), in its
+  exact text: template, constraints and `volatile`. Every source writes a
+  helper in the same way. A new helper needs a review of the list, with the
+  functions that show it.
+- It stands for instructions that the retail code of that function holds. The
+  rest of the function is C.
+- `EeAbs` and `EeSqrt` hold instructions that C can also produce. They are
+  accepted only where the retail code shows the helper (no code moved across
+  the `abs.s`; no comparison and library call after the `sqrt.s`) and plain C
+  does not match. No other ordinary instruction is accepted: no move, no
+  branch, no integer operation. The number of a kernel call is the one
+  exception: `syscall` reads it from `$3`, so it is in the same statement.
+- No fixed registers, no raw words, no barrier, and no helper whose purpose is
+  to move a value or to order other code.
+- Such a function is a match, but not pure C. The progress report gives the
+  pure C percentage apart (category `pure_c`).
 
 ## Never commit
 
