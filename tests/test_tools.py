@@ -30,6 +30,7 @@ import mangle  # noqa: E402
 import versions  # noqa: E402
 import version_check  # noqa: E402
 import gen_progress_report  # noqa: E402
+import handwritten_asm  # noqa: E402
 from c_source_policy import (FIXED_REGISTERS, INSTRUCTION_HELPERS, SAVE_WIDTHS,  # noqa: E402
                              SYSTEM_BLOCKS, VU0_SEQUENCES, instruction_helpers,  # noqa: E402
                              policy_errors)
@@ -555,16 +556,23 @@ class VersionsTest(unittest.TestCase):
             data = json.load(f)
         self.assertEqual(data.get("version"), 2)
         self.assertIn("measures", data)
-        # The headline is the sum of the units of tools/function_units.py.
+        # The headline is the sum of the units of tools/function_units.py, and the
+        # original assembly; the category c_source leaves that assembly out.
         summary = json.loads((ROOT / "config/units_summary.json").read_text(encoding="utf-8"))
         levels, boot = summary["levels"], summary["boot"]
         measures = data["measures"]
+        sources = next(item for item in data["categories"] if item["id"] == "c_source")["measures"]
+        assembly = handwritten_asm.read_rows()
         self.assertEqual(measures["total_code"], str(levels["code_bytes"] + boot["code_bytes"]))
-        self.assertEqual(measures["matched_code"],
+        self.assertEqual(sources["matched_code"],
                          str(levels["matched_bytes"] + boot["matched_bytes"]))
+        self.assertEqual(int(measures["matched_code"]),
+                         int(sources["matched_code"]) + sum(int(row["bytes"]) for row in assembly))
         self.assertEqual(measures["total_functions"], levels["functions"] + boot["functions"])
-        self.assertEqual(measures["matched_functions"],
+        self.assertEqual(sources["matched_functions"],
                          levels["matched_functions"] + boot["matched_functions"])
+        self.assertEqual(measures["matched_functions"], sources["matched_functions"]
+                         + sum(not row["name"].startswith("frag_") for row in assembly))
         self.assertEqual(measures["total_units"], levels["units"] + boot["units"])
         self.assertEqual(len(data["units"]), levels["units"] + boot["units"])
         self.assertGreaterEqual(len(data["categories"]), 33)

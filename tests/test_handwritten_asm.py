@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Original assembly is listed with its evidence and never counted as C.
+"""Original assembly is listed with its evidence; the report counts it apart from the C.
 
     python3 -m unittest discover -s tests
 """
@@ -27,15 +27,17 @@ class HandwrittenAsmTest(unittest.TestCase):
         self.assertEqual(counts["boot_units"] + counts["level_units"], len(self.rows))
         self.assertEqual(sum(counts["classes"].values()), len(self.rows))
 
-    def test_the_report_counts_it_apart(self) -> None:
+    def test_the_report_counts_it_as_finished_and_not_as_c(self) -> None:
         data = json.loads((ROOT / "progress/report.json").read_text(encoding="utf-8"))
         categories = {item["id"]: item["measures"] for item in data["categories"]}
         size = sum(int(row["bytes"]) for row in self.rows)
         self.assertEqual(int(categories["original_asm"]["total_code"]), size)
-        self.assertEqual(int(categories["original_asm"].get("matched_code", 0)), 0)
-        self.assertEqual(int(categories["finished"]["matched_code"]),
-                         int(data["measures"]["matched_code"]) + size)
-        self.assertEqual(categories["finished"]["total_code"], data["measures"]["total_code"])
+        self.assertEqual(int(categories["original_asm"]["matched_code"]), size)
+        self.assertEqual(int(categories["c_source"]["matched_code"]) + size,
+                         int(data["measures"]["matched_code"]))
+        self.assertEqual(categories["c_source"]["total_code"], data["measures"]["total_code"])
+        self.assertLessEqual(int(categories["pure_c"]["matched_code"]),
+                             int(categories["c_source"]["matched_code"]))
         names = report.original_units()
         self.assertEqual(len(names), len(self.rows))
         self.assertLessEqual(names, {item["name"] for item in data["units"]})

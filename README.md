@@ -36,6 +36,11 @@
 `python3 tools/progress.py` prints the counts. Live numbers are on [ByteMatch](https://bytematch.dev/OpenRAC/rac-sac-decomp),
 and [docs/state.md](docs/state.md) says where the work stands.
 
+The headline counts finished code, as in the other OpenRAC decompilations: functions
+with a matching C source, and the few routines that were assembly in the original too
+([config/handwritten_asm.tsv](config/handwritten_asm.tsv) lists them with the evidence).
+The report also gives each part alone: `c_source`, `pure_c` and `original_asm`.
+
 ## Supported versions
 
 | Release | Region | Boot executable | Code | Notes |

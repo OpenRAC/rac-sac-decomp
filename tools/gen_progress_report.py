@@ -18,14 +18,15 @@ gives a partial (fuzzy) match. The headline measures are the sums of the units,
 so the map, the categories and the totals agree. These are candidate functions,
 not a reviewed function catalogue.
 
-The category "pure_c" has the same total and counts only the functions whose
-source is C alone. The other matched functions use an instruction helper of
-AGENTS.md rule 8 (tools/c_source_policy.py holds the closed list).
-
-The retail code that config/handwritten_asm.tsv lists as original assembly is
-finished work without a C source: it never counts as matched code. The category
-"original_asm" holds those units alone, and "finished" has the total of the
-whole program and counts the matched functions and that assembly.
+The retail code that config/handwritten_asm.tsv lists as original assembly has no
+C source and needs none. The headline counts it as finished work, as the reports
+of rac1-decomp, rac2-decomp and rac3-decomp do (the maintainer's decision of
+2026-12-26). Three categories of the whole program say what is what:
+  - "c_source" counts only the functions with a C source;
+  - "pure_c" counts only those whose source is C alone. The others use an
+    instruction helper or a system block (tools/c_source_policy.py holds the
+    closed lists);
+  - "original_asm" holds the units of original assembly alone.
 
 The PAL release has no gate yet: its report keeps the US denominator per
 directory and no matched C.
@@ -180,9 +181,10 @@ def finished(units: list[dict[str, object]], names: set[str]) -> list[dict[str, 
     for item in units:
         if item["name"] in names:
             m = item["measures"]
-            done = {**m, "fuzzy_match_percent": 100.0, "matched_code": m["total_code"]}
+            done = {**m, "fuzzy_match_percent": 100.0, "matched_code": m["total_code"],
+                    "matched_code_percent": 100.0}
             if "total_functions" in m:
-                done["matched_functions"] = m["total_functions"]
+                done.update(matched_functions=m["total_functions"], matched_functions_percent=100.0)
             item = {**item, "measures": done}
         out.append(item)
     return out
@@ -219,16 +221,17 @@ def generate_report(v: versions.Version) -> dict[str, object]:
                    "measures": {"total_code": str(code), "total_functions": functions},
                    "metadata": {"progress_categories": [home]}}
                   for home, (code, functions) in sorted(sizes.items())]
-    categories = [category("boot", f"Boot executable ({v.exe})", boot),
-                  category("levels", "Level modules (each function counted once)", levels),
-                  category("pure_c", "Whole program, sources without an instruction helper",
-                           pure_c(boot + levels))]
+    sources = [category("c_source", "Whole program, functions with a C source", boot + levels),
+               category("pure_c", "Whole program, sources without an instruction helper",
+                        pure_c(boot + levels))]
     if v.key == "us":
         names = original_units()
-        categories += [category("original_asm", "Original assembly, no C source and not in the matched code",
-                                [item for item in boot + levels if item["name"] in names]),
-                       category("finished", "Whole program, matched sources and original assembly",
-                                finished(boot + levels, names))]
+        boot, levels = finished(boot, names), finished(levels, names)
+        sources.append(category("original_asm", "Original assembly: finished, without a C source",
+                                [item for item in boot + levels if item["name"] in names]))
+    categories = [category("boot", f"Boot executable ({v.exe})", boot),
+                  category("levels", "Level modules (each function counted once)", levels),
+                  *sources]
     by_home: dict[str, list[dict[str, object]]] = defaultdict(list)
     for item in levels:
         by_home[item["metadata"]["progress_categories"][0]].append(item)

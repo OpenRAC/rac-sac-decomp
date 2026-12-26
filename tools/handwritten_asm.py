@@ -4,7 +4,7 @@
 config/handwritten_asm.tsv lists units whose retail body was written as
 assembly; its header gives the rule, the classes and the two degrees of
 confidence. They are finished work, but not C: tools/gen_progress_report.py
-counts them in categories of their own, never in the matched code.
+counts them in its headline and leaves them out of the category c_source.
 
 Usage:
   python3 tools/handwritten_asm.py     # check the table against the unit tables

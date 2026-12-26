@@ -242,9 +242,12 @@ for this repository, 2026-12-26, after the practice of
 - A row is one whole unit without a source. It names what the retail code holds
   and says whether that proves assembly (`proven`) or only points to it
   (`likely`). `tools/handwritten_asm.py` checks the table.
-- Such a routine is finished work and never counts as C or as matched code. The
-  progress report shows it in categories of its own (`original_asm`,
-  `finished`).
+- Such a routine is finished work without a C source, and it never counts as C.
+  The headline of the progress report counts it as finished, as the reports of
+  rac1-decomp, rac2-decomp and rac3-decomp do (maintainer's decision,
+  2026-12-26). The report always shows the parts as well: `c_source` (functions
+  with a C source), `pure_c` and `original_asm`. Whoever quotes the headline says
+  that it holds this assembly.
 - No instruction listing of it is published.
 - Compiled code that only holds one instruction out of reach of C does not
   belong here: write it in C with an instruction helper. A routine that gets an

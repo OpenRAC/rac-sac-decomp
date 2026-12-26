@@ -1,7 +1,7 @@
 # Retail code that was written as assembly: original assembly, finished work that
 # no C source reproduces. Read by tools/handwritten_asm.py (structure in CI, the
 # evidence against the retail bytes with --retail) and counted by
-# tools/gen_progress_report.py in categories of its own, never as matched C.
+# tools/gen_progress_report.py as finished work, in a category of its own, never as C.
 #
 # The rule is the one of OpenRAC/rac5-sm-decomp (config/handwritten_asm.tsv),
 # accepted for this repository by its maintainer on 2026-12-26. A row is one whole

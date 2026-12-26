@@ -4,7 +4,21 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-26** (three routines of the vector library).
+Last update: **2026-12-26** (the headline counts original assembly as finished).
+
+The headline of the progress report follows rac1-decomp, rac2-decomp and
+rac3-decomp (the maintainer's decision): it counts the functions with a C source
+and the original assembly of `config/handwritten_asm.tsv`. That is all of the
+8,145,496 bytes and 26,282 functions. No code changed. The parts, as categories
+of the report:
+
+- `c_source`, functions with a C source: 26,225 functions, 99.80% of the code;
+- `pure_c`, sources without an instruction helper or a system block: 92.06%;
+- `original_asm`: 57 functions and one fragment, 16,024 bytes, 0.20%.
+
+Entries below this one count without the original assembly in their headline.
+
+Last update before: **2026-12-26** (three routines of the vector library).
 
 `sceVu0TransposeMatrix`, `sceVu0InversMatrix` and `sceVu0TransMatrix`, with their
 boot copies, leave the table of original assembly and are C with one statement.
