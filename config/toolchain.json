@@ -996,6 +996,87 @@
       "regression_control": "A new pair of a compiler and an assembler that other profiles already use. The profile is chosen per source, so no accepted body changes.",
       "verdict": "route accepted for the boot sources that need it.",
       "reproduce": "the private profile table, work/E0/profiles.json"
+    },
+    {
+      "id": "prodg2953-game",
+      "scope": "bodies of the level modules; the command of the game's own C sources",
+      "provenance": "SN ProDG 3.01 ee-gcc 2.95.3 (cpp.exe and cc1.exe), unmodified: the same files as rac5-prodg2953-loop6, a private build tool on this workstation. No patch of ours is in this compiler. Assembler: the r5900-loop6 build of GNU as, built here again from the same sources, so its file hash is not the one that the older entries name. External binaries: pinned by hash, never committed.",
+      "toolchain": {
+        "cpp_sha256": "b9c50aa66f9cf5dbd80b2affe9874ec7674b7328965c629476f6ad7c77943154",
+        "cc1_sha256": "0393bcd31f91a6b9f0255db97f1cc99eba78ee8fc003e9a04dfabed1ae1d522e",
+        "as_sha256": "d1d16d75c317e153195381bdf69428c780d9df5a810dcac425c28a25a83c0aa6"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0",
+          "-fopt-stack",
+          "-gstabs",
+          "-mvu0-use-vf0-vf15"
+        ]
+      },
+      "measured_cause": "The rules that the reconstructed GNU compilers needed one by one are this compiler with this command. (1) Loop pass: the retail moves constants out of loops as if 78 registers were free. This compiler has 63 that are not fixed (25 general, 32 float, hi, lo, accum, hi1, lo1, accum1), and -mvu0-use-vf0-vf15 frees the vector registers vf1 to vf15: 63 + 15 = 78. Its own loop dumps show the limit 64 without the option, 79 with it and 95 with vf0-vf31. The option has to be spelled exactly like this. (2) -g or -gstabs writes a label for every source line; the assembler does not move instructions over labels and counts from them when it pads div.s and sqrt.s, which gives the three spacings that needed separate routes before. (3) The check for a division by zero is on (no -mno-check-zero-division). (4) -fopt-stack gives the order in which the retail saves its registers. (5) Jumps to the next block that appear after the reload pass are deleted without joining the blocks; its flow2 dump shows it. -gstabs is used in place of -g because -g writes the build folder into the object: the code and the relocations are equal in 133 of 133 sources, and the objects from two folders are equal byte for byte. -gcoff is not the same (87 of 133).",
+      "source_form": "A square root stands in an inline function of its own (Sqrt(x) returns sqrtf(x)): its line label is what keeps the two nops in front of sqrt.s. The sibling project's sources have the same function. The compiler has no long long; long is 64 bits wide. Declarations stand at the start of a block.",
+      "regression_control": "The profile is chosen per source, so no accepted body changes. Accepted sources compiled unchanged with this command, all words compared with relocated fields masked: 1,099 of 1,558 of the linelabels route, 1,211 of 1,234 of gnu-ee-20261015, 139 of 142 of linelabels-vu, 35 of 64 of the division padding route. With the square root in its own inline function, and no other change, 128 more of linelabels, 20 more of the division padding route and 3 of loopalign are exact.",
+      "proof": "Batch G-T1-G: 134 sources, 2,172 of 2,175 placements exact with all relocations (1,631 here, 541 with prodg2953-game-cxx). The other three placements (Update__8BackAwayf in LEVEL20, LEVEL27 and LEVEL28) call GU_AccelDescelFrameCorrect instead of GU_AccelDescel and need a source of their own.",
+      "verdict": "route accepted for level sources; the first choice for new ones.",
+      "reproduce": "the private profile table, work/E0/profiles.json"
+    },
+    {
+      "id": "prodg2953-game-cxx",
+      "scope": "C++ sources of the level modules; the command of the game's own C++ sources",
+      "provenance": "The C++ compiler (cc1plus.exe) and the preprocessor of the same SN ProDG 3.01 ee-gcc 2.95.3, unmodified, and the assembler of prodg2953-game. External binaries: pinned by hash, never committed.",
+      "toolchain": {
+        "cpp_sha256": "b9c50aa66f9cf5dbd80b2affe9874ec7674b7328965c629476f6ad7c77943154",
+        "cc1plus_sha256": "78a0df900a396098986cbc97a8d3eab6dbbc587a343d4dbd22929a4112c003fb",
+        "as_sha256": "d1d16d75c317e153195381bdf69428c780d9df5a810dcac425c28a25a83c0aa6"
+      },
+      "flags": {
+        "cpp": [
+          "-lang-c++"
+        ],
+        "cc1plus": [
+          "-quiet",
+          "-O2",
+          "-G0",
+          "-fopt-stack",
+          "-gstabs",
+          "-mvu0-use-vf0-vf15",
+          "-fno-exceptions",
+          "-fno-rtti"
+        ]
+      },
+      "measured_cause": "See prodg2953-game. Constructors, references and methods written as such give the stack slots and the moves that C can only copy with helper structs.",
+      "regression_control": "24 of 29 accepted sources of the linelabels-cxx route are exact unchanged, 26 with the square root in its own inline function. The profile is chosen per source.",
+      "verdict": "route accepted for C++ sources of the level modules.",
+      "reproduce": "the private profile table, work/E0/profiles.json"
+    },
+    {
+      "id": "prodg2952-cxx+ee-sdk-as",
+      "scope": "C++ sources (.cc) of the boot executable: the sound library",
+      "provenance": "The C++ compiler and preprocessor of SN ProDG ee-gcc 2.95.2, the same distribution as the cc1 of prodg2952+ee-sdk-as, with the assembler of that profile, run with -G0.  External binaries: pinned by hash, never rebuilt here and never committed.",
+      "toolchain": {
+        "cpp_sha256": "f7db993de8745339ec71cf10d5fe9e7772d75e79a037e97809ed5e34ea3150c3",
+        "cc1plus_sha256": "11f6abff04fa5aceaa11e565ad04904e642953959eb1c7b18c768db5ad264d80",
+        "as_sha256": "296af123052ee39d175e5b3254102aafca105d4f6e975b351a13867f59b04019"
+      },
+      "flags": {
+        "cpp": [
+          "-lang-c++"
+        ],
+        "cc1plus": [
+          "-quiet",
+          "-O2",
+          "-G0",
+          "-fno-exceptions",
+          "-fno-rtti"
+        ]
+      },
+      "measured_cause": "The sound library was written in C++.  Its code holds what this compiler writes by itself for classes: a pointer to the virtual functions that is set in the destructor of a class with two bases, an allocation that is tested before the constructor runs, and a conversion to a second base that tests the pointer first.  The tables of virtual functions of the retail hold 0 where the type information would be, so the profile has -fno-rtti; -fno-exceptions leaves out the exception tables.  The code of the four sources tried is the same without these two flags.",
+      "regression_control": "No C source uses this profile, and no accepted body changes.  sdk991111-cxx does not reproduce the five sources tried on it.  The proof covers the code with its addresses and the jump tables; the tables of virtual functions of the objects are not compared.",
+      "verdict": "route accepted for the .cc sources of the sound library of the boot only.",
+      "reproduce": "the private profile table, work/E0/profiles.json"
     }
   ],
   "trials": [
@@ -1030,5 +1111,5 @@
       "reproduce": "python3 tools/div_survey.py --modules <private dir>"
     }
   ],
-  "retail_compiler_identity": "unknown: the chain reproduces the bodies it was measured on, and the complete-program gate has not run."
+  "retail_compiler_identity": "For the level modules: SN ProDG 3.01 ee-gcc 2.95.3, unmodified, with -O2 -G0 -fopt-stack -gstabs -mvu0-use-vf0-vf15 reproduces the game's own C and C++ code (profiles prodg2953-game and prodg2953-game-cxx). The linked Sony library objects were built with other compilers. The boot executable is not settled. The complete-program gate has not run."
 }

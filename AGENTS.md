@@ -98,8 +98,9 @@ The rules of `OpenRAC/rac1-decomp`, `OpenRAC/rac2-gc-decomp` and
   limit. The `file` column of `config/levels/units.tsv` gives the name.
 - A source is `<unit>.c`, or `<unit>.cc` when the function needs C++. A unit
   has one of them, never both, and a `.cc` source has a profile that names a
-  `cc1plus` (`linelabels-cxx`; `linelabels-start-cxx` for start-up functions
-  only). A `.cc` source gives its function the unit's name with `extern "C"`.
+  `cc1plus` (`prodg2953-game-cxx`, the compiler of the game, for new sources;
+  `linelabels-cxx`; `linelabels-start-cxx` for start-up functions only). A
+  `.cc` source gives its function the unit's name with `extern "C"`.
   The start-up function that the compiler makes for the static objects of a
   file gets it from a label at file scope:
   `static void __static_initialization_and_destruction_0(int initialize, int priority) __asm__("<unit>");`

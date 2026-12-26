@@ -307,7 +307,7 @@ def boot_units(pieces: list[dict], accepted: list[dict[str, str]]) -> list[dict]
             title = TITLE.match(text)
             if title and title.group(1) in found:
                 name = title.group(1)
-            elif found and name not in found:
+            elif found and name not in found and not special_member(text, source):
                 name = found[0]
         units.append({"name": name, "kind": piece["kind"],
                       "address": f"0x{piece['start']:08X}", "size": piece["size"],
@@ -363,6 +363,7 @@ def totals(level: list[dict], boot: list[dict], level_padding: int, boot_padding
 # --------------------------------------------------------------------------
 
 TITLE = re.compile(r"\s*/\*\s*([A-Za-z_$][\w$]*)\s+--")
+SPECIAL_MEMBER = re.compile(r"\b([A-Za-z_]\w*)\s*::\s*(~?)\s*\1\s*\(")
 # Each declaration starts with a non-space character, so the whitespace between two of
 # them belongs to `\s*` alone: without that, a long run of statements after a `)` (a static
 # helper's body before the next definition) backtracks exponentially.
@@ -436,6 +437,24 @@ def definitions(text: str, cxx: bool = False) -> list[tuple[bool, str]]:
 def defined_names(text: str, cxx: bool = False) -> set[str]:
     """The names of the functions a body source defines."""
     return {name for _static, name in definitions(text, cxx)}
+
+
+def special_member(text: str, source: str) -> str:
+    """The symbol of the constructor or destructor that a C++ source defines.
+
+    The text gives such a member the name of its class only: `Unit::Unit()` is
+    `__4Unit`, `Unit::~Unit()` is `_$_4Unit`.  The parameters of a constructor
+    follow in its symbol and are left out here.
+    """
+    if not is_cxx(source):
+        return ""
+    text = PREPROCESSOR.sub("", COMMENT.sub(" ", text))
+    found = [match for match in SPECIAL_MEMBER.finditer(text)
+             if text.count("{", 0, match.start()) == text.count("}", 0, match.start())]
+    if len(found) != 1:
+        return ""
+    name = found[0].group(1)
+    return ("_$_" if found[0].group(2) else "__") + f"{len(name)}{name}"
 
 
 def startup_name(text: str) -> str:
@@ -520,6 +539,9 @@ def invariants() -> list[str]:
             name = c_identifier(unit["name"])
             if is_cxx(source) and startup_name(text) == unit["name"]:
                 continue
+            member = special_member(text, source)
+            if member and name.startswith(member):
+                continue
             if name not in defined_names(text, is_cxx(source)):
                 problems.append(f"{source}: should define {name}")
             elif name != unit["name"] and f'__asm__("{unit["name"]}")' not in text:
@@ -542,9 +564,12 @@ def invariants() -> list[str]:
         if source not in {expected + suffix for suffix in SOURCE_SUFFIXES}:
             problems.append(f"{source}: should be {expected}.c")
         path = ROOT / source
-        if path.is_file() and unit["name"] not in defined_names(
-                path.read_text(encoding="utf-8"), is_cxx(source)):
-            problems.append(f"{source}: should define {unit['name']}")
+        if path.is_file():
+            text = path.read_text(encoding="utf-8")
+            if (unit["name"] not in defined_names(text, is_cxx(source))
+                    and not (special_member(text, source)
+                             and unit["name"] == expected.rsplit("/", 1)[1])):
+                problems.append(f"{source}: should define {unit['name']}")
     on_disk = {path.relative_to(ROOT).as_posix() for tree in ("src/levels", "src/boot")
                for path in (ROOT / tree).rglob("*") if path.suffix in SOURCE_SUFFIXES}
     problems += source_problems({row["source"]: row["profile"]

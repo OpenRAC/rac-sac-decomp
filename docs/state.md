@@ -4,7 +4,33 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-26** (the bounds of the level functions).
+Last update: **2026-12-26** (the compiler of the game; 120 more level functions,
+9 more boot functions).
+
+The tables report 22,588/22,945 level functions (7,142,636 of 7,501,164 bytes)
+and 3,223/3,331 boot functions (585,528 of 643,888 bytes); the report gives
+94.88% of the code, from 93.19%, and 88.69% without the sources that use an
+instruction helper.
+
+**The compiler of the game.** The unmodified compilers of SN ProDG 3.01, the C
+and the C++ one, give the retail code of the engine and of the levels with
+`-O2 -G0 -fopt-stack -gstabs` and the vector registers `vf0` to `vf15`. No
+patch is needed: functions that no patched GNU compiler matched are exact at
+the first try, among them C++ classes, vector code and `inflate_table` (with
+`-Os`). The profiles are `prodg2953-game` and `prodg2953-game-cxx`. The older
+profiles stay: the published sources are proved with them. New level sources
+should start with these two.
+
+Two habits of the original show with it. The square root goes through a small
+inline function of its own, whose line label makes the two empty instructions
+before `sqrt.s`; and 64-bit values are `long`, because `long long` has 128 bits
+in this compiler.
+
+Every new source went through one review by another reader, and every
+correction was proved again. Sources that match but need a form that is not
+accepted are in `docs/held-level-bodies.md`.
+
+Last update before: **2026-12-26** (the bounds of the level functions).
 
 The tables report 22,468/22,945 level functions (7,010,304 of 7,501,164 bytes);
 the report gives 93.19% of the code, from 93.14%. No source was added: the

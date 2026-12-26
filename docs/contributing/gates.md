@@ -49,7 +49,9 @@ relocation tables, and compares **every byte** with the retail body.
   compiled with the `cc1plus` of its profile. In the private profile table
   such a profile has the key `cc1plus` instead of `cc1`; the gates hand its
   path to the harness as `--cc1`. The object must define the unit under its
-  symbol, so a missing `extern "C"` is refused.
+  symbol, so a missing `extern "C"` is refused. A constructor or destructor
+  has no such name: a boot source that defines one is a class `Unit` with that
+  member, and its symbol (`__4Unit`, `_$_4Unit`) stands for the unit.
 - **Start-up objects.** The object of a C++ file with static objects holds
   more than the unit: the objects as zero-filled data, the constructors the
   compiler made, and `_GLOBAL_$I$...`. The harness cannot place these, so the

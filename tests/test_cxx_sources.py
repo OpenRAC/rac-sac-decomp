@@ -53,7 +53,8 @@ class SourceNameTest(unittest.TestCase):
                       self.problems({"src/a.c": "pinned", "src/a.cc": "plus"})[0])
 
     def test_pinned_cxx_profiles(self) -> None:
-        self.assertEqual(fu.cxx_profiles(), {"linelabels-cxx", "linelabels-start-cxx", "sdk991111-cxx"})
+        self.assertEqual(fu.cxx_profiles(), {"linelabels-cxx", "linelabels-start-cxx", "sdk991111-cxx",
+                                              "prodg2953-game-cxx", "prodg2952-cxx+ee-sdk-as"})
         toolchain = json.loads(fu.TOOLCHAIN.read_text(encoding="utf-8"))
         for item in toolchain["profiles"]:
             if item["id"] in fu.cxx_profiles():
@@ -70,6 +71,13 @@ class SourceNameTest(unittest.TestCase):
 
 
 class DefinitionTest(unittest.TestCase):
+    def test_special_member_has_the_symbol_of_its_class(self) -> None:
+        text = "class Unit { public: Unit(); ~Unit(); };\n%s\n{\n    Unit::Unit(1);\n}\n"
+        self.assertEqual(fu.special_member(text % "Unit::Unit()", "a.cc"), "__4Unit")
+        self.assertEqual(fu.special_member(text % "Unit::~Unit()", "a.cc"), "_$_4Unit")
+        self.assertEqual(fu.special_member(text % "void Unit::Run()", "a.cc"), "")
+        self.assertEqual(fu.special_member(text % "Unit::Unit()", "a.c"), "")
+
     def test_extern_c_block_is_top_level_in_cxx_only(self) -> None:
         text = ('extern "C" {\ntypedef struct { int a; } S;\nstatic int g(int a) { return a; }\n'
                 "int f(int a) { if (a) { return g(a); } return 0; }\n}\nint h(void) { return 0; }\n")

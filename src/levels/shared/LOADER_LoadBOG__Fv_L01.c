@@ -82,9 +82,9 @@ extern ModelCounter s_TieStartIndex;
 
 extern WadAsset *LOADER_FindAssetsByType__F14WAD_ASSET_TYPE(int type);
 extern int BOG_LoadFile__FPcUiT0(char *name, unsigned int size, char *buffer);
-extern int func_L01_1B8770(ModelEntry *shrub, char *wad);
-extern int func_L01_1B8368(ModelEntry *tie, char *wad);
-extern int func_L01_1B7960(MobyType *type, char *name);
+extern void func_L01_1B8770(ModelEntry *shrub, char *wad);
+extern void func_L01_1B8368(ModelEntry *tie, char *wad);
+extern void func_L01_1B7960(MobyType *type, char *name);
 extern void func_L01_1B8240(Moby *moby);
 extern void *_Alloc__6ApeMemUi10ApeMemPooli(unsigned int size, int pool, int alignment);
 extern int LOADER_cleanupIgnoreData__Fv(void);

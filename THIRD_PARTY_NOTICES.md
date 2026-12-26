@@ -217,7 +217,7 @@ follow newlib's `libm/math` under the fdlibm notice above.
 ## zlib
 
 The level modules link zlib 1.2.3. The bodies of `src/levels/shared/` whose
-header names zlib follow its public source: `inflate.c`, `inflate_fast.c`,
+header names zlib follow its public source: `inflate.c`, `inflate_fast.c`, `inflate_table.c`,
 `inflateCopy.c`, `inflateInit_.c`, `inflateInit2_.c`, `inflatePrime.c`,
 `inflateSetDictionary.c`, `inflateSync.c`, `inflateSyncPoint.c`,
 `inflateEnd.c`, `inflateReset.c`, `adler32.c`, `adler32_combine.c`, `crc32.c`,
