@@ -4,7 +4,20 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-26** (one link of each program).
+Last update: **2026-12-26** (three routines of the vector library).
+
+`sceVu0TransposeMatrix`, `sceVu0InversMatrix` and `sceVu0TransMatrix`, with their
+boot copies, leave the table of original assembly and are C with one statement.
+The rule is the one of `OpenRAC/rac3-decomp`: a compiled function round one
+statement of vector instructions is C; a statement that also calculates, loops
+or branches with ordinary instructions is not. `docs/system-blocks.md` says why
+six routines of the same library, and their copies, stay assembly.
+
+The tables report 22,935/22,951 level functions (7,498,340 of 7,501,608 bytes)
+and 3,290/3,331 boot functions (631,132 of 643,888 bytes): 99.80% of the code. The
+other 57 functions are original assembly, which no C source gives.
+
+Last update before: **2026-12-26** (one link of each program).
 
 `tools/link_module.py` gives all the objects of a program to one linker run. The
 31 modules and the boot executable come out with their pinned hashes, and so

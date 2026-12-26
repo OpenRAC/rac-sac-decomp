@@ -222,6 +222,9 @@ this repository, 2026-12-26).
   `SYSTEM_BLOCKS` in `tools/c_source_policy.py` holds the exact texts and accepts
   each only in the source of the routines it names. A new routine needs a new
   decision of the maintainer; code of the game does not qualify.
+- The vector library follows `OpenRAC/rac3-decomp`: a compiled function with one
+  statement of vector or multimedia instructions is C. A statement that also
+  calculates, loops or branches with ordinary instructions is not accepted.
 - One routine, `func_0019CCD0`, binds one variable to a register
   (`FIXED_REGISTERS`). The rule against register variables stays for every other
   source.
@@ -231,8 +234,8 @@ this repository, 2026-12-26).
 
 Some retail routines were written as assembly: the program entry, the exception
 handlers, the save and restore of the register files, the string routines of
-the SDK, and the routines of the VU0 library whose statement also holds ordinary
-instructions. `config/handwritten_asm.tsv` lists them (maintainer's decision
+the SDK, and the routines of the VU0 library whose statement also calculates,
+loops or branches. `config/handwritten_asm.tsv` lists them (maintainer's decision
 for this repository, 2026-12-26, after the practice of
 `OpenRAC/rac5-sm-decomp`).
 

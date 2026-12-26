@@ -3775,8 +3775,8 @@ shared	sceVu0MulMatrix	sceVu0MulMatrix	function	144	31	0	31	FE.REL:0x0CB258
 shared	sceVu0OuterProduct	sceVu0OuterProduct	function	108	31	31	31	FE.REL:0x0CB2E8	src/levels/shared/sceVu0OuterProduct.c
 shared	sceVu0InnerProduct	sceVu0InnerProduct	function	108	31	31	31	FE.REL:0x0CB358	src/levels/shared/sceVu0InnerProduct.c
 shared	sceVu0Normalize	sceVu0Normalize	function	124	31	31	31	FE.REL:0x0CB3C8	src/levels/shared/sceVu0Normalize.c
-shared	sceVu0TransposeMatrix	sceVu0TransposeMatrix	function	132	31	0	31	FE.REL:0x0CB448	
-shared	sceVu0InversMatrix	sceVu0InversMatrix	function	172	31	0	31	FE.REL:0x0CB4D0	
+shared	sceVu0TransposeMatrix	sceVu0TransposeMatrix	function	132	31	31	31	FE.REL:0x0CB448	src/levels/shared/sceVu0TransposeMatrix.c
+shared	sceVu0InversMatrix	sceVu0InversMatrix	function	172	31	31	31	FE.REL:0x0CB4D0	src/levels/shared/sceVu0InversMatrix.c
 shared	sceVu0DivVector	sceVu0DivVector	function	112	31	31	31	FE.REL:0x0CB580	src/levels/shared/sceVu0DivVector.c
 shared	sceVu0DivVectorXYZ	sceVu0DivVectorXYZ	function	112	31	31	31	FE.REL:0x0CB5F0	src/levels/shared/sceVu0DivVectorXYZ.c
 shared	sceVu0InterVector	sceVu0InterVector	function	136	31	31	31	FE.REL:0x0CB660	src/levels/shared/sceVu0InterVector.c
@@ -3784,7 +3784,7 @@ shared	sceVu0AddVector	sceVu0AddVector	function	100	31	31	31	FE.REL:0x0CB6E8	src
 shared	sceVu0SubVector	sceVu0SubVector	function	100	31	31	31	FE.REL:0x0CB750	src/levels/shared/sceVu0SubVector.c
 shared	sceVu0MulVector	sceVu0MulVector	function	100	31	31	31	FE.REL:0x0CB7B8	src/levels/shared/sceVu0MulVector.c
 shared	sceVu0ScaleVector	sceVu0ScaleVector	function	104	31	31	31	FE.REL:0x0CB820	src/levels/shared/sceVu0ScaleVector.c
-shared	sceVu0TransMatrix	sceVu0TransMatrix	function	124	31	0	31	FE.REL:0x0CB888	
+shared	sceVu0TransMatrix	sceVu0TransMatrix	function	124	31	31	31	FE.REL:0x0CB888	src/levels/shared/sceVu0TransMatrix.c
 shared	sceVu0CopyVector	sceVu0CopyVector	function	76	31	31	31	FE.REL:0x0CB908	src/levels/shared/sceVu0CopyVector.c
 shared	sceVu0CopyMatrix	sceVu0CopyMatrix	function	100	31	31	31	FE.REL:0x0CB958	src/levels/shared/sceVu0CopyMatrix.c
 shared	sceVu0FTOI4Vector	sceVu0FTOI4Vector	function	80	31	31	31	FE.REL:0x0CB9C0	src/levels/shared/sceVu0FTOI4Vector.c

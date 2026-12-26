@@ -176,8 +176,8 @@ executable and the disc image.
 
 | Step | Result |
 |---|---|
-| `tools/build.py --check` | 26,219 sources compile, and every object has the hash of the table |
-| One link of each program | 329,203 functions in the 31 modules and 3,287 in the boot executable; no problem |
+| `tools/build.py --check` | 26,225 sources compile, and every object has the hash of the table |
+| One link of each program | 329,296 functions in the 31 modules and 3,290 in the boot executable; no problem |
 | SHA-256 of the 31 modules and the boot executable | all equal to the pinned hashes |
 | Disc image with the 32 linked files at their extents | equal to the pinned hash |
 | Assembly baseline (stage 1) | the code interval of the 31 modules, exact |
@@ -186,10 +186,10 @@ Where the bytes of the 32 linked images come from:
 
 | Origin | Bytes |
 |---|---|
-| Code of the sources | 69,459,844 |
+| Code of the sources | 69,473,540 |
 | Constants of the sources: strings, numbers, jump tables | 790,776 |
-| Original assembly routines, from the disc | 128,292 |
-| Zero bytes between functions | 547,340 |
+| Original assembly routines, from the disc | 114,468 |
+| Zero bytes between functions | 547,468 |
 | Headers of the modules, from the disc | 3,968 |
 | Other data, from the disc | 56,875,337 |
 
@@ -204,7 +204,7 @@ An earlier run on the same day gave 68,672,572 bytes from the sources of the
 modules and 264,256 bytes of original assembly. That was too little for the
 sources: 188 placements, nearly all of them with strings of their own, were
 compared in a second step, but their bytes stood with the assembly. The right
-numbers for the modules are 68,829,140 and 115,040.
+numbers of that run for the modules are 68,829,140 and 115,040.
 
 What the link takes from the retail, and so does not prove:
 
@@ -215,8 +215,8 @@ What the link takes from the retail, and so does not prove:
   data follow the link, too.
 - **The addresses of the data.** No source defines them. The gate reads each
   one where the retail code uses it, and all sources of a program must agree
-  on it. The symbol tables of the modules have 26,899 of these 154,557 names, and
-  312,078 of the 334,398 names of functions: all lie where the link has them.
+  on it. The symbol tables of the modules have 26,806 of these 154,557 names, and
+  312,171 of the 334,494 names of functions: all lie where the link has them.
 - **A second name of a function.** Where a caller uses another name than the
   source that defines the function, the gate finds the function at the address
   that the retail code calls, and ties the name to that source. This happens
@@ -237,6 +237,6 @@ and `tools/function_units.py` reads them.
 
 **What this means for promotion** (`CONTRIBUTING.md`). Every source is linked at
 every placement, and the programs that contain it have their pinned hashes. The
-last condition is about each source on its own: 7.73% of the code uses an
+last condition is about each source on its own: 7.74% of the code uses an
 instruction helper or a statement of the original, and many names and types are
 still provisional. Such a source is **proved, not promoted**.

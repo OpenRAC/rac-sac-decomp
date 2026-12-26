@@ -16,6 +16,29 @@ published as C with the statement kept as it is, under three conditions:
 Code of the game is not on this page and may not join it without a new decision.
 An empty statement that only steers the compiler is not accepted anywhere.
 
+## The vector library
+
+For the routines that work in the vector unit or in the multimedia unit, this
+repository follows `OpenRAC/rac3-decomp` (the maintainer's decision of
+2026-12-26; its `AGENTS.md`, "Matching rules"): a compiled function with one
+statement of such instructions is C, one statement for the whole sequence, with
+real operands. The statement may also move whole quadwords in and out of the
+sequence. It may not hold an ordinary calculation, a loop or a branch. A routine
+whose statement has one of them stays in `config/handwritten_asm.tsv`:
+
+- `sceVu0MulMatrix`, `sceVu0RotTransPersN` and `sceVu0ClipAll`: a loop that
+  counts with a trapping addition, which rac1-decomp and rac2-decomp take as
+  proof of assembly;
+- `sceVu0RotTransPers`: a branch;
+- `sceVu0ClipScreen` and `sceVu0ClipScreen3`: a constant built in four steps and
+  a mask. With both inside the statement, `sceVu0ClipScreen` gives the exact
+  code; with either of them in C, no form did.
+
+`sceGsResetPath` and the routine that reads the system timer stay there as well:
+rac3-decomp keeps its copies of both as assembly.
+
+## The routines
+
 "C alone" is the best result of a form without the statement: instruction words
 that agree in their place, of all words of the routine.
 
@@ -23,6 +46,9 @@ that agree in their place, of all words of the routine.
 | --- | ---: | --- | --- | ---: |
 | `sceVu0CopyVector`, `func_001797A0` | 76 | `EeCopyVector`: one quadword in and out | the copy works in `$a2` while `$v1`, `$a0` and `$a1` are free, as the first of the four copies in `sceVu0CopyMatrix` does | 16/19 |
 | `sceVu0CopyMatrix`, `func_001797F0` | 100 | `EeCopyMatrix`: four quadwords in, four out | the same, in `$a2` to `$t1` | 16/25 |
+| `sceVu0TransposeMatrix`, `func_001792E0` | 132 | `EeTransposeMatrix`: a transposed matrix | operations of the multimedia unit in `$t0` to `$t7` while `$v1` and `$a0` to `$a3` are free, in the order of the text | - |
+| `sceVu0InversMatrix`, `func_00179368` | 172 | `EeInversMatrix`: the inverse of a placement | operations of the multimedia and the vector unit, in `$t0` to `$t7` while `$v1` and `$a0` are free | - |
+| `sceVu0TransMatrix`, `func_00179720` | 124 | `EeTransMatrix`: a moved matrix | three copies in `$a3` to `$t1`, with the addition of the vector unit between the loads and the stores, while `$v1` and `$a0` are free | - |
 | `sceVpu0Reset`, `func_0017A738` | 128 | `EeVu0Reset`: sets one bit of a control register of the vector units | two moves that C cannot name, with the value and the operation between them in `$t0` while lower registers are free | - |
 | `sceGsResetPath_FE` | 104 | `EeVu1Reset`: the same for vector unit 1 | the register is loaded with a zero that the next instruction replaces: it is an operand of the statement | - |
 | `func_00191EA0` | 376 | `EeClearContext`: clears a register context | 36 stores of `$0` in a row; the compiler of this library has no such store and goes through a register. The rest of the work then goes through `$t0` alone, in the order of the text | 46/94 |

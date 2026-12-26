@@ -305,8 +305,8 @@ INSTRUCTION_HELPERS.update({
 # System blocks (AGENTS.md, "System blocks"): statements that also hold ordinary
 # instructions, each only in the named routines of the console's libraries and of the
 # movie library, where the retail code shows one unscheduled statement and no form in C
-# matches. docs/system-blocks.md has the evidence of each. Not a list to extend for
-# code of the game.
+# matches. docs/system-blocks.md has the evidence of each, and says what a statement
+# may not hold. Not a list to extend for code of the game.
 _CLEAR = [f"sq $0,{f'0x{n:X}' if n else 0}(%0)" for n in (*range(0, 0x1C0, 16),
                                                           *range(0x200, 0x280, 16))]
 _WIDEN = [line for n in range(0x1C0, 0x200, 16)
@@ -330,6 +330,35 @@ SYSTEM_BLOCKS = {
                      _text("lq $6,0(%1)", "lq $7,0x10(%1)", "lq $8,0x20(%1)", "lq $9,0x30(%1)",
                            "sq $6,0(%0)", "sq $7,0x10(%0)", "sq $8,0x20(%0)", "sq $9,0x30(%0)"),
                      (), ('"r"', '"r"'), ('"$6"', '"$7"', '"$8"', '"$9"', '"memory"')),
+    "EeTransposeMatrix": (("sceVu0TransposeMatrix", "func_001792E0"), True,
+                     _text("lq $8,0(%1)", "lq $9,0x10(%1)", "lq $10,0x20(%1)", "lq $11,0x30(%1)",
+                           "pextlw $12,$9,$8", "pextuw $13,$9,$8", "pextlw $14,$11,$10",
+                           "pextuw $15,$11,$10", "pcpyld $8,$14,$12", "pcpyud $9,$12,$14",
+                           "pcpyld $10,$15,$13", "pcpyud $11,$13,$15", "sq $8,0(%0)",
+                           "sq $9,0x10(%0)", "sq $10,0x20(%0)", "sq $11,0x30(%0)"), (),
+                     ('"r"', '"r"'),
+                     ('"$8"', '"$9"', '"$10"', '"$11"', '"$12"', '"$13"', '"$14"', '"$15"',
+                      '"memory"')),
+    "EeInversMatrix": (("sceVu0InversMatrix", "func_00179368"), True,
+                     _text("lq $8,0(%1)", "lq $9,0x10(%1)", "lq $10,0x20(%1)",
+                           "lqc2 $vf4,0x30(%1)", "vmove.xyzw $vf5,$vf4",
+                           "vsub.xyz $vf4,$vf4,$vf4", "vmove.xyzw $vf9,$vf4", "qmfc2.ni $11,$vf4",
+                           "pextlw $12,$9,$8", "pextuw $13,$9,$8", "pextlw $14,$11,$10",
+                           "pextuw $15,$11,$10", "pcpyld $8,$14,$12", "pcpyud $9,$12,$14",
+                           "pcpyld $10,$15,$13", "qmtc2.ni $8,$vf6", "qmtc2.ni $9,$vf7",
+                           "qmtc2.ni $10,$vf8", "vmulax.xyz ACC,$vf6,$vf5x",
+                           "vmadday.xyz ACC,$vf7,$vf5y", "vmaddz.xyz $vf4,$vf8,$vf5z",
+                           "vsub.xyz $vf4,$vf9,$vf4", "sq $8,0(%0)", "sq $9,0x10(%0)",
+                           "sq $10,0x20(%0)", "sqc2 $vf4,0x30(%0)"), (),
+                     ('"r"', '"r"'),
+                     ('"$8"', '"$9"', '"$10"', '"$11"', '"$12"', '"$13"', '"$14"', '"$15"',
+                      '"memory"')),
+    "EeTransMatrix": (("sceVu0TransMatrix", "func_00179720"), True,
+                     _text("lqc2 $vf4,0(%2)", "lqc2 $vf5,0x30(%1)", "lq $7,0(%1)",
+                           "lq $8,0x10(%1)", "lq $9,0x20(%1)", "vadd.xyz $vf5,$vf5,$vf4",
+                           "sq $7,0(%0)", "sq $8,0x10(%0)", "sq $9,0x20(%0)",
+                           "sqc2 $vf5,0x30(%0)"), (),
+                     ('"r"', '"r"', '"r"'), ('"$7"', '"$8"', '"$9"', '"memory"')),
     "EeVu0Reset": (("sceVpu0Reset", "func_0017A738"), True,
                    _text(".set noreorder", "cfc2.ni $8,$vi28", "ori $8,$8,2",
                          "ctc2.ni $8,$vi28", "sync.p", ".set reorder"), (), (), ('"$8"',)),
