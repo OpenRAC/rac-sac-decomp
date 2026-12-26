@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g_nextLevel;
+extern int g_NextLevel;
 
 void SetNextLevel__Fi(int level)
 {
-    g_nextLevel = level;
+    g_NextLevel = level;
 }

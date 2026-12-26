@@ -43,7 +43,7 @@ extern int *HIT_fopen_internal__FPCcT0(const char *name, const char *mode);
 extern int HIT_fread__FPvUiUiPi(void *buffer, unsigned int size, unsigned int count, int *file);
 extern int HIT_fclose__FPi(int *file);
 extern int HIT_fseek__FPii9SEEKPARAM(int *file, int offset, int whence);
-extern int LOCDBASE_fErrorReports__FPi(int *file);
+extern void LOCDBASE_fErrorReports__FPi(int *file);
 extern int LOCDBASE_IsFormatValid__FPCUc(const unsigned char *data);
 extern int LOCDBASE_IsInRamLocDbase__FP14tLOCDBASE_DATA(tLOCDBASE_DATA *self);
 extern int LOCDBASE_IsThisLanguageInitialized__FP14tLOCDBASE_DATAUc(tLOCDBASE_DATA *self, unsigned char language);

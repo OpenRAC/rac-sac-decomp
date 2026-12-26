@@ -7,9 +7,9 @@
 extern struct {
     char pad[0x4D1];
     unsigned char field;
-} *g_vars;
+} *pGV;
 
 void GLOBALVARS_SetTimingLosses__FUc(unsigned char v)
 {
-    g_vars->field = v;
+    pGV->field = v;
 }

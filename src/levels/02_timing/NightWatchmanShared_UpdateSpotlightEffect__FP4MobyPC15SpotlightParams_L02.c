@@ -142,7 +142,7 @@ extern float Spotlight_GetLength__FP9Spotlight(Spotlight *light);
 extern const SpotlightParams *Spotlight_GetParams__FP9Spotlight(Spotlight *light);
 extern float GetDistSqFromLineToPos__14DrawObjManagerRC5AVec3N21Rf(const AVec3 *start, const AVec3 *dir, const AVec3 *pos, float *along);
 extern unsigned int DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(int layer, int texture, int zwrite, int colorKey, int alphaKey, int wrap, int bloom, int blend, int format, int prim);
-extern int DRAW_DrawCone__FifPC8MATRIX43UiUifb(int sides, float radius, const PlainMatrix *matrix, unsigned int color, unsigned int material, float length, int capped);
+extern DrawObj *DRAW_DrawCone__FifPC8MATRIX43UiUifb(int sides, float radius, const PlainMatrix *matrix, unsigned int color, unsigned int material, float length, int capped);
 extern void SanzHotSpotEnqueueCone__FifPC8MATRIX43UiUifbT616HotSpotBlendMode(int sides, float radius, const PlainMatrix *matrix, unsigned int color, unsigned int material, float length, int capped, int flag, int blend);
 
 static __inline__ void Copy3(VEC3 *out, const VEC3 *v)

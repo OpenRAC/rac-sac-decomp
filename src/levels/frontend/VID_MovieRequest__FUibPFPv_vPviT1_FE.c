@@ -87,7 +87,7 @@ extern unsigned int gCurrentVideoId;
 extern void Set__7ApeRGBAUcUcUcUc(APERGBA *color, unsigned char r, unsigned char g, unsigned char b, unsigned char a);
 extern const char *VID_GetMovieName__FUiUi(unsigned int level, unsigned int movie);
 extern AglMovie *Open__8AglMoviePCcUi(const char *name, unsigned int language);
-extern int UPDATE_SetGameMode__F14GAME_MODE_LISTUi(int mode, unsigned int argument);
+extern void UPDATE_SetGameMode__F14GAME_MODE_LISTUi(int mode, unsigned int argument);
 extern void SOUND_PauseAll__Fb(unsigned char pause);
 extern void SOUND_Update__FPC7MATRIX4T0(const MATRIX4 *view, const MATRIX4 *previous);
 

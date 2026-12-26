@@ -107,13 +107,13 @@ extern int FIRSTPERSON_IsActive__FP6PLAYER(PLAYER *player);
 extern void FIRSTPERSON_SetTargetAcquired__FP6PLAYER(PLAYER *player);
 extern PlayerFlags PLAYER_GetFlags__FP6PLAYER(PLAYER *player);
 extern Moby *PLAYER_AutoAim__FP6PLAYERP4VEC3PC7MATRIX4PC4VEC3fbPC20PLAYER_AutoAimConfig(PLAYER *player, VEC3 *dir, const MATRIX4 *aim, const VEC3 *from, float range, int firstPerson, const void *config);
-extern int Reticle_LockOn__FP7ReticlebPv17ReticleLockOnType(Reticle *reticle, int locked, void *target, int type);
-extern int Reticle_RenderScreen__FP7ReticlePC4VEC3if(Reticle *reticle, const VEC3 *pos, int flags, float alpha);
-extern int MOBY_StopSound__FUi(unsigned int handle);
+extern void Reticle_LockOn__FP7ReticlebPv17ReticleLockOnType(Reticle *reticle, int locked, void *target, int type);
+extern void Reticle_RenderScreen__FP7ReticlePC4VEC3if(Reticle *reticle, const VEC3 *pos, int flags, float alpha);
+extern void MOBY_StopSound__FUi(unsigned int handle);
 extern void Vacuum_StartFireComet__FP4MobyT0(Moby *self, Moby *target);
 extern int HUDHELP_ForgetHelpWasShown__Fi(int id);
 extern int HUDHELP_showHelp__FPCciUibT3(const char *text, int id, unsigned int flags, int force, int queue);
-extern int HUDMOOTATOR_Refresh__FfUcf(float fraction, unsigned char icon, float rate);
+extern void HUDMOOTATOR_Refresh__FfUcf(float fraction, unsigned char icon, float rate);
 
 extern GlobalVars *pGV;
 typedef struct HelpCounter {

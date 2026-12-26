@@ -54,7 +54,7 @@ typedef struct HenchbotGondola_Death {
 extern const LaunchAnims D_L11_002C5680;
 
 extern int Launch_AnimUpdate__FP6LaunchP4MobyfPUcG11LaunchAnims(Launch *launch, Moby *moby, float speed, unsigned char *phase, LaunchAnims anims);
-extern int HenchbotDynamite_Spawn__FP4Mobyf(Moby *moby, float height);
+extern void HenchbotDynamite_Spawn__FP4Mobyf(Moby *moby, float height);
 extern void HenchbotGondola_GoBoom__FP4Moby13HENCHBOT_BOOM(Moby *moby, int boom);
 extern void MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int flag1, int flag2, int flag3);
 

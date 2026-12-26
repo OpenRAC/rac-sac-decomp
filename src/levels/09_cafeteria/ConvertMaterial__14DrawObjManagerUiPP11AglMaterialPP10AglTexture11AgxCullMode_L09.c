@@ -145,18 +145,18 @@ typedef struct DrawObjManager {
     char *meshCur;                          /* +0x50 */
     char *meshTop;                          /* +0x54 */
     /* The levels with the effects pass keep two frames of it. */
-    DrawObjFX fx[2][16];                    /* 0x3B208 */
-    short nFX[2];                           /* 0x3B508 */
-    char *fxStart[2];                       /* 0x3B50C */
-    char *fxEnd[2];                         /* 0x3B514 */
-    char *fxCur[2];                         /* 0x3B51C */
-    char *extraStart;                       /* 0x3B524 */
-    char *extraEnd;                         /* 0x3B528 */
-    char *extraCur;                         /* 0x3B52C */
-    signed char fxFrame;                    /* 0x3B530 */
-    BinMap fxOrder;                         /* 0x3B534 */
-    unsigned char fxHold;                   /* 0x3B550 */
-    AglTexture *fxMaterial[2];              /* 0x3B554 */
+    DrawObjFX fx[2][16];                    /* 0x43208 */
+    short nFX[2];                           /* 0x43508 */
+    char *fxStart[2];                       /* 0x4350C */
+    char *fxEnd[2];                         /* 0x43514 */
+    char *fxCur[2];                         /* 0x4351C */
+    char *extraStart;                       /* 0x43524 */
+    char *extraEnd;                         /* 0x43528 */
+    char *extraCur;                         /* 0x4352C */
+    signed char fxFrame;                    /* 0x43530 */
+    BinMap fxOrder;                         /* 0x43534 */
+    unsigned char fxHold;                   /* 0x43550 */
+    AglTexture *fxMaterial[2];              /* 0x43554 */
     int fontTex[2];                         /* +0x58 */
     AglTexture *mapHidden;                  /* +0x60 */
     AglTexture *mapReveal;                  /* +0x64 */

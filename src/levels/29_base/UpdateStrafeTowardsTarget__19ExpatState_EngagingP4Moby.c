@@ -48,14 +48,14 @@ typedef struct Moby {
 } Moby;
 
 extern const NavigateParams *ExpatShared_GetNavParamsStrafe__Fv(void);
-extern int GU_RotateTowardsTarget__FP7MATRIX4PfT1UiRC12SpringParams(Moby *moby, float *speed, float *angle,
+extern float GU_RotateTowardsTarget__FP7MATRIX4PfT1UiRC12SpringParams(Moby *moby, float *speed, float *angle,
                                                                     unsigned int flags, const SpringParams *spring);
 extern int Navigate_GoToPointStrafe__FP8NavigateP4VEC4P4VEC2PC14NavigateParamsUi(Navigate *navigate, VEC4 *pos, VEC2 *dir,
                                                                                 const NavigateParams *params,
                                                                                 unsigned int flags);
 extern void ChangeSubstate__19ExpatState_EngagingUi(ExpatState_Engaging *self, unsigned int substate);
-extern int Expat_Moved__FP4Moby(Moby *moby);
-extern int ExpatShared_UpdateStrafeAnimations__FP4MobyP4VEC2(Moby *moby, VEC2 *dir);
+extern void Expat_Moved__FP4Moby(Moby *moby);
+extern void ExpatShared_UpdateStrafeAnimations__FP4MobyP4VEC2(Moby *moby, VEC2 *dir);
 
 void UpdateStrafeTowardsTarget__19ExpatState_EngagingP4Moby(ExpatState_Engaging *self, Moby *moby)
 {

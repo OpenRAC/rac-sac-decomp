@@ -313,7 +313,7 @@ extern void OnLevelLoad__14DrawObjManager(DrawObjManager *self);
 extern MemCardManager *__14MemCardManager(MemCardManager *self);
 extern void MemCardMgrInitial__14MemCardManager(MemCardManager *self);
 extern void BeginLoad__12ApeLevelInst(ApeLevelInst *self);
-extern int Load__12ApeLevelInstP11ApeLevelDefP15AglRenderTarget(ApeLevelInst *self, ApeLevelDef *def, AglRenderTargetBase *target);
+extern void Load__12ApeLevelInstP11ApeLevelDefP15AglRenderTarget(ApeLevelInst *self, ApeLevelDef *def, AglRenderTargetBase *target);
 extern void EndLoad__12ApeLevelInst(ApeLevelInst *self);
 extern void MEMCARDCLIENT_SetCommandPtr__FP12tMEMCARD_CMD(void *command);
 extern void BACKGSTREAMER_CLIENT_SetCommandPtr__FP18tBACKGSTREAMER_CMD(void *command);

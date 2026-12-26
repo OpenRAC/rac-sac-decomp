@@ -133,7 +133,7 @@ extern int SCRNSKINSCREEN_IsLevelAllowSkinChange__Fv(void);
 extern int SCRNSKINSCREEN_CurrentPlayerType__Fv(void);
 extern void SCRNSKINSCREEN_ReleaseItemGeoInst__Fb(int unload);
 extern const char *HEROSKIN_GetPlayerSkinName__F12SPHeroSkinId(int skin);
-extern int HEROSKIN_GetCookedCharName__F12SPHeroSkinIdPc(int skin, char *name);
+extern char *HEROSKIN_GetCookedCharName__F12SPHeroSkinIdPc(int skin, char *name);
 extern void HEROSKIN_SwapWorld__FP8ApeWorld(void *world);
 extern void HEROSKIN_SetSkinID__F12SPHeroSkinId(int skin);
 extern void HEROSKIN_EndLoadSinglePlayerSkin__Fv(void);

@@ -17,10 +17,10 @@ typedef struct code {
 } code;
 
 typedef enum { CODES, LENS, DISTS } codetype;
-extern const unsigned short L_13DA90[31];
-extern const unsigned short L_13DAD0[31];
-extern const unsigned short L_13DB10[32];
-extern const unsigned short L_13DB50[32];
+extern const unsigned short D_FE_0013DA90[31];
+extern const unsigned short D_FE_0013DAD0[31];
+extern const unsigned short D_FE_0013DB10[32];
+extern const unsigned short D_FE_0013DB50[32];
 
 int inflate_table(codetype type, unsigned short *lens, unsigned codes, code **table, unsigned *bits, unsigned short *work)
 {
@@ -95,15 +95,15 @@ int inflate_table(codetype type, unsigned short *lens, unsigned codes, code **ta
         end = 19;
         break;
     case LENS:
-        base = L_13DA90;
+        base = D_FE_0013DA90;
         base -= 257;
-        extra = L_13DAD0;
+        extra = D_FE_0013DAD0;
         extra -= 257;
         end = 256;
         break;
     default:
-        base = L_13DB10;
-        extra = L_13DB50;
+        base = D_FE_0013DB10;
+        extra = D_FE_0013DB50;
         end = -1;
     }
 

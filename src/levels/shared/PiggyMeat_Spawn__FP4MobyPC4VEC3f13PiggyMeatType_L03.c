@@ -47,8 +47,8 @@ typedef struct PLAYER {
     VEC3 pos;                       /* 0x30 */
 } PLAYER;
 
-extern const unsigned int L_2D7818[];
-extern MobyType *L_295EB0;
+extern const unsigned int D_L03_002D7818[];
+extern MobyType *D_L03_00295EB0;
 extern PLAYER *g_pActivePlayer;
 extern Moby *MOBY_CreateMoby__FUiUiPC7MATRIX4Uc(unsigned int type, unsigned int form, const MATRIX4 *matrix, unsigned char flag);
 extern void MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int a, int b, int c);
@@ -68,8 +68,8 @@ static __inline__ Moby *FindNearestMeat(void)
 {
     float best = 1.0e30f;
     Moby *nearest = 0;
-    Moby *mobys = L_295EB0->mobys;
-    Moby *end = mobys + L_295EB0->numMobys;
+    Moby *mobys = D_L03_00295EB0->mobys;
+    Moby *end = mobys + D_L03_00295EB0->numMobys;
     Moby *moby;
 
     for (moby = mobys; moby != end; moby++) {
@@ -116,7 +116,7 @@ static __inline__ void FreeMeat(void)
 
 Moby *PiggyMeat_Spawn__FP4MobyPC4VEC3f13PiggyMeatType(Moby *parent, const VEC3 *velocity, float height, int kind)
 {
-    unsigned int form = L_2D7818[kind];
+    unsigned int form = D_L03_002D7818[kind];
     Moby *meat = MOBY_CreateMoby__FUiUiPC7MATRIX4Uc(0x9E3074E5, form, &parent->matrix, 0);
 
     if (meat != 0) {

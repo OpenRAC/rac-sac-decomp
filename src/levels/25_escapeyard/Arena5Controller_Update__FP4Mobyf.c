@@ -87,7 +87,7 @@ extern PLAYER *g_pActivePlayer;
 extern unsigned char D_L25_00299780;
 
 extern int rand(void);
-extern int HUD_oneLiner__FPCcUi(const char *text, unsigned int id);
+extern void HUD_oneLiner__FPCcUi(const char *text, unsigned int id);
 extern void GLOBAL_SetFlagBit__FUiUcUc(unsigned int index, unsigned char value, unsigned char bit);
 extern unsigned int GLOBAL_GetFlagBit__FUiUc(unsigned int flag, unsigned char bit);
 extern void Arena_PreCalcXPForChallenge__FP4Moby(Moby *wave);

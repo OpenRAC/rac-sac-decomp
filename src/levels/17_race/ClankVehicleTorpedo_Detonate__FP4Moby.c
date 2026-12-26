@@ -72,10 +72,10 @@ typedef struct TorpedoState {
 typedef struct SOUND_ASSET_HANDLE { unsigned int word_00, word_04; } SOUND_ASSET_HANDLE;
 typedef struct SplashParams SplashParams;
 extern SOUND_ASSET_HANDLE g_l06rSoundHandle[];
-extern const SplashParams L_22F270;
-extern const VEC3 L_22F250;
-extern const char L_1FA128[];
-extern const char L_22D5D8[];
+extern const SplashParams D_L17_0022F270;
+extern const VEC3 D_L17_0022F250;
+extern const char D_L17_001FA128[];
+extern const char D_L17_0022D5D8[];
 
 /* "ht_bullseye" */
 extern int VehicleSection_GetCollisionPos__FP4VEC3PC4VEC3PiPP4Moby(VEC3 *out, const VEC3 *pos, int *section, Moby **moby);
@@ -130,14 +130,14 @@ void ClankVehicleTorpedo_Detonate__FP4Moby(Moby *self)
 
     FindSection(&self->mat.pos, &pos, &section);
     if (GU_DamageInSphere__FPC4VEC3ffP4MobyUiUiUi14MobyDamageType18MobyDamageStrengthUi(&pos, 3.0f, 2.0f, state->owner, 0x29, 1, 0x2E3E, 0, 2, (1 << section) & 1))
-        HUDHELP_showHelp__FPCciUibT3(L_22D5D8, -402, 0xFFFFFFFF, 0, 0);
+        HUDHELP_showHelp__FPCciUibT3(D_L17_0022D5D8, -402, 0xFFFFFFFF, 0, 0);
     MOBY_StopSound__FUi(state->sound);
     SOUND_PlayPositionalSound__FRC18SOUND_ASSET_HANDLEPC4VEC3ffbfff(GetSound(g_l06rSoundHandle, 27), &self->mat.pos, 1.0f, 1.0f, 1, 1.0f, 1.0f, 1.0f);
-    Splash_Create__FPC4VEC3PC12SplashParamsi(&self->mat.pos, &L_22F270, 5);
+    Splash_Create__FPC4VEC3PC12SplashParamsi(&self->mat.pos, &D_L17_0022F270, 5);
     forward = CopyDirection((VEC3 *)&matrix.forward, &self->mat.at);
     LookAlong(&matrix, forward, &self->mat.up, &self->mat.left);
     SetForwardAndPos(&matrix, forward, &self->mat.pos);
-    BoatSpray_Update__FP9BoatSprayPC7MATRIX4PC4VEC3fT2PC15BoatSprayConfig(&state->spray, &matrix, &self->mat.at, 0.894080043f, &L_22F250, L_1FA128);
+    BoatSpray_Update__FP9BoatSprayPC7MATRIX4PC4VEC3fT2PC15BoatSprayConfig(&state->spray, &matrix, &self->mat.at, 0.894080043f, &D_L17_0022F250, D_L17_001FA128);
     SOUND_PlayPositionalSound__FRC18SOUND_ASSET_HANDLEPC4VEC3ffbfff(GetSound(g_l06rSoundHandle, 22), &self->mat.pos, 1.0f, 1.0f, 1, 1.0f, 1.0f, 1.0f);
     MOBY_DestroyMoby__FP4MobybN21(self, 1, 1, 1);
 }

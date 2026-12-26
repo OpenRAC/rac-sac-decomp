@@ -59,7 +59,7 @@ extern unsigned int fptoui(float x);
 extern void VEC_LookUpAtLeft__FP4VEC3T0PC4VEC3(VEC3 *right, VEC3 *forward, const VEC3 *up);
 extern void MatrixMul__FP7MATRIX4PC7MATRIX4PC7MATRIX3(MATRIX4 *out, const MATRIX4 *a, const MATRIX3 *b);
 extern void FakeShadow_Render__FP10ApeGeomDefP7MATRIX4Ui(ApeGeomDef *mesh, MATRIX4 *matrix, unsigned int color);
-extern int GDEMESH_RenderTieMeshImmediate__FP7MATRIX4P10ApeGeomDefUiUibT4(MATRIX4 *matrix, ApeGeomDef *mesh, unsigned int a, unsigned int color, int b, int c);
+extern void GDEMESH_RenderTieMeshImmediate__FP7MATRIX4P10ApeGeomDefUiUibT4(MATRIX4 *matrix, ApeGeomDef *mesh, unsigned int a, unsigned int color, int b, int c);
 
 static __inline__ void Copy(VEC3 *out, const VEC3 *in)
 {

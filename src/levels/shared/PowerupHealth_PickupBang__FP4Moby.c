@@ -20,7 +20,7 @@ extern const VEC3 G_ZeroVector;
 
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *moby, const SoundHandle *sound, float volume,
     float pitch, int b, float distance, unsigned char c, int d);
-extern void *SimpleFlame_Spawn__FUiPC4VEC4T1ffUiUifffP7MATRIX414DRAW_BlendModeUi(unsigned int system, const VEC3 *pos,
+extern void SimpleFlame_Spawn__FUiPC4VEC4T1ffUiUifffP7MATRIX414DRAW_BlendModeUi(unsigned int system, const VEC3 *pos,
     const VEC3 *velocity, float drag, float size, unsigned int color, unsigned int colorEnd, float life, float spin,
     float sizeEnd, void *mtx, int blend, unsigned int flags);
 

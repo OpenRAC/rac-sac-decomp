@@ -185,7 +185,7 @@ typedef struct GlobalVars {
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 extern int CHEAT_IsActive__FUi(unsigned int cheat);
 
-extern int HUD_DrawRectangleSimpleArea__FssssUi(short left, short top, short right, short bottom, unsigned int color);
+extern DrawObj *HUD_DrawRectangleSimpleArea__FssssUi(short left, short top, short right, short bottom, unsigned int color);
 extern void HUD_SetWidgetVisibility__FUib(unsigned int widget, int visible);
 extern void HUD_DrawScreen__FUiUif(unsigned int screen, unsigned int color, float time);
 extern void HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(unsigned int widget, HUD_BoundingBox16 *box, float time);

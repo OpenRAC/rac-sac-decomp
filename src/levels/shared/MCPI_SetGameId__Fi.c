@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g_gameId;
+extern int g_GameId;
 
 void MCPI_SetGameId__Fi(int id)
 {
-    g_gameId = id;
+    g_GameId = id;
 }

@@ -100,11 +100,11 @@ extern unsigned int SOUND_PlayPositionalSound__FUiUiPC4VEC3ffbfff(
     float f2, float f3, float f4);
 extern void SOUND_StopPositionalSound__FUib(unsigned int handle, int stopFlag);
 extern unsigned int MU_LerpColor__FUiUif(unsigned int from, unsigned int to, float t);
-extern int EmitParticles__FiPC18SPARK_WedgeEmitteriff(int system, const SPARK_WedgeEmitter *emitter,
+extern void EmitParticles__FiPC18SPARK_WedgeEmitteriff(int system, const SPARK_WedgeEmitter *emitter,
                                                       int count, float f0, float f1);
 extern void GBElectrode_DrawElectricity__FPC18DRAW_RenderContextPv(
     const struct DRAW_RenderContext *context, void *data);
-extern int DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi(
+extern void DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi(
     void (*callback)(const struct DRAW_RenderContext *, void *), void *data, unsigned int key);
 extern const MATRIX4 *LEVEL_GetBackupMobyMatrix__FPC4Moby(const Moby *moby);
 extern int GU_FollowCurve__FP4VEC3PC5CurvePUcfbT0PfT4(VEC3 *point, const Curve *curve,

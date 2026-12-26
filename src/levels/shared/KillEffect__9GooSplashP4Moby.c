@@ -9,10 +9,10 @@ typedef struct GooSplash {
     int active;
 } GooSplash;
 
-extern char g_gooSplashCount[];
+extern char g_gooSplashCount_L18_2149C0[];
 
 void KillEffect__9GooSplashP4Moby(GooSplash *self)
 {
     self->active = 0;
-    *(int *)g_gooSplashCount = *(int *)g_gooSplashCount - 1;
+    *(int *)g_gooSplashCount_L18_2149C0 = *(int *)g_gooSplashCount_L18_2149C0 - 1;
 }

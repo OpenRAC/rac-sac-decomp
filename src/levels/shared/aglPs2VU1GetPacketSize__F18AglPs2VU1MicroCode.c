@@ -9,9 +9,9 @@ typedef struct {
     int size;
 } VU1Micro;
 
-extern VU1Micro g_vu1Micro[];
+extern VU1Micro g_vu1Micro_FE_108EB0[];
 
 int aglPs2VU1GetPacketSize__F18AglPs2VU1MicroCode(int code)
 {
-    return g_vu1Micro[code].size;
+    return g_vu1Micro_FE_108EB0[code].size;
 }

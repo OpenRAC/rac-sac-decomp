@@ -32,7 +32,7 @@ extern int GENPAR_PlasmaWhipFireRegister__FUi(unsigned int material);
 extern void GENPAR_MobyFlameFireRefreshConfig__FP26GENPAR_MobyFlameFireConfigUi(
     struct GENPAR_MobyFlameFireConfig *config, unsigned int material);
 extern int GENPAR_MobyFlameFireRegister__FUi(unsigned int material);
-extern int FIRECRACKER_Register__F28FIRECRACKER_NoSmokeBuiltinID(int id);
+extern void FIRECRACKER_Register__F28FIRECRACKER_NoSmokeBuiltinID(int id);
 
 void PlasmaWhipShared_InitSystems__Fv(void)
 {

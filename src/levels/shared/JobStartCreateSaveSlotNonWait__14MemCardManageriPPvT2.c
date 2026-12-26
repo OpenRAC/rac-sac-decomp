@@ -101,7 +101,7 @@ extern McpGlobals g_McpGlobals;
 
 extern void *memcpy(void *dst, const void *src, unsigned int size);
 extern void GLOBALVARS_TransferGameGadgetDataToMemcardData__Fv(void);
-extern int GetSystemTime__14MemCardManagerR2tm(tm *time);
+extern void GetSystemTime__14MemCardManagerR2tm(tm *time);
 extern const char *GetSaveFileName__14MemCardManager(void);
 extern void SetJobError__14MemCardManagerPCc(MemCardManager *self, const char *message);
 extern void AddTask__14MemCardManageri(MemCardManager *self, int id);

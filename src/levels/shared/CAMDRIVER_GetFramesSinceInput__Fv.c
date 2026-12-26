@@ -4,10 +4,10 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g_currentFrame;
-extern int g_lastInputFrame;
+extern int g_frameCount;
+extern int g_lastInputFrame_L01_2D5E20;
 
 int CAMDRIVER_GetFramesSinceInput__Fv(void)
 {
-    return g_currentFrame - g_lastInputFrame;
+    return g_frameCount - g_lastInputFrame_L01_2D5E20;
 }

@@ -102,10 +102,10 @@ extern void Update__13ArenaBehaviorf(ArenaMoveAndFight *self, float elapsed);
 extern void func_L03_155930(Moby *moby, Navigate *navigate, VEC4 *pos);
 extern int Arena_NavigateGoToPoint__FPfP4MobyP8NavigatePC14NavigateParamsPC9NavSpringPC10SlowMotionP9MobyMover(
     float *fallSpeed, Moby *moby, Navigate *navigate, const NavigateParams *params, const void *spring, const SlowMotion *slowMotion, void *mover);
-extern int GU_DamageBreakables__FPC7MATRIX4ffUi(const Moby *moby, float radius, float height, unsigned int flags);
+extern void GU_DamageBreakables__FPC7MATRIX4ffUi(const Moby *moby, float radius, float height, unsigned int flags);
 extern const VEC3 *ENEMYTARGET_GetTargetPos__FUi(unsigned int index);
 extern void func_L03_155980(const SpringParams *params, const SlowMotion *slowMotion, SpringParams *out);
-extern int GU_RotateAboutYSafe__FP7MATRIX4PfT1RC4VEC3RC12SpringParams(Moby *moby, float *speed, float *angle, const VEC3 *direction, const SpringParams *params);
+extern void GU_RotateAboutYSafe__FP7MATRIX4PfT1RC4VEC3RC12SpringParams(Moby *moby, float *speed, float *angle, const VEC3 *direction, const SpringParams *params);
 extern float sqrtf(float x);
 
 static __inline__ void PlayAnim(ArenaMoveAndFight *self, FightData *data, const AnimData *anim)

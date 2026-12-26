@@ -15,7 +15,7 @@ extern unsigned char D_L11_0028557C;
 extern LASERBOLTQWARK_Troupe D_L11_003CD5B8;
 extern LASERBOLTQWARK_Troupe D_L11_003CD608;
 
-extern int LASERBOLTQWARK_Emit__FP21LASERBOLTQWARK_TroupePC4VEC3T1Ui(LASERBOLTQWARK_Troupe *troupe, const VEC3 *pos, const VEC3 *dir, unsigned int flags);
+extern void LASERBOLTQWARK_Emit__FP21LASERBOLTQWARK_TroupePC4VEC3T1Ui(LASERBOLTQWARK_Troupe *troupe, const VEC3 *pos, const VEC3 *dir, unsigned int flags);
 
 void QwarkBlaster_CreateProjectile__FPC4VEC3T0(const VEC3 *pos, const VEC3 *dir)
 {

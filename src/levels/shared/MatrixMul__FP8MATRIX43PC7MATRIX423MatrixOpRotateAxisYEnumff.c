@@ -7,7 +7,7 @@
  * sine, into a 4x3 matrix.
  */
 
-extern void F_061198(float *out, const float *m, float c, float s);
+extern void func_FE_061198(float *out, const float *m, float c, float s);
 
 void MatrixMul__FP8MATRIX43PC7MATRIX423MatrixOpRotateAxisYEnumff(float *out, const float *m, int op, float c, float s)
 {
@@ -18,7 +18,7 @@ void MatrixMul__FP8MATRIX43PC7MATRIX423MatrixOpRotateAxisYEnumff(float *out, con
     float y;
     float z;
 
-    F_061198(out, m, c, s);
+    func_FE_061198(out, m, c, s);
     y0 = m[1];
     y1 = m[5];
     y2 = m[9];

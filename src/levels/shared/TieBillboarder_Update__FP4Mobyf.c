@@ -60,10 +60,10 @@ typedef struct AMtx {
     AVec3 row[4];
 } AMtx;
 
-/* Four rows of three floats, each padded to 16 bytes. */
-typedef struct MATRIX43 {
+/* Four rows of four floats. */
+typedef struct MATRIX4 {
     float m[4][4];
-} MATRIX43;
+} MATRIX4;
 
 typedef struct ApeDef {
     char pad_00[0x60];
@@ -157,7 +157,7 @@ static __inline__ AVec3 *Row(AMtx *m, int i)
 }
 
 /* A plain matrix as an aligned one. */
-static __inline__ void AMtx_FromMatrix43(AMtx *m, const MATRIX43 *src)
+static __inline__ void AMtx_FromMatrix4(AMtx *m, const MATRIX4 *src)
 {
     AVec3_FromRow(Row(m, 0), src->m[0]);
     AVec3_FromRow(Row(m, 1), src->m[1]);
@@ -176,14 +176,14 @@ static __inline__ void Normalize(AVec3 *v)
 }
 
 /* Gives the model the matrix, its scale kept apart from its axes. */
-static __inline__ void Object_SetScaledMatrix(ApeObj *object, const MATRIX43 *src)
+static __inline__ void Object_SetScaledMatrix(ApeObj *object, const MATRIX4 *src)
 {
     AVec3 scale;
     AMtx m;
     AMtx tmp;
     int scaled = 0;
 
-    AMtx_FromMatrix43(&tmp, src);
+    AMtx_FromMatrix4(&tmp, src);
     CopyMatrix(&m, &tmp);
     scale.v.x = Dot(Row(&m, 0), Row(&m, 0));
     scale.v.y = Dot(Row(&m, 1), Row(&m, 1));
@@ -224,7 +224,7 @@ typedef struct MobyType {
 } MobyType;
 
 struct Moby {
-    MATRIX43 mtx;                   /* 0x00 */
+    MATRIX4 mtx;                    /* 0x00 */
     MobyType *type;                 /* 0x40 */
     unsigned char form;             /* 0x44 */
     unsigned char mode;             /* 0x45 */
@@ -257,7 +257,7 @@ static __inline__ void CopyVec3(VEC3 *out, const VEC3 *in)
 
 /* A fixed piece of scenery. */
 typedef struct Tie {
-    MATRIX43 mtx;                   /* 0x00 */
+    MATRIX4 mtx;                    /* 0x00 */
     char pad_40[8];
     ApeObj *object;                 /* 0x48 */
 } Tie;
@@ -276,11 +276,11 @@ typedef struct BillboarderParams {
 } BillboarderParams;
 
 extern unsigned char g_cam_HasBeenUpdated;
-extern const MATRIX43 g_cam_worldMat;
+extern const MATRIX4 g_cam_worldMat;
 extern const VEC3 G_UpVector;
 extern float sqrtf(float x);
 
-static __inline__ const MATRIX43 *GetCameraMatrix(void)
+static __inline__ const MATRIX4 *GetCameraMatrix(void)
 {
     return g_cam_HasBeenUpdated ? &g_cam_worldMat : 0;
 }
@@ -319,7 +319,7 @@ static __inline__ void CrossVec3(VEC3 *out, const VEC3 *a, const VEC3 *b)
 void TieBillboarder_Update__FP4Mobyf(Moby *self, float dt)
 {
     BillboarderParams *params = self->params;
-    const MATRIX43 *camera = GetCameraMatrix();
+    const MATRIX4 *camera = GetCameraMatrix();
     int i;
 
     if (camera == 0 || __builtin_fabsf(camera->m[2][1]) < 0.001f)

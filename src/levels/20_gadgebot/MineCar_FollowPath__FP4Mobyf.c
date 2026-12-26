@@ -86,7 +86,7 @@ extern void MineCar_SetWidgetPositions__FP4Moby(Moby *self);
 extern int SOUND_IsHandleValid__FUi(unsigned int handle);
 extern int SOUND_IsDone__FUi(unsigned int handle);
 extern int SOUND_PlayPositionalSound__FUiUiPC4VEC3ffbfff(unsigned int bank, unsigned int id, const void *pos, float f0, float f1, int flag, float f2, float f3, float f4);
-extern int SOUND_SetPosition__FUiPC4VEC3(unsigned int handle, const VEC3 *pos);
+extern void SOUND_SetPosition__FUiPC4VEC3(unsigned int handle, const VEC3 *pos);
 extern void CAMSHAKE_VelocityImpulse__FPC4VEC3(VEC3 *v);
 extern void CAMDRIVER_AddTargetFrameMotion__FPC4VEC3(const VEC3 *motion);
 extern void VEC_ConstructRotYMat3__FP7MATRIX3f(MATRIX3 *matrix, float angle);

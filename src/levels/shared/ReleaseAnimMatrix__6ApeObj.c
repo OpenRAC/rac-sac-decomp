@@ -9,9 +9,9 @@ typedef struct ApeObj {
     void *animMatrix;
 } ApeObj;
 
-extern char g_defaultAnimMatrix;
+extern char _6ApeObj$s_unitAnimMtx;
 
 void ReleaseAnimMatrix__6ApeObj(ApeObj *self)
 {
-    self->animMatrix = &g_defaultAnimMatrix;
+    self->animMatrix = &_6ApeObj$s_unitAnimMtx;
 }

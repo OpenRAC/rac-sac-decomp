@@ -62,7 +62,7 @@ extern int D_L18_00213EEC;
 extern void Update__12StateMachinef(StateMachine *machine, float dt);
 extern void EmitParticles__FiPC19DECAL_CSRampEmitteriff(int system, const DECAL_CSRampEmitter *emitter, int count,
                                                         float age, float step);
-extern int GU_DamageBreakables__FPC7MATRIX4ffUi(const MATRIX4 *matrix, float radius, float height, unsigned int flags);
+extern void GU_DamageBreakables__FPC7MATRIX4ffUi(const MATRIX4 *matrix, float radius, float height, unsigned int flags);
 
 static __inline__ void CopyVec3(VEC3 *dst, const VEC3 *src)
 {

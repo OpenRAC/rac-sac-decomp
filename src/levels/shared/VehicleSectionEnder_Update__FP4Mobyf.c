@@ -43,10 +43,10 @@ extern struct {
 extern float g_vse_EndingStopSpeed;
 
 extern int VehicleSectionEnder_AnyForwardEnemyActive__Fv(void);
-extern int VehicleSection_StartEnd__FP4Moby(Moby *section);
+extern void VehicleSection_StartEnd__FP4Moby(Moby *section);
 extern int TRIGGER_CheckPointInside__FPC7TriggerPC4VEC3(const void *trigger, const void *point);
 extern float ClankVehicle_GetSpeed__FPC4Moby(const Moby *moby);
-extern int VehicleSectionEnder_TheEnd__Fv(void);
+extern void VehicleSectionEnder_TheEnd__Fv(void);
 extern unsigned int PAUSEMODE_SetPauseMode__FUibT1(unsigned int mode, unsigned char a, unsigned char b);
 
 void VehicleSectionEnder_Update__FP4Mobyf(Moby *self, float dt)

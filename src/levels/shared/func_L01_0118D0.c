@@ -48,7 +48,7 @@ typedef struct Blend {
 } Blend;
 
 extern float sqrtf(float x);
-extern float *Quat_ConvertToRotMatrix__FP7MATRIX4PC4QUAT(float *m, float *q);
+extern void Quat_ConvertToRotMatrix__FP7MATRIX4PC4QUAT(float *m, float *q);
 extern void func_L01_00B120(float angle_a, float angle_b, float length, Vec3 *out, float *matrix, Vec3 *base);
 extern void func_L01_0116B8(Pose *out, float t, Pose *a, Pose *b);
 

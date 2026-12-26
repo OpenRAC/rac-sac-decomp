@@ -9,10 +9,10 @@ typedef struct AcidSmoke {
     int active;
 } AcidSmoke;
 
-extern char g_acidSmokeCount[];
+extern char g_acidSmokeCount_L10_26ED1C[];
 
 void KillEffect__9AcidSmokeP4Moby(AcidSmoke *self)
 {
     self->active = 0;
-    *(int *)g_acidSmokeCount = *(int *)g_acidSmokeCount - 1;
+    *(int *)g_acidSmokeCount_L10_26ED1C = *(int *)g_acidSmokeCount_L10_26ED1C - 1;
 }

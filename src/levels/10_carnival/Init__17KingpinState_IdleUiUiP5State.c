@@ -81,7 +81,7 @@ typedef struct KingpinState_Idle {
 extern int rand(void);
 extern VEC3 D_L10_002AEAC8[];
 extern void VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(VEC3 *out, const void *matrix, const VEC3 *vector);
-extern int ExpatGuard_InvestigatePos__FP4MobyPC4VEC3UibT3(Moby *guard, const VEC3 *position, unsigned int mode, int first, int second);
+extern void ExpatGuard_InvestigatePos__FP4MobyPC4VEC3UibT3(Moby *guard, const VEC3 *position, unsigned int mode, int first, int second);
 
 /* rand() goes up to 2^31. */
 static __inline__ float RandomRange(float range, float low)

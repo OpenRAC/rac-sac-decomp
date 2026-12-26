@@ -24,7 +24,7 @@ typedef struct GadgetBotInput {
     float speed;                    /* 0x34 */
 } GadgetBotInput;
 
-extern GadgetBotInput L_3D2638;
+extern GadgetBotInput D_L04_003D2638;
 extern unsigned char g_cam_HasBeenUpdated;
 extern MATRIX4 g_cam_worldMat;
 extern const ControllerData *CONTROLLER_GetData__FUi(unsigned int port);
@@ -70,7 +70,7 @@ static __inline__ void ToCamera(VEC3 *out, const VEC3 *in, const MATRIX4 *m)
 
 void GadgetBot_UpdatePlayerInput__FP4MobybPC12SpringParams(Moby *self, int moves, const SpringParams *spring)
 {
-    GadgetBotInput *input = &L_3D2638;
+    GadgetBotInput *input = &D_L04_003D2638;
     const ControllerData *data = CONTROLLER_GetData__FUi(2);
     unsigned int buttons = CONTROLLER_GetButtonsPressedRightNow__FUi(2);
     int lx = CONTROLLER_GetWorldLx__FPC14ControllerData(data);

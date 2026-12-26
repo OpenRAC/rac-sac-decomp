@@ -9,9 +9,9 @@ typedef struct OperaMoby {
     unsigned char state;
 } OperaMoby;
 
-extern OperaMoby *g_butterflyVerse;
+extern OperaMoby *g_butterflyVerse_L18_2141F0;
 
 int OperaButterflyVerse_CanEnd__Fv(void)
 {
-    return g_butterflyVerse->state == 2;
+    return g_butterflyVerse_L18_2141F0->state == 2;
 }

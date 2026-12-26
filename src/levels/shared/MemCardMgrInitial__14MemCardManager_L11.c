@@ -179,7 +179,7 @@ extern const char _vt$t12ApeTFreeList1Z10AglTexture[];
 extern const char D_L11_002B17E0[];
 extern void *_Alloc__6ApeMemUi10ApeMemPooli(unsigned int size, int pool, int align);
 extern void Reset__8ApeLList(void *list);
-extern int Create__11ApeFreeListUiUiP12ApeAllocatorb(ApeFreeList *list, unsigned int count, unsigned int size, void *allocator, int fixed);
+extern void Create__11ApeFreeListUiUiP12ApeAllocatorb(ApeFreeList *list, unsigned int count, unsigned int size, void *allocator, int fixed);
 extern AglTexture *GetFirstObject__t12ApeTFreeList1Z10AglTexture(ApeFreeList *list);
 extern AglTexture *GetNextObject__t12ApeTFreeList1Z10AglTextureP10AglTexture(ApeFreeList *list, AglTexture *t);
 

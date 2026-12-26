@@ -173,7 +173,7 @@ extern tPAUSEMENU g_LevelStartupMainMenu;
 
 extern AglTexture *GetFrontEndTextureID__14DrawObjManagerUi(unsigned int index);
 extern DrawObj *HUD_DrawRectangleSimpleArea__FssssUi(short x0, short y0, short x1, short y1, unsigned int color);
-extern int HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(AglTexture *texture, short x0, short y0, short x1, short y1, unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned int color);
+extern DrawObj *HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(AglTexture *texture, short x0, short y0, short x1, short y1, unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned int color);
 extern void PAUSEMENU_Render__FP10tPAUSEMENU(tPAUSEMENU *menu);
 
 void LEVELSTARTUP_MainMenuRender__Fv(void)

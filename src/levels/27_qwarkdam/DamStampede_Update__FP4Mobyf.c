@@ -92,7 +92,7 @@ extern void CAMDRIVER_SetCollision__FbN20(int a, int b, int c);
 extern void CAMDRIVER_EnableControl__Fb(int enable);
 extern void CONTROLLER_SetActiveContext__FUi(unsigned int context);
 extern int rand(void);
-extern Moby *DamCow_Spawn__FPC4VEC2P5Curve(const VEC2 *pos, Curve *curve);
+extern void DamCow_Spawn__FPC4VEC2P5Curve(const VEC2 *pos, Curve *curve);
 extern MobyType *DamCow_GetType__Fv(void);
 extern const VEC3 *GAMETARGET_GetTargetPos__Fv(void);
 extern void GCP_EnableHealthRegen__Fb(int enable);

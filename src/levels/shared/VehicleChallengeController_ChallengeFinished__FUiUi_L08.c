@@ -23,7 +23,7 @@ extern SkillPointTempData g_skillPointTempData;
 extern void VehicleSectionStarter_Reset__Fv(void);
 extern unsigned int PAUSEMODE_SetPauseMode__FUibT1(unsigned int mode, unsigned char a, unsigned char b);
 extern void GLOBAL_SetFlagBit__FUiUcUc(unsigned int index, unsigned char value, unsigned char bit);
-extern int HUD_oneLiner__FPCcUi(const char *text, unsigned int id);
+extern void HUD_oneLiner__FPCcUi(const char *text, unsigned int id);
 extern void VehicleChallengeGlobal_SetChallengeWon__FUiUi(unsigned int challenge, unsigned int result);
 
 /* A skill point whose counter has started, but has not reached its end, is won. */

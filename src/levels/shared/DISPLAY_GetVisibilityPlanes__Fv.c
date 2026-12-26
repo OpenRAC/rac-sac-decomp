@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g_visibilityPlanes;
+extern int g_pCurrentClipPlanes;
 
 int DISPLAY_GetVisibilityPlanes__Fv(void)
 {
-    return g_visibilityPlanes;
+    return g_pCurrentClipPlanes;
 }

@@ -55,7 +55,7 @@ extern const struct BendyLineParams D_L03_002D7C00;
 extern Moby *MOBY_CreateMoby__FUiUiPC7MATRIX4Uc(unsigned int type, unsigned int id,
     const MATRIX4 *matrix, int form);
 extern unsigned int PlasmaWhipShared_GetLineColor__Fv(void);
-extern int BendyLine_Start__FP10Line_GroupiPC4VEC3iPC15BendyLineParamsUi(void *line, int system,
+extern void BendyLine_Start__FP10Line_GroupiPC4VEC3iPC15BendyLineParamsUi(void *line, int system,
     const VEC3 *points, int count, const struct BendyLineParams *params, unsigned int color);
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *moby,
     const SOUND_ASSET_HANDLE *sound, float volume, float pitch, int b, float dist,

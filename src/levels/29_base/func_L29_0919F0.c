@@ -158,7 +158,7 @@ extern DrawObjManagerRef _14DrawObjManager$s_singletonInstance;
 extern unsigned int D_L29_0026F548;
 extern unsigned int D_L29_0026F550;
 extern AglTexture *GetTextureIDUseTxtName__14DrawObjManagerUi(unsigned int hash);
-extern int HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(AglTexture *texture, short x0, short y0, short x1, short y1, unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned int color);
+extern DrawObj *HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(AglTexture *texture, short x0, short y0, short x1, short y1, unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned int color);
 static __inline__ void SetVignette(DrawObjManager *mgr, int on) { mgr->vignette = on; }
 
 void func_L29_0919F0(void)

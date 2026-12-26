@@ -29,7 +29,7 @@ typedef struct PVSHeader {
 extern ApeWorldGlobals _8ApeWorld$s_Globals;
 extern const char D_FE_00134330[];
 extern void *memset(void *dst, int value, u32 size);
-extern int Read__Q23IFF7CReaderRUcPCc(CReader *reader, unsigned char *value, const char *name);
+extern void Read__Q23IFF7CReaderRUcPCc(CReader *reader, unsigned char *value, const char *name);
 extern int Read__Q23IFF7CReaderRUsPCc(CReader *reader, unsigned short *value, const char *name);
 
 /* The chunk starts with an unnamed byte that is not kept. */

@@ -44,7 +44,7 @@ typedef struct {
 } GondolaEnemyState;
 
 extern int Lvl04ChaseGondola_IsInEnemyBounds__FP4MobyP4VEC3b(Moby *gondola, void *position, int clamp);
-extern int Knockback_RestrictNavigate__FPvP4MobyPC4VEC3P13KnockbackData(void *context, Moby *moby, const VEC3 *from, void *knockback);
+extern void Knockback_RestrictNavigate__FPvP4MobyPC4VEC3P13KnockbackData(void *context, Moby *moby, const VEC3 *from, void *knockback);
 
 void ExpatGondola_KockbackRestrictNavigate__FPvP4MobyPC4VEC3P13KnockbackData(void *context, Moby *moby, const VEC3 *from, void *knockback)
 {

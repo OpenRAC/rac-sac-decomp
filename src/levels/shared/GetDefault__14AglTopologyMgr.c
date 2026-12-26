@@ -75,7 +75,7 @@ extern u32 GenerateHash32__7ApeHashPCc(const char *text);
 extern AglShaderProfile *Find__16AglShaderProfileRC10ApeHashStr(const ApeHashStr *name);
 extern AglMaterial *Create__14AglMaterialMgrP16AglShaderProfile(AglShaderProfile *profile);
 extern AglSubMesh *CreateSphereIdx__14AglSubMeshUtilP11AglMaterialii(AglMaterial *material, int slices, int stacks);
-extern int AddMesh__11AglTopologyR10AglSubMeshP11AglMaterial(AglTopology *self, AglSubMesh *mesh, AglMaterial *material);
+extern void AddMesh__11AglTopologyR10AglSubMeshP11AglMaterial(AglTopology *self, AglSubMesh *mesh, AglMaterial *material);
 
 static __inline__ void InitFreeList(ApeFreeList *list, const char *name)
 {

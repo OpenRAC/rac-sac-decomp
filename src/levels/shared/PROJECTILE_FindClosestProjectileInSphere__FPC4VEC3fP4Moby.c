@@ -25,8 +25,8 @@ typedef struct TrackedType {
     unsigned int count;
 } TrackedType;
 
-extern unsigned int g_trackedCount;
-extern TrackedType *g_trackedTable[];
+extern unsigned int g_trackedCount_L01_26D0C8;
+extern TrackedType *g_trackedTable_L01_3B3238[];
 extern int func_L13_12E048(Moby *moby, Moby *ignore);
 
 Moby *PROJECTILE_FindClosestProjectileInSphere__FPC4VEC3fP4Moby(
@@ -41,14 +41,14 @@ Moby *PROJECTILE_FindClosestProjectileInSphere__FPC4VEC3fP4Moby(
     best = 1.0e30f;
     found = 0;
 
-    for (i = 0; i < g_trackedCount; i++) {
+    for (i = 0; i < g_trackedCount_L01_26D0C8; i++) {
         TrackedType *type;
         Moby *instances;
         Moby *p;
         Moby *end;
         VEC3 *mpos;
 
-        type = g_trackedTable[i];
+        type = g_trackedTable_L01_3B3238[i];
         instances = type->instances;
         end = instances + type->count;
         p = instances;

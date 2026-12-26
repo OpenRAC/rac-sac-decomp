@@ -282,7 +282,7 @@ extern int MOBYCOLL_CollideDownRayWithWorldFilterMoby__FPfP15CollSurfaceInfoPC4V
     float *distance, CollSurfaceInfo *surface, const VEC3 *origin, float length, int category, int mask,
     Moby *filter);
 extern int MOBY_InitMobyLink__FP8MobyLinkb(MobyLink *link, int allowMissing);
-extern int EnemyWave_Add__FP4MobyT0PFP4Moby_v(Moby *wave, Moby *moby, void (*spawn)(Moby *));
+extern void EnemyWave_Add__FP4MobyT0PFP4Moby_v(Moby *wave, Moby *moby, void (*spawn)(Moby *));
 extern void Init__18BasicActivatedIdlePC24BasicActivatedIdleConfigP5State(BasicActivatedIdle *self,
                                                                          const void *config, State *next);
 extern void Init__19EnemyPatrolNavigatePC17EnemyPatrolConfigP5CurveP8NavigatePC14NavigateParamsUiP4Moby(

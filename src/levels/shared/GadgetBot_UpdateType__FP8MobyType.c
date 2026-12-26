@@ -80,7 +80,7 @@ extern int D_L04_00289A24;              /* particle emitter of the marker */
 extern CircleConfig D_L04_003CD938[];   /* one marker per command */
 extern GBP_PlayerData D_L04_003D2638;
 
-extern int SCRNQUICKSEL_RefreshMode__Fi(int mode);
+extern void SCRNQUICKSEL_RefreshMode__Fi(int mode);
 extern int SCRNQUICKSEL_GetLastRingSelection__FUi(unsigned int mode);
 extern void SCRNQUICKSEL_ResetLastRingSelection__FUi(unsigned int mode);
 extern void GadgetBot_UpdatePlayerSwitching__FP8MobyType(MobyType *type);

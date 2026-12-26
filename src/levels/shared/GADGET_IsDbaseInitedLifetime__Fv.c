@@ -9,9 +9,9 @@ typedef struct Dbase {
     int flags;
 } Dbase;
 
-extern Dbase *g_dbase;
+extern Dbase *pGV;
 
 int GADGET_IsDbaseInitedLifetime__Fv(void)
 {
-    return g_dbase->flags & 1;
+    return pGV->flags & 1;
 }

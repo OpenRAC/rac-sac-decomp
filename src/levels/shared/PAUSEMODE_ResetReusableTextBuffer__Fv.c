@@ -4,10 +4,10 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern char g_reusableTextBuffer[];
-extern char *g_reusableTextBufferPtr;
+extern char g_reusableTextBuffer_FE_1B27D8[];
+extern char *g_TextBuffAllocCounter;
 
 void PAUSEMODE_ResetReusableTextBuffer__Fv(void)
 {
-    g_reusableTextBufferPtr = g_reusableTextBuffer;
+    g_TextBuffAllocCounter = g_reusableTextBuffer_FE_1B27D8;
 }

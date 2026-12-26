@@ -210,7 +210,7 @@ extern void GCSSOUND_Play__F17GCSSOUND_SourceIDPC4VEC3P15GCSSOUND_HandlebT3(int 
 extern void GCSSOUND_LoopFaderUpdate__FP15GCSSOUND_HandlePC4VEC3f(GCSSOUND_Handle *sound, const VEC3 *pos, float volume);
 extern int GCSHIP_AnimGetActive__Fv(void);
 extern void GCSHIP_AnimSetSpeed__Ff(float speed);
-extern int HUD_DrawRectangleSimpleArea__FssssUi(short x, short y, short w, short h, unsigned int color);
+extern DrawObj *HUD_DrawRectangleSimpleArea__FssssUi(short x, short y, short w, short h, unsigned int color);
 extern void GCLASER_ControlDown__FP4Moby(Moby *laser);
 
 /* Sine of an angle in [-pi, pi] from its cosine. */

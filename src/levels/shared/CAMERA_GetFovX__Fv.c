@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern float g_fovX;
+extern float g_fovX_FE_13F638;
 
 float CAMERA_GetFovX__Fv(void)
 {
-    return g_fovX;
+    return g_fovX_FE_13F638;
 }

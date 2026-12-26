@@ -27,10 +27,13 @@ typedef struct DryerParams {
 typedef struct DryerState {
     VEC3 home;                  /* 0x00 */
     float height;               /* 0x0C */
-    Moby *enemies[48];          /* 0x10 */
+    Moby *enemies[12];          /* 0x10 */
+    float heights[12];          /* 0x40 */
+    float radii[12];            /* 0x70 */
+    float angles[12];           /* 0xA0 */
     unsigned int enemyCount;    /* 0xD0 */
-    int unk_D4;                 /* 0xD4 */
-    int unk_D8;                 /* 0xD8 */
+    unsigned int suckedCount;   /* 0xD4 */
+    float emitCount;            /* 0xD8 */
     unsigned int burnSound;     /* 0xDC */
     unsigned char deactivated;  /* 0xE0 */
 } DryerState;
@@ -67,9 +70,9 @@ int Arena4Dryer_Init__FP4Moby(Moby *self)
     for (i = 0; i < 12; i++)
         state->enemies[i] = 0;
     state->enemyCount = 0;
-    state->unk_D4 = 0;
+    state->suckedCount = 0;
     state->height = 0.0f;
-    state->unk_D8 = 0;
+    state->emitCount = 0.0f;
     state->deactivated = 0;
     state->burnSound = 0;
     CopyVec(&state->home, &params->tie->pos);

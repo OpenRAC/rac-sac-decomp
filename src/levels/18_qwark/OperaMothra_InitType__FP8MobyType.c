@@ -20,14 +20,14 @@ typedef void *(*PAR_UpdateFn)(void *data, int unused, const struct PAR_Group *gr
                               const struct PAR_UpdateAndTesselateContext *context);
 
 extern int g_ParticleTextureHandles[];
-extern float L_214438;
-extern float L_21443C;
-extern int L_214440;
-extern int L_214444;
-extern int L_214448;
-extern int L_21444C;
-extern SOUND_ASSET_HANDLE L_34AFC0[];
-extern const unsigned int L_24CF00[];
+extern float D_L18_00214438;
+extern float D_L18_0021443C;
+extern int D_L18_00214440;
+extern int D_L18_00214444;
+extern int D_L18_00214448;
+extern int D_L18_0021444C;
+extern SOUND_ASSET_HANDLE D_L18_0034AFC0[];
+extern const unsigned int D_L18_0024CF00[];
 extern float cosf(float x);
 extern float sqrtf(float x);
 
@@ -64,20 +64,20 @@ static __inline__ void SinCos2(float angle, float *sine, float *cosine)
 
 void OperaMothra_InitType__FP8MobyType(struct MobyType *type)
 {
-     SinCos2(0.2f, &L_214438, &L_21443C); 
-    L_214440 = EnergyCharge_Register__FUi(
+     SinCos2(0.2f, &D_L18_00214438, &D_L18_0021443C);
+    D_L18_00214440 = EnergyCharge_Register__FUi(
         DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(
             24, g_ParticleTextureHandles[187], 0, 1, 1, 1, 0, 3, 10, 0));
-    L_214444 =
+    D_L18_00214444 =
         Line_RegisterSystem__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode14DRAW_BloomMode14DRAW_BlendModePFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_i(
             16, g_ParticleTextureHandles[7], 0, 0, 0, 3,
             Line_UpdateAndTesselate__FPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext);
-    L_214448 = FIRESMOKE_RegisterSystem__FUi(
+    D_L18_00214448 = FIRESMOKE_RegisterSystem__FUi(
         DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(
             20, g_ParticleTextureHandles[99], 0, 0, 1, 1, 0, 7, 0, 0));
-    L_21444C = Sparkle_Register__FUi(
+    D_L18_0021444C = Sparkle_Register__FUi(
         DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(
             16, g_ParticleTextureHandles[19], 0, 0, 1, 1, 0, 3, 0, 0));
     SecurityLaserBeam_Init__Fv();
-    LOADER_FindSounds__FP18SOUND_ASSET_HANDLEUiPCUii(L_34AFC0, 0x6DBE0EA3, L_24CF00, 7);
+    LOADER_FindSounds__FP18SOUND_ASSET_HANDLEUiPCUii(D_L18_0034AFC0, 0x6DBE0EA3, D_L18_0024CF00, 7);
 }

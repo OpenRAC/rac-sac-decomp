@@ -25,7 +25,7 @@ typedef struct AglTextureBase {
     unsigned short changed;                 /* 0xC4 */
 } AglTextureBase;
 
-extern void *__as__10AgxTexturei(void *self, int value);
+extern void __as__10AgxTexturei(void *self, int value);
 
 void Reset__14AglTextureBase(AglTextureBase *self)
 {

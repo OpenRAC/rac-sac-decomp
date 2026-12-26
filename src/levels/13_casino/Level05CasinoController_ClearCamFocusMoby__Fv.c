@@ -14,9 +14,9 @@ typedef struct Moby {
     CasinoVars *vars;
 } Moby;
 
-extern Moby *g_casinoController;
+extern Moby *g_casinoController_L13_25F1CC;
 
 void Level05CasinoController_ClearCamFocusMoby__Fv(void)
 {
-    g_casinoController->vars->camFocus = 0;
+    g_casinoController_L13_25F1CC->vars->camFocus = 0;
 }

@@ -66,10 +66,10 @@ typedef struct SpringParams { float unk_00, unk_04, unk_08; } SpringParams;
 extern const SpringParams D_L16_002B77DC;
 extern const float D_L16_002B77E8;
 extern int GU_FollowCurveSmooth__FP4VEC4P4VEC3PC5CurvePUcffbT1PfT6(VEC4 *pos, VEC3 *target, const Curve *curve, unsigned char *point, float speed, float smooth, int forwards, VEC3 *dir, float *moved, int loop);
-extern int GU_RotateTowardsPos__FP7MATRIX4PfT1PC4VEC3RC12SpringParams(MATRIX4 *matrix, float *speed, float *angle, const VEC3 *target, const SpringParams *spring);
-extern int GU_DamageBreakables__FPC4VEC3fUi(const VEC4 *pos, float radius, unsigned int flags);
+extern float GU_RotateTowardsPos__FP7MATRIX4PfT1PC4VEC3RC12SpringParams(MATRIX4 *matrix, float *speed, float *angle, const VEC3 *target, const SpringParams *spring);
+extern void GU_DamageBreakables__FPC4VEC3fUi(const VEC4 *pos, float radius, unsigned int flags);
 extern int GU_ClampToFloor__FP4VEC3fPfb(VEC4 *pos, float height, float *floor, int snap);
-extern int BoltThief_Moved__FP4Moby(Moby *moby);
+extern void BoltThief_Moved__FP4Moby(Moby *moby);
 extern int MOBY_CheckMobyAnimDone__FPC4Mobyb(const Moby *moby, int check_loop);
 extern void ChangeSubstate__16BoltThief_PatrolUi(BoltThief_Patrol *self, unsigned int substate);
 

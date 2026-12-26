@@ -23,11 +23,10 @@ typedef struct VEC4 {
     float w;
 } VEC4;
 
-extern void MOBY_GetMobyTargetPos__FPC4MobyPC4VEC3bT2(Moby *moby, VEC3 *pos,
-                                                     int flag);
+extern void MOBY_GetMobyTargetPos__FPC4MobyP4VEC3bT2(Moby *moby, VEC3 *pos, int flag);
 
 void MOBY_GetMobyTargetPos__FPC4MobyP4VEC4bT2(Moby *moby, VEC4 *out, int flag)
 {
-    MOBY_GetMobyTargetPos__FPC4MobyPC4VEC3bT2(moby, (VEC3 *)out, flag);
+    MOBY_GetMobyTargetPos__FPC4MobyP4VEC3bT2(moby, (VEC3 *)out, flag);
     out->w = 1.0f;
 }

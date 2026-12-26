@@ -7,7 +7,7 @@
  */
 
 extern void * g_pActivePlayer;
-extern int PLAYER_ShowPlayer__FP6PLAYERb(int a, int b);
+extern void PLAYER_ShowPlayer__FP6PLAYERb(int a, int b);
 
 void PLAYER_ShowPlayer__Fb(void *value)
 {

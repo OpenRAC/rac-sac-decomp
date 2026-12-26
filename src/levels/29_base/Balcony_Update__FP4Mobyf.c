@@ -70,7 +70,8 @@ extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *self,
                                                                  float volume, float pitch, int a,
                                                                  float distance, unsigned char b,
                                                                  int c);
-extern int AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d,
+struct AudioEvent;
+extern struct AudioEvent *AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d,
                                               const VEC3 *pos, unsigned int e, int f);
 extern void Balcony_ClearQueue__FP4Moby(Moby *self);
 extern void Balcony_HelpCheck__FP4Moby(Moby *self);

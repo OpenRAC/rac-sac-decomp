@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern unsigned char g_dbaseInitedForThisLevel;
+extern unsigned char g_dbaseInitedForThisLevel_FE_0F4D48;
 
 unsigned char GADGET_IsDbaseInitedForThisLevel__Fv(void)
 {
-    return g_dbaseInitedForThisLevel;
+    return g_dbaseInitedForThisLevel_FE_0F4D48;
 }

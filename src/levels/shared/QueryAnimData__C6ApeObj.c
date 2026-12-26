@@ -9,9 +9,9 @@ typedef struct {
     void *animMatrix;
 } ApeObj;
 
-extern char g_defaultAnimMatrix;
+extern char _6ApeObj$s_unitAnimMtx;
 
 int QueryAnimData__C6ApeObj(ApeObj *self)
 {
-    return self->animMatrix != &g_defaultAnimMatrix;
+    return self->animMatrix != &_6ApeObj$s_unitAnimMtx;
 }

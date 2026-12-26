@@ -10,10 +10,10 @@ typedef struct {
 } GlobalVars;
 
 extern GlobalVars *pGV;
-extern int g_startupLevel;
+extern int g_UpdateLoopState;
 
-void LEVELSTARTUP_Init__Fi(int level)
+void LEVELSTARTUP_Init__Fi(int state)
 {
     pGV->levelId = 0;
-    g_startupLevel = level;
+    g_UpdateLoopState = state;
 }

@@ -13,7 +13,7 @@ extern unsigned int D_L11_002852E4;
 extern char D_L11_002852F0[];
 extern unsigned int DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(int layer, int texture, int zwrite, int colorKey, int alphaKey, int wrap, int bloom, int blend, int format, int prim);
 extern unsigned int GCSPAR_StreckRegisterParticleSystem__FUi(unsigned int material);
-extern int GCSPAR_RefreshStreckConfig__FP26GCSPAR_StreckEmitterConfig(void *config);
+extern void GCSPAR_RefreshStreckConfig__FP26GCSPAR_StreckEmitterConfig(void *config);
 
 void Lvl04GondolaChaseCtrl_InitType__FP8MobyType(MobyType *type)
 {

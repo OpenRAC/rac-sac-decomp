@@ -64,7 +64,7 @@ typedef struct CameraFrame {
     VEC3 position;                  /* 0x24 */
 } CameraFrame;
 
-extern CameraFrame L_3A3078;
+extern CameraFrame D_L24_003A3078;
 extern float sqrtf(float x);
 extern void DISPLAY_ClipRayByFrustum__FPfT0PC4VEC3T2ff(float *low, float *high, const VEC3 *origin, const VEC3 *direction, float length, float radius);
 extern void DRAW_AlignVertexBuffer__Fi(int alignment);
@@ -165,7 +165,7 @@ static __inline__ int IsTooShort(int count)
 
 GCS_FIRECRACKER_SortedTrailActor *GCSLASER_DrawTrail__FPC17GCSLASER_InstancePC4VEC3fPC15GCSLASER_ConfigfPC7MATRIX3(const GCSLASER_Instance *beam, const VEC3 *direction, float length, const GCSLASER_Config *style, float fade, const MATRIX3 *axes)
 {
-    const CameraFrame *frame = &L_3A3078;
+    const CameraFrame *frame = &D_L24_003A3078;
     VEC3 side;
     VEC2 waves[3];
     VEC3 across;

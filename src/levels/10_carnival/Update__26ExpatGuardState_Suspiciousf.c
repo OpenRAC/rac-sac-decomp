@@ -57,8 +57,8 @@ typedef struct NavigateParams NavigateParams;
 extern const NavigateParams *ExpatShared_GetNavParamsRun__Fv(void);
 extern int ExpatGuard_GoToPoint__FP4MobyPC14NavigateParams(Moby *moby, const NavigateParams *params);
 extern int GU_ClampToFloor__FP4VEC3fPfb(VEC3 *position, float height, float *floor, int snap);
-extern int ExpatGuard_Moved__FP4Moby(Moby *moby);
-extern int ExpatShared_UpdateIdleAnim__FP4Mobyf(Moby *moby, float blend);
+extern void ExpatGuard_Moved__FP4Moby(Moby *moby);
+extern void ExpatShared_UpdateIdleAnim__FP4Mobyf(Moby *moby, float blend);
 extern void ChangeSubstate__26ExpatGuardState_SuspiciousUi(ExpatGuardState_Suspicious *self, unsigned int substate);
 
 void Update__26ExpatGuardState_Suspiciousf(ExpatGuardState_Suspicious *self, float dt)

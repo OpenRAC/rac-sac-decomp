@@ -9,9 +9,9 @@ typedef struct GadgetBotCtrl {
     int *navAvoids;
 } GadgetBotCtrl;
 
-extern GadgetBotCtrl *g_gadgetBot;
+extern GadgetBotCtrl *g_gadgetBot_L20_2069E4;
 
 int GadgetBotController_GetNavAvoids__Fv(void)
 {
-    return *g_gadgetBot->navAvoids;
+    return *g_gadgetBot_L20_2069E4->navAvoids;
 }

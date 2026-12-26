@@ -96,14 +96,14 @@ typedef struct InstanceArray {
     unsigned short count;                   /* 0x04 */
 } InstanceArray;
 
-extern char L_24868C;
-extern InstanceArray L_251730;
-extern LightNode L_251748[12];
-extern LightList L_251808;
-extern const char L_133E28[];
-extern const char L_134D48[];
-extern const char L_134E18[];
-extern const char L_134E40[];
+extern char D_FE_0024868C;
+extern InstanceArray D_FE_00251730;
+extern LightNode D_FE_00251748[12];
+extern LightList D_FE_00251808;
+extern const char D_FE_00133E28[];
+extern const char D_FE_00134D48[];
+extern const char D_FE_00134E18[];
+extern const char D_FE_00134E40[];
 extern void Printf__6ApeLogPCce(const char *format, ...);
 extern void InsertBefore__8ApeLListP12ApeLListNodeT1(LightList *self, LightNode *node, LightNode *place);
 
@@ -124,7 +124,7 @@ static __inline__ int Count(const LightList *self)
 
 static __inline__ LightInRange *At(int i)
 {
-    return &L_251748[i].value;
+    return &D_FE_00251748[i].value;
 }
 
 static __inline__ int Touches(const Sphere *a, const Sphere *b)
@@ -169,52 +169,52 @@ void FindLocalLights__11ApeInstance(ApeInstance *self)
     LightNode *other;
     int i;
 
-    if (!L_24868C) {
-        L_24868C = 1;
-        Printf__6ApeLogPCce(L_133E28, L_134D48, 0x149, L_134E18, L_134E40);
+    if (!D_FE_0024868C) {
+        D_FE_0024868C = 1;
+        Printf__6ApeLogPCce(D_FE_00133E28, D_FE_00134D48, 0x149, D_FE_00134E18, D_FE_00134E40);
     }
     self->lights->count = self->lights->fixedCount;
     if (self->lights->count == 4) {
         return;
     }
-    if (L_251730.count == 0) {
+    if (D_FE_00251730.count == 0) {
         return;
     }
-    left = L_251730.count;
-    L_251808.head = L_251808.tail = 0;
-    L_251808.count = 0;
+    left = D_FE_00251730.count;
+    D_FE_00251808.head = D_FE_00251808.tail = 0;
+    D_FE_00251808.count = 0;
     left--;
-    next = *Place(&L_251730, left);
+    next = *Place(&D_FE_00251730, left);
     do {
         light = next;
-        next = Next(&L_251730, &left);
+        next = Next(&D_FE_00251730, &left);
         if ((light->flags & (1UL << 32)) && (self->groups & light->groups) && Touches(&self->sphere, &light->sphere)) {
             AVec3 delta;
             AVec3 copy;
-            int count = Count(&L_251808);
+            int count = Count(&D_FE_00251808);
             float distance;
 
             Subtract(&delta, &self->position, &light->position);
             {
-                LightInRange *entry = &L_251748[count].value;
+                LightInRange *entry = &D_FE_00251748[count].value;
 
                 entry->light = light;
                 distance = LengthSquared(&delta);
                 EeVuStore(&copy, EeVuLoad(&delta));
                 entry->distance = distance;
             }
-            for (node = L_251808.head; node != 0; node = node->next) {
+            for (node = D_FE_00251808.head; node != 0; node = node->next) {
                 if (At(count)->distance < node->value.distance) {
                     break;
                 }
             }
-            InsertBefore__8ApeLListP12ApeLListNodeT1(&L_251808, &L_251748[count], node);
+            InsertBefore__8ApeLListP12ApeLListNodeT1(&D_FE_00251808, &D_FE_00251748[count], node);
             if (count == 11) {
                 next = 0;
             }
         }
     } while (next != 0);
-    for (other = L_251808.head; other != 0 && self->lights->count < 4u; other = other->next) {
+    for (other = D_FE_00251808.head; other != 0 && self->lights->count < 4u; other = other->next) {
         AddLight(self->lights, &other->value);
     }
     for (i = self->lights->count; i < 4; i++) {

@@ -88,7 +88,7 @@ typedef struct AglTopology AglTopology;
 
 extern AglTopology *__11AglTopology(AglTopology *self);
 extern void Process__Q23IFF7CReaderPv(CReader *reader, void *object);
-extern int PreProcess__11AglTopology(AglTopology *self);
+extern void PreProcess__11AglTopology(AglTopology *self);
 
 /* Allocates an object of the class from its free list. */
 static __inline__ AglTopology *NewAglTopology(void)

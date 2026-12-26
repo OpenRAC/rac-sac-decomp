@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g_zillaBotBldgCount;
+extern int g_zillaBotBldgCount_L05_203630;
 
 void ZillaBotBldg_Term__FP4Moby(void *unused)
 {
-    g_zillaBotBldgCount--;
+    g_zillaBotBldgCount_L05_203630--;
 }

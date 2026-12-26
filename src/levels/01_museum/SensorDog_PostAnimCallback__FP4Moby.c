@@ -47,7 +47,8 @@ extern void AnimTranslator_PostAnim__FP14AnimTranslatorP4MobyP7MATRIX4(AnimTrans
 extern void MOBY_GetBoneWorldMatrix__FPC4MobyP7MATRIX4UibT3(const Moby *moby, MATRIX4 *matrix, unsigned int bone,
     int flag, int flag2);
 extern void VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(VEC4 *out, const MATRIX4 *matrix, const VEC4 *in);
-extern int DRAW_Draw2DCard__FPC4VEC3UiffUiif(const VEC4 *pos, unsigned int material, float width, float height,
+struct DrawObj;
+extern struct DrawObj *DRAW_Draw2DCard__FPC4VEC3UiffUiif(const VEC4 *pos, unsigned int material, float width, float height,
     unsigned int color, int flags, float offset);
 extern void PostAnimCallback__21EffectCallbackManagerP4Moby(EffectCallbackManager *self, Moby *moby);
 

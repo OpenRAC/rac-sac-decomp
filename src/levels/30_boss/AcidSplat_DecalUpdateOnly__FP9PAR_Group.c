@@ -49,7 +49,7 @@ extern int rand(void);
 extern float sqrtf(float x);
 extern const VEC3 G_UpVector;
 extern unsigned int D_L30_0029A208[2];
-extern int SparkSprite_Spawn__FUiPC4VEC3T1ffffffUif14DRAW_BlendModeUifbT14_i(unsigned int kind, const VEC3 *pos,
+extern void SparkSprite_Spawn__FUiPC4VEC3T1ffffffUif14DRAW_BlendModeUifbT14_i(unsigned int kind, const VEC3 *pos,
     const VEC3 *velocity, float size, float sizeRate, float life, float fadeTime, float spin, float gravity,
     unsigned int color, float drag, int blend, unsigned int texture, float unk13, int unk14, int unk15, int unk16);
 

@@ -43,7 +43,7 @@ extern AglGlobals gaglGlobals;
 extern void Play__12AglMovieBase(AglMovie *self);
 extern void Ps2BinkBufferSetOffset__8AglMovieP13PS2BINKBUFFERii(PS2BINKBUFFER *buffer, int x, int y);
 extern int Ps2BinkBufferLock__8AglMovieP13PS2BINKBUFFER(PS2BINKBUFFER *buffer);
-extern int Ps2BinkBufferUnlock__8AglMovieP13PS2BINKBUFFER(PS2BINKBUFFER *buffer);
+extern void Ps2BinkBufferUnlock__8AglMovieP13PS2BINKBUFFER(PS2BINKBUFFER *buffer);
 extern void Ps2BinkBufferBlit__8AglMovieP13PS2BINKBUFFER(AglMovie *self, PS2BINKBUFFER *buffer);
 extern int BinkWait(Bink *bink);
 extern int BinkDoFrame(Bink *bink);

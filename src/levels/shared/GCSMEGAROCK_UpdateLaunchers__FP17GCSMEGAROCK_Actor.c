@@ -41,7 +41,7 @@ typedef struct GCSMEGAROCK_Actor {
     GCSMEGAROCK_Launcher launchers[2]; /* 0x590 */
 } GCSMEGAROCK_Actor;
 
-extern const DoorVolume L_25BF98[];
+extern const DoorVolume D_L24_0025BF98[];
 
 extern int GCSMEGAROCK_LauncherSpawn__FP20GCSMEGAROCK_LauncherPC14GCS_WaveConfigPC4VEC3N22PC8MATRIX43i(
     GCSMEGAROCK_Launcher *launcher, const GCS_WaveConfig *wave, const VEC3 *direction,
@@ -57,7 +57,7 @@ void GCSMEGAROCK_UpdateLaunchers__FP17GCSMEGAROCK_Actor(GCSMEGAROCK_Actor *self)
     int i;
 
     for (i = 0; i < 1; i++) {
-        const DoorVolume *volume = &L_25BF98[i];
+        const DoorVolume *volume = &D_L24_0025BF98[i];
         const VEC3 *center = &volume->center;
         const VEC3 *extent = &volume->extent;
         GCSMEGAROCK_Launcher *launcher = &self->launchers[i];

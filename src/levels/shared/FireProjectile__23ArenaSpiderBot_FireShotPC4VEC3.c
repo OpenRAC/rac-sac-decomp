@@ -42,7 +42,7 @@ typedef struct FireShot {
 } FireShot;
 
 extern const VEC3 *ENEMYTARGET_GetTargetPos__FUi(unsigned int index);
-extern int ENEMYTARGET_GetAimPos__FUiP4VEC3(unsigned int index, VEC3 *out);
+extern void ENEMYTARGET_GetAimPos__FUiP4VEC3(unsigned int index, VEC3 *out);
 extern int GU_ClampToFloor__FP4VEC3fPfb(VEC3 *position, float height, float *floor, int snap);
 extern Moby *ArenaSpiderbotShot_Fire__FP4MobyPC4VEC3T1(Moby *owner, const VEC3 *position, const VEC3 *direction);
 extern float sqrtf(float x);

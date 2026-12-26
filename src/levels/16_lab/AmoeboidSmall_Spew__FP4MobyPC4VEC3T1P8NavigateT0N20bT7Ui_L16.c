@@ -86,9 +86,9 @@ extern int D_L16_00275C60;
 
 extern float sqrtf(float x);
 extern Moby *MOBY_CreateMoby__FUiUiPC7MATRIX4Uc(unsigned int type, unsigned int id, const MATRIX4 *matrix, unsigned char mode);
-extern int MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int a, int b, int c);
+extern void MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int a, int b, int c);
 extern void SetActiveState__12StateMachineP5State(StateMachine *machine, State *state);
-extern int SetParent__20AmoeboidSmall_SpewedP4Moby(AmoeboidSmall_Spewed *state, Moby *parent);
+extern void SetParent__20AmoeboidSmall_SpewedP4Moby(AmoeboidSmall_Spewed *state, Moby *parent);
 extern void EmitParticles__FiPC18STREAK_ConeEmitteriff(int system, const STREAK_ConeEmitter *emitter, int count, float age, float step);
 
 static __inline__ void Normalize(VEC4 *v)

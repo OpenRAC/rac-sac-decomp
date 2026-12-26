@@ -47,7 +47,8 @@ extern void GU_DamageInSphere__FPC4VEC3ffP4MobyUiUiUi14MobyDamageType18MobyDamag
     unsigned int damageAmount, int type, int strength, unsigned int extra);
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *moby, const SOUND_ASSET_HANDLE *sound, float volume,
     float pitch, int b, float dist, unsigned char c, int d);
-extern int AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos, unsigned int e, int f);
+struct AudioEvent;
+extern struct AudioEvent *AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos, unsigned int e, int f);
 extern void MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int flag1, int flag2, int flag3);
 
 static __inline__ void CreateAudioEvent(const AudioEventConfig *config, const VEC3 *pos)

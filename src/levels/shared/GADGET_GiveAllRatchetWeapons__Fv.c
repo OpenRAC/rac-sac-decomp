@@ -7,7 +7,8 @@
  * ownership status (quick-select members are not flagged) and fills its ammo.
  */
 
-extern int GADGET_IsWeapon__FUi(unsigned int id);
+struct GadgetInfo;
+extern struct GadgetInfo *GADGET_IsWeapon__FUi(unsigned int id);
 extern unsigned char GLOBALVARS_IsInQuickSelect__FUi(unsigned int id);
 extern void GADGET_SetGadgetOwnershipStatus__FUi24eGADGET_OWNERSHIP_STATUSb(unsigned int id, int status, unsigned char flag);
 extern void GADGET_FillAmmo__FUi(unsigned int id);

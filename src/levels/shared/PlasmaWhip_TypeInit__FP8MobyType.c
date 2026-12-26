@@ -29,7 +29,7 @@ extern int PlasmaWhip_LineUpdateAndTesselate__FPviPC9PAR_GroupPC29PAR_UpdateAndT
 extern int Line_RegisterSystem__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode14DRAW_BloomMode14DRAW_BlendModePFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_i(
     int layer, int texture, int zwrite, int colorkey, int bloom, int blend, LineUpdateFn update);
 extern void PlasmaWhipShared_InitSystems__Fv(void);
-extern int PAR_ReserveMemory__Fi(int size);
+extern void PAR_ReserveMemory__Fi(int size);
 extern void LOADER_FindSounds__FP18SOUND_ASSET_HANDLEUiPCUii(SOUND_ASSET_HANDLE *out,
     unsigned int bank, const unsigned int *ids, int count);
 extern void LOADER_FindSound__FUiUi(SOUND_ASSET_HANDLE *out, unsigned int bank, unsigned int id);

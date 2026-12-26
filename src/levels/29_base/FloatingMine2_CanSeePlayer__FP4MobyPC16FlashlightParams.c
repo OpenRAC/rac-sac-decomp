@@ -53,7 +53,7 @@ typedef struct Moby {
 
 typedef struct FlashlightParams FlashlightParams;
 
-extern int ENEMYTARGET_GetTargetPos__FUiP4VEC3(unsigned int target, VEC3 *pos);
+extern void ENEMYTARGET_GetTargetPos__FUiP4VEC3(unsigned int target, VEC3 *pos);
 extern int Flashlight_Detect__FP10FlashlightPC4VEC3N21b(Flashlight *light, const VEC3 *from, const VEC3 *head,
                                                         const VEC3 *feet, int checkWalls);
 

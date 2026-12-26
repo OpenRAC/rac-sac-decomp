@@ -42,9 +42,9 @@ typedef struct PLAYER {
 
 extern PLAYER *g_pActivePlayer;
 
-extern int PAUSEMODE_ChangeControlContextHackery__FUi(unsigned int mode);
+extern void PAUSEMODE_ChangeControlContextHackery__FUi(unsigned int mode);
 extern void CONTROLLER_SetActiveContext__FUi(unsigned int context);
-extern int HUD_ForceHideAllMainGameHuds__FUi(unsigned int reason);
+extern void HUD_ForceHideAllMainGameHuds__FUi(unsigned int reason);
 extern unsigned int *GLOBALVARS_GetQuickSelectData__Fv(void);
 extern int HUD_SetWidgetVisibility__FUib(unsigned int widget, int visible);
 extern void CHEAT_Reset__Fv(void);

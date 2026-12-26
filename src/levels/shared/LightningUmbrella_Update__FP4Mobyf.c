@@ -114,7 +114,7 @@ extern int MOBY_GetMobyAnim__FPC4Moby(const Moby *moby);
 extern void MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend, int a,
                                                int b, float start);
 extern unsigned int GADGET_IsModInstalled__FUiUi(unsigned int gadget, unsigned int mod);
-extern int LightningStorm_Spawn__FP4MobyPC20LightningStormConfig(
+extern void LightningStorm_Spawn__FP4MobyPC20LightningStormConfig(
     Moby *owner, const LightningStormConfig *config);
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *moby,
                                                                  const SoundHandle *handle,
@@ -123,7 +123,8 @@ extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *moby,
                                                                  int c);
 extern void MOBY_StopSound__FUi(unsigned int sound);
 extern int WEAPON_GetCurrWeapAmmo__FPC6PLAYER(PLAYER *player);
-extern int AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos,
+struct AudioEvent;
+extern struct AudioEvent *AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos,
                                                unsigned int e, unsigned char f);
 
 static __inline__ const unsigned int *Min(const unsigned int *a, const unsigned int *b)

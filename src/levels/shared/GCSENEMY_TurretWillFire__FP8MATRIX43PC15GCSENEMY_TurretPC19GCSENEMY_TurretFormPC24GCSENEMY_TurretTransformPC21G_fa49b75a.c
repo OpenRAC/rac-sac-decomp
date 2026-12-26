@@ -87,7 +87,7 @@ typedef struct ApeGeomInstance {
 struct GCSENEMY_TurretTransform;
 struct GCSENEMY_TurretConfig;
 struct LWANIM_Instance;
-extern const VEC3 L_3A2EC8;
+extern const VEC3 D_L24_003A2EC8;
 extern AMtx *PreScale__4AMtxRC5AVec3(AMtx *self, const AVec3 *scale);
 extern AMtx *Mul__4AMtxRC4AMtxT1(AMtx *out, const AMtx *a, const AMtx *b);
 extern void LWANIM_InstanceGetBoneWorldMatrix__FP8MATRIX43PC15LWANIM_InstanceiPC8MATRIX43(MATRIX43 *out, const struct LWANIM_Instance *anim, int bone, const MATRIX43 *world);
@@ -212,7 +212,7 @@ static __inline__ void GetBoneMatrix(MATRIX43 *out, const ApeBone *bones, int in
 
 static __inline__ void DampYaw(Spring *s, float rate, float decay) { DampAngle(&s->value, &s->speed, s->target, rate, decay); }
 static __inline__ void DampPitch(Spring *s, float rate, float decay) { Damp(&s->value, &s->speed, s->target, rate, decay); }
-static __inline__ void Aim(float *yaw, float *pitch, const GCSENEMY_Turret *self, const GCSENEMY_TurretForm *form, const struct GCSENEMY_TurretTransform *transform, const struct GCSENEMY_TurretConfig *config, const MATRIX43 *matrix) { GCSENEMY_TurretAim__FPfT0PC15GCSENEMY_TurretPC19GCSENEMY_TurretFormPC24GCSENEMY_TurretTransformPC21GCSENEMY_TurretConfigPC8MATRIX43PC4VEC3(yaw, pitch, self, form, transform, config, matrix, &L_3A2EC8); }
+static __inline__ void Aim(float *yaw, float *pitch, const GCSENEMY_Turret *self, const GCSENEMY_TurretForm *form, const struct GCSENEMY_TurretTransform *transform, const struct GCSENEMY_TurretConfig *config, const MATRIX43 *matrix) { GCSENEMY_TurretAim__FPfT0PC15GCSENEMY_TurretPC19GCSENEMY_TurretFormPC24GCSENEMY_TurretTransformPC21GCSENEMY_TurretConfigPC8MATRIX43PC4VEC3(yaw, pitch, self, form, transform, config, matrix, &D_L24_003A2EC8); }
 
 int GCSENEMY_TurretWillFire__FP8MATRIX43PC15GCSENEMY_TurretPC19GCSENEMY_TurretFormPC24GCSENEMY_TurretTransformPC21GCSENEMY_TurretConfigPC8MATRIX43T5PC15LWANIM_InstanceP15ApeGeomInstance(
     MATRIX43 *barrel, const GCSENEMY_Turret *self, const GCSENEMY_TurretForm *form,

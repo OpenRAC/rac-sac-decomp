@@ -55,7 +55,8 @@ extern unsigned int CONTROLLER_GetButtonsPressedWithAnalog__FUi(unsigned int mas
 extern unsigned int GLOBAL_GetFlagBitU16__FUiUc(unsigned int flag, unsigned char bit);
 extern unsigned int func_L01_0AF568(void);
 extern void D_L01_000AF5C0(void *user);
-extern int VID_MovieRequest__FUibPFPv_vPviT1(unsigned int movie, int loop, void (*callback)(void *), void *user, int unk, int skippable);
+struct AglMovie;
+extern struct AglMovie *VID_MovieRequest__FUibPFPv_vPviT1(unsigned int movie, int loop, void (*callback)(void *), void *user, int unk, int skippable);
 extern int GLOBALVARS_GetHighestLevelCanGoTo__Fv(void);
 extern int UPDATE_ChangeToLevel__Fib(int level, int save);
 extern int HUDSOUND_Play__F9eHUDSOUND(int sound);

@@ -7,7 +7,7 @@
  */
 
 extern void * g_pActivePlayer;
-extern int PLAYER_SetPosition__FP6PLAYERPC4VEC3(int a, int b);
+extern void PLAYER_SetPosition__FP6PLAYERPC4VEC3(int a, int b);
 
 void PLAYER_SetPosition__FPC4VEC3(void *value)
 {

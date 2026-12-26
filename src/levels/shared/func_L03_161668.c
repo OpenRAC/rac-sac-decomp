@@ -48,7 +48,7 @@ typedef struct {
 
 extern int MOBYCOLL_FindMobysWithSphere__FPP4MobyiPC4VEC3fiii25MobyFormCollisionCategory(
     Moby **out, int max, const VEC3 *pos, float range, int formFlags, int typeFlags, int ignoreFlags, int category);
-extern int WrenchShared_PlayHitSound__FP4Moby(Moby *moby);
+extern void WrenchShared_PlayHitSound__FP4Moby(Moby *moby);
 extern void func_L03_161648(Moby *moby, VEC4 *point);
 
 static __inline__ void SetPoint(VEC4 *out, const VEC3 *in, float w)

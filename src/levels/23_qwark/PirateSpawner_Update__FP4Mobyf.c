@@ -129,7 +129,7 @@ extern int SOUND_PlayPositionalSound__FUiUiPC4VEC3ffbfff(unsigned int bank, unsi
 extern void SOUND_StopPositionalSound__FUib(unsigned int handle, int stop_flag);
 extern void VEC_ConstructRotYMat3__FP7MATRIX3f(MATRIX3 *matrix, float angle);
 extern void VEC_MultiplyMatrix4By3__FP7MATRIX4PC7MATRIX4PC7MATRIX3(MATRIX4 *output, const MATRIX4 *input, const MATRIX3 *rotation);
-extern int PirateShared_Spawn__FPC7MATRIX4P23PirateSharedExposedData10PirateType(const MATRIX4 *matrix, PirateSharedExposedData *data, int type);
+extern struct Moby *PirateShared_Spawn__FPC7MATRIX4P23PirateSharedExposedData10PirateType(const MATRIX4 *matrix, PirateSharedExposedData *data, int type);
 extern void GU_AccelDescelFrameCorrect__FPffT0fff(float *value, float target, float *speed, float acceleration, float deceleration, float maxSpeed);
 extern AttackData *ENEMYSTATS_GetAttackData__FUiUiUi(unsigned int mobyType, unsigned int attackType, unsigned int index);
 extern int PLAYER_Damage__Ff14MobyDamageType18MobyDamageStrengthPC4VEC4T3P4Mobyb(float damage, int type, int strength, const VEC4 *pos, const VEC4 *dir, Moby *source, int flag);

@@ -161,7 +161,7 @@ static __inline__ DrawObj *GetLast2D(DrawObjManager *mgr)
 
 extern void HUD_ResetHudRenderStates__Fv(void);
 extern void HUD_SetGuWidgetRenderState__Fv(void);
-extern int HUD_DrawRectangleSimpleArea__FssssUi(short x, short y, short w, short h, unsigned int color);
+extern DrawObj *HUD_DrawRectangleSimpleArea__FssssUi(short x, short y, short w, short h, unsigned int color);
 
 void FADEOVERLAY_ForceBlackScreen__Fv(void)
 {

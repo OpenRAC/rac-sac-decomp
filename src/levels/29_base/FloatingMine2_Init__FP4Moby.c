@@ -65,7 +65,7 @@ typedef struct SoundHandle {
 
 extern SoundHandle G_invalidSoundHandle;
 extern SpringCoef D_L29_003C6B28;
-extern int MU_UnderdampedSpringSetup__FP11SpringCoefffff(SpringCoef *spring, float frequency, float damping,
+extern void MU_UnderdampedSpringSetup__FP11SpringCoefffff(SpringCoef *spring, float frequency, float damping,
                                                          float step);
 
 int FloatingMine2_Init__FP4Moby(Moby *self)

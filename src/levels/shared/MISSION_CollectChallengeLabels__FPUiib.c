@@ -7,7 +7,7 @@
  * With onlyNew the challenges that were already played get no text.
  */
 
-extern int L_24D660[];
+extern int D_L01_0024D660[];
 extern unsigned int Arena_GetWinCount__FUiUi(unsigned int level, unsigned int challenge);
 extern unsigned int Arena_GetRemapedLevelID__FUi(unsigned int level);
 extern unsigned int GadgetBotGlobal_GetNumChallenges__FUi(unsigned int level);
@@ -32,7 +32,7 @@ unsigned int MISSION_CollectChallengeLabels__FPUiib(unsigned int *labels, int le
             if (onlyNew && Arena_GetWinCount__FUiUi(level, i)) {
                 labels[i] = 0;
             } else {
-                labels[i] = L_24D660[Arena_GetRemapedLevelID__FUi(level)] + i;
+                labels[i] = D_L01_0024D660[Arena_GetRemapedLevelID__FUi(level)] + i;
                 count++;
             }
         }

@@ -13,9 +13,9 @@ typedef struct Level {
     Moby *pool;
 } Level;
 
-extern Level *g_level;
+extern Level *G_UberBOG;
 
 int Spawner_CreateTemplate__FP4Moby(Moby *moby)
 {
-    return moby - g_level->pool;
+    return moby - G_UberBOG->pool;
 }

@@ -22,8 +22,8 @@ extern AglMovie *D_FE_000F0124;
 extern unsigned char D_FE_000F0488;         /* movie can be skipped */
 extern ApeInputDevice *CONTROLLER_GetApeInputDevice__Fv(void);
 extern void LEVELSTARTUP_SetMovieSkipped__Fb(int skipped);
-extern int Play__8AglMovie(AglMovie *self);
-extern int Close__8AglMovie(AglMovie *self);
+extern void Play__8AglMovie(AglMovie *self);
+extern void Close__8AglMovie(AglMovie *self);
 
 void VID_LevelStartup_MovieRender__FPb(unsigned char *playing)
 {

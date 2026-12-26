@@ -155,7 +155,7 @@ typedef struct CactusPirateState {
 extern int EnemyController_Add__FP4MobyT0P8Navigateff(Moby *controller, Moby *enemy,
                                                       Navigate *navigate, float radius,
                                                       float height);
-extern int ENEMYTARGET_GetNextTarget__FPUi(unsigned int *target);
+extern Moby *ENEMYTARGET_GetNextTarget__FPUi(unsigned int *target);
 
 static __inline__ ControllerEntry *GetEntry(Moby *controller, int index)
 {

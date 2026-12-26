@@ -134,7 +134,7 @@ extern void LWANIM_ContextCreate__FP14LWANIM_Context(LWANIM_Context *);
 extern void VEC_LookAtUpLeft__FP4VEC3T0PC4VEC3(Vec3 *, Vec3 *, Vec3 *);
 extern void VEC_SetIdentity__FP8MATRIX43(Transform *);
 extern void GCSMAXI_TurretReset__FP13GCSMAXI_Actor(Actor *);
-extern int LWANIM_ImmediateSetActive__FP12LWANIM_TableP14LWANIM_ContextP12LWANIM_Stateff(void *, void *, FactorHolder *, float, float);
+extern void LWANIM_ImmediateSetActive__FP12LWANIM_TableP14LWANIM_ContextP12LWANIM_Stateff(void *, void *, FactorHolder *, float, float);
 extern void GCSENEMY_MotorReset__FP14GCSENEMY_Motor(void *);
 extern void GCSENEMY_MotorUpdate__FP8MATRIX43P14GCSENEMY_Motor(Transform *, const void *);
 extern void GCSENEMY_RecoilMotorReset__FP32GCSENEMY_RecoilMotorInstanceDataPC26GCSENEMY_RecoilMotorConfig(char *, char *);

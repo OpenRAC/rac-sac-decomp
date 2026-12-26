@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g_heroWorld;
+extern int g_heroWorld_FE_0F4D50;
 
 int HEROSKIN_GetWorld__Fv(void)
 {
-    return g_heroWorld;
+    return g_heroWorld_FE_0F4D50;
 }

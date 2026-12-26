@@ -45,14 +45,14 @@ typedef struct {
     short previousState;            /* 0xAB8 */
 } PLAYER;
 
-extern int RATCHET_HandleWeaponFireDirect__FP7RATCHET(PLAYER *self);
-extern int RATCHET_TestSecFireWeapon__FP7RATCHET(PLAYER *self);
+extern void RATCHET_HandleWeaponFireDirect__FP7RATCHET(PLAYER *self);
+extern void RATCHET_TestSecFireWeapon__FP7RATCHET(PLAYER *self);
 extern int SLIDE_TestEnterState__FP7RATCHET(PLAYER *self);
 extern int LEDGEGRAB_TestEnterState__FP7RATCHET(PLAYER *self);
 extern int GRINDRAIL_TestEnterState__FP7RATCHET(PLAYER *self);
-extern int RATCHET_ChangeStates__FP7RATCHET(PLAYER *self);
-extern int RATCHET_UpdateIdles__FP7RATCHET(PLAYER *self);
-extern int RATCHET_UpdateTimers__FP7RATCHETf(PLAYER *self, float dt);
+extern void RATCHET_ChangeStates__FP7RATCHET(PLAYER *self);
+extern void RATCHET_UpdateIdles__FP7RATCHET(PLAYER *self);
+extern void RATCHET_UpdateTimers__FP7RATCHETf(PLAYER *self, float dt);
 extern int RATCHET_IsDying__FPC7RATCHET(const PLAYER *self);
 extern void Dirty__6ApeObj(ApeObj *self);
 

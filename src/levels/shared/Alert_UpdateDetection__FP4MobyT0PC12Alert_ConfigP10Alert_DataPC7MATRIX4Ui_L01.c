@@ -72,7 +72,7 @@ extern int TRIGGER_CheckPointInside__FPC7TriggerPC4VEC3(const void *trigger, con
 extern int Alert_InDetectArea__FP4Moby(Moby *moby);
 extern int Alert_CheckTouchedByAnEnemy__FP4MobyT0PC7MATRIX4PC4VEC3PC12Alert_ConfigP10Alert_DataUi(Moby *moby, Moby *enemy, const MATRIX4 *eye, const VEC3 *target, const Alert_Config *config, Alert_Data *data, unsigned int flags);
 extern int Alert_CanEnemySeeHero__FP4MobyT0PC7MATRIX4PC4VEC3PC12Alert_ConfigbUi(Moby *moby, Moby *enemy, const MATRIX4 *eye, const VEC3 *target, const Alert_Config *config, unsigned char alerted, unsigned int flags);
-extern int CLANK_RegisterInterestingObject__FP5CLANKP4MobyibPC4VEC3(Moby *player, Moby *moby, int priority, unsigned char force, const VEC3 *offset);
+extern void CLANK_RegisterInterestingObject__FP5CLANKP4MobyibPC4VEC3(Moby *player, Moby *moby, int priority, unsigned char force, const VEC3 *offset);
 extern void Alert_SetAlerted__FP4MobyPC4VEC3(Moby *moby, const VEC3 *pos);
 
 static __inline__ float DistanceSquared(const VEC3 *a, const VEC3 *b)

@@ -44,7 +44,7 @@ typedef struct MemCardManagerRef {
 } MemCardManagerRef;
 
 extern MemCardManagerRef _14MemCardManager$s_singletonInstance;
-extern int SetTaskError__14MemCardManagerPCciiii(MemCardManager *self, const char *msg, int a, int b, int c, int d);
+extern void SetTaskError__14MemCardManagerPCciiii(MemCardManager *self, const char *msg, int a, int b, int c, int d);
 
 static __inline__ MemCardTask *GetNextTask(MemCardManager *self)
 {

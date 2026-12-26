@@ -20,11 +20,11 @@ struct ApeAnimKeyStream {
 };
 
 struct CReader;
-extern const char L_12E5A0[];
-extern const char L_12E5A8[];
-extern const char L_12E5B8[];
-extern const char L_12E5C8[];
-extern const char L_12E5D8[];
+extern const char D_FE_0012E5A0[];
+extern const char D_FE_0012E5A8[];
+extern const char D_FE_0012E5B8[];
+extern const char D_FE_0012E5C8[];
+extern const char D_FE_0012E5D8[];
 extern void Read__Q23IFF7CReaderRUiPCc(struct CReader *reader, unsigned int *value, const char *name);
 extern void GetKeyFloat__16ApeAnimKeyStreamP16ApeAnimKeyStreamUifPf(ApeAnimKeyStream *stream, unsigned int key, float time, float *out);
 extern void GetKeyVector__16ApeAnimKeyStreamP16ApeAnimKeyStreamUifPf(ApeAnimKeyStream *stream, unsigned int key, float time, float *out);
@@ -38,11 +38,11 @@ extern void GetKeyScaleSmall__16ApeAnimKeyStreamP16ApeAnimKeyStreamUifPf(ApeAnim
 
 void Stream__16ApeAnimKeyStreamRQ23IFF7CReader(ApeAnimKeyStream *self, struct CReader *reader)
 {
-    Read__Q23IFF7CReaderRUiPCc(reader, &self->type, L_12E5A0);
-    Read__Q23IFF7CReaderRUiPCc(reader, &self->objectHash, L_12E5A8);
-    Read__Q23IFF7CReaderRUiPCc(reader, &self->partHash, L_12E5B8);
-    Read__Q23IFF7CReaderRUiPCc(reader, &self->semanticHash, L_12E5C8);
-    Read__Q23IFF7CReaderRUiPCc(reader, &self->numKeys, L_12E5D8);
+    Read__Q23IFF7CReaderRUiPCc(reader, &self->type, D_FE_0012E5A0);
+    Read__Q23IFF7CReaderRUiPCc(reader, &self->objectHash, D_FE_0012E5A8);
+    Read__Q23IFF7CReaderRUiPCc(reader, &self->partHash, D_FE_0012E5B8);
+    Read__Q23IFF7CReaderRUiPCc(reader, &self->semanticHash, D_FE_0012E5C8);
+    Read__Q23IFF7CReaderRUiPCc(reader, &self->numKeys, D_FE_0012E5D8);
     switch (self->type) {
     case 0:
         self->getKey = GetKeyFloat__16ApeAnimKeyStreamP16ApeAnimKeyStreamUifPf;

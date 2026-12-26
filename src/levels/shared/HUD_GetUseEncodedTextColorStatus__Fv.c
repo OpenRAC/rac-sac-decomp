@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern unsigned char g;
+extern unsigned char g_FE_0FB480;
 
 unsigned char HUD_GetUseEncodedTextColorStatus__Fv(void)
 {
-    return g;
+    return g_FE_0FB480;
 }

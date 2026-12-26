@@ -81,7 +81,7 @@ extern void MOBY_GetBoneWorldPos__FPC4MobyP4VEC3UibT3(
     const Moby *moby, VEC3 *out, unsigned int bone, int a, int b);
 extern float MOBY_GetMobyAnimTime__FPC4Moby(const Moby *moby);
 extern float floorf(float x);
-extern int EmitParticles__FiPC18DUST_SphereEmitteriff(
+extern void EmitParticles__FiPC18DUST_SphereEmitteriff(
     int system, const DUST_SphereEmitter *emitter, int count, float first, float step);
 extern int MOBYCOLL_CollideDownRayWithWorld__FPfP15CollSurfaceInfoPC4VEC3fii(
     float *height, CollSurfaceInfo *surface, const VEC3 *pos, float distance, int mask, int flags);

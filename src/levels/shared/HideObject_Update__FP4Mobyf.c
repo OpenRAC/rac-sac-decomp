@@ -170,7 +170,7 @@ extern int TRIGGER_CheckPointInside__FPC7TriggerPC4VEC3(const void *trigger, con
 extern int FIRSTPERSON_IsActive__FP6PLAYER(PLAYER *player);
 extern void FIRSTPERSON_ExitState__FP6PLAYERb(PLAYER *player, int immediate);
 extern char *GetStr__Fi(int id);
-extern int HUD_PromptShow__FiPcN21i(int slot, char *text, int a, int b, int c);
+extern void HUD_PromptShow__FiPcN21i(int slot, char *text, int a, int b, int c);
 extern unsigned int CONTROLLER_GetButtonsPressed__FUi(unsigned int pad);
 extern void SCRNQUICKSEL_RefreshNoQuickSelect__FUi(unsigned int mode);
 extern void VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(VEC3 *out, const MATRIX4 *matrix, const VEC3 *v);

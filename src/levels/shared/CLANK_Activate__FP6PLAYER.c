@@ -82,7 +82,7 @@ typedef struct PLAYER {
 extern void SOUND_SetGlobalFalloffScale__Ff(float scale);
 extern void LevelMusic_Start__FP4Moby(Moby *music);
 extern void SetActiveState__12StateMachineP5State(StateMachine *machine, State *state);
-extern int MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend, int loop, int restart, float start);
+extern void MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend, int loop, int restart, float start);
 extern void CAMDRIVER_SetDistance__Ffif16CamPropertyBlend(float distance, int camera, float time, int blend);
 extern void CAMDRIVER_SetHeight__Ffif16CamPropertyBlend(float height, int camera, float time, int blend);
 extern void CAMDRIVER_SetTargetLookUp__Ffif16CamPropertyBlend(float lookUp, int camera, float time, int blend);

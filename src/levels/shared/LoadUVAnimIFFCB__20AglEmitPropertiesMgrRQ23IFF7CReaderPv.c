@@ -49,7 +49,7 @@ typedef struct AglEmitProperties {
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 extern void *memset(void *dst, int value, u32 size);
-extern int Read__Q23IFF7CReaderRUcPCc(CReader *reader, unsigned char *value, const char *name);
+extern void Read__Q23IFF7CReaderRUcPCc(CReader *reader, unsigned char *value, const char *name);
 extern int Read__Q23IFF7CReaderRfPCc(CReader *reader, float *value, const char *name);
 extern void *_Alloc__6ApeMemUi10ApeMemPooli(unsigned int size, int pool, int alignment);
 extern UVAnimRef *__as__t10ApeTRefPtr1Z12AglPtlUVAnimP12AglPtlUVAnim(UVAnimRef *self, AglPtlUVAnim *object);

@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g_museumDeathByLasers;
+extern int g_museumDeathByLasers_L01_26C188;
 
 int Level01MuseumHelpManager_DeathByLasers__Fv(void)
 {
-    return ++g_museumDeathByLasers;
+    return ++g_museumDeathByLasers_L01_26C188;
 }

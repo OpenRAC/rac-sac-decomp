@@ -20,7 +20,7 @@ typedef struct GlobalVars {
 } GlobalVars;
 
 extern GlobalVars *pGV;
-extern char L_25DA00[];
+extern char D_L01_0025DA00[];
 extern void PAUSEMENU_SetText__FP10tPAUSEMENUUiUiUib(void *menu, unsigned int row, unsigned int column, unsigned int text, int center);
 
 void func_L01_099020(unsigned int row)
@@ -50,5 +50,5 @@ void func_L01_099020(unsigned int row)
         *(int *)0 = 0;
         break;
     }
-    PAUSEMENU_SetText__FP10tPAUSEMENUUiUiUib(L_25DA00, row, 1, text, 0);
+    PAUSEMENU_SetText__FP10tPAUSEMENUUiUiUib(D_L01_0025DA00, row, 1, text, 0);
 }

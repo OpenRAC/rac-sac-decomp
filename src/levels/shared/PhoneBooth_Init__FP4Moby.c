@@ -69,7 +69,8 @@ extern void MOBY_SnapMobyAnim__FP4MobyUif(Obj *o, unsigned int a, float t);
 extern int MOBY_GetCollisionAABB__FP4VEC3T0PC4Moby(Vec4 *a, Vec4 *b, const Obj *o);
 extern void WORLDGRID_Add__FP9WorldGridP24WorldGridIntersectResultPC4VEC3T2i(WorldGrid *g, Node *n, const Vec4 *a, const Vec4 *b, unsigned int fl);
 extern void PhoneBooth_RefreshCamMat__FP4Moby(Obj *o);
-extern unsigned int MOBY_GetType__FUi(unsigned int t);
+struct MobyType;
+extern struct MobyType *MOBY_GetType__FUi(unsigned int t);
 
 static __inline__ void spawn(Node *n, Vec4 *a, Vec4 *b, unsigned int fl, int idx)
 {

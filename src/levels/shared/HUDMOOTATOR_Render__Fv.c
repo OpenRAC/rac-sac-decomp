@@ -33,7 +33,8 @@ extern int GetCenterX__17HUD_BoundingBox16(HUD_BoundingBox16 *box);
 extern int GetCenterY__17HUD_BoundingBox16(HUD_BoundingBox16 *box);
 extern void HUD_DrawWidget3d__FUiUciifffUif(unsigned int widget, unsigned char mode, int x, int y, float scaleX,
                                             float scaleY, float angle, unsigned int color, float time);
-extern int HUD_DrawRectangleSimpleArea__FssssUi(short x0, short y0, short x1, short y1, unsigned int color);
+struct DrawObj;
+extern struct DrawObj *HUD_DrawRectangleSimpleArea__FssssUi(short x0, short y0, short x1, short y1, unsigned int color);
 extern char *GetStr__Fi(int id);
 extern void HUD_FontPrintRight__FssPCc(short x, short y, const char *text);
 

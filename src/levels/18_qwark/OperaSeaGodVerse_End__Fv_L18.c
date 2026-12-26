@@ -9,9 +9,9 @@ typedef struct OperaMoby {
     unsigned char state;
 } OperaMoby;
 
-extern OperaMoby *g_seaGodVerse;
+extern OperaMoby *g_seaGodVerse_L18_2144F0;
 
 void OperaSeaGodVerse_End__Fv(void)
 {
-    g_seaGodVerse->state = 3;
+    g_seaGodVerse_L18_2144F0->state = 3;
 }

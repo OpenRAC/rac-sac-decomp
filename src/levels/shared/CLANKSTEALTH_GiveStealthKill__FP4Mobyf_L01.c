@@ -15,7 +15,7 @@ extern struct Moby *D_L01_0026B520[0x30];
 extern float D_L01_0026B5E4;
 extern unsigned char D_L01_0026B5E8;
 extern int CLANKSTEALTH_TextIdForMultipler__Fv(void);
-extern int CLANKSTEALTH_DisplayText__FP4Mobyi(struct Moby *moby, int textId);
+extern void CLANKSTEALTH_DisplayText__FP4Mobyi(struct Moby *moby, int textId);
 
 static __inline__ const float *Min(const float *a, const float *b)
 {

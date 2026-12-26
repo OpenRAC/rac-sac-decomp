@@ -47,7 +47,7 @@ extern float D_L01_0026C5F4;
 
 extern float sqrtf(float x);
 extern int ANIM_GetBigHeadBoneIndex__FP4Moby(Moby *moby);
-extern int MOBY_GetBoneMatrix__FPC4MobyP7MATRIX4Ui(const Moby *moby, MATRIX4 *out, unsigned int bone);
+extern void MOBY_GetBoneMatrix__FPC4MobyP7MATRIX4Ui(const Moby *moby, MATRIX4 *out, unsigned int bone);
 extern float MOBY_GetMeshRadius__FPC4Moby(const Moby *moby);
 extern void VEC_rotateMatrix4AroundAxisNoTranslate__FP7MATRIX4ffff(MATRIX4 *m, float x, float y, float z, float angle);
 extern BoneComponent *ANIM_GetBoneComponents__FPC4MobyUi(const Moby *moby, unsigned int bone);

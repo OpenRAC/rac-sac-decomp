@@ -22,7 +22,7 @@ extern DrawObjManagerRef _14DrawObjManager$s_singletonInstance;
 
 extern const char *SCRNVENDOR_ToStreamTxtID__FP8MobyForm(MobyForm *form);
 extern const char *Make__9ApeStringPCce(const char *format, ...);
-extern int LoadStreamTxtEntry__14DrawObjManagerUiPCc(DrawObjManager *mgr, unsigned int slot, const char *name);
+extern void LoadStreamTxtEntry__14DrawObjManagerUiPCc(DrawObjManager *mgr, unsigned int slot, const char *name);
 extern AglTexture *GetCurrentStreamTexture__14DrawObjManagerUi(DrawObjManager *mgr, unsigned int slot);
 extern void HUD_DrawTextureSimpleArea__FP10AglTexturessssUi(AglTexture *tex, short x, short y, short width, short height, unsigned int color);
 

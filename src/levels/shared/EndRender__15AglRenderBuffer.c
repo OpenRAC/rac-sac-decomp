@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g_renderActive;
+extern int _15AglRenderBuffer$s_renderBuf;
 
 void EndRender__15AglRenderBuffer(void)
 {
-    g_renderActive ^= 1;
+    _15AglRenderBuffer$s_renderBuf ^= 1;
 }

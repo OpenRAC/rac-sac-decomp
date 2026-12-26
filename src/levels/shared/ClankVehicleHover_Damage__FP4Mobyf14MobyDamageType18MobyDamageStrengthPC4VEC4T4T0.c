@@ -46,7 +46,7 @@ extern void FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3(int id, cons
 extern void ShrapnelMoby_SpawnAndExplode__FPC7MATRIX4Ui(const MATRIX4 *m, unsigned int id);
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *m, const SoundHandle *h, float vol, float pitch, int b, float dist, unsigned char c, int d);
 extern void ClankVehicleHover_BlendAnim__FP4Moby21ClankVehicleHoverAnimf(Moby *moby, int anim, float blend);
-extern int ClankVehicle_GetHitFlavor__Fv(void);
+extern void ClankVehicle_GetHitFlavor__Fv(void);
 
 static __inline__ void PlayRssSound(Moby *moby, int sound)
 {

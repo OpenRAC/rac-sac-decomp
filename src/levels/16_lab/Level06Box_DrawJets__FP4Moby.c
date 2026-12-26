@@ -84,7 +84,7 @@ extern JET_EffectConfig D_L16_003BC868;
 
 extern void JET_EffectUpdate__FP10JET_EffectPC16JET_EffectConfigf(JET_Effect *effect, const JET_EffectConfig *config,
                                                                  float power);
-extern int FLARE_Draw__FP22DRAW_VertexUVColorPosFPC13FLARE_ClusterPC19FLARE_ClusterConfigifPC4VEC3N35Ui(
+extern struct DRAW_VertexUVColorPosF *FLARE_Draw__FP22DRAW_VertexUVColorPosFPC13FLARE_ClusterPC19FLARE_ClusterConfigifPC4VEC3N35Ui(
     struct DRAW_VertexUVColorPosF *vertices, const FLARE_Cluster *cluster, const FLARE_ClusterConfig *config,
     int count, float size, const VEC3 *right, const VEC3 *forward, const VEC3 *up, const VEC3 *pos,
     unsigned int texture);

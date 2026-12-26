@@ -61,8 +61,8 @@ typedef struct Moby {
 /* The method that takes an effect out of its list has no result. */
 typedef void (*EffectRemoveMethod)();
 
-extern int TargetController_RemoveEntry__FP4MobyT0(Moby *controller, Moby *moby);
-extern int CollisionController_Remove__FP4MobyUi(Moby *controller, unsigned int id);
+extern void TargetController_RemoveEntry__FP4MobyT0(Moby *controller, Moby *moby);
+extern void CollisionController_Remove__FP4MobyUi(Moby *controller, unsigned int id);
 extern void Terminate__12StateMachine(StateMachine *self);
 
 static __inline__ void UnlinkNode(WorldGridTransientLink *link)

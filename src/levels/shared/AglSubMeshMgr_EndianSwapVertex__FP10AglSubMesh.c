@@ -34,7 +34,7 @@ typedef struct AglSubMesh {
     AgxVertexDecl *decl;
 } AglSubMesh;
 
-extern int L_108CB8[];
+extern int D_FE_00108CB8[];
 extern AgxVertexElement *FindElement__13AgxVertexDecl18AgxVertexDeclUsageUi(AgxVertexDecl *decl, int usage, unsigned int index);
 extern void AglSubMeshMgr_EndianSwapArray__FUiPfUiUi(unsigned int count, float *values, unsigned int size, unsigned int stride);
 extern void AglSubMeshMgr_EndianSwapArray__FUiPUsUiUi(unsigned int count, unsigned short *values, unsigned int size, unsigned int stride);
@@ -61,7 +61,7 @@ void AglSubMeshMgr_EndianSwapVertex__FP10AglSubMesh(AglSubMesh *mesh)
     unsigned int i;
 
     for (i = 0; i < 10; i++) {
-        AgxVertexElement *element = FindElement__13AgxVertexDecl18AgxVertexDeclUsageUi(decl, L_108CB8[i], 0);
+        AgxVertexElement *element = FindElement__13AgxVertexDecl18AgxVertexDeclUsageUi(decl, D_FE_00108CB8[i], 0);
 
         if (element != 0) {
             char *values = data + element->offset;
@@ -90,7 +90,7 @@ void AglSubMeshMgr_EndianSwapVertex__FP10AglSubMesh(AglSubMesh *mesh)
                 AglSubMeshMgr_EndianSwapArray__FUiPUsUiUi(count, (unsigned short *)values, 4, decl->stride);
                 break;
             case 5:
-                if (L_108CB8[i] == 3)
+                if (D_FE_00108CB8[i] == 3)
                     AglSubMeshMgr_EndianSwapArray__FUiPUiUiUi(count, (unsigned int *)values, 1, decl->stride);
                 break;
             }

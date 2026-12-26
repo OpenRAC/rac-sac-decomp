@@ -30,7 +30,8 @@ typedef struct SoundParams {
 extern SoundParams D_L19_002B94C0;
 
 extern void FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3(unsigned int id, const VEC3 *pos);
-extern int AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos,
+struct AudioEvent;
+extern struct AudioEvent *AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos,
                                               unsigned int sound, unsigned char flag);
 
 void Vaporize__22BoltThiefBulletContentP4Moby(void *self, Moby *moby)

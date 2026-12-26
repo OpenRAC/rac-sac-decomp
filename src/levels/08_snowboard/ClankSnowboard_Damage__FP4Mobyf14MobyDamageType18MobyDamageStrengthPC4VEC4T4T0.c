@@ -39,10 +39,10 @@ typedef struct GlobalVars {
 extern PLAYER *g_pActivePlayer;
 extern GlobalVars *pGV;
 extern void GLOBALVARS_CountPlayerDeath__Fv(void);
-extern int ClankSnowboard_BlendAnim__FP4Moby18ClankSnowboardAnim(Moby *moby, int anim);
+extern void ClankSnowboard_BlendAnim__FP4Moby18ClankSnowboardAnim(Moby *moby, int anim);
 extern ApeInputDeviceBase *CONTROLLER_GetApeInputDevice__Fv(void);
-extern int SetRumbleRate__18ApeInputDeviceBase21ApeEInputRumbleMotorsff(ApeInputDeviceBase *self, int motor, float rate, float time);
-extern int ClankVehicle_GetHitFlavor__Fv(void);
+extern void SetRumbleRate__18ApeInputDeviceBase21ApeEInputRumbleMotorsff(ApeInputDeviceBase *self, int motor, float rate, float time);
+extern void ClankVehicle_GetHitFlavor__Fv(void);
 
 static __inline__ void Rumble(int motor, float rate, float time)
 {

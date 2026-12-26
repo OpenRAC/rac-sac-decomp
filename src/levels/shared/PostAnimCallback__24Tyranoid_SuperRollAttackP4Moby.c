@@ -77,12 +77,13 @@ extern int rand(void);
 extern float sqrtf(float x);
 extern float floorf(float x);
 extern void VEC_LookAtUpLeft__FP4VEC3T0PC4VEC3(VEC3 *up, VEC3 *left, const VEC3 *forward);
-extern int DRAW_DrawVertices__FPC21DRAW_VertexUVColorPosUiPC8MATRIX43PC2UVT3UiUiQ216DRAW_ExtMaterial8CullMode(
+struct DrawObj;
+extern struct DrawObj *DRAW_DrawVertices__FPC21DRAW_VertexUVColorPosUiPC8MATRIX43PC2UVT3UiUiQ216DRAW_ExtMaterial8CullMode(
     const DRAW_VertexUVColorPos *vertices, u32 count, const MATRIX43 *matrix, const UV *offset, const UV *scale,
     u32 color, u32 material, int cullMode);
-extern int EmitParticles__FiPC20STREAK_SphereEmitteriff(int id, const STREAK_SphereEmitter *emitter, int count,
+extern void EmitParticles__FiPC20STREAK_SphereEmitteriff(int id, const STREAK_SphereEmitter *emitter, int count,
                                                         float start, float step);
-extern int EmitParticles__FiPC18DUST_SphereEmitteriff(int id, const DUST_SphereEmitter *emitter, int count,
+extern void EmitParticles__FiPC18DUST_SphereEmitteriff(int id, const DUST_SphereEmitter *emitter, int count,
                                                       float start, float step);
 
 static __inline__ float Rand01(void)

@@ -35,7 +35,7 @@ typedef struct Moby {
     OperaAlienMediumState *state;   /* 0x58 */
 } Moby;
 
-extern int OperaAlienSmall_Spawn__FPC7MATRIX4P4VEC3PC22OperaSharedExposedData(const MATRIX4 *matrix, VEC3 *target, const OperaSharedExposedData *shared);
+extern void OperaAlienSmall_Spawn__FPC7MATRIX4P4VEC3PC22OperaSharedExposedData(const MATRIX4 *matrix, VEC3 *target, const OperaSharedExposedData *shared);
 
 /* Copies a matrix, the forward row first. */
 static __inline__ void CopyMatrix(MATRIX4 *out, const MATRIX4 *in)

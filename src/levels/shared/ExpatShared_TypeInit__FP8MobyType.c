@@ -35,7 +35,7 @@ extern SOUND_ASSET_HANDLE D_L10_003B4DC8;
 extern const unsigned int D_L10_002B0C48[];
 
 extern void LASERBOLT_ConfigRefresh__FP16LASERBOLT_Config(LASERBOLT_Config *config);
-extern int LASERBOLT_TroupeCreate__FP16LASERBOLT_TroupeUiUiPC16LASERBOLT_ConfigP4MobyPC16AudioEventParams(
+extern void LASERBOLT_TroupeCreate__FP16LASERBOLT_TroupeUiUiPC16LASERBOLT_ConfigP4MobyPC16AudioEventParams(
     struct LASERBOLT_Troupe *troupe, unsigned int id, unsigned int sound, const LASERBOLT_Config *config,
     Moby *owner, const struct AudioEventParams *audio);
 extern void LOADER_FindSounds__FP18SOUND_ASSET_HANDLEUiPCUii(SOUND_ASSET_HANDLE *handles, unsigned int bank,

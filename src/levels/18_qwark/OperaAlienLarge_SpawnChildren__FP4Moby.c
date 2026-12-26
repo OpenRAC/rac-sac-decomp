@@ -30,7 +30,7 @@ typedef struct Moby {
     AlienState *state;          /* 0x58 */
 } Moby;
 
-extern struct Moby *OperaAlienMedium_Spawn__FP7MATRIX4P22OperaSharedExposedData(MATRIX4 *matrix, OperaSharedExposedData *shared);
+extern void OperaAlienMedium_Spawn__FP7MATRIX4P22OperaSharedExposedData(MATRIX4 *matrix, OperaSharedExposedData *shared);
 
 static __inline__ void CopyMatrix(MATRIX4 *d, const MATRIX4 *s)
 {

@@ -53,7 +53,7 @@ typedef struct Manager {
     int numItems;                   /* 0x20 */
 } Manager;
 
-extern int LWANIM_AccumulatorAnimate__FP18LWANIM_Accumulator(LWANIM_Accumulator *accumulator);
+extern void LWANIM_AccumulatorAnimate__FP18LWANIM_Accumulator(LWANIM_Accumulator *accumulator);
 
 void func_L10_113EC0(Manager *self)
 {

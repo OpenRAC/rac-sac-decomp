@@ -63,7 +63,7 @@ extern const SOUND_ASSET_HANDLE D_L29_003C1158;
 
 extern int CLANK_IsOnGround__FP6PLAYER(PLAYER *player);
 extern char *GetStr__Fi(int id);
-extern int HUD_PromptShow__FiPcN21i(int button, char *text, char *text2, char *text3, int flags);
+extern void HUD_PromptShow__FiPcN21i(int button, char *text, char *text2, char *text3, int flags);
 extern int HUD_PromptGetLastInput__FPCc(const char *text);
 extern void ElectricFloorSwitch_Push__FP4Moby(Moby *moby);
 extern void ElectricFloorSwitch_DefaultCamera__FP4MobyPC4VEC3b(Moby *moby, const VEC3 *up, int on);

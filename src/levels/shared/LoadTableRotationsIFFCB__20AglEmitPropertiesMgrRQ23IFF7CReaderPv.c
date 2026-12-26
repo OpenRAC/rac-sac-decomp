@@ -87,7 +87,7 @@ extern const char D_FE_001295C0[];
 extern const char D_FE_001295B0[];
 extern const char D_FE_001297C8[];
 extern void *memset(void *dst, int value, unsigned int size);
-extern int Read__Q23IFF7CReaderRUcPCc(CReader *reader, unsigned char *value, const char *name);
+extern void Read__Q23IFF7CReaderRUcPCc(CReader *reader, unsigned char *value, const char *name);
 extern int Read__Q23IFF7CReaderRQ23IFF6Float3PCc(CReader *reader, Float3 *value, const char *name);
 extern int Read__Q23IFF7CReaderRfPCc(CReader *reader, float *value, const char *name);
 extern unsigned int GetBytesLeftInChunk__CQ23IFF7CReader(const CReader *reader);

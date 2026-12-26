@@ -17,7 +17,7 @@ typedef struct BoneOrbiter {
 
 extern unsigned int D_L05_002039A0;
 extern BoneOrbiter D_L05_00336CC0[14];
-extern int Spawn__11BoneOrbiterP4MobyPC17BoneOrbiterConfig(BoneOrbiter *self, Moby *moby, const BoneOrbiterConfig *config);
+extern void Spawn__11BoneOrbiterP4MobyPC17BoneOrbiterConfig(BoneOrbiter *self, Moby *moby, const BoneOrbiterConfig *config);
 
 void BoneOrbiter_Spawn__FP4MobyPC17BoneOrbiterConfig(Moby *moby, const BoneOrbiterConfig *config)
 {

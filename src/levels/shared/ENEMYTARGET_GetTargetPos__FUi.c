@@ -8,9 +8,9 @@ typedef struct {
     char pad[0x64];
 } TargetRec;
 
-extern TargetRec g_targetPos[];
+extern TargetRec g_targetPos_L01_31AB8C[];
 
 TargetRec *ENEMYTARGET_GetTargetPos__FUi(unsigned int i)
 {
-    return &g_targetPos[i];
+    return &g_targetPos_L01_31AB8C[i];
 }

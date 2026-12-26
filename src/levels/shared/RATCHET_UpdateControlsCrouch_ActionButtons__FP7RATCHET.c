@@ -49,7 +49,7 @@ extern GDE_Sound *g_outOfAmmoSound;
 
 extern int GADGET_CanRunOutOfAmmo__FUi(unsigned int gadget);
 extern int WEAPON_GetCurrWeapAmmo__FPC6PLAYER(const RATCHET *self);
-extern int MOBY_PlayOldSound__FP4MobyP9GDE_SoundPP14SND_PositionalbiT3iT3(Moby *moby, GDE_Sound *sound, SND_Positional **handle, unsigned char a, int b, SND_Positional **c, int d, SND_Positional **e);
+extern void MOBY_PlayOldSound__FP4MobyP9GDE_SoundPP14SND_PositionalbiT3iT3(Moby *moby, GDE_Sound *sound, SND_Positional **handle, unsigned char a, int b, SND_Positional **c, int d, SND_Positional **e);
 extern int Wrench_TestWrenchThrow__FP4Moby(Moby *moby);
 extern void WEAPON_SetNextWeapon__FP6PLAYERUi(RATCHET *self, unsigned int weapon);
 extern int WEAPON_GetCurrWeapMode__FP6PLAYER(RATCHET *self);

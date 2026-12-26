@@ -57,7 +57,7 @@ extern const struct MobyFlameEffect G_mobyFlameDefaultEffect;
 
 extern void LIGHT_DynamicPointLight__FPC4VEC3Uif(const VEC3 *pos, unsigned int color,
     float radius);
-extern int MobyFlame_Spawn__FP4MobyPC15MobyFlameConfigfUiP6PLAYER18MobyDamageStrengthbPC15MobyFlameEffectPC4VEC3(
+extern void MobyFlame_Spawn__FP4MobyPC15MobyFlameConfigfUiP6PLAYER18MobyDamageStrengthbPC15MobyFlameEffectPC4VEC3(
     Moby *moby, const struct MobyFlameConfig *config, float time, unsigned int id,
     PLAYER *player, int strength, int b, const struct MobyFlameEffect *effect, const VEC3 *pos);
 extern void GLOBALVARS_ResetBoltMultiplier__Fv(void);

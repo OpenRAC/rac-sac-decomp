@@ -13,8 +13,8 @@ extern int *HIT_fopen_easy__FPCcT0(const char *name, const char *mode);
 extern int HIT_fclose__FPi(int *file);
 extern int HIT_ferror__FPi(int *file);
 extern char *HIT_fgets__FPciPi(char *line, int size, int *file);
-extern void F_042328(char *line, int count, CfgField *fields, int flag);
-extern const char L_124AE8[];
+extern void func_FE_042328(char *line, int count, CfgField *fields, int flag);
+extern const char D_FE_00124AE8[];
 extern const char *D_FE_001C1480;
 
 /* name of the file being parsed */
@@ -29,11 +29,11 @@ unsigned char CFG_LoadConfig__FPCciP8CfgFieldb(const char *name, int count, CfgF
     int *file;
     int i;
 
-    file = HIT_fopen_easy__FPCcT0(name, L_124AE8);
+    file = HIT_fopen_easy__FPCcT0(name, D_FE_00124AE8);
     if (file != 0) {
         D_FE_001C1480 = name;
         for (D_FE_001C1484 = 1; HIT_fgets__FPciPi(line, sizeof(line), file) != 0; D_FE_001C1484++) {
-            F_042328(line, count, fields, flag);
+            func_FE_042328(line, count, fields, flag);
         }
         if (!HIT_ferror__FPi(file)) {
             for (i = 0; i < count; i++) {

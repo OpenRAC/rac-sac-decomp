@@ -12,7 +12,7 @@
 
 extern char D_L01_0013C3E0[];
 
-extern int PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(
+extern void PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(
     char *sys, unsigned int id, char *update, int a, int b, int c, void *draw);
 extern int PAR_RegisterSystem__FPC10PAR_System(char *sys);
 

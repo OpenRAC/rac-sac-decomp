@@ -42,7 +42,7 @@ extern unsigned int D_L01_0025CBA0; /* window height */
 
 extern int HUDHELP_YAdjustHackery__Fv(void);
 extern void HUD_ResetHudRenderStates__Fv(void);
-extern int HUD_SetGuWidgetRenderState__Fv(void);
+extern void HUD_SetGuWidgetRenderState__Fv(void);
 extern void HUD_FontSetColor__FUi(unsigned int color);
 extern int GetCenterX__17HUD_BoundingBox16(HUD_BoundingBox16 *box);
 extern int GetCenterY__17HUD_BoundingBox16(HUD_BoundingBox16 *box);

@@ -52,7 +52,7 @@ extern PLAYER *g_pActivePlayer;
 extern const VEC3 *ENEMYTARGET_GetTargetPos__FUi(unsigned int index);
 extern int TRIGGER_CheckPointInside__FPC7TriggerPC4VEC3(const void *trigger, const VEC3 *point);
 extern char *GetStr__Fi(int id);
-extern int HUD_PromptShow__FiPcN21i(int slot, char *text, int a, int b, int c);
+extern void HUD_PromptShow__FiPcN21i(int slot, char *text, int a, int b, int c);
 extern unsigned int CONTROLLER_GetButtonsPressed__FUi(unsigned int pad);
 extern void SCRNQUICKSEL_RefreshNoQuickSelect__FUi(unsigned int mode);
 

@@ -82,7 +82,7 @@ typedef struct CollSurfaceInfo {
 typedef struct DRAW_RenderContext DRAW_RenderContext;
 
 extern int G_levelId;
-extern unsigned int g_ob_help_timer;
+extern float g_ob_help_timer;
 extern PlayerRef g_pActivePlayer;
 extern int G_invalidSoundHandle;
 extern const VEC3 D_L18_0024CEE8;
@@ -102,7 +102,7 @@ extern void DRAW_AddStageRenderCallback__F10DRAW_LayerPF10DRAW_LayerPv_vPv(int l
 extern void OperaMothra_FacePlayer__FP4Moby(Moby *self);
 extern void OperaMothra_UpdateCamera__FP4Moby(Moby *self);
 extern void DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi(void (*callback)(const DRAW_RenderContext *context, void *arg), void *arg, unsigned int flags);
-extern int OperaController_BoundPointTight__FP4VEC3(VEC3 *point);
+extern void OperaController_BoundPointTight__FP4VEC3(VEC3 *point);
 extern void OperaMothra_RestartLaserSweep__FP4Moby(Moby *self);
 extern void OperaMothra_DrawLaserBursts__FPC18DRAW_RenderContextPv(const DRAW_RenderContext *context, void *arg);
 extern void OperaMothra_FlapWings__FP4Moby(Moby *self);
@@ -191,7 +191,7 @@ static __inline__ unsigned char RayHitsMoby(const VEC3 *origin, const VEC3 *dir,
 static __inline__ void RefreshBossBar(const MothraState *state)
 {
     HUDBOSSBAR_Refresh__FUiffUc(0x1775, ENEMYSTATS_GetHealth__FUiUib(0x2C8CCAC4, G_levelId, GLOBALVARS_IsInReplayMode__Fv()), state->health, 90);
-    g_ob_help_timer = 0;
+    g_ob_help_timer = 0.0f;
 }
 
 void OperaMothra_UpdateLaserSweep__FP4Moby(Moby *self)

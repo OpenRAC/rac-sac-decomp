@@ -9,9 +9,9 @@ typedef struct ClankSoundEntry {
     int b;
 } ClankSoundEntry;
 
-extern ClankSoundEntry g_clankSounds[];
+extern ClankSoundEntry g_clankSounds_L10_3AEAE0[];
 
 ClankSoundEntry *CLANK_GetSound__F10ClankSound(int index)
 {
-    return &g_clankSounds[index];
+    return &g_clankSounds_L10_3AEAE0[index];
 }

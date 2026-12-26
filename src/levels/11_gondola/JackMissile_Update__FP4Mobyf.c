@@ -52,16 +52,16 @@ extern const SoundHandle D_L11_003C92E0;
 extern const SoundHandle D_L11_003C92E8;
 extern const SoundHandle D_L11_003C92F0;
 
-extern int JackOfAllTrades_RandomPointInArenaAwayFromPosAndEdge__FP4MobyP4VEC3PC4VEC3f(Moby *jack, VEC3 *out, const VEC3 *pos, float edge);
-extern int JackOfAllTrades_RandomAroundPlayer__FP4MobyP4VEC3ff(Moby *jack, VEC3 *out, float radius, float edge);
+extern void JackOfAllTrades_RandomPointInArenaAwayFromPosAndEdge__FP4MobyP4VEC3PC4VEC3f(Moby *jack, VEC3 *out, const VEC3 *pos, float edge);
+extern void JackOfAllTrades_RandomAroundPlayer__FP4MobyP4VEC3ff(Moby *jack, VEC3 *out, float radius, float edge);
 extern void VEC_LookAtUpLeft__FP4VEC3T0PC4VEC3(VEC3 *up, VEC3 *left, const VEC3 *forward);
 extern void MatrixMulAssign__F17MatrixOpScaleEnumP7MATRIX4fff(int op, void *m, float x, float y, float z);
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *m, const SoundHandle *h, float vol, float pitch, int b, float dist, unsigned char c, int d);
-extern int MOBY_SnapMobyAnim__FP4MobyUif(Moby *moby, unsigned int anim, float t);
+extern void MOBY_SnapMobyAnim__FP4MobyUif(Moby *moby, unsigned int anim, float t);
 extern int SOUND_PlayPositionalSound__FRC18SOUND_ASSET_HANDLEPC4VEC3ffbfff(const SoundHandle *h, const VEC3 *pos, float volume, float pitch, int a, float b, float c, float d);
 extern void MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int flag1, int flag2, int flag3);
-extern int ShockWave_Create__FP15ShockwaveTroupePC4VEC3fPC15ShockwaveParamsP4MobyPFP4MobyPC4VEC3f_v(void *troupe, const VEC3 *pos, float radius, const void *params, Moby *owner, void (*onHit)(Moby *, const VEC3 *, float));
-extern int PulseRing_Create__FPC4VEC3fff(const VEC3 *pos, float start, float end, float speed);
+extern void ShockWave_Create__FP15ShockwaveTroupePC4VEC3fPC15ShockwaveParamsP4MobyPFP4MobyPC4VEC3f_v(void *troupe, const VEC3 *pos, float radius, const void *params, Moby *owner, void (*onHit)(Moby *, const VEC3 *, float));
+extern void PulseRing_Create__FPC4VEC3fff(const VEC3 *pos, float start, float end, float speed);
 
 static __inline__ void AddScaled(VEC3 *v, const VEC3 *dir, float scale)
 {

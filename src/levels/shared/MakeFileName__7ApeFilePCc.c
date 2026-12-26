@@ -7,9 +7,9 @@
  * root directory in front, unless the name already holds it.
  */
 
-extern char L_229008[];
-extern char L_256869[];
-extern const char L_130260[];
+extern char D_FE_00229008[];
+extern char D_FE_00256869[];
+extern const char D_FE_00130260[];
 extern char *Strchr__9ApeStringPCci(const char *s, int c);
 extern char *Strcpy__9ApeStringPcPCc(char *d, const char *s);
 extern char *Strstr__9ApeStringPCcT1(const char *s, const char *what);
@@ -20,13 +20,13 @@ const char *MakeFileName__7ApeFilePCc(const char *name)
     const char *colon = Strchr__9ApeStringPCci(name, ':');
 
     if (colon != 0) {
-        char *copy = L_229008;
+        char *copy = D_FE_00229008;
 
         Strcpy__9ApeStringPcPCc(copy, colon + 1);
         name = copy;
     }
-    if (Strstr__9ApeStringPCcT1(name, L_256869) == 0) {
-        name = Make__9ApeStringPCce(L_130260, L_256869, name);
+    if (Strstr__9ApeStringPCcT1(name, D_FE_00256869) == 0) {
+        name = Make__9ApeStringPCce(D_FE_00130260, D_FE_00256869, name);
     }
     return name;
 }

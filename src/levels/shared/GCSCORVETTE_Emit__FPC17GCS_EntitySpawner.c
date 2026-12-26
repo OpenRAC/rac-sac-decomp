@@ -150,7 +150,7 @@ extern void VEC_LookAtUpLeft__FP4VEC3T0PC4VEC3(Vec3 *, Vec3 *, Vec3 *);
 extern void VEC_SetIdentity__FP8MATRIX43(Transform *);
 extern void GCSCORVETTE_TurretReset__FP17GCSCORVETTE_Actor(Corvette *);
 extern void GCSCORVETTE_LauncherReset__FP20GCSCORVETTE_Launcher(Launcher *);
-extern int LWANIM_ImmediateSetActive__FP12LWANIM_TableP14LWANIM_ContextP12LWANIM_Stateff(void *, void *, AnimationState *, float, float);
+extern void LWANIM_ImmediateSetActive__FP12LWANIM_TableP14LWANIM_ContextP12LWANIM_Stateff(void *, void *, AnimationState *, float, float);
 extern void GCSENEMY_MotorReset__FP14GCSENEMY_Motor(void *);
 extern void GCSENEMY_MotorUpdate__FP8MATRIX43P14GCSENEMY_Motor(Transform *, const void *);
 extern void MatrixMul__FP8MATRIX43PC8MATRIX43T1(Transform *, Transform *, Transform *);

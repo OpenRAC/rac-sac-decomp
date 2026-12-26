@@ -45,11 +45,11 @@ extern const int D_L31_00286B08[];
 extern char D_L31_0038A378[];
 
 extern char *GetStr__Fi(int id);
-extern int HUD_PromptShow__FiPcN21i(int slot, char *text, char *second, char *third, int flags);
+extern void HUD_PromptShow__FiPcN21i(int slot, char *text, char *second, char *third, int flags);
 extern int HUD_PromptGetLastInput__FPCc(const char *text);
 extern void CONTROLLER_SetActiveContext__FUi(unsigned int context);
 extern int sprintf(char *out, const char *format, ...);
-extern int HUDDIAG_Show__FUiPcN21(unsigned int kind, char *text, char *second, char *third);
+extern void HUDDIAG_Show__FUiPcN21(unsigned int kind, char *text, char *second, char *third);
 extern int HUDDIAG_GetLastInput__Fv(void);
 
 static __inline__ float DistanceSquared(const VEC3 *from, const VEC3 *to)

@@ -45,7 +45,7 @@ extern SoundHandle D_L30_0039E5D8;
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *moby, const SoundHandle *sound, float volume, float pitch, int b, float distance, unsigned char c, int d);
 extern void VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(Vec3 *out, const Moby *matrix, const Vec3 *v);
 extern void LIGHT_DynamicPointLight__FPC4VEC3Uif(const Vec3 *pos, unsigned int color, float intensity);
-extern int DRAW_DeferDraw2DCard__FPC4VEC3UiffUiifb(const Vec3 *pos, unsigned int material, float width, float height, unsigned int color, int a, float angle, int b);
+extern void DRAW_DeferDraw2DCard__FPC4VEC3UiffUiifb(const Vec3 *pos, unsigned int material, float width, float height, unsigned int color, int a, float angle, int b);
 
 void RoboRatchetCrossbowShot_DrawBlinkingLight__FP13BlinkingLight(BlinkingLight *self)
 {

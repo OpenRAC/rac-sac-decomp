@@ -84,7 +84,7 @@ extern LightningTreeConfig g_ccLTConfig_wmat;
 extern LightningTreeConfig g_ccLTConfig2;
 
 extern float sqrtf(float x);
-extern int ContagiousCharge_Spawn__FP4MobyPC22ContagiousChargeConfigUiT0(Moby *moby, const ContagiousChargeConfig *config, unsigned int jumps, Moby *source);
+extern void ContagiousCharge_Spawn__FP4MobyPC22ContagiousChargeConfigUiT0(Moby *moby, const ContagiousChargeConfig *config, unsigned int jumps, Moby *source);
 extern int MOBY_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC3T4T0(Moby *moby, float damage, int type, int strength, const VEC3 *pos, const VEC3 *direction, Moby *source);
 extern void MobyShocked_Spawn__FP4MobyPC17MobyShockedConfigfUiP6PLAYER18MobyDamageStrengthT0b(Moby *moby, const struct MobyShockedConfig *config, float damage, unsigned int duration, struct PLAYER *player, int strength, Moby *source, int sound);
 extern void FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3(unsigned int id, const VEC3 *pos);

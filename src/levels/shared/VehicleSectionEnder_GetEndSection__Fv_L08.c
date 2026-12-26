@@ -9,9 +9,9 @@ typedef struct VehicleEnder {
     int *section;
 } VehicleEnder;
 
-extern VehicleEnder *g_vehicleEnder;
+extern VehicleEnder *g_vehicleEnder_L17_1FAB18;
 
 int VehicleSectionEnder_GetEndSection__Fv(void)
 {
-    return *g_vehicleEnder->section;
+    return *g_vehicleEnder_L17_1FAB18->section;
 }

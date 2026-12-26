@@ -13,7 +13,7 @@ typedef struct ApeInputDeviceBase {
     float rumbleRate[2];                    /* 0x88 */
 } ApeInputDeviceBase;
 
-extern "C" float L_13056C;
+extern "C" float D_FE_0013056C;
 
 static __inline__ float Clamp(float v, float lo, float hi)
 {
@@ -27,7 +27,7 @@ extern "C" void SetRumbleRate__18ApeInputDeviceBase21ApeEInputRumbleMotorsff(Ape
     self->rumble[motor] = Clamp(strength, 0.0f, 1.0f);
     if (duration <= 0.0f) {
         self->rumbleRate[motor] = -self->rumble[motor] * 60.0f;
-    } else if (duration < L_13056C) {
+    } else if (duration < D_FE_0013056C) {
         self->rumbleRate[motor] = -self->rumble[motor] / duration;
     } else {
         self->rumbleRate[motor] = 0.0f;

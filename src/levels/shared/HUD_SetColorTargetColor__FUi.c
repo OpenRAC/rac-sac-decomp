@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern unsigned int g;
+extern unsigned int g_FE_0FB444;
 
 void HUD_SetColorTargetColor__FUi(unsigned int color)
 {
-    g = color;
+    g_FE_0FB444 = color;
 }

@@ -79,15 +79,15 @@ extern int SPARK_RegisterParticleSystem__FUi(unsigned int material);
 extern int DUST_RegisterParticleSystem__FUi(unsigned int material);
 extern int SparkSpriteNew_RegisterFlatParticleSystem__FUi(unsigned int material);
 extern int GENPAR_DamSprayRegister__FUi(unsigned int material);
-extern int GENPAR_DamSprayRefreshConfig__FP21GENPAR_DamSprayConfigUi(GENPAR_DamSprayConfig *config,
+extern void GENPAR_DamSprayRefreshConfig__FP21GENPAR_DamSprayConfigUi(GENPAR_DamSprayConfig *config,
                                                                      unsigned int material);
 extern int GENPAR_UVColorRotVelGravRegister__FUi(unsigned int material);
-extern int GENPAR_UVColorRotVelGravRefreshConfig__FP30GENPAR_UVColorRotVelGravConfigUi(
+extern void GENPAR_UVColorRotVelGravRefreshConfig__FP30GENPAR_UVColorRotVelGravConfigUi(
     GENPAR_UVColorRotVelGravConfig *config, unsigned int material);
 extern int GLOBALVARS_IsInReplayMode__Fv(void);
 extern float ENEMYSTATS_GetHealth__FUiUib(unsigned int id, unsigned int level, int replay);
-extern int PAR_ReserveMemory__Fi(int size);
-extern int DRAW_ReserveMemory__FUiUiUi(unsigned int a, unsigned int b, unsigned int c);
+extern void PAR_ReserveMemory__Fi(int size);
+extern void DRAW_ReserveMemory__FUiUiUi(unsigned int a, unsigned int b, unsigned int c);
 
 #define SetMaterial DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType
 #define SetMaterialLayer DRAW_SetMaterialLayer__FUi10DRAW_Layer

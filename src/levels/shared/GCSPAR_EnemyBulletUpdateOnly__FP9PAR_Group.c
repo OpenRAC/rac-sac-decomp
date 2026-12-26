@@ -57,7 +57,7 @@ extern float sqrtf(float x);
 extern float fabsf(float x);
 extern void GCS_FIRECRACKER_Emit__F31GCS_FIRECRACKER_SplashBuiltinIDPC4VEC3N21(int id, const VEC3 *position,
                                                                              const VEC3 *velocity, const VEC3 *normal);
-extern int GCSHIP_Damage__FPC4VEC3T0PC11GCS_HitInfo(const VEC3 *position, const VEC3 *direction, const GCS_HitInfo *info);
+extern void GCSHIP_Damage__FPC4VEC3T0PC11GCS_HitInfo(const VEC3 *position, const VEC3 *direction, const GCS_HitInfo *info);
 extern void GCSSOUND_Play__F17GCSSOUND_SourceIDPC4VEC3P15GCSSOUND_HandlebT3(int source, const VEC3 *pos,
                                                                           GCSSOUND_Handle *sound, unsigned char loop,
                                                                           unsigned char force);

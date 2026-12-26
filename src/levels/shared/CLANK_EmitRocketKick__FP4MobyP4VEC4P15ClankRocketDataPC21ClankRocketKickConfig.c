@@ -109,10 +109,10 @@ extern void MOBY_GetBoneWorldMatrix__FPC4MobyP7MATRIX4UibT3(const Moby *moby, MA
 extern void VEC_CopyMat__FP8MATRIX43PC7MATRIX3(MATRIX43 *out, const MATRIX3 *in);
 extern void EmitParticles__FiPC16DUST_ConeEmitteriff(int system, const DUST_ConeEmitter *emitter, int count,
     float start, float step);
-extern int GENPAR_ClankRocketKickEmit__FiPC28GENPAR_ClankRocketKickConfigPC17GENPAR_ConeVolumePC4VEC3iff(int system,
+extern void GENPAR_ClankRocketKickEmit__FiPC28GENPAR_ClankRocketKickConfigPC17GENPAR_ConeVolumePC4VEC3iff(int system,
     const GENPAR_ClankRocketKickConfig *config, const GENPAR_ConeVolume *volume, const VEC3 *velocity, int count,
     float start, float step);
-extern int EmitParticles__FP19PAR_SystemIdOrGroupPC22SmokeMovingConeEmitteriff(PAR_SystemIdOrGroup *system,
+extern void EmitParticles__FP19PAR_SystemIdOrGroupPC22SmokeMovingConeEmitteriff(PAR_SystemIdOrGroup *system,
     const SmokeMovingConeEmitter *emitter, int count, float start, float step);
 
 static __inline__ void Set(VEC3 *v, float x, float y, float z)

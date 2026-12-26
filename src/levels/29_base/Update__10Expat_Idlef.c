@@ -18,7 +18,7 @@ typedef struct Expat_Idle {
     StateMachine *machine;          /* 0x04 */
 } Expat_Idle;
 
-extern int ExpatShared_UpdateIdleAnim__FP4Mobyf(Moby *moby, float blend);
+extern void ExpatShared_UpdateIdleAnim__FP4Mobyf(Moby *moby, float blend);
 extern void Update__9AlertIdlef(Expat_Idle *self, float dt);
 
 void Update__10Expat_Idlef(Expat_Idle *self, float dt)

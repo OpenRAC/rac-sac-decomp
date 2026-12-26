@@ -118,7 +118,7 @@ extern void GadgetBot_DrawHUD__FPC18DRAW_RenderContextPv(const DRAW_RenderContex
 extern void DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi(void (*callback)(const DRAW_RenderContext *, void *), void *data, unsigned int flags);
 extern unsigned int GadgetBotGlobal_AreAllChallengesCompleted__FUi(unsigned int level);
 extern int EnemyController_Add__FP4MobyT0P8Navigateff(Moby *controller, Moby *enemy, Navigate *navigate, float radius, float height);
-extern int EnemyController_GetChasePos__FP4MobyUiP4VEC2(Moby *controller, unsigned int index, VEC2 *pos);
+extern void EnemyController_GetChasePos__FP4MobyUiP4VEC2(Moby *controller, unsigned int index, VEC2 *pos);
 extern int ENEMYTARGET_AddTarget__FP4Moby(Moby *m);
 extern void ENEMYTARGET_SetTargetAimOffsetY__FUif(unsigned int id, float offset);
 extern void ENEMYTARGET_SetTargetMoby__FUiP4Moby(unsigned int id, Moby *m);

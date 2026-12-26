@@ -16,7 +16,7 @@ extern void getChannel__Q24FMOD6SystemiPPQ24FMOD7Channel(FMOD_System *system,
                                                         FMOD_Channel **channel);
 extern int setPaused__Q24FMOD7Channelb(FMOD_Channel *channel, int paused);
 
-extern char g_sound_pause_all;
+extern char g_sound_pause_all_FE_0F4E1D;
 
 void SOUND_PauseAll__Fb(int pause)
 {
@@ -32,5 +32,5 @@ void SOUND_PauseAll__Fb(int pause)
         }
     }
 
-    g_sound_pause_all = (char)pause;
+    g_sound_pause_all_FE_0F4E1D = (char)pause;
 }

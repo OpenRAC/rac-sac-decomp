@@ -63,7 +63,7 @@ typedef struct NinjaVars {
     NinjaSpar spar;
 } NinjaVars;
 
-extern const float L_2C9A80;
+extern const float D_L04_002C9A80;
 extern int rand(void);
 extern int CheckPartnerHealth__9NinjaSpar(NinjaSpar *self);
 extern void SetFollower__9NinjaSparP9NinjaSpar(NinjaSpar *self, NinjaSpar *follower);
@@ -103,7 +103,7 @@ void Update__9NinjaSparf(NinjaSpar *self, float dt)
                 SwitchSubstate__9NinjaSpar17NinjaSparSubstate(self, 1);
             } else {
                 SwitchSubstate__9NinjaSpar17NinjaSparSubstate(self->partner, 1);
-                data->timer = L_2C9A80;
+                data->timer = D_L04_002C9A80;
             }
         }
         break;

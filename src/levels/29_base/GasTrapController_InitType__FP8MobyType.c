@@ -22,7 +22,7 @@ extern unsigned int DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_Colo
 extern int DUST_RegisterParticleSystem__FUi(unsigned int material);
 extern void LOADER_FindSounds__FP18SOUND_ASSET_HANDLEUiPCUii(SOUND_ASSET_HANDLE *handles, unsigned int id,
                                                              const unsigned int *list, int count);
-extern void *DRAW_ReserveMemory__FUiUiUi(unsigned int a, unsigned int size, unsigned int c);
+extern void DRAW_ReserveMemory__FUiUiUi(unsigned int a, unsigned int size, unsigned int c);
 
 #define SetMaterial \
     DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType

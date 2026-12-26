@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int *g_memcardClient;
+extern int *g_memcardClient_FE_108AC8;
 
 int MEMCARDCLIENT_GetMutexId__Fv(void)
 {
-    return *g_memcardClient;
+    return *g_memcardClient_FE_108AC8;
 }

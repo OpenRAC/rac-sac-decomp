@@ -27,7 +27,7 @@ extern tPAUSEMENU D_L01_0025ED88;
 extern char PAUSEMODE_G_CursorCycleFx[];
 extern unsigned int CONTROLLER_GetButtonsPressedWithAnalog__FUi(unsigned int mask);
 extern int HUDDIAG_IsShowing__Fv(void);
-extern int SCRNMENUEXAMPLE_UpateHudDiag__FUi(unsigned int buttons);
+extern void SCRNMENUEXAMPLE_UpateHudDiag__FUi(unsigned int buttons);
 extern int HUDSOUND_Play__F9eHUDSOUND(int sound);
 extern void UPDATE_SetGameMode__F14GAME_MODE_LISTUi(int mode, unsigned int data);
 extern void SCRNMENUEXAMPLE_ShowDialog__Fv(void);

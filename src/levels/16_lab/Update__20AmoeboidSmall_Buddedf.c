@@ -157,7 +157,7 @@ extern int MOBYCOLL_IntersectSphereBulletCollision__FPfP4VEC3P15CollSurfaceInfoP
 extern Moby *AmoeboidSmall_Bud__FP4MobyPC4VEC3T1P8NavigateT0N20bT7UiT7(Moby *spawner, const VEC3 *from,
     const VEC3 *to, Navigate *nav, Moby *parent, Moby *second, Moby *controller, int flagA, int flagB,
     unsigned int value, int endless);
-extern int AmoeboidSmall_AddController__FP4Moby(Moby *moby);
+extern void AmoeboidSmall_AddController__FP4Moby(Moby *moby);
 extern void AmoeboidSmall_Explode__FP4Moby(Moby *moby);
 extern void MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int flag1, int flag2, int flag3);
 extern void MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend, int restart, int loop,

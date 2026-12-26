@@ -58,13 +58,13 @@ extern void GU_DamageBreakables__FPC4VEC3fUi(const VEC4 *pos, float radius, unsi
 extern void Update__12StateMachinef(StateMachine *self, float dt);
 extern int MOBY_CheckMobyAnimDone__FPC4Mobyb(const Moby *moby, int check_loop);
 extern Moby *FinalBossFightController_GetCurrentSuit__FP4Moby(Moby *controller);
-extern int FinalBossFightController_NotifySuitDefeated__FP4Moby(Moby *controller);
+extern void FinalBossFightController_NotifySuitDefeated__FP4Moby(Moby *controller);
 extern void MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *m, unsigned int anim, float blend, int a, int b, float start);
 extern int GLOBALVARS_IsInReplayMode__Fv(void);
 extern float ENEMYSTATS_GetHealth__FUiUib(unsigned int type, unsigned int level, int replay);
 extern int Nefarious_IsOutOfChamber__FP4Moby(Moby *moby);
 extern int HUD3DHEALTHBAR_Add__FPC4VEC3fff(const VEC4 *pos, float health, float maxHealth, float width);
-extern int HUD3DHEALTHBAR_Refresh__FUiPC4VEC3fff(unsigned int id, const VEC4 *pos, float health, float maxHealth,
+extern void HUD3DHEALTHBAR_Refresh__FUiPC4VEC3fff(unsigned int id, const VEC4 *pos, float health, float maxHealth,
                                                  float width);
 
 static __inline__ void CopyMatrix(MATRIX4 *out, const MATRIX4 *in)

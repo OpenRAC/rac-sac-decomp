@@ -35,7 +35,7 @@ extern int G_levelId;
 extern SkillPointTempData g_skillPointTempData;
 extern int GLOBALVARS_IsInReplayMode__Fv(void);
 extern float ENEMYSTATS_GetHealth__FUiUib(unsigned int id, unsigned int level, int replay);
-extern int HUD_oneLiner__FPCcUi(const char *text, unsigned int id);
+extern void HUD_oneLiner__FPCcUi(const char *text, unsigned int id);
 extern void GLOBAL_SetFlagBit__FUiUcUc(unsigned int index, unsigned char value, unsigned char bit);
 
 void KudzuEye_Begin__FP4Moby(Moby *self)

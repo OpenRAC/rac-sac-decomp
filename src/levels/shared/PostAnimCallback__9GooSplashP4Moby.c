@@ -63,7 +63,7 @@ extern const DustConfig D_L03_00296D98;
 extern const DustConfig D_L03_00296DD0;
 
 extern float floorf(float x);
-extern int EmitParticles__FiPC18DUST_SphereEmitteriff(int system, const DUST_SphereEmitter *emitter, int count, float first, float step);
+extern void EmitParticles__FiPC18DUST_SphereEmitteriff(int system, const DUST_SphereEmitter *emitter, int count, float first, float step);
 
 /* Emits the whole particles that are due and keeps the fraction. */
 static __inline__ void EmitAtRate(int system, const DUST_SphereEmitter *emitter, float *emission, float rate, float minimum)

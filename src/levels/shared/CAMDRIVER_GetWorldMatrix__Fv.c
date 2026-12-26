@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern float g_worldMatrix;
+extern float g_worldMatrix_L01_2D5BA0;
 
 float *CAMDRIVER_GetWorldMatrix__Fv(void)
 {
-    return &g_worldMatrix;
+    return &g_worldMatrix_L01_2D5BA0;
 }

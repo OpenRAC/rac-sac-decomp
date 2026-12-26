@@ -6,7 +6,7 @@
 
 typedef struct BeeMineVars {
     unsigned char pad[0x58];
-    int config;
+    int buzzSound;
 } BeeMineVars;
 
 typedef struct Moby {
@@ -14,13 +14,13 @@ typedef struct Moby {
     BeeMineVars *vars;
 } Moby;
 
-extern int g_beeMineConfig;
+extern int G_invalidSoundHandle;
 
 int BeeMine_Init__FP4Moby(Moby *moby)
 {
     BeeMineVars *vars;
 
     vars = moby->vars;
-    vars->config = g_beeMineConfig;
+    vars->buzzSound = G_invalidSoundHandle;
     return 1;
 }

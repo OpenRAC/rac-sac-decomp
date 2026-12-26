@@ -49,8 +49,8 @@ typedef struct PLAYER {
 } PLAYER;
 
 extern PLAYER *g_pRatchetPlayer;
-extern const int L_2D7FB8[2];
-extern FootstepSounds L_3DA838;
+extern const int D_L03_002D7FB8[2];
+extern FootstepSounds D_L03_003DA838;
 extern int Footstep_GetType__FPC13GDE_AnimEvent(const GDE_AnimEvent *event);
 extern void MOBY_GetBoneWorldPos__FPC4MobyP4VEC3UibT3(const Moby *moby, VEC3 *pos, unsigned int bone, int a, int b);
 extern int MOBYCOLL_CollideRayWithWorld__FPfP15CollSurfaceInfoPC4VEC3T2fiiiUi(float *distance, CollSurfaceInfo *surface, const VEC3 *origin, const VEC3 *direction, float length, int flags, int a, int b, unsigned int c);
@@ -144,13 +144,13 @@ void Ratchet_UpdateFootsteps__FP4MobyP13GDE_AnimEvent(Moby *self, GDE_AnimEvent 
             float distance;
             int hit;
 
-            MOBY_GetBoneWorldPos__FPC4MobyP4VEC3UibT3(self, &foot, L_2D7FB8[IsRightFoot(type)], 1, 0);
+            MOBY_GetBoneWorldPos__FPC4MobyP4VEC3UibT3(self, &foot, D_L03_002D7FB8[IsRightFoot(type)], 1, 0);
             AddScaled(&start, &foot, (VEC3 *)&self->matrix.row[1], 0.3f);
             Negate(&down, (VEC3 *)&self->matrix.row[1]);
             distance = 0.0f;
             surface.type = 0;
             hit = MOBYCOLL_CollideRayWithWorld__FPfP15CollSurfaceInfoPC4VEC3T2fiiiUi(&distance, &surface, &start, &down, 1.0f, 0x838, 0, 0, 0);
-            Footstep_Update__FP4MobyPC13GDE_AnimEventPC14FootstepSoundsPC15CollSurfaceInfo(self, event, &L_3DA838, hit ? &surface : 0);
+            Footstep_Update__FP4MobyPC13GDE_AnimEventPC14FootstepSoundsPC15CollSurfaceInfo(self, event, &D_L03_003DA838, hit ? &surface : 0);
             if (surface.type && HasFootprintMod(player) && (unsigned char)TakesFootprint(&surface)) {
                 AddScaled(&point, &start, &down, distance - 0.02f);
                 Copy((VEC3 *)&print.row[3], &point);

@@ -47,7 +47,7 @@ extern float cosf(float x);
 extern float sqrtf(float x);
 extern void *DRAW_GetVertexBuffer__Fv(void);
 extern unsigned int DRAW_GetVertexBufferSpace__Fv(void);
-extern int DRAW_PushMesh__FiUii(int count, unsigned int material, int flags);
+extern void DRAW_PushMesh__FiUii(int count, unsigned int material, int flags);
 
 static __inline__ const MATRIX4 *GetCameraMatrix(void)
 {

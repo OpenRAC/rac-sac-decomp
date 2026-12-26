@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g;
+extern int g_L24_3A5DE4;
 
 int GCS_NeedsRockets__Fv(void)
 {
-    return g < 15;
+    return g_L24_3A5DE4 < 15;
 }

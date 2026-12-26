@@ -53,7 +53,8 @@ extern void VEC_SetIdentity__FP8MATRIX43(MATRIX43 *matrix);
 extern void VEC_LookAtUpLeft__FP4VEC3T0PC4VEC3(VEC3 *up, VEC3 *left, const VEC3 *forward);
 extern int GADGET_IsTransformed__FUi(unsigned int id);
 extern unsigned int DRAW_SetMaterialTexHandle__FUii(unsigned int material, int handle);
-extern int DRAW_DrawVertices__FPC16DRAW_VertexUVPosUiPC8MATRIX43PC2UVT3UiUiQ216DRAW_ExtMaterial8CullMode(
+struct DrawObj;
+extern struct DrawObj *DRAW_DrawVertices__FPC16DRAW_VertexUVPosUiPC8MATRIX43PC2UVT3UiUiQ216DRAW_ExtMaterial8CullMode(
     const struct DRAW_VertexUVPos *vertices, unsigned int count, const MATRIX43 *matrix, const UV *offset,
     const UV *scale, unsigned int color, unsigned int material, int cull);
 

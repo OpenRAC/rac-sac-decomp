@@ -30,7 +30,7 @@ extern const char D_L16_002B8BF8[];
 extern int HandleDamage__17EnemyStateMachinef14MobyDamageType18MobyDamageStrengthPC4VEC4T4P4Moby(
     struct EnemyStateMachine *machine, float damage, int type, int strength,
     const struct Vec4 *direction, const struct Vec4 *impact, struct Moby *source);
-extern int StartKnockback__11BasicGetHitP8NavigatefffPC4VEC4T5P4MobyPC11LaunchAnims(void *self,
+extern void StartKnockback__11BasicGetHitP8NavigatefffPC4VEC4T5P4MobyPC11LaunchAnims(void *self,
     struct Navigate *navigate, float speed, float height, float time,
     const struct Vec4 *direction, const struct Vec4 *impact, struct Moby *source,
     const struct LaunchAnims *anims);

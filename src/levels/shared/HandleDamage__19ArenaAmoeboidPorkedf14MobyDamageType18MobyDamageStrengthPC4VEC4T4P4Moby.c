@@ -74,10 +74,10 @@ extern DamageInfo D_L03_002DEF18;
 extern int rand(void);
 extern int HandleDamage__11ArenaPorkedf14MobyDamageType18MobyDamageStrengthPC4VEC4T4P4Moby(ArenaAmoeboidPorked *self, float damage, int type, int strength, const VEC4 *position, const VEC4 *direction, Moby *source);
 extern Moby *ArenaAmoeboidMedium_Bud__FP4MobyP8NavigateT0b(Moby *moby, Navigate *navigate, Moby *parent, int flag);
-extern int ArenaAmoeboidLM_AddController__FP4Moby(Moby *moby);
+extern void ArenaAmoeboidLM_AddController__FP4Moby(Moby *moby);
 extern Moby *ArenaAmoeboidSmall_Bud__FP4MobyPC4VEC3T1P8NavigateT0(Moby *moby, const VEC3 *from, const VEC3 *to, Navigate *navigate, Moby *parent);
 extern int ArenaAmoeboidSmall_AddController__FP4Moby(Moby *moby);
-extern int ArenaAmoeboidSmall_AddToGrid__FP4Moby(Moby *moby);
+extern void ArenaAmoeboidSmall_AddToGrid__FP4Moby(Moby *moby);
 extern int Navigate_MakeValidPos__FPC8NavigateP4VEC4PbUi(const Navigate *navigate, VEC4 *pos, unsigned char *moved, unsigned int flags);
 
 static __inline__ int DamageMoby(Moby *target, float damage, const DamageInfo *info, const VEC4 *position, const VEC4 *direction, Moby *source)

@@ -141,15 +141,15 @@ extern int MOBYCOLL_CollideRayWithPrims__FPfP4VEC3PC4VEC3T2fPC12MobyCollPrimiPC7
     const MobyCollPrim *prims, int count, const MATRIX4 *matrix);
 extern void SecurityLaserSwinging_RenderCallback__FPC18DRAW_RenderContextPv(
     const DRAW_RenderContext *context, void *data);
-extern int DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi(
+extern void DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi(
     RenderCallback callback, void *data, unsigned int layer);
-extern int SecurityLaserBeam_UpdateScorchMoving__FP17SecurityLaserBeamPC4VEC3(
+extern void SecurityLaserBeam_UpdateScorchMoving__FP17SecurityLaserBeamPC4VEC3(
     SecurityLaserBeam *beam, const VEC3 *direction);
 extern int SOUND_IsHandleValid__FUi(unsigned int handle);
 extern int SOUND_PlayPositionalSound__FRC18SOUND_ASSET_HANDLEPC4VEC3ffbfff(
     const SOUND_ASSET_HANDLE *sound, const VEC3 *pos, float volume, float pitch, int arg4,
     float arg5, float arg6, float arg7);
-extern int SOUND_StopPositionalSound__FUib(unsigned int handle, int stop);
+extern void SOUND_StopPositionalSound__FUib(unsigned int handle, int stop);
 
 /* Cubic with the coefficients a, b, c and d. */
 static __inline__ float Cubic(float a, float b, float c, float d, float t)

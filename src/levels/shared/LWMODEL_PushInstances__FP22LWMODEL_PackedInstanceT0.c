@@ -12,12 +12,12 @@ typedef struct LWModelPush {
     LWMODEL_PackedInstance *to;
 } LWModelPush;
 
-extern LWModelPush g_lwModelPush;
+extern LWModelPush g_lwmodel;
 
 void LWMODEL_PushInstances__FP22LWMODEL_PackedInstanceT0(
     LWMODEL_PackedInstance *from,
     LWMODEL_PackedInstance *to)
 {
-    g_lwModelPush.from = from;
-    g_lwModelPush.to = to;
+    g_lwmodel.from = from;
+    g_lwmodel.to = to;
 }

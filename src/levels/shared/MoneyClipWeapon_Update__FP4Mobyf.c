@@ -82,8 +82,8 @@ extern const SoundHandle D_L01_003B08F0;
 extern const char D_L01_002A8E10[];
 
 extern Moby *MoneyClipLure_Create__FP4Moby(Moby *weapon);
-extern int MoneyClipLure_Fire__FP4MobyPC4VEC3T1(Moby *lure, const void *from, const VEC3 *to);
-extern int Reticle_LockOn__FP7ReticlebPv17ReticleLockOnType(Reticle *reticle, int locked, void *target, int type);
+extern void MoneyClipLure_Fire__FP4MobyPC4VEC3T1(Moby *lure, const void *from, const VEC3 *to);
+extern void Reticle_LockOn__FP7ReticlebPv17ReticleLockOnType(Reticle *reticle, int locked, void *target, int type);
 extern const AimMatrix *PLAYER_GetAimMatrix__FP6PLAYER(PLAYER *player);
 extern int FIRSTPERSON_IsActive__FP6PLAYER(PLAYER *player);
 extern int Glove_DrawReticleFirstPerson__FP4MobyPC7MATRIX4P4VEC3P7ReticlePC11GloveConfigUi(Moby *self, const AimMatrix *aim, VEC3 *target, Reticle *reticle, const GloveConfig *config, unsigned int flags);
@@ -95,7 +95,7 @@ extern int HUDHELP_IsHelpShowing__Fv(void);
 extern int rand(void);
 extern void HUDHELP_showHelp__FPCciUibT3(const char *text, int id, unsigned int flags, int a3, int a4);
 extern void MoneyClipWeapon_PreRenderCallback__FPC18DRAW_RenderContextPv(const void *context, void *self);
-extern int DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi(void (*callback)(const void *, void *), void *arg, unsigned int flags);
+extern void DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi(void (*callback)(const void *, void *), void *arg, unsigned int flags);
 
 static __inline__ void Scale(VEC3 *out, const VEC4 *v, float s)
 {

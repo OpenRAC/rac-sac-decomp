@@ -87,7 +87,7 @@ extern SpringParams D_L10_002AEA88;
 extern int MOBY_CheckMobyAnimDone__FPC4Mobyb(const Moby *moby, int loop);
 extern void MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend, int restart, int loop, float time);
 extern float GU_RotateTowardsPos__FP7MATRIX4PfT1PC4VEC3RC12SpringParams(void *matrix, float *speed, float *angle, const VEC3 *target, const SpringParams *spring);
-extern int ExpatGuard_InvestigatePos__FP4MobyPC4VEC3UibT3(Moby *guard, const VEC3 *position, unsigned int mode, int first, int second);
+extern void ExpatGuard_InvestigatePos__FP4MobyPC4VEC3UibT3(Moby *guard, const VEC3 *position, unsigned int mode, int first, int second);
 extern void Alert_SwitchThreatLevel__FP4MobyT0P10Alert_Data17Alert_ThreatLevelPC4VEC3(Moby *alert, Moby *moby, void *data, int level, const VEC3 *position);
 extern void SetActiveState__12StateMachineP5State(StateMachine *machine, struct State *state);
 

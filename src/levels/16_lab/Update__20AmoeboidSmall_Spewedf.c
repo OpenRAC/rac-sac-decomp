@@ -95,7 +95,7 @@ extern int G_levelId;
 
 extern int rand(void);
 extern Moby *AmoeboidSmall_Bud__FP4MobyPC4VEC3T1P8NavigateT0N20bT7UiT7(Moby *parent, const VEC3 *from, const VEC3 *to, Navigate *nav, Moby *controller, Moby *b, Moby *c, int flag1, int flag2, unsigned int max, int flag3);
-extern int AmoeboidSmall_AddController__FP4Moby(Moby *moby);
+extern void AmoeboidSmall_AddController__FP4Moby(Moby *moby);
 extern void *memset(void *dst, int value, unsigned int size);
 extern float MobyUtil_GetEnemyProjectileSpeedCoefficient__Fv(void);
 extern int MOBYCOLL_RayBulletCollisionFilterMoby__FPfP15CollSurfaceInfoPC4VEC3T2fiiPC4MobyUiUi(float *hit, CollSurfaceInfo *info, const VEC4 *from, const VEC4 *dir, float length, int a, int b, const Moby *ignore, unsigned int c, unsigned int d);

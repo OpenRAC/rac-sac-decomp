@@ -54,7 +54,7 @@ extern unsigned int GLOBAL_GetFlagBit__FUiUc(unsigned int flag, unsigned char bi
 extern int HUDHELP_ForgetHelpWasShown__Fi(int id);
 extern void GADGET_ResetAllClankWeaponAmmoToRespectiveMax__Fb(int reset_special);
 extern struct Player *g_pActivePlayer;
-extern int PLAYER_SetAlwaysStrafe__FP6PLAYERb(struct Player *player, int enabled);
+extern void PLAYER_SetAlwaysStrafe__FP6PLAYERb(struct Player *player, int enabled);
 extern unsigned char D_L30_0030822D;
 
 int FinalBossFightController_Init__FP4Moby(Moby *self)

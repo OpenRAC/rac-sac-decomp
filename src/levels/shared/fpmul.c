@@ -72,13 +72,13 @@ typedef union
 /* The "thenan" constant of fp-bit.c's nan() is a static object of the
  * module (0x003F3100 in the retail module); it is declared extern here so
  * that every placement resolves it from its own relocation. */
-extern fp_number_type thenan;
+extern fp_number_type thenan_FE_2251C0;
 
 INLINE
 static fp_number_type *
 nan ()
 {
-  return &thenan;
+  return &thenan_FE_2251C0;
 }
 
 INLINE

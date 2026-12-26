@@ -28,7 +28,7 @@ typedef struct FakeMobyState {
 extern Moby *g_pActivePlayer;
 
 extern float sqrtf(float x);
-extern int ImmatureSpore_Explode__FP4Moby(Moby *moby);
+extern void ImmatureSpore_Explode__FP4Moby(Moby *moby);
 
 static __inline__ float DistanceSquared(const VEC3 *a, const VEC3 *b)
 {

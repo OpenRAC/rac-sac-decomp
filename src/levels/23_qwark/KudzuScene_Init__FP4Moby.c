@@ -29,7 +29,7 @@ struct Moby {
 
 extern unsigned int MOBY_InitMobyLink__FP8MobyLinkb(MobyLink *link, int allow_missing);
 extern void KudzuScene_Activate__FP4Moby(Moby *self);
-extern int EnemyWave_Add__FP4MobyT0PFP4Moby_v(Moby *wave, Moby *enemy, void (*activate)(Moby *));
+extern void EnemyWave_Add__FP4MobyT0PFP4Moby_v(Moby *wave, Moby *enemy, void (*activate)(Moby *));
 
 int KudzuScene_Init__FP4Moby(Moby *self)
 {

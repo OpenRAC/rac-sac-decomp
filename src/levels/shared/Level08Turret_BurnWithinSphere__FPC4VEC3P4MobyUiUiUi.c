@@ -60,7 +60,7 @@ extern float ENEMYSTATS_GetHazardDamage__F29EnemyStats_GeneralizedHazardsUib(int
 extern int MOBYCOLL_FindMobysWithSphere__FPP4MobyiPC4VEC3fiii25MobyFormCollisionCategory(
     Moby **out, int max, const VEC3 *pos, float range, int formFlags, int typeFlags, int ignoreFlags,
     int category);
-extern int MobyFlame_Spawn__FP4MobyPC15MobyFlameConfigfUiP6PLAYER18MobyDamageStrengthbPC15MobyFlameEffectPC4VEC3(
+extern void MobyFlame_Spawn__FP4MobyPC15MobyFlameConfigfUiP6PLAYER18MobyDamageStrengthbPC15MobyFlameEffectPC4VEC3(
     Moby *moby, const MobyFlameConfig *config, float damage, unsigned int gadget, struct PLAYER *player,
     int strength, int spread, const MobyFlameEffect *effect, const VEC3 *pos);
 

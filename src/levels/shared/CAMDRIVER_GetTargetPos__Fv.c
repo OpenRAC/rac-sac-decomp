@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern float g_targetPos;
+extern float g_targetPos_L01_2D5D0C;
 
 float *CAMDRIVER_GetTargetPos__Fv(void)
 {
-    return &g_targetPos;
+    return &g_targetPos_L01_2D5D0C;
 }

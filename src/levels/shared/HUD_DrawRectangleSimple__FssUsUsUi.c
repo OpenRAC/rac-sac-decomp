@@ -6,7 +6,8 @@
  * Draws a plain rectangle given by its centre and its size.
  */
 
-extern int HUD_DrawRectangleSimpleArea__FssssUi(short left, short top, short right, short bottom,
+struct DrawObj;
+extern struct DrawObj *HUD_DrawRectangleSimpleArea__FssssUi(short left, short top, short right, short bottom,
                                                 unsigned int color);
 
 void HUD_DrawRectangleSimple__FssUsUsUi(short x, short y, unsigned short width,

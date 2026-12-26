@@ -11,51 +11,51 @@ typedef struct HUD_BoundingBox16 {
     short values[8];
 } HUD_BoundingBox16;
 
-extern char *L_25CB88;
-extern int L_25CB8C;
-extern int L_25CB90;
-extern int L_25CB9C;
-extern unsigned int L_25CBBC;
-extern HUD_BoundingBox16 L_3A2F00;
-extern HUD_BoundingBox16 L_3A2F10;
+extern char *D_L01_0025CB88;
+extern int D_L01_0025CB8C;
+extern int D_L01_0025CB90;
+extern int D_L01_0025CB9C;
+extern unsigned int D_L01_0025CBBC;
+extern HUD_BoundingBox16 D_L01_003A2F00;
+extern HUD_BoundingBox16 D_L01_003A2F10;
 extern unsigned int HUDHELP_CalculateWindowSize__FPc(char *text);
 extern void HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(unsigned int element, HUD_BoundingBox16 *box, float time);
 
 void func_L01_08F1A0(void)
 {
-    L_25CB9C = 0;
-    L_25CBBC = HUDHELP_CalculateWindowSize__FPc(L_25CB88);
-    switch (L_25CBBC) {
+    D_L01_0025CB9C = 0;
+    D_L01_0025CBBC = HUDHELP_CalculateWindowSize__FPc(D_L01_0025CB88);
+    switch (D_L01_0025CBBC) {
     case 0:
-        L_25CB90 = 887;
-        L_25CB8C = 882;
-        HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(81, &L_3A2F00, 0.0f);
-        HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(87, &L_3A2F10, 0.0f);
+        D_L01_0025CB90 = 887;
+        D_L01_0025CB8C = 882;
+        HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(81, &D_L01_003A2F00, 0.0f);
+        HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(87, &D_L01_003A2F10, 0.0f);
         break;
     case 1:
-        L_25CB90 = 888;
-        L_25CB8C = 883;
-        HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(82, &L_3A2F00, 0.0f);
-        HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(88, &L_3A2F10, 0.0f);
+        D_L01_0025CB90 = 888;
+        D_L01_0025CB8C = 883;
+        HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(82, &D_L01_003A2F00, 0.0f);
+        HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(88, &D_L01_003A2F10, 0.0f);
         break;
     case 2:
-        L_25CB90 = 889;
-        L_25CB8C = 884;
-        HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(83, &L_3A2F00, 0.0f);
-        HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(89, &L_3A2F10, 0.0f);
+        D_L01_0025CB90 = 889;
+        D_L01_0025CB8C = 884;
+        HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(83, &D_L01_003A2F00, 0.0f);
+        HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(89, &D_L01_003A2F10, 0.0f);
         break;
     case 3:
-        L_25CB90 = 890;
-        L_25CB8C = 885;
-        HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(84, &L_3A2F00, 0.0f);
-        HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(90, &L_3A2F10, 0.0f);
+        D_L01_0025CB90 = 890;
+        D_L01_0025CB8C = 885;
+        HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(84, &D_L01_003A2F00, 0.0f);
+        HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(90, &D_L01_003A2F10, 0.0f);
         break;
     default:
     case 4:
-        L_25CB90 = 891;
-        L_25CB8C = 886;
-        HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(85, &L_3A2F00, 0.0f);
-        HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(91, &L_3A2F10, 0.0f);
+        D_L01_0025CB90 = 891;
+        D_L01_0025CB8C = 886;
+        HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(85, &D_L01_003A2F00, 0.0f);
+        HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(91, &D_L01_003A2F10, 0.0f);
         break;
     }
 }

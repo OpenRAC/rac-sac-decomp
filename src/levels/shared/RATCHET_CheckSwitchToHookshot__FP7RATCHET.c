@@ -20,7 +20,8 @@ struct GlobalView {
 
 extern struct GlobalView *pGV;
 
-extern int HOOKSHOT_FindNearPlayer__FP7RATCHETb(struct RATCHET *ratchet, int flag);
+struct Moby;
+extern struct Moby *HOOKSHOT_FindNearPlayer__FP7RATCHETb(struct RATCHET *ratchet, int flag);
 extern void WEAPON_AutoswitchToHypershot__FP6PLAYER(void *player);
 
 typedef struct Controls {

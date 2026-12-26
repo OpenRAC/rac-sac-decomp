@@ -85,7 +85,7 @@ extern MATRIX4 g_cam_worldMat;
 extern PLAYER *g_pActivePlayer;
 
 extern float sqrtf(float x);
-extern int ENEMYTARGET_GetAimPos__FUiP4VEC3(unsigned int target, VEC3 *pos);
+extern void ENEMYTARGET_GetAimPos__FUiP4VEC3(unsigned int target, VEC3 *pos);
 extern int MOBYCOLL_TestRayWithPrims__FPC4VEC3T0fPC12MobyCollPrimiPC7MATRIX4(const VEC3 *start, const VEC3 *dir, float length, const MobyCollPrim *prims, int count, const MATRIX4 *matrix);
 extern int COL_TestRayWithMesh__FPC4VEC3T0fPC13CollisionMeshPC7MATRIX4(const VEC3 *start, const VEC3 *dir, float length, const CollisionMesh *mesh, const MATRIX4 *matrix);
 extern int MOBY_RegisterDrawCallback__FP4MobyPFP4Moby_v15MobyRenderStage(Moby *moby, void (*callback)(Moby *), unsigned int stage);

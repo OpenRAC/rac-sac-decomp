@@ -86,7 +86,7 @@ extern int rand(void);
 extern void VEC_RotateVec3AroundY__FP4VEC3PC4VEC3f(VEC3 *out, const VEC3 *v, float angle);
 extern void Predictor_Predict__FPC9PredictorP4VEC2UiPC20PredictorConstraints(const void *self, VEC2 *out,
     unsigned int frames, const void *constraints);
-extern int TriggerCollection_GetRandomPointInside__FP4MobyP4VEC3(Moby *trigger, VEC3 *point);
+extern void TriggerCollection_GetRandomPointInside__FP4MobyP4VEC3(Moby *trigger, VEC3 *point);
 extern int GU_ClampToFloor__FP4VEC3fPfb(VEC3 *position, float height, float *floor, int snap);
 extern void Reticle_Init__FP7Reticle11ReticleTypeUiUiPC13ReticleParams(Reticle *self, int type, unsigned int a,
     unsigned int b, const void *params);

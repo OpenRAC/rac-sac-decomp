@@ -28,7 +28,8 @@ extern void HUD_PreCalcPrintWrap__FR13PrintWrapDescUsPc(PrintWrapDesc *desc, uns
 extern int HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(unsigned int widget, HUD_BoundingBox16 *box, float time);
 extern int GetCenterX__17HUD_BoundingBox16(HUD_BoundingBox16 *box);
 extern int GetCenterY__17HUD_BoundingBox16(HUD_BoundingBox16 *box);
-extern int HUD_DrawRectangleSimpleArea__FssssUi(short x0, short y0, short x1, short y1, unsigned int color);
+struct DrawObj;
+extern struct DrawObj *HUD_DrawRectangleSimpleArea__FssssUi(short x0, short y0, short x1, short y1, unsigned int color);
 extern void HUD_FontSetColor__FUi(unsigned int color);
 extern void HUD_FontPrintWrap__FRC13PrintWrapDescssPCc(const PrintWrapDesc *desc, short x, short y, const char *text);
 extern void HUD_PromptDrawBrackets__FR17HUD_BoundingBox16Us(HUD_BoundingBox16 *box, unsigned short lines);

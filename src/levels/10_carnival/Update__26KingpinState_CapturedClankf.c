@@ -43,7 +43,7 @@ typedef struct CLANK {
 
 typedef struct SpringParams { float words[4]; } SpringParams;
 extern CLANK *g_pActivePlayer;
-extern SpringParams L_2AEA88;
+extern SpringParams D_L10_002AEA88;
 extern void CLANK_MissionFailed__FP5CLANKP4Mobyi(CLANK *clank, Moby *moby, int text);
 extern void CAMDRIVER_SetDistance__Ffif16CamPropertyBlend(float distance, int priority, float speed, int blend);
 extern void CAMDRIVER_SetHeight__Ffif16CamPropertyBlend(float height, int priority, float speed, int blend);
@@ -96,5 +96,5 @@ void Update__26KingpinState_CapturedClankf(KingpinState *self, float dt)
         MOBY_BlendMobyAnim__FP4MobyUifbT3f(moby, 9, 0.1f, 0, 1, 0.0f);
     }
     ENEMYTARGET_GetTargetPos__FUiP4VEC3(0, &target);
-    GU_RotateTowardsPos__FP7MATRIX4PfT1PC4VEC3RC12SpringParams(moby, vars->turnSpeed, vars->turnAngle, &target, &L_2AEA88);
+    GU_RotateTowardsPos__FP7MATRIX4PfT1PC4VEC3RC12SpringParams(moby, vars->turnSpeed, vars->turnAngle, &target, &D_L10_002AEA88);
 }

@@ -90,7 +90,7 @@ extern int FlushCache(int);
 extern void sceDmaSend(void *channel, unsigned int tag);
 extern void aglPs2WaitDrawDone__Fv(void);
 extern void aglPs2SwapBuffers__Fv(void);
-extern float aglPs2GetTimeDelta__Fv(void);
+extern void aglPs2GetTimeDelta__Fv(void);
 extern void Printf__6ApeLogPCce(const char *format, ...);
 extern char D_FE_0022650B;
 extern const char D_FE_00129BB8[];

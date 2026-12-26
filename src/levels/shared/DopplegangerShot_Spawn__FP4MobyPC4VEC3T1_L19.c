@@ -67,7 +67,8 @@ extern unsigned int D_L19_002776AC;
 
 extern int rand(void);
 extern Moby *MOBY_CreateMoby__FUiUiPC7MATRIX4Uc(unsigned int type, unsigned int id, const void *matrix, int form);
-extern int AudioEvent_Create__FffffPC4VEC3Uib(float volume, float pitch, float minDistance, float maxDistance,
+struct AudioEvent;
+extern struct AudioEvent *AudioEvent_Create__FffffPC4VEC3Uib(float volume, float pitch, float minDistance, float maxDistance,
                                                const VEC3 *pos, unsigned int sound, int positional);
 extern void GodRay_Start__FP10Line_GroupiPC4VEC3T2PC13GodRay_Params(Line_Group *group, int texture, const VEC3 *from,
                                                                     const VEC3 *to, const GodRay_Params *params);

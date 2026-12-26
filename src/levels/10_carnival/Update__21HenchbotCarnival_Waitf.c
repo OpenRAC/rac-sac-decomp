@@ -82,8 +82,8 @@ typedef struct PLAYER {
 extern PLAYER *g_pActivePlayer;
 extern const char D_L10_002AA3F8[];     /* "ht_rio_used_weapons" */
 extern int TRIGGER_CheckPointInside__FPC7TriggerPC4VEC3(const void *trigger, const void *point);
-extern int Alert_SwitchThreatLevel__FP4MobyT0P10Alert_Data17Alert_ThreatLevelPC4VEC3(void *a, void *b, void *c, int level, const void *point);
-extern int Alert_SetAlerted__FP4MobyPC4VEC3(Moby *moby, const void *point);
+extern void Alert_SwitchThreatLevel__FP4MobyT0P10Alert_Data17Alert_ThreatLevelPC4VEC3(void *a, void *b, void *c, int level, const void *point);
+extern void Alert_SetAlerted__FP4MobyPC4VEC3(Moby *moby, const void *point);
 extern int Alert_CheckAlerted__FP4MobyP4VEC3(Moby *moby, void *point);
 extern int AudioEvent_CheckListener__FPC4VEC3ffP4VEC3UiUi(const void *pos, float radius, float height, void *point, unsigned int mask, unsigned int flags);
 extern void SetActiveState__12StateMachineP5State(StateMachine *machine, State *state);

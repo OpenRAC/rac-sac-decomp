@@ -15,7 +15,7 @@ typedef struct ApeStringBuffer {
     int count;                              /* 0x10 */
 } ApeStringBuffer;
 
-extern const char L_130018[];
+extern const char D_FE_00130018[];
 extern void Warn__6ApeLogPCce(const char *format, ...);
 extern void Grow__15ApeStringBufferi(ApeStringBuffer *self, int size);
 
@@ -25,7 +25,7 @@ char *AllocateString__15ApeStringBufferi(ApeStringBuffer *self, int length)
 
     if (self->used + length >= self->size - 1) {
         if (!self->canGrow) {
-            Warn__6ApeLogPCce(L_130018);
+            Warn__6ApeLogPCce(D_FE_00130018);
             return 0;
         }
         Grow__15ApeStringBufferi(self, self->size * 2);

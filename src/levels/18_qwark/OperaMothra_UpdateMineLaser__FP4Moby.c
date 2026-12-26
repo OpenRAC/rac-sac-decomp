@@ -46,7 +46,7 @@ typedef struct Moby {
 } Moby;
 
 extern int G_levelId;
-extern unsigned int g_ob_help_timer;
+extern float g_ob_help_timer;
 extern const VEC3 G_UpVector;
 extern const VEC3 D_L18_0024CEE8;
 extern const SoundHandle D_L18_0034AFD8;
@@ -66,7 +66,7 @@ extern void DRAW_AddStageRenderCallback__F10DRAW_LayerPF10DRAW_LayerPv_vPv(int l
 extern void OperaMine_Create__FPC4VEC3(const VEC3 *pos);
 extern void OperaMothra_FacePlayer__FP4Moby(Moby *self);
 extern void OperaMothra_UpdateCamera__FP4Moby(Moby *self);
-extern int OperaMothra_GetShootPos__FP4MobyUi(Moby *self, unsigned int index);
+extern void OperaMothra_GetShootPos__FP4MobyUi(Moby *self, unsigned int index);
 extern void OperaMothra_FlapWings__FP4Moby(Moby *self);
 extern void OperaMothra_DrawStrings__F10DRAW_LayerPv(int layer, void *arg);
 
@@ -137,7 +137,7 @@ static __inline__ Moby *FindHit(const VEC3 *start, const VEC3 *end)
 static __inline__ void RefreshBossBar(const MothraState *state)
 {
     HUDBOSSBAR_Refresh__FUiffUc(0x1775, ENEMYSTATS_GetHealth__FUiUib(0x2C8CCAC4, G_levelId, GLOBALVARS_IsInReplayMode__Fv()), state->health, 90);
-    g_ob_help_timer = 0;
+    g_ob_help_timer = 0.0f;
 }
 
 void OperaMothra_UpdateMineLaser__FP4Moby(Moby *self)

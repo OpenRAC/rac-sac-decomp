@@ -14,7 +14,7 @@ typedef struct FloatUpTextConfig {
 } FloatUpTextConfig;
 
 extern FloatUpTextConfig D_L01_0026B5F8;
-extern int FloatUpText_Spawn__FP4MobyPC17FloatUpTextConfig(Moby *moby, const FloatUpTextConfig *config);
+extern void FloatUpText_Spawn__FP4MobyPC17FloatUpTextConfig(Moby *moby, const FloatUpTextConfig *config);
 
 void CLANKSTEALTH_DisplayText__FP4Mobyi(Moby *moby, int textId)
 {

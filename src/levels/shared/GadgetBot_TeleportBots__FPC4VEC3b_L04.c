@@ -14,7 +14,7 @@ typedef struct Moby {
     MATRIX4 matrix;                 /* 0x00 */
 } Moby;
 
-extern Moby *L_289A14;
+extern Moby *D_L04_00289A14;
 extern void GadgetBot_TeleportBots__FPC7MATRIX4bT1(const MATRIX4 *matrix, int snap, int force);
 
 static __inline__ void CopyMatrix(MATRIX4 *dst, const MATRIX4 *src)
@@ -46,10 +46,10 @@ static __inline__ void SetPosition(MATRIX4 *m, const VEC3 *pos)
 
 void GadgetBot_TeleportBots__FPC4VEC3b(const VEC3 *pos, int snap)
 {
-    if (L_289A14 != 0) {
+    if (D_L04_00289A14 != 0) {
         MATRIX4 matrix;
 
-        CopyMatrix(&matrix, &L_289A14->matrix);
+        CopyMatrix(&matrix, &D_L04_00289A14->matrix);
         SetPosition(&matrix, pos);
         GadgetBot_TeleportBots__FPC7MATRIX4bT1(&matrix, snap, 0);
     }

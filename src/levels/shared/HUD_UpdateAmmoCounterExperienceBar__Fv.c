@@ -28,7 +28,8 @@ extern unsigned int D_L01_0025CE5C;     /* gadget shown */
 extern unsigned int D_L01_0025CE60;     /* its power level */
 
 extern ItemDef *GADGET_GetDataDef__FUi(unsigned int gadget);
-extern int GADGET_IsWeapon__FUi(unsigned int id);
+struct GadgetInfo;
+extern struct GadgetInfo *GADGET_IsWeapon__FUi(unsigned int id);
 extern int GADGET_CanGainLevel__FUi(unsigned int gadget);
 extern unsigned int GADGET_GetCurrentPowerLevel__FUi(unsigned int gadget);
 extern float GADGET_GetParametricXPToNextLevel__FUi(unsigned int gadget);

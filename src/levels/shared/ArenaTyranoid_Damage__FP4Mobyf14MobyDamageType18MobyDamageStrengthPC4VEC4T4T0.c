@@ -78,11 +78,11 @@ typedef struct SkillPointData {
 extern int G_levelId;
 extern SkillPointData g_skillPointTempData;
 extern const MobyFlashParams G_MobyFlash_DefaultParams;
-extern const LaunchAnims L_2D61B8[];
-extern const float L_2D61C0[];
-extern const float L_2D61D0[];
-extern const float L_2D61E0[];
-extern const float L_2D61F0[];
+extern const LaunchAnims D_L03_002D61B8[];
+extern const float D_L03_002D61C0[];
+extern const float D_L03_002D61D0[];
+extern const float D_L03_002D61E0[];
+extern const float D_L03_002D61F0[];
 
 extern void MobyColor_Flash__FP4MobyUiPC15MobyFlashParamsb(Moby *moby, unsigned int color,
     const MobyFlashParams *params, int restart);
@@ -157,12 +157,12 @@ int ArenaTyranoid_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T
             SetActiveState__12StateMachineP5State(&state->machine, &state->death);
             if (type == 0x12) {
                 StartKnockback__11ArenaGetHitP8NavigatefffPC4VEC4T514MobyDamageTypeP4MobyPC11LaunchAnims(
-                    &state->death, navigate, 10.0f, L_2D61E0[strength], L_2D61F0[strength],
-                    direction, impact, type, source, L_2D61B8);
+                    &state->death, navigate, 10.0f, D_L03_002D61E0[strength], D_L03_002D61F0[strength],
+                    direction, impact, type, source, D_L03_002D61B8);
             } else {
                 StartKnockback__11ArenaGetHitP8NavigatefffPC4VEC4T514MobyDamageTypeP4MobyPC11LaunchAnims(
-                    &state->death, navigate, 10.0f, L_2D61C0[strength], L_2D61D0[strength],
-                    direction, impact, type, source, L_2D61B8);
+                    &state->death, navigate, 10.0f, D_L03_002D61C0[strength], D_L03_002D61D0[strength],
+                    direction, impact, type, source, D_L03_002D61B8);
             }
             if (G_levelId == 9)
                 g_skillPointTempData.tyranoidKills++;
@@ -172,7 +172,7 @@ int ArenaTyranoid_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T
             SetActiveState__12StateMachineP5State(&state->machine, &state->flinch);
             if (type == 0x12) {
                 StartKnockback__11ArenaGetHitP8NavigatefffPC4VEC4T514MobyDamageTypeP4MobyPC11LaunchAnims(
-                    &state->flinch, navigate, 10.0f, L_2D61E0[strength], L_2D61F0[strength],
+                    &state->flinch, navigate, 10.0f, D_L03_002D61E0[strength], D_L03_002D61F0[strength],
                     direction, impact, type, source, 0);
             }
         }

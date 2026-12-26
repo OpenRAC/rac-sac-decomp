@@ -83,8 +83,8 @@ extern void CrateShared_Fall__FP4MobyPf(Moby *self, float *distance);
 extern void CrateShared_ResetFall__FP4Moby(Moby *self);
 extern void CrateHealth_ResetWindows__FP4Moby(Moby *self);
 extern Moby *PowerupShared_Spawn__FPC8MobyTypeUiPC7MATRIX4(const MobyType *type, unsigned int id, const Moby *transform);
-extern int PowerupHealth_SetParent__FP4MobyT0(Moby *self, Moby *parent);
-extern int PowerupHealth_ParentMoved__FP4MobyP4VEC3(Moby *self, VEC3 *distance);
+extern void PowerupHealth_SetParent__FP4MobyT0(Moby *self, Moby *parent);
+extern void PowerupHealth_ParentMoved__FP4MobyP4VEC3(Moby *self, VEC3 *distance);
 extern void GetAABBFromOBBLocal__FP4VEC3PC4VEC3N31(VEC3 *out, const VEC3 *scale, const VEC3 *right,
                                                  const VEC3 *forward, const VEC3 *up);
 extern void WORLDGRID_Add__FP9WorldGridP22WorldGridTransientLinkPC4VEC3T2i(

@@ -145,7 +145,7 @@ extern void GCS_FIRECRACKER_Emit__F31GCS_FIRECRACKER_SortedBuiltinIDPC4VEC3(int 
 extern void *GCSFRAG_Emit__FP14GCSFRAG_TroupePC8MATRIX43f36GCS_FIRECRACKER_SortedTrailBuiltinID(
     Frag *troupe, const MATRIX43 *m, float scale, int trail);
 
-extern void GCSMINI_DestroyActor__FP16GCSMINI_Actor(Actor *actor);
+extern void GCSMINI_DestroyActor__FP13GCSMINI_Actor(Actor *actor);
 
 extern void JET_EffectUpdate__FP10JET_EffectPC16JET_EffectConfigf(JET_Effect *effect,
     const JET_EffectConfig *config, float thrust);
@@ -311,7 +311,7 @@ void GCSMINI_Update__FP12ACTOR_Troupe(Troupe *troupe)
                 &actor->world.row[3]);
             EmitFrags(&matrix, scale, -1);
         retire:
-            GCSMINI_DestroyActor__FP16GCSMINI_Actor(actor);
+            GCSMINI_DestroyActor__FP13GCSMINI_Actor(actor);
             count--;
             previous->next = next;
             actor->next = list->free;

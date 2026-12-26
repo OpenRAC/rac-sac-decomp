@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern float g_cosHalfFovX;
+extern float g_cosHalfFovX_FE_13F644;
 
 float CAMERA_GetCosHalfFovX__Fv(void)
 {
-    return g_cosHalfFovX;
+    return g_cosHalfFovX_FE_13F644;
 }

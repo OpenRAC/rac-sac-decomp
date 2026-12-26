@@ -4,19 +4,19 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-typedef struct SkinPlayer {
+typedef struct PlayerData {
     char pad[0x44];
     int playerType;
-} SkinPlayer;
+} PlayerData;
 
-typedef struct SkinScreen {
+typedef struct PLAYER {
     char pad[0x574];
-    SkinPlayer *player;
-} SkinScreen;
+    PlayerData *data;
+} PLAYER;
 
-extern SkinScreen *g_skinScreen;
+extern PLAYER *g_pActivePlayer;
 
 int SCRNSKINSCREEN_CurrentPlayerType__Fv(void)
 {
-    return g_skinScreen->player->playerType;
+    return g_pActivePlayer->data->playerType;
 }

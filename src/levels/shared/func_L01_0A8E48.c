@@ -79,11 +79,11 @@ extern int HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(unsigned int widget, HUD
 extern int ICONMENU_BeginAddingMenuItems__FP9tICONMENUPvUi(tICONMENU *menu, void *items, unsigned int columns);
 extern int ICONMENU_AddItem__FP9tICONMENUUiUiUiUiUiUi(tICONMENU *menu, unsigned int icon, unsigned int group, unsigned int kind, unsigned int gadget, unsigned int value, unsigned int flags);
 extern int ICONMENU_EndAddingMenuItems__FP9tICONMENU(tICONMENU *menu);
-extern int ICONMENU_SetIconPositionAndSizeBoxes__FP9tICONMENUP17HUD_BoundingBox16T1(tICONMENU *menu, HUD_BoundingBox16 *first, HUD_BoundingBox16 *second);
-extern int ICONMENU_SetIconScissorArea__FP9tICONMENUP17HUD_BoundingBox16(tICONMENU *menu, HUD_BoundingBox16 *box);
-extern int ICONMENU_SetIconSpacing__FP9tICONMENUUi(tICONMENU *menu, unsigned int spacing);
-extern int ICONMENU_SetIconScrollSpeed__FP9tICONMENUf(tICONMENU *menu, float speed);
-extern int ICONMENU_SetNumberVisibleIconSlots__FP9tICONMENUUi(tICONMENU *menu, unsigned int count);
+extern void ICONMENU_SetIconPositionAndSizeBoxes__FP9tICONMENUP17HUD_BoundingBox16T1(tICONMENU *menu, HUD_BoundingBox16 *first, HUD_BoundingBox16 *second);
+extern void ICONMENU_SetIconScissorArea__FP9tICONMENUP17HUD_BoundingBox16(tICONMENU *menu, HUD_BoundingBox16 *box);
+extern void ICONMENU_SetIconSpacing__FP9tICONMENUUi(tICONMENU *menu, unsigned int spacing);
+extern void ICONMENU_SetIconScrollSpeed__FP9tICONMENUf(tICONMENU *menu, float speed);
+extern void ICONMENU_SetNumberVisibleIconSlots__FP9tICONMENUUi(tICONMENU *menu, unsigned int count);
 
 static __inline__ unsigned int Min(unsigned int a, unsigned int b)
 {

@@ -111,11 +111,11 @@ extern int MOBYCOLL_RayBulletCollisionFilterMoby__FPfP15CollSurfaceInfoPC4VEC3T2
 extern int MOBYCOLL_IntersectSphereBulletCollision__FPfP4VEC3P15CollSurfaceInfoPC4VEC3fiiP4Moby(
     float *hit, VEC3 *hitPos, CollSurfaceInfo *info, const VEC3 *center, float radius, int a,
     int b, Moby *ignore);
-extern int FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3(int id, const VEC3 *pos);
+extern void FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3(int id, const VEC3 *pos);
 extern int GU_DamageInSphere__FPC4VEC3ffP4MobyUiUiUi14MobyDamageType18MobyDamageStrengthUi(
     const VEC3 *pos, float radius, float damage, Moby *moby, unsigned int a, unsigned int b,
     unsigned int c, int type, int strength, unsigned int d);
-extern int CubicLaser_Emit__FP16CubicLaserTroupePC4VEC2T1i(CubicLaserTroupe *troupe, const VEC2 *a,
+extern void CubicLaser_Emit__FP16CubicLaserTroupePC4VEC2T1i(CubicLaserTroupe *troupe, const VEC2 *a,
                                                            const VEC2 *b, int count);
 extern void GiantQwarkBlaster_CylinderUpdate__FP8CylinderPC14CylinderConfigPC8MATRIX43fUi(
     Cylinder *cylinder, const CylinderConfig *config, const MATRIX43 *matrix, float t,

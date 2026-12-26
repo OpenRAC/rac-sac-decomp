@@ -29,7 +29,8 @@ extern AglTexture *GetIconTextureID__14DrawObjManagerUi(unsigned int iconId);
 extern AglTexture *GetFontTextureID__14DrawObjManagerUi(unsigned int index);
 extern struct FontGlyph func_FE_028FE0(unsigned char ch, unsigned char sel);
 extern void HUD_DrawTextureSimpleArea__FP10AglTexturessssUi(AglTexture *texture, short x0, short y0, short x1, short y1, unsigned int color);
-extern int HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(AglTexture *texture, short x0, short y0, short x1, short y1, unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned int color);
+struct DrawObj;
+extern struct DrawObj *HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(AglTexture *texture, short x0, short y0, short x1, short y1, unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned int color);
 
 static __inline__ int IsColorCode(unsigned char c)
 {

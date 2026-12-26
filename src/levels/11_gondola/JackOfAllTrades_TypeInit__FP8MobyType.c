@@ -30,7 +30,7 @@ extern unsigned int DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_Colo
 extern int EnergyCharge_Register__FUi(unsigned int material);
 extern void FIRECRACKER_Register__F27FIRECRACKER_SortedBuiltinID(int id);
 extern void LASERBOLT_ConfigRefresh__FP16LASERBOLT_Config(struct LASERBOLT_Config *config);
-extern int LASERBOLT_TroupeCreate__FP16LASERBOLT_TroupeUiUiPC16LASERBOLT_ConfigP4MobyPC16AudioEventParams(
+extern void LASERBOLT_TroupeCreate__FP16LASERBOLT_TroupeUiUiPC16LASERBOLT_ConfigP4MobyPC16AudioEventParams(
     struct LASERBOLT_Troupe *troupe, unsigned int type, unsigned int id,
     const struct LASERBOLT_Config *config, struct Moby *owner, const void *audio);
 extern void LOADER_FindSounds__FP18SOUND_ASSET_HANDLEUiPCUii(struct SOUND_ASSET_HANDLE *handles,

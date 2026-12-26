@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern unsigned int g_vu1;
+extern unsigned int g_vu1_FE_226944;
 
 void aglPs2VU1Initialize__Fv(void)
 {
-    g_vu1 = 0xFFFF;
+    g_vu1_FE_226944 = 0xFFFF;
 }

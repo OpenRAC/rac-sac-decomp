@@ -13,7 +13,8 @@ typedef struct HUD_BoundingBox16 {
     int bottom;                 /* 0xC */
 } HUD_BoundingBox16;
 
-extern int HUD_DrawRectangleSimpleArea__FssssUi(short x0, short y0, short x1, short y1, unsigned int color);
+struct DrawObj;
+extern struct DrawObj *HUD_DrawRectangleSimpleArea__FssssUi(short x0, short y0, short x1, short y1, unsigned int color);
 
 void HUD_DrawRectangleOutline__FP17HUD_BoundingBox16sUi(HUD_BoundingBox16 *box, short size, unsigned int color)
 {

@@ -36,7 +36,8 @@ typedef void (*MovieCallback)(void *context);
 extern PLAYER *g_pActivePlayer;
 extern int G_levelId;
 
-extern int VID_MovieRequest__FUibPFPv_vPviT1(unsigned int movie, int b, MovieCallback done,
+struct AglMovie;
+extern struct AglMovie *VID_MovieRequest__FUibPFPv_vPviT1(unsigned int movie, int b, MovieCallback done,
                                              void *context, int d, int e);
 extern int TRIGGER_CheckPointInside__FPC7TriggerPC4VEC3(const struct Trigger *trigger, const VEC3 *point);
 extern unsigned int GLOBAL_GetFlagBitU16__FUiUc(unsigned int flag, unsigned char bit);

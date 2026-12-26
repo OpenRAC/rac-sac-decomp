@@ -228,11 +228,11 @@ typedef struct UberBOG {
 } UberBOG;
 
 extern UberBOG *G_UberBOG;
-extern LevelBackup *L_24D44C;
+extern LevelBackup *D_L01_0024D44C;
 
 void LEVEL_RestoreBackupMobyMatrix__FP4Moby(Moby *moby)
 {
-    MobyBackup *backup = L_24D44C->mobys;
+    MobyBackup *backup = D_L01_0024D44C->mobys;
 
     backup += moby - G_UberBOG->mobys;
     moby->matrix = backup->matrix;

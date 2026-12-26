@@ -212,13 +212,13 @@ typedef struct PostUpdate {
     void (*callback)(Moby *moby);   /* 0x04 */
 } PostUpdate;
 
-extern unsigned int L_322348;
-extern PostUpdate L_322350[];
+extern unsigned int D_L01_00322348;
+extern PostUpdate D_L01_00322350[];
 
 void MOBY_PostUpdateMobys__Fv(void)
 {
-    PostUpdate *entry = L_322350;
-    PostUpdate *end = &L_322350[L_322348];
+    PostUpdate *entry = D_L01_00322350;
+    PostUpdate *end = &D_L01_00322350[D_L01_00322348];
 
     for (; entry != end; entry++) {
         Moby *moby;

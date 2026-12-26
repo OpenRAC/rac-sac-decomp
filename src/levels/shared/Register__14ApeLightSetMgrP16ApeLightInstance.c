@@ -27,7 +27,7 @@ typedef struct ApeLightInstance {
 } ApeLightInstance;
 
 struct ApeLightSet;
-extern unsigned char L_10A6B8;
+extern unsigned char D_FE_0010A6B8;
 extern char *Strchr__9ApeStringPCci(const char *text, int c);
 extern int StrToInt__9ApeStringPCcUi(const char *text, unsigned int base);
 extern struct ApeLightSet *GetFromID__14ApeLightSetMgrUc(unsigned char id);
@@ -47,7 +47,7 @@ static __inline__ int ParseId(const char *text)
 
 void Register__14ApeLightSetMgrP16ApeLightInstance(ApeLightInstance *light)
 {
-    if (L_10A6B8) {
+    if (D_FE_0010A6B8) {
         switch (light->def->type) {
         case 0:
         case 1: {

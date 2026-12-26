@@ -48,7 +48,8 @@ extern void VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(
     Moby *moby, const SoundHandle *sound, float volume, float pitch, int a, float b,
     unsigned char c, int d);
-extern int DRAW_Draw2DCard__FPC4VEC3UiffUiif(const VEC3 *pos, unsigned int material,
+struct DrawObj;
+extern struct DrawObj *DRAW_Draw2DCard__FPC4VEC3UiffUiif(const VEC3 *pos, unsigned int material,
     float width, float height, unsigned int color, int a, float b);
 
 static __inline__ void Copy(VEC3 *out, const VEC3 *in)

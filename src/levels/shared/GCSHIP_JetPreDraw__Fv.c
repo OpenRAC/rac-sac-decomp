@@ -54,7 +54,8 @@ extern JET_EffectConfig D_L24_0035DE68;
 extern void VEC_CopyMat__FP8MATRIX43PC7MATRIX4(MATRIX43 *dst, const void *src);
 extern void MatrixMul__FP8MATRIX43PC8MATRIX43T1(MATRIX43 *out, const MATRIX43 *a, const MATRIX43 *b);
 extern void JET_EffectUpdate__FP10JET_EffectPC16JET_EffectConfigf(JET_Effect *effect, const JET_EffectConfig *config, float power);
-extern int FLARE_Draw__FP22DRAW_VertexUVColorPosFPC13FLARE_ClusterPC19FLARE_ClusterConfigifPC4VEC3N35Ui(void *verts, const void *cluster, const FLARE_ClusterConfig *config, int count, float size, const VEC3 *right, const VEC3 *up, const VEC3 *dir, const VEC3 *pos, unsigned int color);
+struct DRAW_VertexUVColorPosF;
+extern struct DRAW_VertexUVColorPosF *FLARE_Draw__FP22DRAW_VertexUVColorPosFPC13FLARE_ClusterPC19FLARE_ClusterConfigifPC4VEC3N35Ui(void *verts, const void *cluster, const FLARE_ClusterConfig *config, int count, float size, const VEC3 *right, const VEC3 *up, const VEC3 *dir, const VEC3 *pos, unsigned int color);
 
 static __inline__ void CopyVec(VEC3 *dst, const VEC3 *src)
 {

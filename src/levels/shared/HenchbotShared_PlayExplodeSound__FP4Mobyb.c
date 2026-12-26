@@ -35,7 +35,8 @@ typedef struct AudioEventParams {
 extern SOUND_ASSET_HANDLE D_L04_003D1B18[2];
 extern AudioEventParams D_L04_002CF770;
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *moby, const SOUND_ASSET_HANDLE *sound, float volume, float pitch, int a, float distance, unsigned char b, int c);
-extern int AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos, unsigned int type, int flag);
+struct AudioEvent;
+extern struct AudioEvent *AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos, unsigned int type, int flag);
 
 void HenchbotShared_PlayExplodeSound__FP4Mobyb(Moby *self, int alternate)
 {

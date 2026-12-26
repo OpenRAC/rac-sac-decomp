@@ -29,9 +29,9 @@ extern const SpriteFlatEmitParams D_L01_002AB2D0;
 extern const SplashParams D_L01_002AB318;
 
 extern void MOBY_GetBoneWorldPos__FPC4MobyP4VEC3UibT3(const Moby *moby, void *out, unsigned int bone, int a, int b);
-extern int SparkSpriteNew_EmitNormFlat__FiPC4VEC4T1PC20SpriteFlatEmitParams(int system, const VEC4 *pos,
+extern void SparkSpriteNew_EmitNormFlat__FiPC4VEC4T1PC20SpriteFlatEmitParams(int system, const VEC4 *pos,
     const VEC4 *normal, const SpriteFlatEmitParams *params);
-extern int Splash_Create__FPC4VEC3PC12SplashParamsi(const void *pos, const SplashParams *params, int count);
+extern void Splash_Create__FPC4VEC3PC12SplashParamsi(const void *pos, const SplashParams *params, int count);
 
 void CLANK_FootSplash__FP5CLANKUi(CLANK *self, unsigned int bone)
 {

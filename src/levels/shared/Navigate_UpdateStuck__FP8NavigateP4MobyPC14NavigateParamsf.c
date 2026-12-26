@@ -54,7 +54,7 @@ extern int Navigate_GetTarget__FP8NavigateP4VEC2PC4VEC4(Navigate *navigate, VEC2
 extern int func_L01_0095D0(Navigate *navigate, VEC4 *pos);
 extern int Navigate_IsValidPos__FPC8NavigatePC4VEC4bf(const Navigate *navigate, const VEC4 *pos, int checkFloor, float height);
 extern int Navigate_MakeValidPos__FPC8NavigateP4VEC4PbUi(const Navigate *navigate, VEC4 *pos, unsigned char *moved, unsigned int flags);
-extern int GU_RotateAboutYSafe__FP7MATRIX4PfT1RC4VEC3RC12SpringParams(Moby *moby, float *angle, float *speed, const VEC3 *dir, const SpringParams *spring);
+extern void GU_RotateAboutYSafe__FP7MATRIX4PfT1RC4VEC3RC12SpringParams(Moby *moby, float *angle, float *speed, const VEC3 *dir, const SpringParams *spring);
 
 static __inline__ void Copy(VEC4 *out, const VEC4 *in)
 {

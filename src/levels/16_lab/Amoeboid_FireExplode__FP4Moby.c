@@ -35,7 +35,7 @@ extern FlingyGoo_SphereSectionEmitter D_L16_00275C38;
 extern int D_L16_00275C58;
 extern int D_L16_00275C5C;
 
-extern int FlingyGoo_EmitParticles__FiiPC30FlingyGoo_SphereSectionEmitteriff(int type, int material, const FlingyGoo_SphereSectionEmitter *emitter, int count, float a, float b);
+extern void FlingyGoo_EmitParticles__FiiPC30FlingyGoo_SphereSectionEmitteriff(int type, int material, const FlingyGoo_SphereSectionEmitter *emitter, int count, float a, float b);
 
 static __inline__ void AddScaled(VEC3 *out, const VEC3 *a, const VEC3 *b, float scale)
 {

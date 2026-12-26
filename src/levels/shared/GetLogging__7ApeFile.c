@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern unsigned char g_logging;
+extern unsigned char _7ApeFile$s_Globals;
 
 int GetLogging__7ApeFile(void)
 {
-    return g_logging & 1;
+    return _7ApeFile$s_Globals & 1;
 }

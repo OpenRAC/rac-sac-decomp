@@ -35,7 +35,7 @@ extern int gCurrentVideoLevel;
 extern void Close__8AglMovie(AglMovie *movie);
 extern void SOUND_PauseAll__Fb(unsigned char pause);
 extern void SOUND_Update__FPC7MATRIX4T0(const MATRIX4 *view, const MATRIX4 *previous);
-extern int UPDATE_SetGameMode__F14GAME_MODE_LISTUi(int mode, unsigned int argument);
+extern void UPDATE_SetGameMode__F14GAME_MODE_LISTUi(int mode, unsigned int argument);
 extern void GLOBAL_SetFlagBitU16__FUiUsUc(unsigned int offset, unsigned short value, unsigned char bit);
 
 static __inline__ int IsClosed(AglMovie *movie)

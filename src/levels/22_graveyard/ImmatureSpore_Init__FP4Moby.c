@@ -48,7 +48,7 @@ struct Moby {
 extern int rand(void);
 extern void VEC_ConstructRotYMat4__FP7MATRIX4f(MATRIX4 *rotation, float angle);
 extern void VEC_MultiplyMatrix4__FP7MATRIX4PC7MATRIX4T1(MATRIX4 *out, const MATRIX4 *a, const MATRIX4 *b);
-extern int MOBY_BlendMobyAnimRandStart__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend, int a, int b, float c);
+extern void MOBY_BlendMobyAnimRandStart__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend, int a, int b, float c);
 extern void ImmatureSpore_PostAnimCallback__FP4Moby(Moby *self);
 
 static __inline__ float RandUnit(void)

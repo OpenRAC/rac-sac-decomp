@@ -22,7 +22,7 @@ typedef struct Moby {
     HelmState *state;               /* 0x58 */
 } Moby;
 
-extern int GadgetBotHelm_Launch__FP4MobyfPC4VEC3(Moby *moby, float speed, const VEC3 *direction);
+extern void GadgetBotHelm_Launch__FP4MobyfPC4VEC3(Moby *moby, float speed, const VEC3 *direction);
 
 int GadgetBotHelm_Init__FP4Moby(Moby *self)
 {

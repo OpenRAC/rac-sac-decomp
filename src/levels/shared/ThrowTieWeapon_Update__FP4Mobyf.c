@@ -55,7 +55,7 @@ extern int CLANK_IsCatchingThrowTie__FP6PLAYER(PLAYER *player);
 extern int CLANK_IsDisguised__FP6PLAYER(PLAYER *player);
 extern unsigned int CONTROLLER_GetButtonsPressed__FUi(unsigned int pad);
 extern int ThrowTie_Fire__FP6PLAYERP4Moby(PLAYER *player, Moby *tie);
-extern int ThrowTie_Release__FP6PLAYERP4MobyPC4VEC3bP4VEC3(PLAYER *player, Moby *tie,
+extern void ThrowTie_Release__FP6PLAYERP4MobyPC4VEC3bP4VEC3(PLAYER *player, Moby *tie,
                                                            const VEC3 *direction, int flag,
                                                            VEC3 *velocity);
 extern float MOBY_GetMobyAnimDuration__FPC4MobyUi(const Moby *moby, unsigned int anim);

@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern unsigned int g_activeContext;
+extern unsigned int g_activeContext_FE_0F4DFC;
 
 void CONTROLLER_SetActiveContext__FUi(unsigned int ctx)
 {
-    g_activeContext = ctx;
+    g_activeContext_FE_0F4DFC = ctx;
 }

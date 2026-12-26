@@ -103,7 +103,7 @@ extern void HUDHELP_ForgetHelpWasShown__Fi(int id);
 extern int HUDHELP_showHelp__FPCciUibT3(const char *text, int id, unsigned int flags, int a, int b);
 extern void MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend, int a,
                                                int b, float start);
-extern int HUD_oneLiner__FPCcUi(const char *text, unsigned int id);
+extern void HUD_oneLiner__FPCcUi(const char *text, unsigned int id);
 extern void GLOBAL_SetFlagBit__FUiUcUc(unsigned int index, unsigned char value, unsigned char bit);
 extern void VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(VEC3 *out, const MATRIX4 *matrix, const VEC3 *in);
 extern void ExpatGuard_InvestigatePos__FP4MobyPC4VEC3UibT3(Moby *guard, const VEC3 *pos,

@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g_viewMatrix;
+extern int g_display_ViewMtx;
 
 int *DISPLAY_GetViewMatrix__Fv(void)
 {
-    return &g_viewMatrix;
+    return &g_display_ViewMtx;
 }

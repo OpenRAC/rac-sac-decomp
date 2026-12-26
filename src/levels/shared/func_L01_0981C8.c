@@ -7,10 +7,10 @@
  */
 
 typedef struct VEC4 { float x, y, z, w; } VEC4;
-extern unsigned int L_329F0C;
-extern float L_25CEA4;
-extern float L_25CEA8;
-extern VEC4 L_3A3140;
+extern unsigned int D_L01_00329F0C;
+extern float D_L01_0025CEA4;
+extern float D_L01_0025CEA8;
+extern VEC4 D_L01_003A3140;
 extern void SCRNMAP_SetMarkerPositions__Fff(float x, float z);
 extern void SCRNMAP_SetPlayerDirVector__FP4VEC4(VEC4 *direction);
 extern void SCRNMAINMENU_Init__Fv(void);
@@ -49,7 +49,7 @@ extern void SCRNVEHICLECHALLENGES_Init__Fv(void);
 
 void func_L01_0981C8(void)
 {
-    switch (L_329F0C) {
+    switch (D_L01_00329F0C) {
     case 3:
         SCRNMAINMENU_Init__Fv();
         break;
@@ -57,8 +57,8 @@ void func_L01_0981C8(void)
         SCRNOLDSAV_Init__Fv();
         break;
     case 2:
-        SCRNMAP_SetMarkerPositions__Fff(L_25CEA4, L_25CEA8);
-        SCRNMAP_SetPlayerDirVector__FP4VEC4(&L_3A3140);
+        SCRNMAP_SetMarkerPositions__Fff(D_L01_0025CEA4, D_L01_0025CEA8);
+        SCRNMAP_SetPlayerDirVector__FP4VEC4(&D_L01_003A3140);
         SCRNMAP_Init__Fv();
         break;
     case 4:

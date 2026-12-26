@@ -17,7 +17,7 @@ typedef struct McpGlobals {
 extern McpGlobals *g_pMcpGlobals;
 extern void UMD_Init__Fv(void);
 extern int MCPI_Init__Fv(void);
-extern int GLOBALVARS_Init__FP15tGLOBALVARS_ALLb(tGLOBALVARS_ALL *globals, int keepOptions);
+extern void GLOBALVARS_Init__FP15tGLOBALVARS_ALLb(tGLOBALVARS_ALL *globals, int keepOptions);
 
 void func_L01_023D38(void)
 {

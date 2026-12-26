@@ -6,7 +6,7 @@
  * Puts back the global pointer that the game kept, for callbacks that run with another one.
  */
 
-extern void *L_226B28;
+extern void *D_FE_00226B28;
 
 /* Loads the global pointer, which C cannot name, from an address held in a register, and
  * waits one instruction for it. */
@@ -17,5 +17,5 @@ static __inline__ void EeLoadGpFrom(void **p)
 
 void apePs2RestoreGP__Fv(void)
 {
-    EeLoadGpFrom(&L_226B28);
+    EeLoadGpFrom(&D_FE_00226B28);
 }

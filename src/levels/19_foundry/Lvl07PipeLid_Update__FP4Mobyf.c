@@ -60,10 +60,10 @@ typedef struct AMtx {
     AVec3 row[4];
 } AMtx;
 
-/* Four rows of three floats, each padded to 16 bytes. */
-typedef struct MATRIX43 {
+/* Four rows of four floats. */
+typedef struct MATRIX4 {
     float m[4][4];
-} MATRIX43;
+} MATRIX4;
 
 typedef struct ApeDef {
     char pad_00[0x60];
@@ -155,7 +155,7 @@ static __inline__ AVec3 *Row(AMtx *m, int i)
 }
 
 /* A plain matrix as an aligned one. */
-static __inline__ void AMtx_FromMatrix43(AMtx *m, const MATRIX43 *src)
+static __inline__ void AMtx_FromMatrix4(AMtx *m, const MATRIX4 *src)
 {
     AVec3_FromRow(Row(m, 0), src->m[0]);
     AVec3_FromRow(Row(m, 1), src->m[1]);
@@ -174,14 +174,14 @@ static __inline__ void Normalize(AVec3 *v)
 }
 
 /* Gives the model the matrix, its scale kept apart from its axes. */
-static __inline__ void Object_SetScaledMatrix(ApeObj *object, const MATRIX43 *src)
+static __inline__ void Object_SetScaledMatrix(ApeObj *object, const MATRIX4 *src)
 {
     AVec3 scale;
     AMtx m;
     AMtx tmp;
     int scaled = 0;
 
-    AMtx_FromMatrix43(&tmp, src);
+    AMtx_FromMatrix4(&tmp, src);
     CopyMatrix(&m, &tmp);
     scale.v.x = Dot(Row(&m, 0), Row(&m, 0));
     scale.v.y = Dot(Row(&m, 1), Row(&m, 1));
@@ -222,7 +222,7 @@ typedef struct MobyType {
 } MobyType;
 
 struct Moby {
-    MATRIX43 mtx;                   /* 0x00 */
+    MATRIX4 mtx;                    /* 0x00 */
     MobyType *type;                 /* 0x40 */
     unsigned char form;             /* 0x44 */
     unsigned char mode;             /* 0x45 */
@@ -252,7 +252,7 @@ typedef struct SOUND_ASSET_HANDLE {
 } SOUND_ASSET_HANDLE;
 
 typedef struct PLAYER {
-    MATRIX43 mtx;                   /* 0x000 */
+    MATRIX4 mtx;                    /* 0x000 */
     char pad_40[0x220];
     Moby *moby;                     /* 0x260 */
 } PLAYER;
@@ -289,8 +289,8 @@ typedef struct PipeLidState {
 extern const SOUND_ASSET_HANDLE D_L19_003BF178;
 
 extern void Lvl07PipeLid_Moved__FP4Moby(Moby *self);
-extern void VEC_rotateMatrix4AroundAxis__FP7MATRIX4ffff(MATRIX43 *m, float x, float y, float z, float angle);
-extern void VEC_CopyMat3Mat4__FP7MATRIX4PC7MATRIX3(MATRIX43 *out, const void *in);
+extern void VEC_rotateMatrix4AroundAxis__FP7MATRIX4ffff(MATRIX4 *m, float x, float y, float z, float angle);
+extern void VEC_CopyMat3Mat4__FP7MATRIX4PC7MATRIX3(MATRIX4 *out, const void *in);
 extern void CAMSHAKE_VelocityImpulse__FPC4VEC3(const VEC3 *velocity);
 
 static __inline__ void ScaleVec3(VEC3 *out, const VEC3 *in, float scale)

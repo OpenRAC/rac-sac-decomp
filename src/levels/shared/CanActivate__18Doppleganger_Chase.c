@@ -29,11 +29,11 @@ typedef struct Doppleganger_Chase {
     Unit *unit;                     /* 0x04 */
 } Doppleganger_Chase;
 
-extern int CanActivate__16ConditionalChase(Doppleganger_Chase *self);
+extern int CanActivate__10BasicChase(Doppleganger_Chase *self);
 
 static __inline__ int CanActivateBase(Doppleganger_Chase *self)
 {
-    return CanActivate__16ConditionalChase(self) != 0;
+    return CanActivate__10BasicChase(self) != 0;
 }
 
 unsigned char CanActivate__18Doppleganger_Chase(Doppleganger_Chase *self)

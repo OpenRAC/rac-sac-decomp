@@ -67,7 +67,7 @@ extern Moby *HoloKnuckleAkimbo_Spawn__FP4MobyP6PLAYER(Moby *moby, PLAYER *player
 extern void HoloKnuckles_TurnOffAllHolo__FP4Moby(Moby *moby);
 extern void ANIM_InitManipulator__FP16ANIM_ManipulatorUiUi(ANIM_Manipulator *m, unsigned int bone, unsigned int mode);
 extern void ANIM_AddManipulator__FP10ANIM_MixerP16ANIM_Manipulator(ANIM_Mixer *mixer, ANIM_Manipulator *m);
-extern int FIRSTPERSON_SetGun__FP6PLAYERPC4VEC3T1fffb(PLAYER *player, const VEC3 *a, const VEC3 *b, float f0, float f1, float f2, int flag);
+extern void FIRSTPERSON_SetGun__FP6PLAYERPC4VEC3T1fffb(PLAYER *player, const VEC3 *a, const VEC3 *b, float f0, float f1, float f2, int flag);
 extern void HoloKnuckles_PostAnimCallback__FP4Moby(Moby *moby);
 
 static __inline__ void Set(VEC3 *v, float x, float y, float z)

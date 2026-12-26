@@ -34,11 +34,12 @@ extern const SOUND_ASSET_HANDLE D_L10_003B4DC8;
 
 extern void FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3(int id, const VEC3 *pos);
 extern const AudioEventConfig *ExpatShared_GetExplodeAudioEventConfig__Fv(void);
-extern int AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos,
+struct AudioEvent;
+extern struct AudioEvent *AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos,
     unsigned int kind, int flag);
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *moby, const SOUND_ASSET_HANDLE *sound,
     float volume, float pitch, int follow, float distance, unsigned char priority, int flag);
-extern int ExpatBits_Create__FP4Moby(Moby *moby);
+extern void ExpatBits_Create__FP4Moby(Moby *moby);
 
 static __inline__ void CreateAudioEvent(const AudioEventConfig *config, const VEC3 *pos)
 {

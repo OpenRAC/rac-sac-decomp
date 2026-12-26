@@ -20,7 +20,8 @@ typedef struct JamoGlyph {
 extern JamoGlyph D_FE_000F6738[];
 
 extern AglTexture *GetFontTextureID__14DrawObjManagerUi(unsigned int index);
-extern int HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(
+struct DrawObj;
+extern struct DrawObj *HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(
     AglTexture *texture, short x0, short y0, short x1, short y1, unsigned short u0,
     unsigned short v0, unsigned short u1, unsigned short v1, unsigned int color);
 

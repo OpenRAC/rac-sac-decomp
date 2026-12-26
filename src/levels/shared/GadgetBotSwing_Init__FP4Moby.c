@@ -36,7 +36,7 @@ typedef struct Moby {
 extern int MOBY_InitTriggerLink__FP11TriggerLink(TriggerLink *link);
 extern int MOBY_InitMobyLink__FP8MobyLinkb(MobyLink *link, int allowMissing);
 extern void MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend, int loop, int restart, float start);
-extern float Evaluate__17ApeAnimCompositorfb(struct ApeAnimCompositor *self, float time, int force);
+extern void Evaluate__17ApeAnimCompositorfb(struct ApeAnimCompositor *self, float time, int force);
 
 int GadgetBotSwing_Init__FP4Moby(Moby *moby)
 {

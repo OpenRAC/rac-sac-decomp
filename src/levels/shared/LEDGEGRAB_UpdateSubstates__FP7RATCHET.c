@@ -108,7 +108,7 @@ extern int MOBYCOLL_FindFirstIntersectingTri__FRC11LineSegmentPfP15CollSurfaceIn
 extern float MOBYCOLL_IntersectSphereWithWorld__FP4VEC3P15CollSurfaceInfoPC4VEC3fiiiUib(VEC3 *out, CollSurfaceInfo *info, const VEC3 *center, float radius, int mask, int a, int b, unsigned int c, int d);
 extern void RATCHET_JumpApplyGrav__FP7RATCHETf(RATCHET *self, float gravity);
 extern void RATCHET_JumpSetPhase__FP7RATCHET(RATCHET *self);
-extern int RATCHET_CollisionSphere__FP7RATCHETfffii(RATCHET *self, float yOffset, float radius, float jumpRadius, int mask, int flags);
+extern void RATCHET_CollisionSphere__FP7RATCHETfffii(RATCHET *self, float yOffset, float radius, float jumpRadius, int mask, int flags);
 extern void PLAYER_UpdateMovement__FP6PLAYER(RATCHET *self);
 extern void GU_AccelDescel__FPffT0fff(float *value, float target, float *speed, float accel, float decel, float maxSpeed);
 

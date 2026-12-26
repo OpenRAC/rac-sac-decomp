@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g_apeInputDevice;
+extern int g_apeInputDevice_FE_140C60;
 
 int CONTROLLER_GetApeInputDevice__Fv(void)
 {
-    return g_apeInputDevice;
+    return g_apeInputDevice_FE_140C60;
 }

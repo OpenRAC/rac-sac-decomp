@@ -9,9 +9,9 @@ typedef struct DrawState {
     int vertexBufferEnd;
 } DrawState;
 
-extern DrawState *g_draw;
+extern DrawState *_14DrawObjManager$s_singletonInstance;
 
 int DRAW_GetVertexBufferEnd__Fv(void)
 {
-    return g_draw->vertexBufferEnd;
+    return _14DrawObjManager$s_singletonInstance->vertexBufferEnd;
 }

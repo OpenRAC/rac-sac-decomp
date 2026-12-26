@@ -19,9 +19,9 @@ typedef struct OperaCtrl {
     Moby *moby;
 } OperaCtrl;
 
-extern OperaCtrl *g_operaController;
+extern OperaCtrl *g_operaController_L18_214200;
 
 int OperaController_AnyEnemiesAlive__Fv(void)
 {
-    return g_operaController->moby->vars->alive;
+    return g_operaController_L18_214200->moby->vars->alive;
 }

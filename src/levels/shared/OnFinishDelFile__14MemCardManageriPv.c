@@ -20,7 +20,7 @@ struct FileRequest {
 };
 
 extern struct MemCardManager *_14MemCardManager$s_singletonInstance;
-extern int SetTaskError__14MemCardManagerPCciiii(struct MemCardManager *self, const char *msg, int a, int b, int c, int d);
+extern void SetTaskError__14MemCardManagerPCciiii(struct MemCardManager *self, const char *msg, int a, int b, int c, int d);
 
 int OnFinishDelFile__14MemCardManageriPv(int result, struct FileRequest *req)
 {

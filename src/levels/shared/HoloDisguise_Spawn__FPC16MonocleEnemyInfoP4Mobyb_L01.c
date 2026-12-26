@@ -98,7 +98,7 @@ extern void HoloDisguise_Destroy__Fv(void);
 extern Moby *MOBY_CreateMoby__FUiUiPC7MATRIX4Uc(unsigned int type, unsigned int id, const void *m, int n);
 extern void MOBY_SnapMobyAnim__FP4MobyUif(Moby *moby, unsigned int anim, float t);
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *m, const SoundHandle *h, float vol, float pitch, int b, float dist, unsigned char c, int d);
-extern int MobyGlow_Start__FP4MobyPC14MobyGlowParamsUiPCUc(Moby *moby, const MobyGlowParams *params, unsigned int texture, const unsigned char *parts);
+extern void MobyGlow_Start__FP4MobyPC14MobyGlowParamsUiPCUc(Moby *moby, const MobyGlowParams *params, unsigned int texture, const unsigned char *parts);
 extern Moby *HoloMonocleMark_Spawn__FPC16MonocleEnemyInfoP4Moby(const MonocleEnemyInfo *info, Moby *enemy);
 
 Moby *HoloDisguise_Spawn__FPC16MonocleEnemyInfoP4Mobyb(const MonocleEnemyInfo *info, Moby *enemy, int instant)

@@ -31,7 +31,7 @@ extern void CAMDRIVER_SetSecondaryTarget__FPC4VEC3ffb(VEC3 *pos, float a,
                                                        float b, int c);
 
 /* The player of the game; the module reads it at 0x280730. */
-extern PLAYER *pPlayer;
+extern PLAYER *g_pActivePlayer;
 
 int GU_CameraHint__FPC4VEC3PifP6PLAYER(VEC3 *camPos, int *counter, float value,
                                         PLAYER *player)
@@ -49,7 +49,7 @@ int GU_CameraHint__FPC4VEC3PifP6PLAYER(VEC3 *camPos, int *counter, float value,
         return 0;
 
     if (player == 0)
-        player = pPlayer;
+        player = g_pActivePlayer;
 
     if (FIRSTPERSON_IsActive__FP6PLAYER(player))
         FIRSTPERSON_ExitState__FP6PLAYERb(player, 0);

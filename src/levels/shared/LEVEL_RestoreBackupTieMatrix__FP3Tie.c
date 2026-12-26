@@ -229,11 +229,11 @@ typedef struct UberBOG {
 } UberBOG;
 
 extern UberBOG *G_UberBOG;
-extern LevelBackup *L_24D44C;
+extern LevelBackup *D_L01_0024D44C;
 
 void LEVEL_RestoreBackupTieMatrix__FP3Tie(Tie *tie)
 {
-    TieBackup *backup = L_24D44C->ties;
+    TieBackup *backup = D_L01_0024D44C->ties;
 
     backup += tie - G_UberBOG->ties;
     tie->matrix = backup->matrix;

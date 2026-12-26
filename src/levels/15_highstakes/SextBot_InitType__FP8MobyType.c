@@ -9,9 +9,9 @@ typedef struct MobyType {
     int field;
 } MobyType;
 
-extern int g;
+extern int g_L15_25A2F0;
 
 void SextBot_InitType__FP8MobyType(MobyType *type)
 {
-    g = type->field;
+    g_L15_25A2F0 = type->field;
 }

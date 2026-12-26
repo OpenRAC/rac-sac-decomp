@@ -65,7 +65,7 @@ extern BALLPHYSICS_Config D_L09_00292BF8;
 extern BALLPHYSICS_Config D_L09_00292C50;
 
 extern float sqrtf(float x);
-extern int BALLPHYSICS_BodySimulate__FP16BALLPHYSICS_BodyP22BALLPHYSICS_DispatcherP4VEC3P15CollSurfaceInfoPC18BALLPHYSICS_Configff(
+extern void BALLPHYSICS_BodySimulate__FP16BALLPHYSICS_BodyP22BALLPHYSICS_DispatcherP4VEC3P15CollSurfaceInfoPC18BALLPHYSICS_Configff(
     BALLPHYSICS_Body *body, struct BALLPHYSICS_Dispatcher *dispatcher, VEC3 *pos,
     CollSurfaceInfo *surface, const BALLPHYSICS_Config *config, float radius, float maxSpeed);
 extern void VEC_CopyMat4Mat3__FP7MATRIX3PC7MATRIX4(MATRIX3 *out, const MATRIX4 *m);

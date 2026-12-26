@@ -105,7 +105,8 @@ extern void Spotlight_UpdateMatrix__FP9SpotlightPC8MATRIX43(Spotlight *light, co
 extern float Spotlight_GetLength__FP9Spotlight(Spotlight *light);
 extern SpotlightParams *Spotlight_GetParams__FP9Spotlight(Spotlight *light);
 extern unsigned int DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(int layer, int texture, int zwrite, int colorKey, int alphaKey, int wrap, int bloom, int blend, int format, int prim);
-extern int DRAW_DrawCone__FifPC8MATRIX43UiUifb(int sides, float radius, const MATRIX43 *matrix, unsigned int color, unsigned int material, float length, int capped);
+struct DrawObj;
+extern struct DrawObj *DRAW_DrawCone__FifPC8MATRIX43UiUifb(int sides, float radius, const MATRIX43 *matrix, unsigned int color, unsigned int material, float length, int capped);
 extern void SanzHotSpotEnqueueCone__FifPC8MATRIX43UiUifbT616HotSpotBlendMode(int sides, float radius, const MATRIX43 *matrix, unsigned int color, unsigned int material, float length, int capped, int flag, int blend);
 extern float CAMERA_GetDefaultFov__Fv(void);
 extern void CAMDRIVER_SetSecondaryTarget__FPC4VEC3ffb(const VEC3 *target, float weight, float fov, int snap);

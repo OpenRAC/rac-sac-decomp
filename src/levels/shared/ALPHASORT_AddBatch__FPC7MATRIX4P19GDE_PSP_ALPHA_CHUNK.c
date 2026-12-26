@@ -16,7 +16,7 @@ typedef struct {
     const MATRIX4 *mtx;
 } DrawObjFXCreateParams;
 
-extern DrawObjManager *g_DrawObjManager;
+extern DrawObjManager *_14DrawObjManager$s_singletonInstance;
 extern void AllocateFXObj__14DrawObjManagerPC21DrawObjFXCreateParams(
     DrawObjManager *self, const DrawObjFXCreateParams *params);
 
@@ -28,5 +28,5 @@ void ALPHASORT_AddBatch__FPC7MATRIX4P19GDE_PSP_ALPHA_CHUNK(
     params.chunk = chunk;
     params.mtx = mtx;
     AllocateFXObj__14DrawObjManagerPC21DrawObjFXCreateParams(
-        g_DrawObjManager, &params);
+        _14DrawObjManager$s_singletonInstance, &params);
 }

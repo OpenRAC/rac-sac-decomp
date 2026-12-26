@@ -48,7 +48,7 @@ extern int G_levelId;
 extern int PLAYER_CheckGroundCollNormal__FP6PLAYERPfffT1P15PLR_FALL_STATUSP4VEC3(
     RATCHET *self, float *groundHeight, float radius, float yOffset,
     float *waterHeight, int *status, VEC3 *normal);
-extern int RATCHET_SetInWaterState__FP7RATCHET(RATCHET *self);
+extern void RATCHET_SetInWaterState__FP7RATCHET(RATCHET *self);
 extern int GLOBALVARS_IsInReplayMode__Fv(void);
 extern float ENEMYSTATS_GetHazardDamage__F29EnemyStats_GeneralizedHazardsUib(
     int hazard, unsigned int level, int replay);

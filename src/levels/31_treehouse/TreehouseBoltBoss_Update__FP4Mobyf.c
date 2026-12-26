@@ -65,7 +65,7 @@ extern PLAYER *g_pActivePlayer;
 extern char D_L31_003889D0[];
 extern int TRIGGER_CheckPointInside__FPC7TriggerPC4VEC3(const void *trigger, const VEC3 *point);
 extern char *GetStr__Fi(int id);
-extern int HUD_PromptShow__FiPcN21i(int slot, char *text, char *second, char *third, int flags);
+extern void HUD_PromptShow__FiPcN21i(int slot, char *text, char *second, char *third, int flags);
 extern int HUD_PromptGetLastInput__FPCc(const char *text);
 extern void CONTROLLER_SetActiveContext__FUi(unsigned int context);
 extern int MOBY_GetMobyAnim__FPC4Moby(const Moby *moby);
@@ -79,7 +79,7 @@ extern MATRIX4 *CAMERA_ReturnMatrixUpdateCallback__FPfT014CameraSystemIDPv(float
                                                                           void *data);
 extern MATRIX4 *CAMDRIVER_UpdateCallback__FPfT014CameraSystemIDPv(float *a, float *b, int system,
                                                                  void *data);
-extern int CAMERA_BlendToCamera__F14CameraSystemIDPFPfPf14CameraSystemIDPv_P7MATRIX4PvPC7MATRIX4fP20BlendToCameraContext(
+extern void CAMERA_BlendToCamera__F14CameraSystemIDPFPfPf14CameraSystemIDPv_P7MATRIX4PvPC7MATRIX4fP20BlendToCameraContext(
     int system, MATRIX4 *(*update)(float *, float *, int, void *), void *data, const MATRIX4 *from,
     float rate, void *context);
 

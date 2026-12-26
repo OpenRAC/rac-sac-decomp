@@ -84,7 +84,7 @@ extern void SetProjectionType__19AglRenderTargetBase24AglRenderTargetEProjType(A
 extern void SetFOV__19AglRenderTargetBasef(AglRenderTargetBase *self, float fov);
 extern void SetNearZClip__19AglRenderTargetBasef(AglRenderTargetBase *self, float nearZ);
 extern void SetFarZClip__19AglRenderTargetBasef(AglRenderTargetBase *self, float farZ);
-extern APERGBA *Set__7ApeRGBAUcUcUcUc(APERGBA *self, unsigned char r, unsigned char g, unsigned char b, unsigned char a);
+extern void Set__7ApeRGBAUcUcUcUc(APERGBA *self, unsigned char r, unsigned char g, unsigned char b, unsigned char a);
 extern void SetWorldToCameraMtx__19AglRenderTargetBaseRC4AMtx(AglRenderTargetBase *self, const AMtx *mtx);
 extern void SetViewport__19AglRenderTargetBaseRC7ApeRect(AglRenderTargetBase *self, const ApeRect *rect);
 extern void SetAspectRatio__19AglRenderTargetBasef(AglRenderTargetBase *self, float ratio);

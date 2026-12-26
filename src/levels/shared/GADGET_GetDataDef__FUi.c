@@ -19,11 +19,11 @@ struct GADGETDEF_s {
     unsigned char pad1[0x14];
 };
 
-extern GADGETDEF_s g_GadgetDefs[0x28];
+extern GADGETDEF_s GADGET_g_GadgetList[0x28];
 
 GADGETDEF_s *GADGET_GetDataDef__FUi(unsigned int index)
 {
     if (index < 0x28)
-        return g_GadgetDefs[index].entries[g_GadgetDefs[index].which];
+        return GADGET_g_GadgetList[index].entries[GADGET_g_GadgetList[index].which];
     return 0;
 }

@@ -87,7 +87,7 @@ extern void SuckCannonVortex_Draw__FP10VortexDataPC4VEC3P4Moby(VortexData *vorte
 extern int SuckCannonManager_GetSuckCount__FP4Moby(Moby *manager);
 extern int SuckCannonManager_ManagerIsFull__FP4Moby(Moby *manager);
 extern void SuckCannonManager_FireComet__FP4MobyPC4VEC3T1(Moby *manager, const VEC3 *pos, const VEC3 *dir);
-extern int Vacuum_SuckUpADude__FP4MobyP4VEC3T1(Moby *self, VEC3 *pos, VEC3 *dir);
+extern void Vacuum_SuckUpADude__FP4MobyP4VEC3T1(Moby *self, VEC3 *pos, VEC3 *dir);
 extern void FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3(int id, const VEC3 *pos);
 
 extern const VEC3 D_L11_002C7870;

@@ -8,7 +8,7 @@
  * holds the analog-button mask that is added to the pressed buttons.
  */
 
-extern unsigned int g_ControllerAnalogButtons;
+extern unsigned int g_analogToDpadButtonsPressed;
 
 extern unsigned int CONTROLLER_CheckContextActive__FUi(unsigned int index);
 extern unsigned int CONTROLLER_GetButtonsPressed__FUi(unsigned int index);
@@ -19,5 +19,5 @@ unsigned int CONTROLLER_GetButtonsPressedWithAnalog__FUi(unsigned int index)
         return 0;
 
     return CONTROLLER_GetButtonsPressed__FUi(index)
-           | g_ControllerAnalogButtons;
+           | g_analogToDpadButtonsPressed;
 }

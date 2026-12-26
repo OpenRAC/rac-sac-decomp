@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern unsigned char g;
+extern unsigned char g_L17_1FA91D;
 
 int VehicleChallengeController_WasFailureAcknowledged__Fv(void)
 {
-    return g ^ 1;
+    return g_L17_1FA91D ^ 1;
 }

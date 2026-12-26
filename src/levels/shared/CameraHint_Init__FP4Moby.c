@@ -38,7 +38,7 @@ struct Moby {
 extern unsigned int MOBY_InitMobyLink__FP8MobyLinkb(MobyLink *link, int allow_missing);
 extern unsigned int MOBY_InitTriggerLink__FP11TriggerLink(TriggerLink *link);
 extern void CameraHint_ActivateHint__FP4Moby(Moby *self);
-extern int EnemyWave_Add__FP4MobyT0PFP4Moby_v(Moby *wave, Moby *listener, void (*callback)(Moby *));
+extern void EnemyWave_Add__FP4MobyT0PFP4Moby_v(Moby *wave, Moby *listener, void (*callback)(Moby *));
 
 int CameraHint_Init__FP4Moby(Moby *self)
 {

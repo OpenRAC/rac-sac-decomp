@@ -17,7 +17,8 @@ extern float cosf(float x);
 extern int TimedButtonController_GetCurrentSegmentId__Fv(void);
 extern AglTexture *GetParticelTextureID__14DrawObjManagerUi(unsigned int id);
 extern unsigned int COLOR_Lerp__FUiUif(unsigned int from, unsigned int to, float t);
-extern int HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(AglTexture *texture, short left, short top, short right, short bottom,
+struct DrawObj;
+extern struct DrawObj *HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(AglTexture *texture, short left, short top, short right, short bottom,
     unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned int color);
 
 void TimedButtonController_DrawBeatCue__Fff(float beat, float distance)

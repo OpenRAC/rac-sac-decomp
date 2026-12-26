@@ -86,7 +86,8 @@ extern SOUND_ASSET_HANDLE D_L01_003B07E8;
 
 extern void *memset(void *dst, int value, u32 size);
 extern void FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3(u32 id, const void *pos);
-extern int AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const void *pos, u32 e, int f);
+struct AudioEvent;
+extern struct AudioEvent *AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const void *pos, u32 e, int f);
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(
     Moby *moby, const SOUND_ASSET_HANDLE *sound, float volume, float pitch, int a, float distance, u8 b, int c);
 

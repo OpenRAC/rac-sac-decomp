@@ -41,7 +41,7 @@ typedef struct ApeLightSet {
 } ApeLightSet;
 
 extern u128 _10AVec3Const$ZERO;
-extern const char L_132800[];
+extern const char D_FE_00132800[];
 
 static __inline__ void CopyVec3(u128 *dst, const u128 *src)
 {
@@ -53,7 +53,7 @@ ApeLightSet *__11ApeLightSet(ApeLightSet *self)
     CopyVec3(&self->min, &_10AVec3Const$ZERO);
     CopyVec3(&self->max, &_10AVec3Const$ZERO);
     self->flags = 0;
-    self->name = L_132800;
+    self->name = D_FE_00132800;
     InitArray(&self->lights, 4);
     Create__12ApeArrayBaseUiP12ApeAllocatorb(&self->lights, 0x20, 0, 0);
     self->id = 0xFF;

@@ -31,7 +31,7 @@ typedef struct Moby {
     unsigned short drawFlags;       /* 0x74 */
 } Moby;
 
-extern int GDEMESH_RenderTieMeshImmediate__FP7MATRIX4P10ApeGeomDefUiUibT4(
+extern void GDEMESH_RenderTieMeshImmediate__FP7MATRIX4P10ApeGeomDefUiUibT4(
     MATRIX4 *matrix, ApeGeomDef *mesh, unsigned int a, unsigned int flags, int b, int c);
 
 void CameraFadeObject_RenderAlpha__FP4Moby(Moby *self)

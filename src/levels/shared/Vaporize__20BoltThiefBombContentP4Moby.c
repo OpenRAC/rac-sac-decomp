@@ -29,7 +29,8 @@ typedef struct Moby {
 typedef struct BoltThiefBombContent BoltThiefBombContent;
 
 extern const AudioEventConfig D_L16_002B7A70;
-extern int AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos, unsigned int id, int flag);
+struct AudioEvent;
+extern struct AudioEvent *AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos, unsigned int id, int flag);
 extern void MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int flag1, int flag2, int flag3);
 
 static __inline__ void CreateAudioEvent(const AudioEventConfig *config, const VEC3 *pos)

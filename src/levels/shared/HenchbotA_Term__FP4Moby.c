@@ -75,8 +75,8 @@ typedef struct Moby {
 } Moby;
 
 extern unsigned char D_L04_00289DB4;
-extern int TargetController_RemoveEntry__FP4MobyT0(Moby *controller, Moby *enemy);
-extern int CollisionController_Remove__FP4MobyUi(Moby *controller, unsigned int slot);
+extern void TargetController_RemoveEntry__FP4MobyT0(Moby *controller, Moby *enemy);
+extern void CollisionController_Remove__FP4MobyUi(Moby *controller, unsigned int slot);
 extern void HenchbotShared_Explode__FP4Moby(Moby *moby);
 extern void LEVEL_DontRespawnMobyAfterCheckpoint__FP4Moby(Moby *moby);
 

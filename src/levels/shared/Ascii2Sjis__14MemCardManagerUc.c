@@ -17,7 +17,7 @@ extern unsigned short D_FE_000F6668[][2];   /* code of each punctuation byte */
 extern unsigned short D_FE_000F6658[][2];   /* first code and first byte of each range */
 extern char D_FE_0011B0B0[];
 
-extern int Printf__6ApeLogPCce(char *fmt, ...);
+extern void Printf__6ApeLogPCce(char *fmt, ...);
 
 unsigned short Ascii2Sjis__14MemCardManagerUc(unsigned char character)
 {

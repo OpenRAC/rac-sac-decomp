@@ -31,7 +31,7 @@ extern MATRIX4 D_L04_003D3280;
 
 extern float sqrtf(float x);
 extern float *CAMERA_ReturnMatrixUpdateCallback__FPfT014CameraSystemIDPv(float *out, float *in, int id, void *arg);
-extern int CAMERA_PushSystemUpdate__F14CameraSystemIDPFPfPf14CameraSystemIDPv_P7MATRIX4Pv(int id, void *fn, void *arg);
+extern void CAMERA_PushSystemUpdate__F14CameraSystemIDPFPfPf14CameraSystemIDPv_P7MATRIX4Pv(int id, void *fn, void *arg);
 
 static __inline__ void Subtract(VEC4 *out, const VEC3 *a, const VEC3 *b)
 {

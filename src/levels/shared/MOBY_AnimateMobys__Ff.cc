@@ -145,13 +145,13 @@ extern "C" unsigned char _vt$t12ApeTFreeList1Z10ApeGeomDef[];
 extern "C" unsigned char _vt$t12ApeTFreeList1Z10AglTexture[];
 
 /* "%s%d@" */
-extern "C" const char L_298388[];
+extern "C" const char D_L01_00298388[];
 
 /* the name of the list of model definitions */
-extern "C" const char L_298390[];
+extern "C" const char D_L01_00298390[];
 
 /* the name of the list of textures */
-extern "C" const char L_2983E0[];
+extern "C" const char D_L01_002983E0[];
 
 extern "C" void *_Alloc__6ApeMemUi10ApeMemPooli(unsigned int size, int pool, int alignment);
 
@@ -177,7 +177,7 @@ static __inline__ void CreateApeGeomDefList(Mgr *mgr)
 {
     ApeFreeList *list = (ApeFreeList *)_Alloc__6ApeMemUi10ApeMemPooli(sizeof(*list), 0, 16);
     unsigned int count = mgr->count;
-    const char *name = L_298390;
+    const char *name = D_L01_00298390;
 
     list->vtable = _vt$11ApeFreeList;
     Reset__8ApeLList(&list->lists[0]);
@@ -201,7 +201,7 @@ static __inline__ void CreateAglTextureList(Mgr *mgr)
     Reset__8ApeLList(&list->lists[2]);
     list->field_24 = 0;
     list->vtable = _vt$t12ApeTFreeList1Z10AglTexture;
-    list->name = L_2983E0;
+    list->name = D_L01_002983E0;
     Create__11ApeFreeListUiUiP12ApeAllocatorb(list, 0xC8, count, 0, 0);
     mgr->list = list;
 }
@@ -364,7 +364,7 @@ extern "C" void MOBY_AnimateMobys__Ff(float dt)
             length = Strlen__9ApeStringPCc(name);
             if (length == 0 || name[length - 1] == '@')
                 continue;
-            newName = Make__9ApeStringPCce(L_298388, GetName(def), moby->textureSet & 0x7F);
+            newName = Make__9ApeStringPCce(D_L01_00298388, GetName(def), moby->textureSet & 0x7F);
             ApeHashStr hash(GenerateHash32__7ApeHashPCc(newName));
 
             newDef = FindGeomDef(hash);

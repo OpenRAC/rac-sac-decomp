@@ -103,10 +103,10 @@ extern GBP_PlayerData D_L04_003D2638;
 extern SpringParams D_L04_002CCC00;
 extern ActiveBot D_L04_00289A14;        /* the bot under the player's control */
 
-extern int GadgetBot_UpdatePlayerInput__FP4MobybPC12SpringParams(Moby *bot, int turn, const SpringParams *params);
-extern int GadgetBot_UpdatePlayerMovement__FP4Mobyf(Moby *bot, float speed);
+extern void GadgetBot_UpdatePlayerInput__FP4MobybPC12SpringParams(Moby *bot, int turn, const SpringParams *params);
+extern void GadgetBot_UpdatePlayerMovement__FP4Mobyf(Moby *bot, float speed);
 extern void GadgetBot_UpdateRunAnim__FP4Mobyff(Moby *bot, float speed, float minimum);
-extern int MOBY_Moved__FP4Moby(Moby *moby);
+extern void MOBY_Moved__FP4Moby(Moby *moby);
 extern int MOBYCOLL_CollideDownRayWithWorld__FPfP15CollSurfaceInfoPC4VEC3fii(
     float *distance, CollSurfaceInfo *info, const VEC3 *start, float length, int mask, int flags);
 

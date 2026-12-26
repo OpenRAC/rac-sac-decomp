@@ -42,7 +42,7 @@ typedef struct Expat_Snipe {
     unsigned char cooldown;         /* 0x11 */
 } Expat_Snipe;
 
-extern const VEC3 L_2C0180;
+extern const VEC3 D_L29_002C0180;
 extern void VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(VEC3 *out, const MATRIX4 *m, const VEC3 *v);
 extern int MobyUtil_IsShotClear__FPC4VEC3T0b(const VEC3 *from, const VEC3 *to, int flag);
 extern void ENEMYTARGET_GetAimPos__FUiP4VEC3(unsigned int index, VEC3 *out);
@@ -67,7 +67,7 @@ static __inline__ int HasClearShot(Moby *moby, VEC3 *target)
     VEC3 muzzle;
     unsigned char clear;
 
-    VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(&muzzle, &moby->matrix, &L_2C0180);
+    VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(&muzzle, &moby->matrix, &D_L29_002C0180);
     body = &data->body;
     body->flags |= 8;
     clear = MobyUtil_IsShotClear__FPC4VEC3T0b(&muzzle, target, 0);

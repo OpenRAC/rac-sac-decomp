@@ -74,7 +74,7 @@ extern char *GetStr__Fi(int id);
 extern int Alert_CheckAlerted__FP4MobyP4VEC3(Moby *moby, VEC4 *point);
 extern int CLANK_IsTakingDownAnyEnemy__FPC6PLAYER(const PLAYER *player);
 extern int ButtonWallMounted_AreEnemiesInPushTrigger__FP4Moby(Moby *self);
-extern int HUD_PromptShow__FiPcN21i(int kind, char *text, char *a, char *b, int c);
+extern void HUD_PromptShow__FiPcN21i(int kind, char *text, char *a, char *b, int c);
 extern int HUD_PromptGetLastInput__FPCc(const char *text);
 extern void CONTROLLER_SetActiveContext__FUi(unsigned int context);
 extern void SetActiveState__12StateMachineP5State(StateMachine *machine, void *state);

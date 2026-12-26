@@ -289,7 +289,7 @@ typedef struct LWSHRAPNEL_Troupe {
 
 extern BALLPHYSICS_Dispatcher g_lwshrapnel;
 extern float sqrtf(float x);
-extern void F_0B5400(LWSHRAPNEL_Actor *actor);
+extern void func_L01_0B5400(LWSHRAPNEL_Actor *actor);
 extern const Sphere *LWMODEL_StaticGetBoundingSphere__FPC12LWMODEL_FilePC10ApeGeomDef(const void *model, const ApeGeomDef *def);
 
 extern void MatrixMul__FP7MATRIX3PC7MATRIX322MatrixOpRotateAxisEnumfffff(MATRIX3 *out, const MATRIX3 *m, int op,
@@ -399,7 +399,7 @@ void func_L01_0B5448(LWSHRAPNEL_Troupe *troupe)
             continue;
 
 remove:
-            F_0B5400(actor);
+            func_L01_0B5400(actor);
             *actor = *--end;
         } while (actor != end);
         block->count = end - block->actors;

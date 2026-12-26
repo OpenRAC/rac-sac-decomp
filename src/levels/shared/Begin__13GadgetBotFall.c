@@ -28,7 +28,7 @@ typedef struct FallData {
     float time;                     /* 0x00 */
 } FallData;
 
-extern int MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend,
+extern void MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend,
                                               int loop, int restart, float start);
 
 void Begin__13GadgetBotFall(State *self)

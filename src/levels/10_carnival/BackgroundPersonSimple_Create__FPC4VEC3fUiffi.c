@@ -115,7 +115,7 @@ extern void VEC_ConstructRotYMat4__FP7MATRIX4f(MATRIX4 *matrix, float angle);
 extern void SetVisible__6ApeObjbT1(ApeInstance *self, int visible, int recurse);
 extern ApeAnimCompositor *CreateSimpleCompositor__12ApeAnimationP11ApeInstanceUi(ApeInstance *instance, unsigned int count);
 extern int LWANIM_BlendActive__FP17ApeAnimCompositorP12LWANIM_TableP14LWANIM_ContextP12LWANIM_Statefff(ApeAnimCompositor *compositor, LWANIM_Table *table, LWANIM_Context *context, LWANIM_State *state, float a, float b, float blend);
-extern float Evaluate__17ApeAnimCompositorfb(ApeAnimCompositor *self, int flag, float time);
+extern void Evaluate__17ApeAnimCompositorfb(ApeAnimCompositor *self, int flag, float time);
 extern void Dirty__6ApeObj(ApeInstance *self);
 
 static __inline__ void VEC_Copy(VEC3 *dst, const VEC3 *src)

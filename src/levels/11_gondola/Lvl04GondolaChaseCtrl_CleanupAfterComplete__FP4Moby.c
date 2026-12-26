@@ -73,8 +73,8 @@ typedef struct MobyType {
 
 extern void MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int flag1, int flag2, int flag3);
 extern MobyType *MOBY_GetType__FUi(unsigned int id);
-extern int SCRNMAP_EnableMapView__Fb(int enable);
-extern int FlyingCarSpawner_Disable__FP4Moby(Moby *spawner);
+extern void SCRNMAP_EnableMapView__Fb(int enable);
+extern void FlyingCarSpawner_Disable__FP4Moby(Moby *spawner);
 extern Moby *Lvl04SimpleGondolaCtrl_StartAndReturnLastCar__FP4MobyUi(Moby *ctrl, unsigned int count);
 
 Moby *Lvl04GondolaChaseCtrl_CleanupAfterComplete__FP4Moby(Moby *self)

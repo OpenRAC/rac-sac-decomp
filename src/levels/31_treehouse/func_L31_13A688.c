@@ -16,7 +16,7 @@ extern float sinf(float x);
 extern float cosf(float x);
 extern int DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(int layer, int unk1, int zWrite, int colorKey, int alphaKey, int texWrap, int bloom, int blend, int vertFormat, int prim);
 extern void EffectsManager_AddEffectType__FP10EffectType(EffectType *type);
-extern const char _vt10EffectType[];
+extern const char _vt$10EffectType[];
 
 typedef struct DirectionEntry {
     int unk_00;
@@ -327,7 +327,7 @@ extern Handle D_L31_00384D68[4];
 extern Handle D_L31_00384D88;
 extern OrientedState g_cutcam_endblend_context;
 extern WhipEmitterConfig D_L31_00384E00;
-extern void *F_13FF90(void *);
+extern void *func_L31_13FF90(void *);
 extern Handle D_L31_00384E68;
 extern Handle D_L31_00384E70;
 extern Handle D_L31_00384E78;
@@ -380,38 +380,38 @@ extern Handle D_L31_00388A48;
 extern unsigned int D_L31_00388A50;
 extern AcidSmoke D_L31_00388A58[4];
 extern EffectType acidSmokeType;
-extern const char _vt13AcidSmokeType[];
+extern const char _vt$13AcidSmokeType[];
 extern LightningTreeConfig g_ccLTConfig2;
 extern EffectType ContagiousChargeType;
-extern const char _vt20ContagiousChargeType[];
+extern const char _vt$20ContagiousChargeType[];
 extern EffectType FistStreakType;
-extern const char _vt14FistStreakType[];
+extern const char _vt$14FistStreakType[];
 extern Handle g_lightningStorm_SoundHandles[2];
 extern LightningTreeConfig g_lsLTConfig2;
 extern EffectType LightningStormType;
-extern const char _vt18LightningStormType[];
+extern const char _vt$18LightningStormType[];
 extern EffectType LightningTreeType;
-extern const char _vt17LightningTreeType[];
+extern const char _vt$17LightningTreeType[];
 extern MobyBoneFlame D_L31_00388C50[4];
 extern EffectType boneFlameType;
-extern const char _vt13BoneFlameType[];
+extern const char _vt$13BoneFlameType[];
 extern EffectType D_L31_00388D18;
-extern const char _vt23MobyColorAndFlashEffect[];
+extern const char _vt$23MobyColorAndFlashEffect[];
 extern EffectType MobyFlameType;
-extern const char _vt13MobyFlameType[];
+extern const char _vt$13MobyFlameType[];
 extern EffectType mobyGlowType;
-extern const char _vt12MobyGlowType[];
+extern const char _vt$12MobyGlowType[];
 extern MobyGlow D_L31_00388D30[16];
 extern unsigned int D_L31_00388F30;
 extern EffectType MobyShockedType;
-extern const char _vt15MobyShockedType[];
+extern const char _vt$15MobyShockedType[];
 extern EffectType D_L31_00388F40;
-extern const char _vt9PunchCard[];
+extern const char _vt$9PunchCard[];
 extern EffectType TangleGrowthType;
-extern const char _vt16TangleGrowthType[];
+extern const char _vt$16TangleGrowthType[];
 extern Teleport D_L31_00388F78;
 extern EffectType TeleportType;
-extern const char _vt12TeleportType[];
+extern const char _vt$12TeleportType[];
 extern FlareConfig g_AttentionGetter_flareConfig[3];
 extern EffectMaterialSet D_L31_00389188[13];
 extern const char D_L31_00249C60[];
@@ -425,10 +425,10 @@ extern const char D_L31_0024A5C8[];
 extern const char D_L31_0024A720[];
 extern const char D_L31_0024A878[];
 extern const char D_L31_0024A9D0[];
-extern const char _vt9AcidSmoke[];
-extern const char _vt13MobyBoneFlame[];
-extern const char _vt8MobyGlow[];
-extern const char _vt8Teleport[];
+extern const char _vt$9AcidSmoke[];
+extern const char _vt$13MobyBoneFlame[];
+extern const char _vt$8MobyGlow[];
+extern const char _vt$8Teleport[];
 
 static __inline__ void Handle_Init(Handle *handle)
 {
@@ -446,7 +446,7 @@ static __inline__ void Vec4_Init(Vec4 *v, float x, float y, float z, float w)
 
 static __inline__ void EffectType_Init(EffectType *type)
 {
-    type->vtable = _vt10EffectType;
+    type->vtable = _vt$10EffectType;
     EffectsManager_AddEffectType__FP10EffectType(type);
 }
 
@@ -459,7 +459,7 @@ static __inline__ void AcidSmoke_Init(AcidSmoke *self)
 {
     self->unk_00 = 0;
     self->unk_04 = 0;
-    self->unk_08 = _vt9AcidSmoke;
+    self->unk_08 = _vt$9AcidSmoke;
     self->unk_2C = 0;
     self->unk_30 = 0;
 }
@@ -468,7 +468,7 @@ static __inline__ void MobyBoneFlame_Init(MobyBoneFlame *self)
 {
     self->unk_00 = 0;
     self->unk_04 = 0;
-    self->unk_08 = _vt13MobyBoneFlame;
+    self->unk_08 = _vt$13MobyBoneFlame;
     self->unk_28 = 0;
     self->unk_2C = 0;
 }
@@ -477,7 +477,7 @@ static __inline__ void MobyGlow_Init(MobyGlow *self)
 {
     self->unk_00 = 0;
     self->unk_04 = 0;
-    self->unk_08 = _vt8MobyGlow;
+    self->unk_08 = _vt$8MobyGlow;
     self->unk_18 = 0;
     self->unk_1C = 0;
 }
@@ -486,7 +486,7 @@ static __inline__ void Teleport_Init(Teleport *self)
 {
     self->unk_00 = 0;
     self->unk_04 = 0;
-    self->unk_08 = _vt8Teleport;
+    self->unk_08 = _vt$8Teleport;
     self->unk_1C = 0;
 }
 
@@ -563,7 +563,7 @@ void func_L31_13A688(int initialize, int priority)
             0.15f, 0.2f, 0.4f, 0.025f, 0.5f, 1.0f, -0.3f, 0.05f, 0.05f, 0.25f, 0x3366FFFF, 0x33CCFFFF,
             0x770066FF, 0x770066FF, 0x9BC3A26B, 0x97FF872F, 0, 0x5514DCB3, 3
         };
-        F_13FF90(&D_L31_00384E00.unk_4C);
+        func_L31_13FF90(&D_L31_00384E00.unk_4C);
         Handle_Init(&D_L31_00384E68);
         Handle_Init(&D_L31_00384E70);
         Handle_Init(&D_L31_00384E78);
@@ -1056,7 +1056,7 @@ void func_L31_13A688(int initialize, int priority)
             0.15f, 0.2f, 0.2f, 0.025f, 0.3f, 0.3f, 0.1f, 0.1f, 0.1f, 0.05f, 0x3366FFFF, 0x33CCFFFF,
             0x770066FF, 0x770066FF, 0x36919224, 0x3F98BF1E, 0x3D34A867, 0x386106A5, 7
         };
-        F_13FF90(&g_fireWhipEmitDefault.unk_4C);
+        func_L31_13FF90(&g_fireWhipEmitDefault.unk_4C);
         g_spitfireWhipInner = DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(20, 0, 0, 1, 1, 1, 0, 3, 10, 2);
         {
             Handle *element = D_L31_00388938;
@@ -1113,14 +1113,14 @@ void func_L31_13A688(int initialize, int priority)
             }
         }
         EffectType_Init(&acidSmokeType);
-        acidSmokeType.vtable = _vt13AcidSmokeType;
+        acidSmokeType.vtable = _vt$13AcidSmokeType;
         g_ccLTConfig2 = (LightningTreeConfig){
             4, 8, {0}, D_L31_0028418C, 0, 1.5f, 2.0f, 2, 2, 3, 4, 0.2f, 0.5f, 0.16f, 0xFFFF9999
         };
         EffectType_Init(&ContagiousChargeType);
-        ContagiousChargeType.vtable = _vt20ContagiousChargeType;
+        ContagiousChargeType.vtable = _vt$20ContagiousChargeType;
         EffectType_Init(&FistStreakType);
-        FistStreakType.vtable = _vt14FistStreakType;
+        FistStreakType.vtable = _vt$14FistStreakType;
         {
             Handle *element = g_lightningStorm_SoundHandles;
             int left = 1;
@@ -1135,9 +1135,9 @@ void func_L31_13A688(int initialize, int priority)
             0xFFFF9999
         };
         EffectType_Init(&LightningStormType);
-        LightningStormType.vtable = _vt18LightningStormType;
+        LightningStormType.vtable = _vt$18LightningStormType;
         EffectType_Init(&LightningTreeType);
-        LightningTreeType.vtable = _vt17LightningTreeType;
+        LightningTreeType.vtable = _vt$17LightningTreeType;
         {
             MobyBoneFlame *element = D_L31_00388C50;
             int left = 3;
@@ -1148,13 +1148,13 @@ void func_L31_13A688(int initialize, int priority)
             }
         }
         EffectType_Init(&boneFlameType);
-        boneFlameType.vtable = _vt13BoneFlameType;
+        boneFlameType.vtable = _vt$13BoneFlameType;
         EffectType_Init(&D_L31_00388D18);
-        D_L31_00388D18.vtable = _vt23MobyColorAndFlashEffect;
+        D_L31_00388D18.vtable = _vt$23MobyColorAndFlashEffect;
         EffectType_Init(&MobyFlameType);
-        MobyFlameType.vtable = _vt13MobyFlameType;
+        MobyFlameType.vtable = _vt$13MobyFlameType;
         EffectType_Init(&mobyGlowType);
-        mobyGlowType.vtable = _vt12MobyGlowType;
+        mobyGlowType.vtable = _vt$12MobyGlowType;
         {
             MobyGlow *element = D_L31_00388D30;
             int left = 15;
@@ -1166,14 +1166,14 @@ void func_L31_13A688(int initialize, int priority)
         }
         D_L31_00388F30 = DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(10, 0, 0, 1, 1, 1, 0, 3, 10, 0);
         EffectType_Init(&MobyShockedType);
-        MobyShockedType.vtable = _vt15MobyShockedType;
+        MobyShockedType.vtable = _vt$15MobyShockedType;
         EffectType_Init(&D_L31_00388F40);
-        D_L31_00388F40.vtable = _vt9PunchCard;
+        D_L31_00388F40.vtable = _vt$9PunchCard;
         EffectType_Init(&TangleGrowthType);
-        TangleGrowthType.vtable = _vt16TangleGrowthType;
+        TangleGrowthType.vtable = _vt$16TangleGrowthType;
         Teleport_Init(&D_L31_00388F78);
         EffectType_Init(&TeleportType);
-        TeleportType.vtable = _vt12TeleportType;
+        TeleportType.vtable = _vt$12TeleportType;
         {
             FlareConfig *entry = g_AttentionGetter_flareConfig;
             *entry = (FlareConfig){

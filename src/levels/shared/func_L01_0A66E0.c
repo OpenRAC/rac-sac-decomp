@@ -37,7 +37,7 @@ extern unsigned char *D_L01_00265460;
 extern unsigned char D_L01_0026546C;
 extern SkillPointInfo SCRNSKILLPOINT_info[];
 
-extern int PAUSEMENU_BeginAddingMenuItems__FP10tPAUSEMENUPUcUiUi(tPAUSEMENU *menu,
+extern void PAUSEMENU_BeginAddingMenuItems__FP10tPAUSEMENUPUcUiUi(tPAUSEMENU *menu,
                                                                  unsigned char *buffer,
                                                                  unsigned int size,
                                                                  unsigned int flags);

@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern unsigned long g_vis_mask;
+extern unsigned long g_vis_mask_L01_24D220;
 
 void LEVEL_SetVisMask__FUl(unsigned long mask)
 {
-    g_vis_mask = mask;
+    g_vis_mask_L01_24D220 = mask;
 }

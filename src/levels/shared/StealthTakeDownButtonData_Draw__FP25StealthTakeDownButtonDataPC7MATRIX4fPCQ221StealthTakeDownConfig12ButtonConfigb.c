@@ -38,7 +38,8 @@ typedef struct ButtonInfo {
 extern ButtonInfo D_L01_002AE988[];
 
 extern AglTexture *GetParticelTextureID__14DrawObjManagerUi(unsigned int id);
-extern int HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(AglTexture *texture, short x0, short y0, short x1, short y1, unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned int color);
+struct DrawObj;
+extern struct DrawObj *HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(AglTexture *texture, short x0, short y0, short x1, short y1, unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned int color);
 extern void HUDTIMERBAR_Refresh__FfUc(float fraction, unsigned char id);
 
 static __inline__ float PulsedSize(float size, float scale, float pulse)

@@ -265,7 +265,7 @@ extern void RenderEnd__19AglRenderTargetBase(AglTarget *target);
 extern void VID_LevelStartup_MovieRender__FPb(unsigned char *skipUpdate);
 extern void HUD_FontPrintLeft__FssPCc(short x, short y, const char *text);
 extern void DrawAll2DDrawObj__14DrawObjManager(DrawObjManager *mgr);
-extern int MCPI_HandleMessages__Fb(unsigned char wait);
+extern void MCPI_HandleMessages__Fb(unsigned char wait);
 extern int MCPI_SendNewLevel__Fv(void);
 extern ByteVar D_FE_0022540A;
 extern unsigned char s_SkipGameUpdate;

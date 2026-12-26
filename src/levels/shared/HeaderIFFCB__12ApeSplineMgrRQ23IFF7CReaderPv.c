@@ -41,7 +41,7 @@ typedef struct SplineHeader {
 } SplineHeader;
 
 extern void *memset(void *dst, int value, unsigned int size);
-extern unsigned int Read__Q23IFF7CReaderRUcPCc(struct CReader *reader, unsigned char *value, const char *name);
+extern void Read__Q23IFF7CReaderRUcPCc(struct CReader *reader, unsigned char *value, const char *name);
 extern unsigned int Read__Q23IFF7CReaderRUsPCc(struct CReader *reader, unsigned short *value, const char *name);
 extern unsigned int Read__Q23IFF7CReaderRA31_cPCc(struct CReader *reader, char (*value)[32], const char *name);
 extern char *Strncpy__9ApeStringPcPCci(char *dst, const char *src, int n);

@@ -6,7 +6,7 @@
  * Leaves the menu screen that is open.
  */
 
-extern unsigned int L_329F0C;
+extern unsigned int D_L01_00329F0C;
 extern void SCRNQUICKSEL_Exit__Fv(void);
 extern void SCRNOLDSAV_Exit__Fv(void);
 extern void SCRNMAP_Exit__Fv(void);
@@ -42,7 +42,7 @@ extern void SCRNVEHICLECHALLENGES_Exit__Fv(void);
 
 void func_L01_097F88(void)
 {
-    switch (L_329F0C) {
+    switch (D_L01_00329F0C) {
     case 1:
         SCRNQUICKSEL_Exit__Fv();
         break;

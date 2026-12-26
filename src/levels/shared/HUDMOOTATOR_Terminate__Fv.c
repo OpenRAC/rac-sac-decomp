@@ -9,10 +9,10 @@ typedef struct HUDMootator {
     int b;
 } HUDMootator;
 
-extern HUDMootator g_hudMootator;
+extern HUDMootator HUDMOOTATOR_g_Data;
 
 void HUDMOOTATOR_Terminate__Fv(void)
 {
-    g_hudMootator.a = 0;
-    g_hudMootator.b = 0;
+    HUDMOOTATOR_g_Data.a = 0;
+    HUDMOOTATOR_g_Data.b = 0;
 }

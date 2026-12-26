@@ -109,7 +109,7 @@ typedef struct ApeGeomDef {
 
 extern WorldMgrRef _t12ApeTWorldMgr1Z10ApeGeomDef$s_pInst;
 extern const VMethod _vt$t12ApeTFreeList1Z10ApeGeomDef[];
-extern const char L_134048[];
+extern const char D_FE_00134048[];
 
 static __inline__ void ConstructTFreeList(ApeFreeList *list, u32 count, const char *name)
 {
@@ -124,7 +124,7 @@ static __inline__ ApeFreeList *GetAllocator(WorldMgr *mgr)
     if (mgr->allocator == 0) {
         ApeFreeList *list = _Alloc__6ApeMemUi10ApeMemPooli(sizeof(ApeFreeList), 0, 16);
 
-        ConstructTFreeList(list, mgr->count, L_134048);
+        ConstructTFreeList(list, mgr->count, D_FE_00134048);
         mgr->allocator = list;
     }
     return mgr->allocator;

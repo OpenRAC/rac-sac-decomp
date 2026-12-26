@@ -40,7 +40,7 @@ typedef struct ArenaWaveState {
 extern int G_levelId;
 extern int D_L03_00297748;
 extern int ArenaWave_GetNextWaveCount__FP4Moby(Moby *wave);
-extern int ArenaWave_StartWave__FP4Moby(Moby *wave);
+extern void ArenaWave_StartWave__FP4Moby(Moby *wave);
 extern void HUDHELP_showHelp__FPCciUibT3(const char *text, int id, unsigned int flags, int a3,
                                          int a4);
 extern void HUDHELP_ForgetCurrentHelpWasShown__Fv(void);

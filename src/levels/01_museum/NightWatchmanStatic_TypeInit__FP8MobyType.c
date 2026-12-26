@@ -28,7 +28,7 @@ extern struct LASERBOLT_Troupe D_L01_003B25E8;
 extern const unsigned int D_L01_002AD748[];
 extern void Spotlight_Init__Fv(void);
 extern void LASERBOLT_ConfigRefresh__FP16LASERBOLT_Config(struct LASERBOLT_Config *config);
-extern int LASERBOLT_TroupeCreate__FP16LASERBOLT_TroupeUiUiPC16LASERBOLT_ConfigP4MobyPC16AudioEventParams(
+extern void LASERBOLT_TroupeCreate__FP16LASERBOLT_TroupeUiUiPC16LASERBOLT_ConfigP4MobyPC16AudioEventParams(
     struct LASERBOLT_Troupe *troupe, unsigned int type, unsigned int id,
     const struct LASERBOLT_Config *config, struct Moby *owner, const void *audio);
 extern void LOADER_FindSound__FUiUi(SOUND_ASSET_HANDLE *out, unsigned int bank, unsigned int id);

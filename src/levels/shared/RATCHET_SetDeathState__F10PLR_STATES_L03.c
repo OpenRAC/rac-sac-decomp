@@ -7,7 +7,7 @@
  */
 
 extern void * g_pRatchetPlayer;
-extern int RATCHET_SetDeathState__FP7RATCHET10PLR_STATES(int a, int b);
+extern void RATCHET_SetDeathState__FP7RATCHET10PLR_STATES(int a, int b);
 
 void RATCHET_SetDeathState__F10PLR_STATES(void *value)
 {

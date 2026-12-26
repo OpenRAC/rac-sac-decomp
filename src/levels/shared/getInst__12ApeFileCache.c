@@ -18,8 +18,8 @@ typedef struct ApeFileCache {
     ApeArray autoCache;             /* 0x14 */
 } ApeFileCache;
 
-extern void L_0A1C00(void);
-extern int L_229000;
+extern void func_FE_0A1C00(void);
+extern int D_FE_00229000;
 /* The one cache, a static object of the function. */
 extern ApeFileCache ramCache __asm__("_Q212ApeFileCache25getInst__12ApeFileCache.0$s_ramCache");
 
@@ -34,11 +34,11 @@ static __inline__ void ConstructArray(ApeArray *array, int elementSize, unsigned
 
 ApeFileCache *getInst__12ApeFileCache(void)
 {
-    if (L_229000 == 0) {
+    if (D_FE_00229000 == 0) {
         ConstructArray(&ramCache.items, 0x108, 0x10);
         ConstructArray(&ramCache.autoCache, 4, 8);
-        L_229000 = 1;
-        atexit(L_0A1C00);
+        D_FE_00229000 = 1;
+        atexit(func_FE_0A1C00);
     }
     return &ramCache;
 }

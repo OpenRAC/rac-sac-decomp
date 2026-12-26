@@ -36,7 +36,7 @@ extern AglGlobals gaglGlobals;
 extern PlatformGlobals gplatformGlobals;
 extern unsigned int D_FE_00226900;  /* first free word after the render targets */
 
-extern int CreatePrimary__16AglRenderSurfaceUiUiUi(unsigned int width, unsigned int height, unsigned int format);
+extern void CreatePrimary__16AglRenderSurfaceUiUiUi(unsigned int width, unsigned int height, unsigned int format);
 extern unsigned int ApeAlign__H1ZUi_X01Ui_X01(unsigned int value, unsigned int alignment);
 extern void func_FE_081CA8(int index);
 

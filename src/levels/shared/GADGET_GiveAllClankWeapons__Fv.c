@@ -7,9 +7,10 @@
  * quick select are not flagged), then every Clank gadget and item.
  */
 
-extern int GADGET_IsWeapon__FUi(unsigned int id);
-extern int GADGET_IsGadget__FUi(unsigned int id);
-extern int GADGET_IsItem__FUi(unsigned int id);
+struct GadgetInfo;
+extern struct GadgetInfo *GADGET_IsWeapon__FUi(unsigned int id);
+extern struct GadgetInfo *GADGET_IsGadget__FUi(unsigned int id);
+extern struct GadgetInfo *GADGET_IsItem__FUi(unsigned int id);
 extern unsigned char GLOBALVARS_IsInQuickSelect__FUi(unsigned int id);
 extern void GADGET_SetGadgetOwnershipStatus__FUi24eGADGET_OWNERSHIP_STATUSb(unsigned int id, int status, unsigned char flag);
 extern void GADGET_FillAmmo__FUi(unsigned int id);

@@ -224,7 +224,7 @@ typedef struct UberBOG {
 } UberBOG;
 
 extern UberBOG *G_UberBOG;
-extern char L_342888[];
+extern char D_L27_00342888[];
 extern void LWMODEL_MaterialCreate__FP16LWMODEL_MaterialUiUib(LWMODEL_Material *material, unsigned int a, unsigned int b, int c);
 extern char *LWMODEL_GetInstanceBuffer__Fv(void);
 extern int LWMODEL_GetInstanceSpace__Fv(void);
@@ -236,7 +236,7 @@ extern void LWMODEL_RenderStaticInstances__F15LWMODEL_StageIDP22LWMODEL_PackedIn
 void func_L27_0DFAA8(ACTOR_Troupe *self)
 {
     LWMODEL_Material material;
-    const void *model = L_342888;
+    const void *model = D_L27_00342888;
     unsigned int color;
     char *first;
     char *end;

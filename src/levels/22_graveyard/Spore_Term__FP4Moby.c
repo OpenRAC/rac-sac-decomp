@@ -72,7 +72,7 @@ extern float ENEMYSTATS_GetAttackDamage__FUiUiUib(unsigned int a, unsigned int b
 extern int ENEMYSTATS_GetAttackType__FUiUiUib(unsigned int a, unsigned int b, unsigned int level, int replay);
 extern int ENEMYSTATS_GetAttackStrength__FUiUiUib(unsigned int a, unsigned int b, unsigned int level, int replay);
 extern void FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3(int id, const VEC3 *pos);
-extern int HUD_oneLiner__FPCcUi(const char *text, unsigned int id);
+extern void HUD_oneLiner__FPCcUi(const char *text, unsigned int id);
 extern void GLOBAL_SetFlagBit__FUiUcUc(unsigned int index, unsigned char value, unsigned char bit);
 extern void LEVEL_DontRespawnMobyAfterCheckpoint__FP4Moby(Moby *moby);
 

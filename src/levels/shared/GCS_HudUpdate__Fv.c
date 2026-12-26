@@ -28,7 +28,7 @@ extern void HUD_SetMainHudMode__F16eHUD_MAINHUDMODEUi(int mode, unsigned int pla
 extern void SCRNQUICKSEL_RefreshNoQuickSelect__FUi(unsigned int mode);
 extern void PAUSEMODE_RefreshSetPauseModeEntryScreen__FUi(unsigned int screen);
 extern void HUD_ShowAmmoCounter__Fi(int time);
-extern int HUDHELP_Hide__Fv(void);
+extern void HUDHELP_Hide__Fv(void);
 
 /* Runs out the help timer, at once when the options screen was visited. */
 static __inline__ void UpdateHelpTimer(GCS *gcs)

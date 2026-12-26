@@ -51,18 +51,18 @@ typedef struct Reent {
 #define CHUNK_SIZE(chunk) ((chunk)->head & ~3)
 #define CHUNK_AT(chunk, offset) ((HeapChunk *)((char *)(chunk) + (offset)))
 #define NEXT_CHUNK(chunk) CHUNK_AT(chunk, CHUNK_SIZE(chunk))
-#define ROUND_TO_UNIT(size) (((size) + L_405E40) & ~(L_405E40 - 1))
+#define ROUND_TO_UNIT(size) (((size) + D_L01_00405E40) & ~(D_L01_00405E40 - 1))
 
 extern Reent *_impure_ptr;
 
 /* The unit in which the library asks the system for memory; twice this many spare bytes are
  * tolerated in a block from the system. */
-extern u32 L_405E40;
+extern u32 D_L01_00405E40;
 
 /* The three lines of the report. */
-extern const char L_2C88D8[];
-extern const char L_2C88F8[];
-extern const char L_2C8918[];
+extern const char D_L01_002C88D8[];
+extern const char D_L01_002C88F8[];
+extern const char D_L01_002C8918[];
 
 extern int fprintf(void *file, const char *format, ...);
 
@@ -97,9 +97,9 @@ void func_L01_2017E8(Heap *heap)
             segment = segment->next;
         }
     }
-    fprintf(_impure_ptr->err, L_2C88D8, (unsigned long)maxBytes);
-    fprintf(_impure_ptr->err, L_2C88F8, (unsigned long)bytes);
-    fprintf(_impure_ptr->err, L_2C8918, (unsigned long)usedBytes);
+    fprintf(_impure_ptr->err, D_L01_002C88D8, (unsigned long)maxBytes);
+    fprintf(_impure_ptr->err, D_L01_002C88F8, (unsigned long)bytes);
+    fprintf(_impure_ptr->err, D_L01_002C8918, (unsigned long)usedBytes);
 }
 
 /* The library is built here without mapped memory of the system: this call always fails. */
@@ -121,7 +121,7 @@ static HeapChunk *func_L01_201978(Heap *heap, HeapChunk *chunk, u32 size)
 
     if (size >> 3 < 32)
         return 0;
-    if (oldSize >= size + 4 && oldSize - size <= L_405E40 << 1) {
+    if (oldSize >= size + 4 && oldSize - size <= D_L01_00405E40 << 1) {
         return chunk;
     } else {
         u32 offset = chunk->previousSize & ~1;

@@ -63,12 +63,12 @@ extern float G_cvhScale;
 
 extern int HUDHELP_WasShown__Fi(int id);
 extern void HUDHELP_showHelp__FPCciUibT3(const char *text, int id, unsigned int flags, int a3, int a4);
-extern int HUD_SetMaxHealth__Ff(float health);
-extern int HUD_SetCurrentHealth__Ff(float health);
-extern int PLAYER_Enable__Fb(int enable);
-extern int ClankHoverBoat_UpdatePush__FP4Moby(Moby *moby);
-extern int ClankVehicleHover_UpdateMotion__FP4MobyP4VEC3(Moby *moby, VEC3 *look);
-extern int ClankHoverBoat_UpdateHydrofoil__FP4Moby(Moby *moby);
+extern void HUD_SetMaxHealth__Ff(float health);
+extern void HUD_SetCurrentHealth__Ff(float health);
+extern void PLAYER_Enable__Fb(int enable);
+extern void ClankHoverBoat_UpdatePush__FP4Moby(Moby *moby);
+extern void ClankVehicleHover_UpdateMotion__FP4MobyP4VEC3(Moby *moby, VEC3 *look);
+extern void ClankHoverBoat_UpdateHydrofoil__FP4Moby(Moby *moby);
 extern void ClankVehicleHover_UpdateJump__FP4Moby(Moby *moby);
 extern void ClankVehicleHover_UpdateAnim__FP4Moby(Moby *moby);
 extern int ClankVehicle_Collision__FP4MobyPb(Moby *moby, unsigned char *hit);

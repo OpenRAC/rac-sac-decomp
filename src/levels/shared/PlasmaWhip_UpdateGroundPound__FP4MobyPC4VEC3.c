@@ -56,7 +56,7 @@ extern void CAMSHAKE_VelocityImpulse__FPC4VEC3(const VEC3 *impulse);
 extern unsigned int GADGET_IsModInstalled__FUiUi(unsigned int gadget, unsigned int mod);
 extern unsigned int GADGET_GetCurrentPowerLevel__FUi(unsigned int gadget);
 extern float MOBY_GetMobyAnimTime__FPC4Moby(const Moby *moby);
-extern int FireLine_Spawn__FPC4VEC3T0RC18SOUND_ASSET_HANDLEi(const VEC3 *from, const VEC3 *to, const SOUND_ASSET_HANDLE *sound, int level);
+extern void FireLine_Spawn__FPC4VEC3T0RC18SOUND_ASSET_HANDLEi(const VEC3 *from, const VEC3 *to, const SOUND_ASSET_HANDLE *sound, int level);
 
 static __inline__ void Copy(VEC3 *out, const VEC3 *in)
 {

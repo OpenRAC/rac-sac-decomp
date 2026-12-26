@@ -27,10 +27,10 @@ typedef struct tPAUSEMENU {
 
 extern tPAUSEMENU D_L01_0025E840;
 extern int HUDDIAG_GetLastInput__Fv(void);
-extern int GCS_RestartLevel__Fv(void);
+extern void GCS_RestartLevel__Fv(void);
 extern int GCS_CancelLevel__Fv(void);
-extern int HUDDIAG_Terminate__Fb(int flag);
-extern int HUDDIAG_ShowFor__FUi(unsigned int frames);
+extern void HUDDIAG_Terminate__Fb(int flag);
+extern void HUDDIAG_ShowFor__FUi(unsigned int frames);
 
 void SCRNMAINMENUSIMPLE_UpateHudDiag__FUi(unsigned int buttons)
 {

@@ -54,7 +54,7 @@ struct Moby {
 
 extern void NAVMESH_InitUserData__FP15NavMeshUserDataP4VEC4(NavMeshUserData *data, VEC4 *pos);
 extern int Navigate_Setup__FP8NavigateP4Moby21NavigateInterfaceTypePv(Navigate *navigate, Moby *moby, int type, void *data);
-extern int ENEMYTARGET_GetNextTarget__FPUi(unsigned int *target);
+extern Moby *ENEMYTARGET_GetNextTarget__FPUi(unsigned int *target);
 
 int OperaShared_InitMoby__FP4MobyP22OperaSharedExposedData(Moby *moby, OperaSharedExposedData *data)
 {

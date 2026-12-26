@@ -26,12 +26,13 @@ extern int HUD_FontStringLength__FPCc(const char *text);
 extern int LOCDBASE_Utf8ToU32__FPA6_UcPUi(const unsigned char *text, unsigned int *used);
 extern struct Glyph func_FE_028FE0(unsigned char ch, unsigned char page);
 extern AglTexture *GetFontTextureID__14DrawObjManagerUi(unsigned int page);
-extern int HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(AglTexture *texture,
+struct DrawObj;
+extern struct DrawObj *HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(AglTexture *texture,
     short x0, short y0, short x1, short y1, unsigned short u0, unsigned short v0,
     unsigned short u1, unsigned short v1, unsigned int color);
 
 extern AglTexture *GetIconTextureID__14DrawObjManagerUi(unsigned int icon);
-extern int HUD_DrawTextureSimpleArea__FP10AglTexturessssUi(AglTexture *texture,
+extern struct DrawObj *HUD_DrawTextureSimpleArea__FP10AglTexturessssUi(AglTexture *texture,
     short x0, short y0, short x1, short y1, unsigned int color);
 
 /* Bytes that control the drawing of a string. */

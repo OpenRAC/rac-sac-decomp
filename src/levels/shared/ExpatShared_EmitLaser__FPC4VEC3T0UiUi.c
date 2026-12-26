@@ -28,8 +28,9 @@ typedef struct {
 
 extern LASERBOLT_Troupe D_L10_003B6ED0;
 extern AudioEventParams D_L10_002B0B80;
-extern int LASERBOLT_Emit__FP16LASERBOLT_TroupePC4VEC3T1Ui(LASERBOLT_Troupe *troupe, const VEC3 *from, const VEC3 *to, unsigned int damage);
-extern int AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos, unsigned int sound, unsigned char flag);
+extern void LASERBOLT_Emit__FP16LASERBOLT_TroupePC4VEC3T1Ui(LASERBOLT_Troupe *troupe, const VEC3 *from, const VEC3 *to, unsigned int damage);
+struct AudioEvent;
+extern struct AudioEvent *AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos, unsigned int sound, unsigned char flag);
 
 void ExpatShared_EmitLaser__FPC4VEC3T0UiUi(const VEC3 *from, const VEC3 *to, unsigned int color, unsigned int damage)
 {

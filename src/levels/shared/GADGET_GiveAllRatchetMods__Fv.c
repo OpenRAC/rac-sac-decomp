@@ -7,7 +7,8 @@
  * owner of the last four gadgets.
  */
 
-extern int GADGET_IsWeapon__FUi(unsigned int gadget);
+struct GadgetInfo;
+extern struct GadgetInfo *GADGET_IsWeapon__FUi(unsigned int gadget);
 extern int GADGET_InstallModBySlot__FUiUi(unsigned int gadget, unsigned int slot);
 extern void GADGET_FillAmmo__FUi(unsigned int gadget);
 

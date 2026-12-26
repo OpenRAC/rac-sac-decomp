@@ -116,15 +116,15 @@ extern float sinf(float x);
 extern float acosf(float x);
 extern float fmodf(float x, float y);
 extern int QueryRendered__C11ApeInstance(const ApeInstance *self);
-extern int EmitParticles__FiPC18STREAK_ConeEmitteriff(int system, const STREAK_ConeEmitter *emitter, int count, float age, float step);
+extern void EmitParticles__FiPC18STREAK_ConeEmitteriff(int system, const STREAK_ConeEmitter *emitter, int count, float age, float step);
 extern void VEC_ConstructRotAxisMat3__FP7MATRIX3PC4VEC3f(MATRIX3 *m, const VEC3 *axis, float angle);
 extern void VEC_MultiplyMatrix4By3__FP7MATRIX4PC7MATRIX4PC7MATRIX3(MATRIX4 *output, const MATRIX4 *input, const MATRIX3 *rotation);
-extern int EnergySpiral_EmitParticles__FiPC27EnergySpiralParticleEmitterPC7MATRIX4i(int system, const EnergySpiralParticleEmitter *emitter, const MATRIX4 *matrix, int count);
+extern void EnergySpiral_EmitParticles__FiPC27EnergySpiralParticleEmitterPC7MATRIX4i(int system, const EnergySpiralParticleEmitter *emitter, const MATRIX4 *matrix, int count);
 extern unsigned int MU_LerpColor__FUiUif(unsigned int from, unsigned int to, float t);
 extern unsigned int DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(
     int layer, int texture, int zwrite, int colorKey, int alphaKey, int wrap, int bloom, int blend, int format, int prim);
 extern void *DRAW_DrawRotatedCardWithNormal__FPC4VEC3T0UiffUif(const VEC3 *pos, const VEC3 *normal, unsigned int material, float width, float height, unsigned int color, float angle);
-extern int ElectricLine_Emit__FiP26ElectricLineCylinderParamsPC18ElectricLineConfigiP4MobyP4VEC3(int system, ElectricLineCylinderParams *params, const ElectricLineConfig *config, int count, Moby *moby, VEC3 *offset);
+extern void ElectricLine_Emit__FiP26ElectricLineCylinderParamsPC18ElectricLineConfigiP4MobyP4VEC3(int system, ElectricLineCylinderParams *params, const ElectricLineConfig *config, int count, Moby *moby, VEC3 *offset);
 
 static __inline__ void Copy(VEC3 *out, const VEC3 *v)
 {

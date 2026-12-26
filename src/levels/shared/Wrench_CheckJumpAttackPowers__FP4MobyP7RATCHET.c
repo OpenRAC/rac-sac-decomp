@@ -76,15 +76,15 @@ extern int WEAPONSTAT_DamageMobysInSphere__FPC4VEC3f17WEAPSTAT_DamageIDP4MobyP6P
     const VEC3 *center, float radius, int damage, Moby *source, RATCHET *player, unsigned int hits,
     int required, int any, int excluded, const VEC3 *direction, unsigned char *killed);
 extern int TripleWaveBeacon_Spawn__FP6PLAYERP4VEC3P4Moby(RATCHET *player, VEC3 *position, Moby *ground);
-extern int MOBY_GetBoneWorldPos__FPC4MobyP4VEC3UibT3(const Moby *moby, VEC3 *out, unsigned int bone,
+extern void MOBY_GetBoneWorldPos__FPC4MobyP4VEC3UibT3(const Moby *moby, VEC3 *out, unsigned int bone,
                                                      int a, int b);
 extern void SludgeArmor_SpawnFlung__FPC4VEC3b(const VEC3 *position, int acid);
 extern int NapalmBubble_Spawn__FPC4VEC3T0P4Moby(const VEC3 *position, const VEC3 *normal, Moby *ground);
-extern int SludgeArmor_SpawnTrail__FPC4VEC3T0b(const VEC3 *position, const VEC3 *normal, int acid);
+extern void SludgeArmor_SpawnTrail__FPC4VEC3T0b(const VEC3 *position, const VEC3 *normal, int acid);
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(
     Moby *moby, const SOUND_ASSET_HANDLE *sound, float volume, float pitch, int loop, float range,
     unsigned char channel, int flag);
-extern int WrenchShared_PlayHitSound__FP4Moby(Moby *moby);
+extern void WrenchShared_PlayHitSound__FP4Moby(Moby *moby);
 
 /* out = a + b * scale */
 static __inline__ void AddScaled(VEC3 *out, const VEC3 *a, const VEC3 *b, float scale)

@@ -4,10 +4,10 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g_continueFrom;
-extern int g_continueTo;
+extern int g_ticketScore_L18_2144F8;
+extern int g_ticketScoreAtContinue_L18_2144FC;
 
 void OperaTicketManager_NotifyContinuePointHit__Fv(void)
 {
-    g_continueTo = g_continueFrom;
+    g_ticketScoreAtContinue_L18_2144FC = g_ticketScore_L18_2144F8;
 }

@@ -7,7 +7,7 @@
  */
 
 extern int g_GameMode;
-extern int L_24D630;
+extern int D_L01_0024D630;
 extern void SCRNQUICKSEL_RefreshNoQuickSelect__FUi(unsigned int frames);
 extern void PAUSEMODE_Exit__Fv(void);
 extern void SOUND_PauseAll__Fb(int pause);
@@ -21,7 +21,7 @@ void func_L01_026220(void)
         SCRNQUICKSEL_RefreshNoQuickSelect__FUi(20);
         break;
     case 11:
-        L_24D630 = 0;
+        D_L01_0024D630 = 0;
         break;
     case 6:
         PAUSEMODE_Exit__Fv();

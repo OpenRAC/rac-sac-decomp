@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g_projectionMatrix;
+extern int g_display_ProjMtx;
 
 int *DISPLAY_GetProjectionMatrix__Fv(void)
 {
-    return &g_projectionMatrix;
+    return &g_display_ProjMtx;
 }

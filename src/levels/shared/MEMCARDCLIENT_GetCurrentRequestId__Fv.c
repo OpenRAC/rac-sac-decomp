@@ -7,9 +7,9 @@
 extern struct {
     char pad[0xE0];
     int field;
-} *g_memcardClient;
+} *g_memcardClient_FE_108AC8;
 
 int MEMCARDCLIENT_GetCurrentRequestId__Fv(void)
 {
-    return g_memcardClient->field;
+    return g_memcardClient_FE_108AC8->field;
 }

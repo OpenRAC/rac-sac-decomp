@@ -60,7 +60,7 @@ typedef struct ApeWorldGlobals {
 
 extern ApeWorldGlobals _8ApeWorld$s_Globals;
 extern void *memset(void *dst, int value, u32 size);
-extern int Read__Q23IFF7CReaderRUcPCc(CReader *reader, unsigned char *value, const char *name);
+extern void Read__Q23IFF7CReaderRUcPCc(CReader *reader, unsigned char *value, const char *name);
 extern int Read__Q23IFF7CReaderRUiPCc(CReader *reader, u32 *value, const char *name);
 extern int Read__Q23IFF7CReaderRQ23IFF6Float3PCc(CReader *reader, Float3 *value, const char *name);
 extern int Read__Q23IFF7CReaderRQ23IFF6Float4PCc(CReader *reader, Float4 *value, const char *name);

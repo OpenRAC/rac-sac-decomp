@@ -35,7 +35,7 @@ typedef struct OperaAlienDeath {
 } OperaAlienDeath;
 
 extern void SetActiveState__12StateMachineP5State(StateMachine *machine, OperaAlienDeath *state);
-extern int OperaTicketManager_NotifyEnemyKilled__FP4Moby14MobyDamageTypeT0(Moby *moby, int type, Moby *source);
+extern void OperaTicketManager_NotifyEnemyKilled__FP4Moby14MobyDamageTypeT0(Moby *moby, int type, Moby *source);
 
 /* The bool result of a method. */
 typedef struct Bool {

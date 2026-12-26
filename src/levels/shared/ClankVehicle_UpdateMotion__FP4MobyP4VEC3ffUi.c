@@ -43,7 +43,7 @@ extern struct { PLAYER *player; } g_pActivePlayer;
 extern void HUD_SetMaxHealth__Ff(float health);
 extern void HUD_SetCurrentHealth__Ff(float health);
 extern void PLAYER_Enable__Fb(int enable);
-extern int ClankVehicle_UpdateEnd__FP4MobyP4VEC3(Moby *m, VEC3 *look);
+extern void ClankVehicle_UpdateEnd__FP4MobyP4VEC3(Moby *m, VEC3 *look);
 extern void Vehicle_UpdateSpeed__FP7VehiclefPC13VehicleConfig(Vehicle *v, float target, const VehicleConfig *c);
 extern void Vehicle_UpdateMotion__FP4MobyP4VEC3fPC13VehicleConfig(Moby *m, VEC3 *look, float steer, const VehicleConfig *c);
 

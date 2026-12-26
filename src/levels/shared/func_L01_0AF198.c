@@ -36,7 +36,7 @@ extern void VehicleChallengeGlobal_SetSectionLocked__FbUiUi(int locked, unsigned
 extern int VehicleChallengeGlobal_GetSectionPlayedCount__FUiUi(unsigned int section, unsigned int level);
 extern int VehicleChallengeGlobal_IsSectionLocked__FUiUi(unsigned int section, unsigned int level);
 extern void HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(unsigned int widget, HUD_BoundingBox16 *box, float time);
-extern int PAUSEMENU_BeginAddingMenuItems__FP10tPAUSEMENUPUcUiUi(tPAUSEMENU *menu, unsigned char *buffer, unsigned int size, unsigned int flags);
+extern void PAUSEMENU_BeginAddingMenuItems__FP10tPAUSEMENUPUcUiUi(tPAUSEMENU *menu, unsigned char *buffer, unsigned int size, unsigned int flags);
 extern int PAUSEMENU_SetScreenLimits__FP10tPAUSEMENUssss(tPAUSEMENU *menu, short left, short top, short right, short bottom);
 extern int PAUSEMENU_SetCurrentBoxes__FP10tPAUSEMENUUiUi(tPAUSEMENU *menu, unsigned int a, unsigned int b);
 extern int PAUSEMENU_SetScrollingItemSeparatorColors__FP10tPAUSEMENUUiUi(tPAUSEMENU *menu, unsigned int a, unsigned int b);

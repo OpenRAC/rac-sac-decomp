@@ -59,10 +59,10 @@ typedef struct AMtx {
     AVec3 row[4];
 } AMtx;
 
-/* Four rows of three floats, each padded to 16 bytes. */
-typedef struct MATRIX43 {
+/* Four rows of four floats. */
+typedef struct MATRIX4 {
     float m[4][4];
-} MATRIX43;
+} MATRIX4;
 
 typedef struct ApeDef {
     char pad_00[0x60];
@@ -156,7 +156,7 @@ static __inline__ AVec3 *Row(AMtx *m, int i)
 }
 
 /* A plain matrix as an aligned one. */
-static __inline__ void AMtx_FromMatrix43(AMtx *m, const MATRIX43 *src)
+static __inline__ void AMtx_FromMatrix4(AMtx *m, const MATRIX4 *src)
 {
     AVec3_FromRow(Row(m, 0), src->m[0]);
     AVec3_FromRow(Row(m, 1), src->m[1]);
@@ -175,14 +175,14 @@ static __inline__ void Normalize(AVec3 *v)
 }
 
 /* Gives the model the matrix, its scale kept apart from its axes. */
-static __inline__ void Object_SetScaledMatrix(ApeObj *object, const MATRIX43 *src)
+static __inline__ void Object_SetScaledMatrix(ApeObj *object, const MATRIX4 *src)
 {
     AVec3 scale;
     AMtx m;
     AMtx tmp;
     int scaled = 0;
 
-    AMtx_FromMatrix43(&tmp, src);
+    AMtx_FromMatrix4(&tmp, src);
     CopyMatrix(&m, &tmp);
     scale.v.x = Dot(Row(&m, 0), Row(&m, 0));
     scale.v.y = Dot(Row(&m, 1), Row(&m, 1));
@@ -223,7 +223,7 @@ typedef struct MobyType {
 } MobyType;
 
 struct Moby {
-    MATRIX43 mtx;                   /* 0x00 */
+    MATRIX4 mtx;                    /* 0x00 */
     MobyType *type;                 /* 0x40 */
     unsigned char form;             /* 0x44 */
     unsigned char mode;             /* 0x45 */
@@ -264,18 +264,18 @@ typedef struct FlippyFloorParams {
 
 typedef struct FlippyFloorState {
     char pad_00[0x4C];
-    MATRIX43 riderMtx;              /* 0x4C */
+    MATRIX4 riderMtx;               /* 0x4C */
 } FlippyFloorState;
 
 extern void MOBY_ChangeForm__FP4MobyUi(Moby *moby, unsigned int form);
-extern void VEC_InvertMat4x3__FP7MATRIX4PC7MATRIX419HintOrthonormalEnum(MATRIX43 *out, const MATRIX43 *in, int hint);
-extern void MatrixMul__FP8MATRIX43PC7MATRIX4T1(MATRIX43 *out, const MATRIX43 *a, const MATRIX43 *b);
+extern void VEC_InvertMat4x3__FP7MATRIX4PC7MATRIX419HintOrthonormalEnum(MATRIX4 *out, const MATRIX4 *in, int hint);
+extern void MatrixMul__FP8MATRIX43PC7MATRIX4T1(MATRIX4 *out, const MATRIX4 *a, const MATRIX4 *b);
 
 void Arena3FlippyFloor_ResetMobyToFlip__FP4Moby(Moby *self)
 {
     FlippyFloorParams *params = self->params;
     FlippyFloorState *state = self->state;
-    MATRIX43 inverse;
+    MATRIX4 inverse;
 
     MOBY_ChangeForm__FP4MobyUi(params->rider, params->rider->type->forms[params->rider->form].nextForm);
     MOBY_Reset__FP4Moby(params->rider);

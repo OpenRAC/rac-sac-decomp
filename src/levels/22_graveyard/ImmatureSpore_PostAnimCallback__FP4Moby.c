@@ -39,8 +39,8 @@ struct Moby {
     ImmatureSporeState *state;      /* 0x58 */
 };
 
-extern int MOBY_GetBoneWorldMatrix__FPC4MobyP7MATRIX4UibT3(const Moby *moby, MATRIX4 *matrix, unsigned int bone, int a, int b);
-extern int IMSporeFakeMoby_Moved__FP4Moby(Moby *moby);
+extern void MOBY_GetBoneWorldMatrix__FPC4MobyP7MATRIX4UibT3(const Moby *moby, MATRIX4 *matrix, unsigned int bone, int a, int b);
+extern void IMSporeFakeMoby_Moved__FP4Moby(Moby *moby);
 extern Moby *IMSporeFakeMoby_Spawn__FP4MobyPC7MATRIX4(Moby *owner, const MATRIX4 *matrix);
 
 static __inline__ void CopyVec3(VEC3 *out, const VEC3 *in)

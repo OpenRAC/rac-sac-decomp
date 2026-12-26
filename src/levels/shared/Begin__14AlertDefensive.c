@@ -78,8 +78,8 @@ typedef struct AlertDefensive {
     unsigned char detects;          /* 0x1C */
 } AlertDefensive;
 
-extern int MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend, int a, int b, float start);
-extern int TriggerCollection_GetRandomPointInside__FP4MobyP4VEC3(Moby *collection, VEC3 *point);
+extern void MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend, int a, int b, float start);
+extern void TriggerCollection_GetRandomPointInside__FP4MobyP4VEC3(Moby *collection, VEC3 *point);
 extern int Navigate_SetTargetPos__FP8NavigatePC4VEC3b(Navigate *navigate, const VEC3 *pos, int now);
 
 void Begin__14AlertDefensive(AlertDefensive *self)

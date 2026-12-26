@@ -45,8 +45,8 @@ extern SparkConfig D_L19_00278C30;
 extern int rand(void);
 extern float floorf(float x);
 extern unsigned int COLOR_Lerp__FUiUif(unsigned int from, unsigned int to, float t);
-extern int EmitParticles__FiPC26SPARK_SphereSectionEmitteriff(int system, const SPARK_SphereSectionEmitter *emitter, int count, float first, float step);
-extern int EmitParticles__FiPC18DUST_SphereEmitteriff(int system, const DUST_SphereEmitter *emitter, int count, float first, float step);
+extern void EmitParticles__FiPC26SPARK_SphereSectionEmitteriff(int system, const SPARK_SphereSectionEmitter *emitter, int count, float first, float step);
+extern void EmitParticles__FiPC18DUST_SphereEmitteriff(int system, const DUST_SphereEmitter *emitter, int count, float first, float step);
 
 /* Emits the whole particles that are due and keeps the fraction. */
 static __inline__ void EmitAtRate(int system, const DUST_SphereEmitter *emitter, float *emission, float rate)

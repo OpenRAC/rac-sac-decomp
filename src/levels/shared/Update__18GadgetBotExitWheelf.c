@@ -49,9 +49,9 @@ typedef struct SpringParams SpringParams;
 
 extern SpringParams D_L04_002CCCF4;
 
-extern int GU_RotateAboutYSafe__FP7MATRIX4P4VEC2RC4VEC2RC12SpringParams(
+extern void GU_RotateAboutYSafe__FP7MATRIX4P4VEC2RC4VEC2RC12SpringParams(
     Moby *matrix, VEC2 *speed, const VEC2 *direction, const SpringParams *params);
-extern int MOBY_Moved__FP4Moby(Moby *moby);
+extern void MOBY_Moved__FP4Moby(Moby *moby);
 
 /* Eases from a to b, slow at both ends. */
 static __inline__ float SmoothStep(const float *a, const float *b, float t)

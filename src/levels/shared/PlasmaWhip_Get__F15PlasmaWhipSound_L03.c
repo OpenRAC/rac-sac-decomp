@@ -9,9 +9,9 @@ typedef struct PlasmaWhipSoundEntry {
     int b;
 } PlasmaWhipSoundEntry;
 
-extern PlasmaWhipSoundEntry g_plasmaWhipSounds[];
+extern PlasmaWhipSoundEntry g_plasmaWhipSounds_L14_3DA520[];
 
 PlasmaWhipSoundEntry *PlasmaWhip_Get__F15PlasmaWhipSound(int index)
 {
-    return &g_plasmaWhipSounds[index];
+    return &g_plasmaWhipSounds_L14_3DA520[index];
 }

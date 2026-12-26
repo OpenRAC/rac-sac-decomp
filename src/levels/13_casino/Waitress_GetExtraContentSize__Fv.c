@@ -8,7 +8,7 @@
  */
 
 extern int GetTransientDataExtraSize__12StateMachine(void);
-extern int g_WaitressExtraSize;
+extern int g_WaitressExtraSize_L13_25FA18;
 
 int Waitress_GetExtraContentSize__Fv(void)
 {
@@ -24,6 +24,6 @@ int Waitress_GetExtraContentSize__Fv(void)
     desc[0] = 0x14;
     extra = GetTransientDataExtraSize__12StateMachine();
     total = (desc[0] + extra + 3) & -4;
-    g_WaitressExtraSize = total;
+    g_WaitressExtraSize_L13_25FA18 = total;
     return total;
 }

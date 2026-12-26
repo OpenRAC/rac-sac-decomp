@@ -7,8 +7,8 @@
  * backup when asked to.
  */
 
-extern int LEVEL_ResetBogBackup__Fv(void);
-extern int ContinuePoint_ResetActive__Fv(void);
+extern void LEVEL_ResetBogBackup__Fv(void);
+extern void ContinuePoint_ResetActive__Fv(void);
 extern void LEVEL_RequestRestart__Fv(void);
 
 void GadgetBotController_Reset__FbT0(int resetContinue, int resetBackup)

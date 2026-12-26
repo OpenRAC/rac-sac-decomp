@@ -105,7 +105,7 @@ extern ActivePlayer g_pActivePlayer;
 extern WorldGrid G_dynaGrid[];
 extern const struct NavigateParams D_L30_002995C0;
 extern float sqrtf(float x);
-extern int MU_DampedSpringSlerp2D__FP4VEC2PfPC4VEC2ff(VEC2 *dir, float *speed, const VEC2 *goal, float stiffness, float damping);
+extern void MU_DampedSpringSlerp2D__FP4VEC2PfPC4VEC2ff(VEC2 *dir, float *speed, const VEC2 *goal, float stiffness, float damping);
 extern void VEC_LookAtUpLeft__FP4VEC3T0PC4VEC3(VEC3 *left, VEC3 *up, const VEC3 *forward);
 extern void MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float time, int restart, int loop, float start);
 extern int TRIGGER_ClampPointInside__FPC7TriggerP4VEC3(const Trigger *trigger, VEC3 *point);

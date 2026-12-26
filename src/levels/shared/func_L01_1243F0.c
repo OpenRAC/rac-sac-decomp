@@ -37,8 +37,9 @@ typedef struct ProjectileType {
     ImpactSound *sound;   /* 0x38 */
 } ProjectileType;
 
-extern int FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3T1f(int id, const VEC3 *pos, const VEC3 *dir, float scale);
-extern int AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos, unsigned int sound, unsigned char flag);
+extern void FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3T1f(int id, const VEC3 *pos, const VEC3 *dir, float scale);
+struct AudioEvent;
+extern struct AudioEvent *AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos, unsigned int sound, unsigned char flag);
 
 static __inline__ void Negate(VEC3 *out, const VEC3 *v)
 {

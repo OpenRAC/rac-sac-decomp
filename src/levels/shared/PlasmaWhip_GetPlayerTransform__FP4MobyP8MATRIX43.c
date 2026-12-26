@@ -56,15 +56,15 @@ extern PLAYER *g_pActivePlayer;
 
 extern void VEC_InvertMat4x3__FP8MATRIX43PC7MATRIX419HintOrthonormalEnum(MATRIX43 *out,
     const MATRIX4 *in, int hint);
-extern int MatrixMul__FP8MATRIX43PC7MATRIX4PC8MATRIX43(MATRIX43 *out, const MATRIX4 *a,
+extern void MatrixMul__FP8MATRIX43PC7MATRIX4PC8MATRIX43(MATRIX43 *out, const MATRIX4 *a,
     const MATRIX43 *b);
-extern int MatrixMul__FP8MATRIX43PC8MATRIX43T1(MATRIX43 *out, const MATRIX43 *a,
+extern void MatrixMul__FP8MATRIX43PC8MATRIX43T1(MATRIX43 *out, const MATRIX43 *a,
     const MATRIX43 *b);
-extern int MatrixMul__FP8MATRIX43PC8MATRIX43PC7MATRIX4(MATRIX43 *out, const MATRIX43 *a,
+extern void MatrixMul__FP8MATRIX43PC8MATRIX43PC7MATRIX4(MATRIX43 *out, const MATRIX43 *a,
     const MATRIX4 *b);
-extern int Quat_ConvertFromMatrix__FP4QUATPC8MATRIX43(QUAT *out, const MATRIX43 *in);
-extern int Quat_Exponent__FP4QUATPC4QUATf(QUAT *out, const QUAT *in, float power);
-extern int Quat_ConvertToMatrix__FP8MATRIX43PC4QUAT(MATRIX43 *out, const QUAT *in);
+extern void Quat_ConvertFromMatrix__FP4QUATPC8MATRIX43(QUAT *out, const MATRIX43 *in);
+extern void Quat_Exponent__FP4QUATPC4QUATf(QUAT *out, const QUAT *in, float power);
+extern void Quat_ConvertToMatrix__FP8MATRIX43PC4QUAT(MATRIX43 *out, const QUAT *in);
 
 static __inline__ void QuatIdentity(QUAT *q)
 {

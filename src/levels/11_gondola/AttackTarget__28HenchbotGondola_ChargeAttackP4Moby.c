@@ -41,7 +41,7 @@ typedef struct ChargeAttack {
 } ChargeAttack;
 
 extern void ENEMYTARGET_GetTargetPos__FUiP4VEC3(unsigned int target, VEC3 *pos);
-extern int ENEMYTARGET_DamageTarget__FUif14MobyDamageType18MobyDamageStrengthP4VEC4T4P4Moby(unsigned int index, float damage, int type, int strength, VEC4 *pos, VEC4 *dir, Moby *source);
+extern void ENEMYTARGET_DamageTarget__FUif14MobyDamageType18MobyDamageStrengthP4VEC4T4P4Moby(unsigned int index, float damage, int type, int strength, VEC4 *pos, VEC4 *dir, Moby *source);
 
 /* The x and z of the point the given distance ahead in a direction. */
 static __inline__ void PointAhead(VEC4 *out, float x, float z, const VEC4 *direction, float distance)

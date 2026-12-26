@@ -4,14 +4,14 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g_gcsSound;
+extern int G_invalidSoundHandle;
 
 typedef struct GCSSOUND_Handle {
     char pad[8];
-    int object;
+    int sound;
 } GCSSOUND_Handle;
 
 void GCSSOUND_CreateHandle__FP15GCSSOUND_Handle(GCSSOUND_Handle *handle)
 {
-    handle->object = g_gcsSound;
+    handle->sound = G_invalidSoundHandle;
 }

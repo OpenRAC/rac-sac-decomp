@@ -53,12 +53,13 @@ extern float ENEMYSTATS_GetHazardDamage__F29EnemyStats_GeneralizedHazardsUib(int
 extern int GU_DamageInSphere__FPC4VEC3ffP4MobyUiUiUi14MobyDamageType18MobyDamageStrengthUi(
     const VEC3 *pos, float radius, float damage, Moby *moby, unsigned int damageId, unsigned int damageFlags,
     unsigned int damageAmount, int type, int strength, unsigned int extra);
-extern int AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos, unsigned int e, int f);
+struct AudioEvent;
+extern struct AudioEvent *AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos, unsigned int e, int f);
 extern void CAMSHAKE_RadialImpulse__FPC4VEC3fffff(const VEC3 *pos, float a, float b, float c, float d, float e);
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *moby, const void *sound, float volume, float pitch,
                                                                int b, float distance, unsigned char c, int d);
-extern int FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3(int id, const VEC3 *pos);
-extern int BoltController_SpewBolts__FP4Moby(Moby *moby);
+extern void FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3(int id, const VEC3 *pos);
+extern void BoltController_SpewBolts__FP4Moby(Moby *moby);
 extern void MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int a, int b, int c);
 
 static __inline__ const MATRIX4 *GetCameraMatrix(void)

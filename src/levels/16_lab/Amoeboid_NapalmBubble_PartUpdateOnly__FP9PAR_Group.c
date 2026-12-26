@@ -58,7 +58,7 @@ extern const VEC3 G_UpVector;
 
 extern int rand(void);
 extern void VEC_MulMat4Vec3ZeroWArray__FP4VEC3PC7MATRIX4PC4VEC3i(VEC3 *out, const MATRIX4 *m, const VEC3 *in, int count);
-extern int SparkSprite_Spawn__FUiPC4VEC3T1ffffffUif14DRAW_BlendModeUifbT14_i(
+extern void SparkSprite_Spawn__FUiPC4VEC3T1ffffffUif14DRAW_BlendModeUifbT14_i(
     unsigned int delay, const VEC3 *position, const VEC3 *velocity, float size, float sizeRate, float life,
     float fadeTime, float drag, float gravity, unsigned int color, float alpha, int blendMode,
     unsigned int texture, float spin, int flag1, int flag2, int arg16);

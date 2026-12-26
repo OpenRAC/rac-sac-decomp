@@ -82,7 +82,7 @@ extern void VEC_LookAtUpLeft__FP4VEC3T0PC4VEC3(VEC3 *up, VEC3 *left, const VEC3 
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *m, const SoundHandle *h, float vol,
     float pitch, int b, float dist, unsigned char c, int d);
 extern FlareParticle *PAR_Emit__FPiii(int *count, int system, int wanted);
-extern int RoboRatchetCrossbowShot_InitBlinkingLight__FP13BlinkingLightP4Moby(void *light, Moby *moby);
+extern void RoboRatchetCrossbowShot_InitBlinkingLight__FP13BlinkingLightP4Moby(void *light, Moby *moby);
 extern void Line_Start__FP10Line_GroupiPC4VEC3T2PC11Line_Params(void *lines, int system, const VEC3 *from,
     const VEC3 *to, const void *params);
 extern void Line_SetColor__FP10Line_GroupUi(void *lines, unsigned int color);

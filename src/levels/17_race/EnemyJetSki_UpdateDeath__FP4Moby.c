@@ -75,13 +75,13 @@ typedef struct BoatWeapon {
     Moby *link;             /* 0x28 */
     unsigned char bigShot;  /* 0x2C */
     char pad2D[7];
-    unsigned char rammed;   /* 0x2D */
-    VEC3 drift;             /* 0x30 */
-    BoatTrail trail;        /* 0x3C */
-    BoatSpray spray;        /* 0x5C */
-    VehicleEffect *effects; /* 0x60 */
-    SoundCrossfader engine; /* 0x64 */
-    SoundCrossfader splash; /* 0x78 */
+    unsigned char rammed;   /* 0x34 */
+    VEC3 drift;             /* 0x38 */
+    BoatTrail trail;        /* 0x44 */
+    BoatSpray spray;        /* 0x64 */
+    VehicleEffect *effects; /* 0x68 */
+    SoundCrossfader engine; /* 0x6C */
+    SoundCrossfader splash; /* 0x80 */
 } BoatWeapon;
 
 /* State shared by the enemy vehicles of the race levels. */

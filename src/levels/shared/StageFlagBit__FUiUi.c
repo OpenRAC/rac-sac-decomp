@@ -7,11 +7,11 @@
  * the list is looked up in the lists that follow.
  */
 
-extern unsigned int L_25EE78[];
-extern unsigned int L_25EE90[];
-extern unsigned int L_25EED0[];
-extern unsigned int L_25EEB8[];
-extern unsigned int L_25EEE0[];
+extern unsigned int D_L01_0025EE78[];
+extern unsigned int D_L01_0025EE90[];
+extern unsigned int D_L01_0025EED0[];
+extern unsigned int D_L01_0025EEB8[];
+extern unsigned int D_L01_0025EEE0[];
 
 unsigned int StageFlagBit__FUiUi(unsigned int mission, unsigned int stage)
 {
@@ -20,27 +20,27 @@ unsigned int StageFlagBit__FUiUi(unsigned int mission, unsigned int stage)
     switch (mission) {
     case 5601:
         for (i = 0; i < 5; i++) {
-            if (L_25EE78[i] == stage)
+            if (D_L01_0025EE78[i] == stage)
                 return 1 << i;
         }
     case 5602:
         for (i = 0; i < 10; i++) {
-            if (L_25EE90[i] == stage)
+            if (D_L01_0025EE90[i] == stage)
                 return 1 << i;
         }
     case 5604:
         for (i = 0; i < 3; i++) {
-            if (L_25EED0[i] == stage)
+            if (D_L01_0025EED0[i] == stage)
                 return 1 << i;
         }
     case 5603:
         for (i = 0; i < 5; i++) {
-            if (L_25EEB8[i] == stage)
+            if (D_L01_0025EEB8[i] == stage)
                 return 1 << i;
         }
     case 5605:
         for (i = 0; i < 8; i++) {
-            if (L_25EEE0[i] == stage)
+            if (D_L01_0025EEE0[i] == stage)
                 return 1 << i;
         }
     }

@@ -80,7 +80,8 @@ extern void MOBY_SetGroupVisibilityMask__FPUsUcb(unsigned short *mask, unsigned 
 extern void WORLDGRID_RemoveBoundedEntry__FP9WorldGridi(WorldGrid *grid, int index);
 extern void FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3(int id, const VEC3 *pos);
 extern void ShrapnelMoby_SpawnAndExplode__FPC7MATRIX4Ui(const MATRIX4 *m, unsigned int id);
-extern int AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos, unsigned int id, int flag);
+struct AudioEvent;
+extern struct AudioEvent *AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos, unsigned int id, int flag);
 extern void LEVEL_DontRespawnMobyAfterCheckpoint__FP4Moby(Moby *moby);
 
 static __inline__ void RemoveEntry(WorldGrid *grid, GridEntry *entry)

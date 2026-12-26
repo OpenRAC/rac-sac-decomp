@@ -7,9 +7,9 @@
 extern struct {
     char pad[0x4AC];
     unsigned char field;
-} *g_vars;
+} *pGV;
 
 unsigned char GLOBALVARS_GetGlobalTimingDifficulty__Fv(void)
 {
-    return g_vars->field;
+    return pGV->field;
 }

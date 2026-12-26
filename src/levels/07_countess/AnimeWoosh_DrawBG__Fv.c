@@ -321,7 +321,7 @@ extern int LIGHT_AllocAllLightsNearPoint__FPC4VEC3UiUi(const VEC3 *point, u32 co
 extern void SKIN_DrawMesh__FP10ApeGeomDefPUiUiUibiff(void *geom, u32 *bones, u32 a, u32 visibility, int b, int c,
     float blendA, float blendB);
 
-extern int GDEMESH_RenderTieMeshImmediate__FP7MATRIX4P10ApeGeomDefUiUibT4(MATRIX4 *matrix, void *geom, u32 a,
+extern void GDEMESH_RenderTieMeshImmediate__FP7MATRIX4P10ApeGeomDefUiUibT4(MATRIX4 *matrix, void *geom, u32 a,
     u32 visibility, int b, int c);
 
 extern unsigned char EngineConfig_RenderTieMeshes__Fv(void);

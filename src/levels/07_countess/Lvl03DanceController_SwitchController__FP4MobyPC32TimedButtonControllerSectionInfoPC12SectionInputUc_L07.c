@@ -25,7 +25,7 @@ extern Moby *D_L07_0025BFC0;
 extern int TimedButtonController_SwitchActiveController__FP4MobyPC32TimedButtonControllerSectionInfoPC12SectionInputUc(
     Moby *controller, const TimedButtonControllerSectionInfo *sections, const SectionInput *inputs,
     unsigned char count);
-extern int TimedButtonController_Start__FP4MobyPC32TimedButtonControllerSectionInfoPC12SectionInputUcf(
+extern void TimedButtonController_Start__FP4MobyPC32TimedButtonControllerSectionInfoPC12SectionInputUcf(
     Moby *controller, const TimedButtonControllerSectionInfo *sections, const SectionInput *inputs,
     unsigned char count, float time);
 

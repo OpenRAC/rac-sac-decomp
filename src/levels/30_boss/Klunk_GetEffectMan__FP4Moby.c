@@ -14,12 +14,12 @@ typedef struct Moby {
     KlunkVars *vars;
 } Moby;
 
-extern Moby *g_klunk;
+extern Moby *g_klunk_L30_25D8B4;
 
 unsigned char *Klunk_GetEffectMan__FP4Moby(Moby *unused)
 {
     Moby *moby;
 
-    moby = g_klunk;
+    moby = g_klunk_L30_25D8B4;
     return &moby->vars->effectMan;
 }

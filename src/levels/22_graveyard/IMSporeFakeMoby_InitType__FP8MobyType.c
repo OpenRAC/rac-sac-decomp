@@ -11,10 +11,10 @@ typedef struct MobyType {
     unsigned char flag;
 } MobyType;
 
-extern int g_imSporeInfo;
+extern int g_imSporeInfo_L22_27D038;
 
 void IMSporeFakeMoby_InitType__FP8MobyType(MobyType *type)
 {
-    type->info = &g_imSporeInfo;
+    type->info = &g_imSporeInfo_L22_27D038;
     type->flag = 1;
 }

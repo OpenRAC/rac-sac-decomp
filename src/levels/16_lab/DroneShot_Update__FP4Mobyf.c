@@ -87,7 +87,7 @@ extern int ENEMYSTATS_GetAttackType__FUiUiUib(unsigned int a, unsigned int b,
                                               unsigned int level, int replay);
 extern int ENEMYSTATS_GetAttackStrength__FUiUiUib(unsigned int a, unsigned int b,
                                                   unsigned int level, int replay);
-extern int SimpleSpark_Spawn__FUcPC4VEC4T1fffUiUiffUcfUcb(
+extern void SimpleSpark_Spawn__FUcPC4VEC4T1fffUiUiffUcfUcb(
     int kind, const VEC4 *pos, const VEC4 *velocity, float size, float startScale, float endScale,
     unsigned int startColor, unsigned int endColor, float drag, float life, int fade, float spin,
     int flag, int force);

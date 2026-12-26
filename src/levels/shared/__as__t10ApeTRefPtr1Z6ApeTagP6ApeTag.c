@@ -8,7 +8,7 @@ struct RefPointer {
     struct RefObject *tag;
 };
 
-extern void Release__6RefObject(struct RefObject *tag);
+extern void Release__6ApeTag(struct RefObject *tag);
 
 struct RefPointer *__as__t10ApeTRefPtr1Z6ApeTagP6ApeTag(
     struct RefPointer *self, struct RefObject *replacement)
@@ -20,7 +20,7 @@ struct RefPointer *__as__t10ApeTRefPtr1Z6ApeTagP6ApeTag(
         if (replacement)
             ++replacement->count;
         if (previous)
-            Release__6RefObject(previous);
+            Release__6ApeTag(previous);
     }
     return self;
 }

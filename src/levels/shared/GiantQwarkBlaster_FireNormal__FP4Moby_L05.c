@@ -41,7 +41,7 @@ extern int D_L05_003369A0[];
 extern float sqrtf(float x);
 extern void MOBY_GetMobyTargetPos__FPC4MobyP4VEC4bT2(const Moby *moby, VEC3 *out, int a, int b);
 extern void VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(VEC3 *out, const Moby *matrix, const VEC3 *v);
-extern int LASERBOLTQWARK_Emit__FP21LASERBOLTQWARK_TroupePC4VEC3T1Ui(void *troupe, const VEC3 *pos, const VEC3 *dir, unsigned int flags);
+extern void LASERBOLTQWARK_Emit__FP21LASERBOLTQWARK_TroupePC4VEC3T1Ui(void *troupe, const VEC3 *pos, const VEC3 *dir, unsigned int flags);
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *moby, const void *sound, float volume, float pitch, int a, float distance, unsigned char b, int c);
 
 static __inline__ void Negate(VEC3 *out, const VEC3 *in)

@@ -45,7 +45,7 @@ extern SOUND_ASSET_HANDLE D_L18_0034AFB0;
 extern void CAMDRIVER_SetDistance__Ffif16CamPropertyBlend(float distance, int camera, float time, int blend);
 extern void CAMDRIVER_SetHeight__Ffif16CamPropertyBlend(float height, int camera, float time, int blend);
 extern void OperaLaserQwark_DrawLaserBursts__FPC18DRAW_RenderContextPv(const DRAW_RenderContext *context, void *data);
-extern int DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi(void (*callback)(const DRAW_RenderContext *, void *), void *data, unsigned int flags);
+extern void DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi(void (*callback)(const DRAW_RenderContext *, void *), void *data, unsigned int flags);
 extern void OperaLaserQwark_Stop__Fv(void);
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *moby, const SOUND_ASSET_HANDLE *sound, float volume, float pitch, int loop, float distance, unsigned char priority, int flag);
 extern void Start__14QwarkLaserEyesP4Moby(QwarkLaserEyes *self, Moby *moby);

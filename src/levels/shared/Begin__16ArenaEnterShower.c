@@ -32,8 +32,8 @@ typedef struct ArenaEnter {
     struct ArenaEnter *next;    /* 0x28 */
 } ArenaEnter;
 
-extern int Arena4_EnemyAddSudz__FP4Moby(Moby *moby);
-extern int Arena4_EnemyAddTowel__FP4Moby(Moby *moby);
+extern void Arena4_EnemyAddSudz__FP4Moby(Moby *moby);
+extern void Arena4_EnemyAddTowel__FP4Moby(Moby *moby);
 extern void Begin__10ArenaEnter(ArenaEnter *self);
 
 void Begin__16ArenaEnterShower(ArenaEnter *self)

@@ -144,9 +144,9 @@ extern void ANIM_SetInstanceAnimation__FP13GDE_AnimationP13ANIM_Instance(GDE_Ani
 extern void ANIM_SecondarySnapTo__FP4MobyP14ANIM_SecondaryUiff(Moby *m, ANIM_Secondary *s, unsigned int anim, float a, float b);
 extern void PAR_DestroyGroup__FP9PAR_Group(PAR_Group *group);
 extern void Update__15JOAT_Repositionf(void *self, float deltaTime);
-extern int Predictor_Predict__FPC9PredictorP4VEC2UiPC20PredictorConstraints(const Predictor *predictor, VEC2 *out, unsigned int frames, const PredictorConstraints *constraints);
+extern void Predictor_Predict__FPC9PredictorP4VEC2UiPC20PredictorConstraints(const Predictor *predictor, VEC2 *out, unsigned int frames, const PredictorConstraints *constraints);
 extern void GU_RotateTowardsPos__FP7MATRIX4PfT1PC4VEC3RC12SpringParams(void *matrix, float *speed, float *angle, const VEC3 *target, const SpringParams *spring);
-extern MATRIX43 *VEC_InvertMat4x3__FP8MATRIX43PC7MATRIX419HintOrthonormalEnum(MATRIX43 *out, const void *in, int hint);
+extern void VEC_InvertMat4x3__FP8MATRIX43PC7MATRIX419HintOrthonormalEnum(MATRIX43 *out, const void *in, int hint);
 extern void VEC_MulMat4Vec3__FP4VEC3PC8MATRIX43PC4VEC3(VEC3 *out, const MATRIX43 *m, const VEC3 *v);
 extern void VEC_RotateVec3AroundZ__FP4VEC3PC4VEC3f(VEC3 *out, const VEC3 *v, float angle);
 extern void Quat_ConvertFromMatrix__FP4QUATPC7MATRIX3(QUAT *out, const MATRIX3 *m);

@@ -52,7 +52,7 @@ extern void VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(VEC3 *out, const MATRIX4 *
 extern void VEC_CopyMat__FP8MATRIX43PC7MATRIX4(MATRIX43 *out, const MATRIX4 *m);
 extern float Arena4Camera_GetFloorHeight__FP4Moby(Moby *moby);
 extern struct Flashlight *Flashlight_Create__FPC8MATRIX43UiPC16FlashlightParams(const MATRIX43 *m, unsigned int color, const void *params);
-extern int Flashlight_UpdateMatrix__FP10FlashlightPC8MATRIX43(struct Flashlight *light, const MATRIX43 *m);
+extern void Flashlight_UpdateMatrix__FP10FlashlightPC8MATRIX43(struct Flashlight *light, const MATRIX43 *m);
 
 static __inline__ void AddScaled(VEC3 *out, const VEC3 *a, const VEC3 *b, float scale)
 {

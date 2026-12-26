@@ -36,13 +36,13 @@ extern int HUDDIAG_IsShowing__Fv(void);
 extern int HUDDIAG_GetLastType__Fv(void);
 extern unsigned int HUDDIAG_GetLastInput__Fv(void);
 extern void HUDDIAG_Terminate__Fb(int flag);
-extern int HUDDIAG_ShowFor__FUi(unsigned int frames);
+extern void HUDDIAG_ShowFor__FUi(unsigned int frames);
 extern int HUDSOUND_Play__F9eHUDSOUND(int sound);
 extern unsigned int CONTROLLER_GetButtonsPressedWithAnalog__FUi(unsigned int mask);
 extern int PAUSEMODE_RequestScreen__FUi(unsigned int screen);
 extern int UPDATE_IsThisModeChangeInQueue__F14GAME_MODE_LIST(int mode);
 extern void UPDATE_SetGameMode__F14GAME_MODE_LISTUi(int mode, unsigned int data);
-extern int SCRNMAINMENU_ShowDialog__FUi(unsigned int textId);
+extern void SCRNMAINMENU_ShowDialog__FUi(unsigned int textId);
 extern int PAUSEMENU_Update__FP10tPAUSEMENUUi(tPAUSEMENU *menu, unsigned int buttons);
 extern int HUDFXCYCLE_GetCurrentColor__FP11tHUDCYCLEFX(tHUDCYCLEFX *effect);
 

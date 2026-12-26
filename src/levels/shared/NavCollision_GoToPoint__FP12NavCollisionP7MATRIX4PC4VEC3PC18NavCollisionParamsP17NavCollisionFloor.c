@@ -36,10 +36,10 @@ typedef struct NavCollision {
 
 extern void GU_AccelDescelFrameCorrect__FPffT0fff(float *value, float target, float *rate, float accel, float decel, float jerk);
 extern void VEC_MulMat3Vec2__FP4VEC3PC7MATRIX3PC4VEC2(VEC3 *out, const MATRIX3 *m, const VEC2 *v);
-extern int F_132C20(NavCollision *self, VEC3 *move, VEC3 *hit, VEC3 *normal, MATRIX4 *matrix, const NavCollisionParams *params, CollSurfaceInfo *info);
-extern int F_132E90(NavCollision *self, MATRIX4 *matrix, const VEC3 *target, const NavCollisionParams *params, int blocked, VEC3 *hit, VEC3 *normal);
-extern int F_1335C8(NavCollision *self, MATRIX4 *matrix, VEC3 *move, const NavCollisionParams *params);
-extern int F_133DC8(NavCollision *self, MATRIX4 *matrix, VEC3 *move, const NavCollisionParams *params, NavCollisionFloor *floor);
+extern int func_L03_132C20(NavCollision *self, VEC3 *move, VEC3 *hit, VEC3 *normal, MATRIX4 *matrix, const NavCollisionParams *params, CollSurfaceInfo *info);
+extern int func_L03_132E90(NavCollision *self, MATRIX4 *matrix, const VEC3 *target, const NavCollisionParams *params, int blocked, VEC3 *hit, VEC3 *normal);
+extern int func_L03_1335C8(NavCollision *self, MATRIX4 *matrix, VEC3 *move, const NavCollisionParams *params);
+extern int func_L03_133DC8(NavCollision *self, MATRIX4 *matrix, VEC3 *move, const NavCollisionParams *params, NavCollisionFloor *floor);
 
 static __inline__ int IsGliding(const NavCollision *self)
 {
@@ -77,14 +77,14 @@ int NavCollision_GoToPoint__FP12NavCollisionP7MATRIX4PC4VEC3PC18NavCollisionPara
         move.y += self->fallSpeed;
         self->fallSpeed -= 10.0f * (1.0f / 30.0f) * (1.0f / 30.0f);
     }
-    blocked = F_132C20(self, &move, &hit, &normal, matrix, params, 0);
-    if (!IsGliding(self) && F_132E90(self, matrix, target, params, blocked, &hit, &normal)) {
+    blocked = func_L03_132C20(self, &move, &hit, &normal, matrix, params, 0);
+    if (!IsGliding(self) && func_L03_132E90(self, matrix, target, params, blocked, &hit, &normal)) {
         if (self->mode == 0)
-            result = F_1335C8(self, matrix, &move, params) ? 0 : 2;
+            result = func_L03_1335C8(self, matrix, &move, params) ? 0 : 2;
         else
             result = 2;
     }
-    if (F_133DC8(self, matrix, &move, params, floor))
+    if (func_L03_133DC8(self, matrix, &move, params, floor))
         return result;
     return 1;
 }

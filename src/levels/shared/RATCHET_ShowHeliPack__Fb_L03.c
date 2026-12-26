@@ -7,7 +7,7 @@
  */
 
 extern void * g_pRatchetPlayer;
-extern int RATCHET_ShowHeliPack__FP7RATCHETb(int a, int b);
+extern void RATCHET_ShowHeliPack__FP7RATCHETb(int a, int b);
 
 void RATCHET_ShowHeliPack__Fb(void *value)
 {

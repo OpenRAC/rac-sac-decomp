@@ -59,7 +59,7 @@ typedef struct ExpatState_Engaging {
 extern const VEC3 D_L29_002C0180;
 extern void VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(VEC3 *out, const MATRIX4 *m, const VEC3 *v);
 extern unsigned char MobyUtil_IsShotClear__FPC4VEC3T0b(const VEC3 *from, const VEC3 *to, int flag);
-extern int ENEMYTARGET_GetAimPos__FUiP4VEC3(unsigned int index, VEC3 *out);
+extern void ENEMYTARGET_GetAimPos__FUiP4VEC3(unsigned int index, VEC3 *out);
 extern int Expat_MoveIntoFrustum__FP4Moby(Moby *moby);
 extern float ENEMYTARGET_GetTargetDir2D__FUiPC4VEC3P4VEC2(unsigned int index, const VEC3 *from, VEC2 *dir);
 extern VEC3 *ENEMYTARGET_GetTargetPos__FUi(unsigned int index);

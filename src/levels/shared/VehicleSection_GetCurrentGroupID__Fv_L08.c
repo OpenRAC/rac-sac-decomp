@@ -14,9 +14,9 @@ typedef struct VehicleSection {
     VehicleGroup *group;
 } VehicleSection;
 
-extern VehicleSection *g_vehicleSection;
+extern VehicleSection *g_vsPCurrentSection;
 
 int VehicleSection_GetCurrentGroupID__Fv(void)
 {
-    return g_vehicleSection->group->id;
+    return g_vsPCurrentSection->group->id;
 }

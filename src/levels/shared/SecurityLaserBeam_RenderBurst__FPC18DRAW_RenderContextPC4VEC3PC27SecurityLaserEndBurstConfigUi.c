@@ -44,7 +44,8 @@ extern int rand(void);
 extern unsigned int DRAW_SetMaterialPrimType__FUi13DRAW_PrimType(unsigned int material, int prim);
 extern unsigned int DRAW_SetMaterialVertFormat__FUi15DRAW_VertFormat(unsigned int material, int format);
 extern unsigned int DRAW_SetMaterialBlend__FUi14DRAW_BlendMode(unsigned int material, int blend);
-extern int DRAW_Draw2DRotatedCardUV__FPC18DRAW_RenderContextPC4VEC3UiffUififfff(const struct DRAW_RenderContext *context, const VEC3 *pos, unsigned int material, float width, float height, unsigned int color, float angle, int index, float u0, float v0, float u1, float v1);
+struct DRAW_Card;
+extern struct DRAW_Card *DRAW_Draw2DRotatedCardUV__FPC18DRAW_RenderContextPC4VEC3UiffUififfff(const struct DRAW_RenderContext *context, const VEC3 *pos, unsigned int material, float width, float height, unsigned int color, float angle, int index, float u0, float v0, float u1, float v1);
 
 static __inline__ const VEC4 *GetPosition(const MATRIX4 *m)
 {

@@ -14,9 +14,9 @@ typedef struct Moby {
     CardGameVars *vars;
 } Moby;
 
-extern Moby *g_cardGameController;
+extern Moby *g_cardGameController_L15_25A1F4;
 
 void *Lvl05CardGameController_GetCards__Fv(void)
 {
-    return &g_cardGameController->vars->cards;
+    return &g_cardGameController_L15_25A1F4->vars->cards;
 }

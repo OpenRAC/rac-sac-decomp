@@ -129,7 +129,7 @@ extern void CAMERA_BlendToCamera__F14CameraSystemIDPFPfPf14CameraSystemIDPv_P7MA
 extern void CONTROLLER_SetActiveContext__FUi(unsigned int context);
 extern void GU_RotateTowardsTarget__FP7MATRIX4PfT1UiRC12SpringParams(MATRIX4 *m, float *speed, float *target,
     unsigned flags, const SpringParams *spring);
-extern int EmitParticles__FiPC26SPARK_SphereSectionEmitteriff(int system, const SPARK_SphereSectionEmitter *emitter,
+extern void EmitParticles__FiPC26SPARK_SphereSectionEmitteriff(int system, const SPARK_SphereSectionEmitter *emitter,
     int count, float first, float step);
 extern void PLAYER_SetPosition__FPC4VEC3(const VEC3 *position);
 extern int PLAYER_Damage__Ff14MobyDamageType18MobyDamageStrengthPC4VEC4T3P4Mobyb(float amount, int type, int strength,

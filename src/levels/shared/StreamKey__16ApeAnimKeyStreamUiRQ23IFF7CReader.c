@@ -81,7 +81,7 @@ typedef struct ApeAnimKeyStream {
 
 extern int Read__Q23IFF7CReaderRfPCc(CReader *reader, float *value, const char *name);
 extern int Read__Q23IFF7CReaderRUsPCc(CReader *reader, unsigned short *value, const char *name);
-extern int Read__Q23IFF7CReaderRUcPCc(CReader *reader, unsigned char *value, const char *name);
+extern void Read__Q23IFF7CReaderRUcPCc(CReader *reader, unsigned char *value, const char *name);
 extern const char D_FE_0012DB58[]; /* "m_time" */
 extern const char D_FE_0012DB60[]; /* "m_data" */
 extern const char D_FE_0012DB68[]; /* "m_vec[0]" */

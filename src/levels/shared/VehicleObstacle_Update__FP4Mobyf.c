@@ -60,7 +60,7 @@ typedef struct {
 extern WorldGrid G_dynaGrid[];
 
 extern int VehicleSection_IsGroupCollidable__Fi(int group);
-extern int VehicleObstacle_RunTypeSpecificLogic__FP4Moby(Moby *self);
+extern void VehicleObstacle_RunTypeSpecificLogic__FP4Moby(Moby *self);
 
 static __inline__ unsigned int GetAttributes(const Moby *moby)
 {

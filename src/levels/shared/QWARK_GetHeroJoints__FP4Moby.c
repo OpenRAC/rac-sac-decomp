@@ -7,7 +7,6 @@
  * places the model of what he holds, then updates his effects and the position of one bone.
  */
 
-#define DOM_W4_H
 /* Absolute value as the engine's math library takes it: retail never moves code across it. */
 static __inline__ float EeAbs(float x)
 {

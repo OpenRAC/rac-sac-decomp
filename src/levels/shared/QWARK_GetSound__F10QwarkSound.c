@@ -9,9 +9,9 @@ typedef struct QwarkSoundEntry {
     int b;
 } QwarkSoundEntry;
 
-extern QwarkSoundEntry g_qwarkSounds[];
+extern QwarkSoundEntry g_qwarkSounds_L18_34B428[];
 
 QwarkSoundEntry *QWARK_GetSound__F10QwarkSound(int index)
 {
-    return &g_qwarkSounds[index];
+    return &g_qwarkSounds_L18_34B428[index];
 }

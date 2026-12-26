@@ -39,16 +39,16 @@ typedef struct PLAYER PLAYER;
 extern PLAYER *g_pActivePlayer;
 extern unsigned int g_GameToPauseData;
 
-extern int SCRNQUICKSEL_UpdateUserInput__FPC14ControllerDataUi(const ControllerData *pad,
+extern void SCRNQUICKSEL_UpdateUserInput__FPC14ControllerDataUi(const ControllerData *pad,
                                                                unsigned int arg);
-extern int HUDFXCYCLE_Update__FP11tHUDCYCLEFX(struct tHUDCYCLEFX *cycle);
-extern int FADEOVERLAY_Refresh__FUiUcUcUcb(unsigned int color, unsigned char alpha,
+extern void HUDFXCYCLE_Update__FP11tHUDCYCLEFX(struct tHUDCYCLEFX *cycle);
+extern void FADEOVERLAY_Refresh__FUiUcUcUcb(unsigned int color, unsigned char alpha,
                                            unsigned char layer, unsigned char frames, int force);
-extern int FADEOVERLAY_Update__Fv(void);
+extern void FADEOVERLAY_Update__Fv(void);
 extern int GADGET_PlayerHasGadget__FUi(unsigned int gadget);
 extern int HUDHELP_PretendHelpWasShown__Fi(int help);
-extern int WEAPON_SetNextWeapon__FP6PLAYERUi(PLAYER *player, unsigned int weapon);
-extern int CHEAT_Reset__Fv(void);
+extern void WEAPON_SetNextWeapon__FP6PLAYERUi(PLAYER *player, unsigned int weapon);
+extern void CHEAT_Reset__Fv(void);
 extern void UPDATE_SetGameMode__F14GAME_MODE_LISTUi(int mode, unsigned int arg);
 
 /* Stops the game on a state that must not happen. */

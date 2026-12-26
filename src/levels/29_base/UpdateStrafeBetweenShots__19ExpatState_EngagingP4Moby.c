@@ -75,8 +75,8 @@ extern int Navigate_GoToPointStrafe__FP8NavigateP4VEC4P4VEC2PC14NavigateParamsUi
                                                                                 unsigned int flags);
 extern void ChangeSubstate__19ExpatState_EngagingUi(ExpatState_Engaging *self, unsigned int substate);
 extern int Expat_MoveIntoFrustum__FP4Moby(Moby *moby);
-extern int Expat_Moved__FP4Moby(Moby *moby);
-extern int ExpatShared_UpdateStrafeAnimations__FP4MobyP4VEC2(Moby *moby, VEC2 *dir);
+extern void Expat_Moved__FP4Moby(Moby *moby);
+extern void ExpatShared_UpdateStrafeAnimations__FP4MobyP4VEC2(Moby *moby, VEC2 *dir);
 
 static __inline__ const float *Min(const float *a, const float *b)
 {

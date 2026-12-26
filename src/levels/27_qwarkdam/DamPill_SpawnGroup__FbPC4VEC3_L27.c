@@ -77,7 +77,7 @@ extern void *DamController_GetSpongeAvoids__Fv(void);
 extern void *DamController_GetSpongeRestrict__Fv(void);
 extern Moby *MOBY_CreateMoby__FPC8MobyTypeUiPC7MATRIX4UiPv(const struct MobyType *type, unsigned int uid,
                                                            const MATRIX4 *mtx, unsigned int flags, void *data);
-extern int NAVMESH_InitUserData__FP15NavMeshUserDataP4VEC4(NavMeshUserData *data, VEC4 *pos);
+extern void NAVMESH_InitUserData__FP15NavMeshUserDataP4VEC4(NavMeshUserData *data, VEC4 *pos);
 extern void Navigate_Setup__FP8NavigateP4Moby21NavigateInterfaceTypePv(Navigate *navigate, Moby *moby, int type,
                                                                        void *data);
 extern void DamPill_GoToLeak__FP4MobyT0(Moby *moby, Moby *leak);

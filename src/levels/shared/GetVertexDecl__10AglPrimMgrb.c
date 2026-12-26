@@ -9,12 +9,12 @@ typedef struct {
     int b;
 } VtxDecl;
 
-extern VtxDecl g_primMgrDecls[];
+extern VtxDecl g_primMgrDecls_FE_2264E0[];
 
 VtxDecl *GetVertexDecl__10AglPrimMgrb(int enable)
 {
     int i;
 
     i = enable != 0;
-    return &g_primMgrDecls[i];
+    return &g_primMgrDecls_FE_2264E0[i];
 }

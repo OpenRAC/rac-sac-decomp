@@ -9,9 +9,9 @@ typedef struct OperaMoby {
     unsigned char state;
 } OperaMoby;
 
-extern OperaMoby *g_alienVerse;
+extern OperaMoby *g_alienVerse_L18_2141D0;
 
 void OperaAlienVerse_End__Fv(void)
 {
-    g_alienVerse->state = 3;
+    g_alienVerse_L18_2141D0->state = 3;
 }

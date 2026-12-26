@@ -7,9 +7,9 @@
 extern struct {
     char pad[0xC0];
     int flags;
-} *g_memcardClient;
+} *g_memcardClient_FE_108AC8;
 
 int MEMCARDCLIENT_QueuedErrorFlag__Fv(void)
 {
-    return (g_memcardClient->flags >> 12) & 1;
+    return (g_memcardClient_FE_108AC8->flags >> 12) & 1;
 }

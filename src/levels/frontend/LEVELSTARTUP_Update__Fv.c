@@ -126,7 +126,7 @@ extern void HUDSOUND_Play__F9eHUDSOUND(int sound);
 extern unsigned int PAUSEMENU_SeekSelection__FP10tPAUSEMENUUi(tPAUSEMENU *self, unsigned int buttons);
 extern void MCPI_PowerLock__Fv(void);
 extern void MCPI_PowerUnlock__Fv(void);
-extern int GLOBALVARS_Init__FP15tGLOBALVARS_ALLb(tGLOBALVARS_ALL *globals, int keepOptions);
+extern void GLOBALVARS_Init__FP15tGLOBALVARS_ALLb(tGLOBALVARS_ALL *globals, int keepOptions);
 extern void MEMCARDCLIENT_SetAutoSaveSLot__Fi(int slot);
 extern void MEMCARDCLIENT_SetSupressMemcardOperation__Fb(int suppress);
 extern int MEMCARDCLIENT_MemcardIsBusy__Fb(int wait);

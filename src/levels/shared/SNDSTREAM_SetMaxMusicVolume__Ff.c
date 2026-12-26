@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern float g_maxMusicVolume;
+extern float g_maxMusicVolume_FE_0F4E20;
 
 void SNDSTREAM_SetMaxMusicVolume__Ff(float vol)
 {
-    g_maxMusicVolume = vol;
+    g_maxMusicVolume_FE_0F4E20 = vol;
 }

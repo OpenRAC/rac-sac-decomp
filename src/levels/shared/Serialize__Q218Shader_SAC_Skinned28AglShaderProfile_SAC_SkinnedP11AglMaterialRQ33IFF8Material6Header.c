@@ -63,7 +63,7 @@ struct ShaderProfile;
 extern TextureMgr *_t15AglTDeferredMgr1Z10AglTexture$s_pInst;
 extern unsigned char _vt$11ApeFreeList[];
 extern unsigned char _vt$t12ApeTFreeList1Z10AglTexture[];
-extern const char L_136988[];
+extern const char D_FE_00136988[];
 extern void *_Alloc__6ApeMemUi10ApeMemPooli(unsigned int size, int pool, int alignment);
 extern void Reset__8ApeLList(ApeLList *self);
 extern void Create__11ApeFreeListUiUiP12ApeAllocatorb(ApeFreeList *self, unsigned int elementSize, unsigned int count, struct ApeAllocator *allocator, int clear);
@@ -78,7 +78,7 @@ static __inline__ void CreateList(TextureMgr *mgr)
 {
     ApeFreeList *list = _Alloc__6ApeMemUi10ApeMemPooli(sizeof(*list), 0, 16);
     unsigned int count = mgr->count;
-    const char *name = L_136988;
+    const char *name = D_FE_00136988;
 
     list->vtable = _vt$11ApeFreeList;
     Reset__8ApeLList(&list->lists[0]);

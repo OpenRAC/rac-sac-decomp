@@ -12,7 +12,7 @@ typedef struct CReader CReader;
 
 extern unsigned int _19ApeAnimationLibrary$m_animLibrary;
 extern char D_FE_0012E300[];
-extern int Read__Q23IFF7CReaderRUcPCc(CReader *reader, unsigned char *value, const char *name);
+extern void Read__Q23IFF7CReaderRUcPCc(CReader *reader, unsigned char *value, const char *name);
 extern int Read__Q23IFF7CReaderRUiPCc(CReader *reader, unsigned int *value, const char *name);
 
 int LoadALIBIFFCB__19ApeAnimationLibraryRQ23IFF7CReaderPv(CReader *reader, void *object)

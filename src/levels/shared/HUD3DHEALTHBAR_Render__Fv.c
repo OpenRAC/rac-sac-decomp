@@ -51,7 +51,8 @@ extern int HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(u32 widget, HUD_Bounding
 extern void SetCenterX__17HUD_BoundingBox16i(HUD_BoundingBox16 *box, int x);
 extern void SetCenterY__17HUD_BoundingBox16i(HUD_BoundingBox16 *box, int y);
 extern int GetWidth__17HUD_BoundingBox16(HUD_BoundingBox16 *box);
-extern int HUD_DrawRectangleSimpleArea__FssssUi(short x0, short y0, short x1, short y1, u32 color);
+struct DrawObj;
+extern struct DrawObj *HUD_DrawRectangleSimpleArea__FssssUi(short x0, short y0, short x1, short y1, u32 color);
 extern void HUD_DrawRectangleArea__FssssffUiUiUiUif(short x, short y, short r, short b, float sx, float sy,
     u32 c0, u32 c1, u32 c2, u32 c3, float zero);
 extern u32 COLOR_Lerp__FUiUif(u32 from, u32 to, float t);

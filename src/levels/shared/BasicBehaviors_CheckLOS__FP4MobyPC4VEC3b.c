@@ -47,7 +47,7 @@ typedef struct Moby {
 } Moby;
 
 extern void VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(VEC3 *out, const MATRIX4 *m, const VEC3 *v);
-extern int ENEMYTARGET_GetAimPos__FUiP4VEC3(unsigned int target, VEC3 *out);
+extern void ENEMYTARGET_GetAimPos__FUiP4VEC3(unsigned int target, VEC3 *out);
 extern int MobyUtil_IsShotClear__FPC4VEC3T0b(const VEC3 *from, const VEC3 *to, int flag);
 
 static __inline__ Enemy *GetEnemy(Moby *self)

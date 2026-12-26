@@ -89,7 +89,7 @@ extern void VEC_ConstructRotYMat3__FP7MATRIX3f(MATRIX3 *matrix, float angle);
 extern void VEC_MultiplyMatrix4By3__FP7MATRIX4PC7MATRIX4PC7MATRIX3(MATRIX4 *out, const MATRIX4 *in,
                                                                   const MATRIX3 *rotation);
 extern void VEC_LookAtUpLeft__FP4VEC3T0PC4VEC3(VEC3 *up, VEC3 *left, const VEC3 *forward);
-extern int ElectricLine_Emit__FiP26ElectricLineCylinderParamsPC18ElectricLineConfigiP4MobyP4VEC3(
+extern void ElectricLine_Emit__FiP26ElectricLineCylinderParamsPC18ElectricLineConfigiP4MobyP4VEC3(
     int particles, ElectricLineCylinderParams *params, const struct ElectricLineConfig *config,
     int count, Moby *owner, VEC3 *ends);
 extern void EmitParticles__FiPC18SPARK_WedgeEmitteriff(int particles, const SPARK_WedgeEmitter *emitter,

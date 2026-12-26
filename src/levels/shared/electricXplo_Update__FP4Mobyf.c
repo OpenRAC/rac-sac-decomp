@@ -57,7 +57,7 @@ extern const char D_L03_002D6EC0[];
 
 extern float sqrtf(float x);
 extern void electricXplo_UpdateStreams__FP4Mobyf(Moby *moby, float step);
-extern int EmitParticles__FiPC18STREAK_ConeEmitteriff(int system, const STREAK_ConeEmitter *emitter, int count, float a, float b);
+extern void EmitParticles__FiPC18STREAK_ConeEmitteriff(int system, const STREAK_ConeEmitter *emitter, int count, float a, float b);
 extern void MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int flag1, int flag2, int flag3);
 
 static __inline__ const MATRIX4 *GetCameraMatrix(void)

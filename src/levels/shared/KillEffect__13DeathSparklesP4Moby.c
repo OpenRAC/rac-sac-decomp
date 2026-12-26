@@ -9,10 +9,10 @@ typedef struct DeathSparkles {
     unsigned char active;
 } DeathSparkles;
 
-extern int g_deathSparklesCount;
+extern int g_deathSparklesCount_L14_296CB0;
 
 void KillEffect__13DeathSparklesP4Moby(DeathSparkles *self)
 {
-    g_deathSparklesCount--;
+    g_deathSparklesCount_L14_296CB0--;
     self->active = 0;
 }

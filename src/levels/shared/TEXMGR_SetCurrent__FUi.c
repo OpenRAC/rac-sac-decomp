@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern unsigned int g;
+extern unsigned int g_FE_0F64F0;
 
 void TEXMGR_SetCurrent__FUi(unsigned int id)
 {
-    g = id;
+    g_FE_0F64F0 = id;
 }

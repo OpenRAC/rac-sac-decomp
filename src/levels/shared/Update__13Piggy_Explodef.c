@@ -50,7 +50,7 @@ extern PLAYER *g_pActivePlayer;
 extern float D_L03_002D7930[];
 
 extern int rand(void);
-extern int FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3(int id, const VEC3 *pos);
+extern void FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3(int id, const VEC3 *pos);
 extern void WEAPONSTAT_DamageMobysInSphere__FPC4VEC3f17WEAPSTAT_DamageIDP4MobyP6PLAYERUiiiiT0Pb(const VEC3 *center, float radius, int damageId, Moby *source, PLAYER *player, unsigned int flags, int include, int exclude, int form, const VEC3 *direction, unsigned char *hit);
 extern int SOUND_PlayPositionalSound__FUiUiPC4VEC3ffbfff(unsigned int bank, unsigned int id, const VEC3 *pos, float volume, float pitch, int flag, float f2, float f3, float f4);
 extern unsigned int GADGET_IsModInstalled__FUiUi(unsigned int gadget, unsigned int mod);

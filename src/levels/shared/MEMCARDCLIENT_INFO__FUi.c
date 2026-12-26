@@ -7,9 +7,9 @@
 extern struct {
     char pad[0xC0];
     int flags;
-} *g_memcardClient;
+} *g_memcardClient_FE_108AC8;
 
 int MEMCARDCLIENT_INFO__FUi(unsigned int mask)
 {
-    return (g_memcardClient->flags & mask) != 0;
+    return (g_memcardClient_FE_108AC8->flags & mask) != 0;
 }

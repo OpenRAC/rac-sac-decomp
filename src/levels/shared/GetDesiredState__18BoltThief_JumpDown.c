@@ -44,7 +44,7 @@ typedef struct State {
 } State;
 
 extern int MOBY_CheckMobyAnimDone__FPC4Mobyb(const Moby *moby, int check_loop);
-extern int NAVMESH_InitUserData__FP15NavMeshUserDataP4VEC4(void *userData, VEC4 *pos);
+extern void NAVMESH_InitUserData__FP15NavMeshUserDataP4VEC4(void *userData, VEC4 *pos);
 extern int Navigate_Setup__FP8NavigateP4Moby21NavigateInterfaceTypePv(Navigate *navigate, Moby *moby, int type, void *userData);
 extern int Navigate_MakeValidPos__FPC8NavigateP4VEC4PbUi(const Navigate *navigate, VEC4 *pos, unsigned char *moved, unsigned int flags);
 extern State *GetDesiredStateDefault__12StateMachine(StateMachine *self);

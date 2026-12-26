@@ -32,7 +32,7 @@ typedef struct EmitHeader {
 } EmitHeader;
 
 extern void *memset(void *dst, int value, u32 size);
-extern int Read__Q23IFF7CReaderRUcPCc(CReader *reader, unsigned char *value, const char *name);
+extern void Read__Q23IFF7CReaderRUcPCc(CReader *reader, unsigned char *value, const char *name);
 extern int Read__Q23IFF7CReaderRUiPCc(CReader *reader, u32 *value, const char *name);
 extern int Read__Q23IFF7CReaderRfPCc(CReader *reader, float *value, const char *name);
 extern void Serialize__17AglEmitPropertiesRQ33IFF14EmitProperties6Header(void *self, const EmitHeader *header);

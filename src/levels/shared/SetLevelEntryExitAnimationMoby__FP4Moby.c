@@ -6,9 +6,9 @@
 
 typedef struct Moby Moby;
 
-extern Moby *g_levelEntryExitAnimationMoby;
+extern Moby *g_levelEntryExitAnimation;
 
 void SetLevelEntryExitAnimationMoby__FP4Moby(Moby *moby)
 {
-    g_levelEntryExitAnimationMoby = moby;
+    g_levelEntryExitAnimation = moby;
 }

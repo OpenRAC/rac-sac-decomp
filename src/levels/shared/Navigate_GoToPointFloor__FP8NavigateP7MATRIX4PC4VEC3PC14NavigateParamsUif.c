@@ -59,7 +59,7 @@ extern void Navigate_UpdateOwnerPos__FP8NavigateP4VEC4(Navigate *self, VEC4 *pos
 extern int Navigate_MakeValidPos__FPC8NavigateP4VEC4PbUi(const Navigate *self, VEC4 *pos, unsigned char *moved, unsigned int flags);
 extern int func_L01_009178(Navigate *self, VEC4 *dir, VEC4 *pos, const VEC2 *target, VEC2 *facing);
 extern int func_L01_0091A0(Navigate *self, VEC4 *pos, VEC4 *dir, const NavigateParams *params, unsigned int flags);
-extern int GU_RotateAboutYSafe__FP7MATRIX4PfT1RC4VEC3RC12SpringParams(MATRIX4 *m, float *angle, float *speed, const VEC4 *dir, const SpringParams *spring);
+extern void GU_RotateAboutYSafe__FP7MATRIX4PfT1RC4VEC3RC12SpringParams(MATRIX4 *m, float *angle, float *speed, const VEC4 *dir, const SpringParams *spring);
 
 static __inline__ float LengthXZ(float x, float z)
 {

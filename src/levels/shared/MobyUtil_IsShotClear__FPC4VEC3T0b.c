@@ -3,9 +3,9 @@
  * One source for every placement of this function in the level modules;
  * the placements are listed in config/levels/bodies.tsv.
  *
- * Tells whether the shot is clear: the vector p1 - p0 is normalised and the
- * normalised length is passed as the fourth argument to the
- * MobyUtil_IsShotClear overload that takes a float and a bool.
+ * Tells whether a shot from p0 to p1 is clear: the vector between them is
+ * normalised and handed with its length to the overload that takes a
+ * direction and a length.
  *
  * The square root is a variable distinct from `len`, so that the division
  * divides by the root and not by the copy passed as the argument. The retail
@@ -26,10 +26,9 @@ typedef struct VEC3 {
 
 extern float sqrtf(float x);
 
-extern int MobyUtil_IsShotClear__FPC4VEC3T0fb(VEC3 *a, VEC3 *b, VEC3 *c,
-                                              float len);
+extern int MobyUtil_IsShotClear__FPC4VEC3T0fb(const VEC3 *start, const VEC3 *dir, float length, int wide);
 
-int MobyUtil_IsShotClear__FPC4VEC3T0b(VEC3 *p0, VEC3 *p1, VEC3 *p2)
+int MobyUtil_IsShotClear__FPC4VEC3T0b(const VEC3 *p0, const VEC3 *p1, int wide)
 {
     VEC3 d;
     float len;
@@ -52,5 +51,5 @@ int MobyUtil_IsShotClear__FPC4VEC3T0b(VEC3 *p0, VEC3 *p1, VEC3 *p2)
         d.z = d.z * iz;
     }
 
-    return MobyUtil_IsShotClear__FPC4VEC3T0fb(p0, &d, p2, len);
+    return MobyUtil_IsShotClear__FPC4VEC3T0fb(p0, &d, len, wide);
 }

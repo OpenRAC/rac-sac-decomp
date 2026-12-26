@@ -70,7 +70,7 @@ extern struct {
 extern void *g_outOfAmmoSound;
 
 extern int FIRSTPERSON_CheckEnterState__FP6PLAYERPUi(RATCHET *self, unsigned int *pressed);
-extern int ZIPLINE_TestEnterState__FP7RATCHET(RATCHET *self);
+extern void *ZIPLINE_TestEnterState__FP7RATCHET(RATCHET *self);
 extern int BOLTCRANK_TestEnterState__FP7RATCHET(RATCHET *self);
 extern void WEAPON_SetNextWeapon__FP6PLAYERUi(RATCHET *self, unsigned int weapon);
 extern int GADGET_CanRunOutOfAmmo__FUi(unsigned int gadget);
@@ -78,7 +78,7 @@ extern int WEAPON_GetCurrWeapAmmo__FPC6PLAYER(const RATCHET *self);
 extern int WEAPON_GetCurrWeapMode__FP6PLAYER(RATCHET *self);
 extern int WEAPON_GetCurrWeapState__FP6PLAYER(RATCHET *self);
 extern int Hypershot_GetTarget__FP4Moby(Moby *moby);
-extern int MOBY_PlayOldSound__FP4MobyP9GDE_SoundPP14SND_PositionalbiT3iT3(
+extern void MOBY_PlayOldSound__FP4MobyP9GDE_SoundPP14SND_PositionalbiT3iT3(
     Moby *moby, void *sound, void **handle, int a, int b, void **c, int d, void **e);
 
 static __inline__ int HasGadget(RATCHET *self)

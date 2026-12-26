@@ -49,7 +49,7 @@ extern unsigned char g_skillPointTempData[];
 extern int CanActivate__13EnemyTakeDown(State *self);
 extern void SetActiveState__12StateMachineP5State(StateMachine *machine, State *state);
 extern void Update__12StateMachinef(StateMachine *machine, float dt);
-extern int NinjaSmokeSpiral_Emit__FP21NinjaSmokeSpiralGroupUi(NinjaSmokeSpiralGroup *group, unsigned int count);
+extern void NinjaSmokeSpiral_Emit__FP21NinjaSmokeSpiralGroupUi(NinjaSmokeSpiralGroup *group, unsigned int count);
 
 static __inline__ StateMachine *GetStateMachine(NinjaContent *self)
 {

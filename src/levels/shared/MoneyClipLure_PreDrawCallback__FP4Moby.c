@@ -82,7 +82,8 @@ extern const VEC3 g_zeroVec3;
 extern void VEC_CopyMat__FP8MATRIX43PC7MATRIX4(MATRIX43 *out, const void *in);
 extern float floorf(float x);
 extern unsigned int fptoui(float x);
-extern int DRAW_DrawVertices__FPC16DRAW_VertexUVPosUiPC8MATRIX43PC2UVT3UiUiQ216DRAW_ExtMaterial8CullMode(const DRAW_VertexUVPos *vertices, unsigned int count, const MATRIX43 *matrix, const UV2 *offset, const MATRIX43 *texture, unsigned int color, unsigned int material, int cull);
+struct DrawObj;
+extern struct DrawObj *DRAW_DrawVertices__FPC16DRAW_VertexUVPosUiPC8MATRIX43PC2UVT3UiUiQ216DRAW_ExtMaterial8CullMode(const DRAW_VertexUVPos *vertices, unsigned int count, const MATRIX43 *matrix, const UV2 *offset, const MATRIX43 *texture, unsigned int color, unsigned int material, int cull);
 extern void EmitParticles__FiPC20Confetti_ConeEmitteriff(int handle, const Confetti_ConeEmitter *emitter, int count, float a, float b);
 extern void FLASH_OrientedEmit__FiPC4VEC3N21PC19FLASH_EmitterConfig(int handle, const VEC3 *pos, const void *direction, const VEC3 *velocity, const FLASH_EmitterConfig *config);
 

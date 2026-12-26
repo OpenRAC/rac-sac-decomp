@@ -107,7 +107,7 @@ extern void WORLDGRID_Add__FP9WorldGridP22WorldGridTransientLinkPC4VEC3T2i(World
     WorldGridTransientLink *link, const VEC3 *min, const VEC3 *max, unsigned int attributes);
 extern int MOBY_GetCollisionAABB__FP4VEC3T0PC4Moby(VEC3 *min, VEC3 *max, const Moby *moby);
 extern void AmoeboidSmall_AddController__FP4Moby(Moby *moby);
-extern int AmoeboidSmall_Explode__FP4Moby(Moby *moby);
+extern void AmoeboidSmall_Explode__FP4Moby(Moby *moby);
 extern void Alert_UpdateDetection__FP4MobyT0PC12Alert_ConfigP10Alert_DataPC7MATRIX4Ui(Moby *moby, Moby *target,
     const void *config, void *data, const VEC4 *matrix, unsigned int level);
 extern void Update__12StateMachinef(StateMachine *self, float dt);

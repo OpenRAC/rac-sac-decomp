@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern float g_thisFrameLastUpdatedFov;
+extern float g_thisFrameLastUpdatedFov_FE_13F640;
 
 float CAMERA_GetThisFrameLastUpdatedFov__Fv(void)
 {
-    return g_thisFrameLastUpdatedFov;
+    return g_thisFrameLastUpdatedFov_FE_13F640;
 }

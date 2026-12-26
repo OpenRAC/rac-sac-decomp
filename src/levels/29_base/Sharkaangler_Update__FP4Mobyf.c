@@ -78,7 +78,7 @@ extern SOUND_ASSET_HANDLE D_L29_003C4DE0;
 extern SpringCoefficients D_L29_003C8258;
 extern int TRIGGER_CheckPointInside__FPC7TriggerPC4VEC3(const Trigger *trigger, const VEC3 *point);
 extern int HUDHELP_showHelp__FPCciUibT3(const char *text, int id, unsigned int flags, int a3, int a4);
-extern int MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend, int a3, int a4, float start);
+extern void MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend, int a3, int a4, float start);
 extern int MOBY_CheckMobyAnimDone__FPC4Mobyb(const Moby *moby, int checkLoop);
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *moby, const SOUND_ASSET_HANDLE *sound, float volume, float pitch, int a4, float distance, unsigned char a6, int a7);
 extern void AudioEvent_Create__FffffPC4VEC3Uib(float a0, float a1, float a2, float a3, const VEC3 *pos, unsigned int a5, int a6);

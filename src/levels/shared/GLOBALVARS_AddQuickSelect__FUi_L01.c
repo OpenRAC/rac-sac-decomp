@@ -18,7 +18,8 @@ typedef struct GlobalVars {
 } GlobalVars;
 
 extern GlobalVars *pGV;
-extern int GADGET_IsItem__FUi(unsigned int gadget);
+struct GadgetInfo;
+extern struct GadgetInfo *GADGET_IsItem__FUi(unsigned int gadget);
 extern int GADGET_GetCharOfGadget__F7eGADGET(unsigned int gadget);
 extern void HUDHELP_showHelp__FPCciUibT3(const char *text, int id, unsigned int flags, int a3, int a4);
 

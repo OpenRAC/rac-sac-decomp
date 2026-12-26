@@ -25,7 +25,8 @@ typedef struct PackedSurfaceInfo PackedSurfaceInfo;
 typedef struct CollisionMesh CollisionMesh;
 typedef struct MATRIX4 MATRIX4;
 
-extern int COL_IntersectSweptSphereWithMeshInternal__FPfT0P4VEC3P17PackedSurfaceInfoPC4VEC3T4ffPC13CollisionMeshPC7MATRIX4T2(
+struct ColFileTriangle;
+extern const struct ColFileTriangle *COL_IntersectSweptSphereWithMeshInternal__FPfT0P4VEC3P17PackedSurfaceInfoPC4VEC3T4ffPC13CollisionMeshPC7MATRIX4T2(
     VEC4 *tmp, float *r0, VEC3 *v0, PackedSurfaceInfo *si,
     const VEC3 *v1, const VEC3 *v2, unsigned int t0, unsigned int t1,
     const CollisionMesh *mesh);

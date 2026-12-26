@@ -50,7 +50,7 @@ typedef struct AiState {
 
 struct PLAYER;
 typedef struct MobyShockedConfig { int words[1]; } MobyShockedConfig;
-extern MobyShockedConfig L_298328[];
+extern MobyShockedConfig D_L15_00298328[];
 extern void Update__18HenchbotFollowPathf(AiState *self, float dt);
 extern void HitEnd__18HenchbotFollowPath(AiState *self);
 extern void MobyShocked_Spawn__FP4MobyPC17MobyShockedConfigfUiP6PLAYER18MobyDamageStrengthT0b(Moby *moby, const MobyShockedConfig *config, float damage, unsigned int flags, struct PLAYER *player, int strength, Moby *source, int sound);
@@ -76,7 +76,7 @@ void Update__26HenchbotHighStakes_RunCardf(AiState *self, float dt)
     case 2:
         moby->substate = 3;
         moby->timer = 120.0f;
-        MobyShocked_Spawn__FP4MobyPC17MobyShockedConfigfUiP6PLAYER18MobyDamageStrengthT0b(moby, L_298328, 0.0f, 0, 0, 1, 0, 1);
+        MobyShocked_Spawn__FP4MobyPC17MobyShockedConfigfUiP6PLAYER18MobyDamageStrengthT0b(moby, D_L15_00298328, 0.0f, 0, 0, 1, 0, 1);
         HighStakesCard_Pass__FP4Moby19HighStakesCardTypesT0(vars->card, 0, params->table);
         HighStakesGB_FocusCam__FP4VEC3(&moby->position);
         break;

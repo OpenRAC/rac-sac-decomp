@@ -9,9 +9,9 @@ typedef struct {
     int b;
 } UsageMap;
 
-extern UsageMap g_usageMap[];
+extern UsageMap g_usageMap_FE_109A60[];
 
 int TranslateUsage__10AglVtxDeclQ43IFF7SubMesh7VtxDecl9DECLUSAGE(int usage)
 {
-    return g_usageMap[usage].b;
+    return g_usageMap_FE_109A60[usage].b;
 }

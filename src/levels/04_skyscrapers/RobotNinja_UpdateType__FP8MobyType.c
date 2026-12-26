@@ -24,7 +24,7 @@ typedef struct MobyType {
 
 extern unsigned char g_skillPointTempData[];
 extern int Lvl02Controller_GetActiveSegment__Fv(void);
-extern int HUD_oneLiner__FPCcUi(const char *text, unsigned int textId);
+extern void HUD_oneLiner__FPCcUi(const char *text, unsigned int textId);
 extern void GLOBAL_SetFlagBit__FUiUcUc(unsigned int index, unsigned char value, unsigned char bit);
 
 static __inline__ int IsActiveSegment(int segment)

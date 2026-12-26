@@ -81,9 +81,9 @@ extern int HandleDamage__17EnemyStateMachinef14MobyDamageType18MobyDamageStrengt
 extern int Alert_CheckDamageAlertChange__FP4MobyT0PC12Alert_ConfigP10Alert_DataPC7MATRIX4PC4VEC3Ui(
     Moby *controller, Moby *self, const void *config, void *data,
     const void *matrix, const void *direction, unsigned int level);
-extern int Alert_SetAlerted__FP4MobyPC4VEC3(Moby *moby, const VEC3 *point);
+extern void Alert_SetAlerted__FP4MobyPC4VEC3(Moby *moby, const VEC3 *point);
 extern void SetActiveState__12StateMachineP5State(StateMachine *machine, State *state);
-extern int StartKnockback__11BasicGetHitP8NavigatefffPC4VEC4T5P4MobyPC11LaunchAnims(
+extern void StartKnockback__11BasicGetHitP8NavigatefffPC4VEC4T5P4MobyPC11LaunchAnims(
     State *self, Navigate *navigate, float a, float b, float c,
     const VEC4 *direction, const VEC4 *impact, Moby *source, const void *anims);
 

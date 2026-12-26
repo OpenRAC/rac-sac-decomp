@@ -119,7 +119,7 @@ extern void SecurityLaserBeam_Start__FP17SecurityLaserBeamPC16DustyLaserConfigPC
     SecurityLaserBeam *beam, const void *dust, const void *config, const void *burst);
 extern void SecurityLaserBeam_UpdateScorchMoving__FP17SecurityLaserBeamPC4VEC3(SecurityLaserBeam *beam, const VEC3 *normal);
 extern void GuardLaser_RenderCallback__FPC18DRAW_RenderContextPv(const struct DRAW_RenderContext *context, void *arg);
-extern int DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi(
+extern void DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi(
     void (*draw)(const struct DRAW_RenderContext *, void *), void *arg, unsigned int order);
 extern const VEC3 *GAMETARGET_GetTargetPos__Fv(void);
 extern int MOBYCOLL_TestRayWithPrims__FPC4VEC3T0fPC12MobyCollPrimiPC7MATRIX4(
@@ -130,7 +130,7 @@ extern int SentryTurret02_IsActive__FP4Moby(Moby *turret);
 extern int SOUND_IsHandleValid__FUi(unsigned int handle);
 extern int SOUND_PlayPositionalSound__FUiUiPC4VEC3ffbfff(unsigned int bank, unsigned int id, const VEC3 *pos,
     float volume, float pitch, int loop, float f2, float f3, float f4);
-extern int SOUND_SetPosition__FUiPC4VEC3(unsigned int handle, const VEC3 *pos);
+extern void SOUND_SetPosition__FUiPC4VEC3(unsigned int handle, const VEC3 *pos);
 
 static __inline__ void CopyVector(VEC3 *out, const VEC3 *in)
 {

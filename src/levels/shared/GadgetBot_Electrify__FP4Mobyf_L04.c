@@ -41,7 +41,7 @@ extern Moby *D_L04_00289A14;
 extern unsigned char D_L04_003D26D1;
 extern const LightningTreeConfig D_L04_00289B80;
 
-extern int LightningTree_Spawn__FP4MobyPC19LightningTreeConfig(Moby *moby,
+extern void LightningTree_Spawn__FP4MobyPC19LightningTreeConfig(Moby *moby,
                                                                const LightningTreeConfig *config);
 
 static __inline__ void Copy(VEC3 *out, const VEC3 *in)

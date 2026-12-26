@@ -37,8 +37,8 @@ typedef struct Moby {
     unsigned char group;            /* 0x7B */
 } Moby;
 
-extern int MOBY_GetBoneWorldPos__FPC4MobyP4VEC3UibT3(const Moby *moby, VEC3 *pos, unsigned int bone, int a, int b);
-extern int MOBY_GetBoneWorldMatrix__FPC4MobyP7MATRIX4UibT3(const Moby *moby, MATRIX4 *matrix, unsigned int bone,
+extern void MOBY_GetBoneWorldPos__FPC4MobyP4VEC3UibT3(const Moby *moby, VEC3 *pos, unsigned int bone, int a, int b);
+extern void MOBY_GetBoneWorldMatrix__FPC4MobyP7MATRIX4UibT3(const Moby *moby, MATRIX4 *matrix, unsigned int bone,
     int a, int b);
 extern void ExpatShared_EmitLaser__FPC4VEC3T0UiUi(const VEC3 *pos, const VEC3 *direction, unsigned int troupe,
     unsigned int group);

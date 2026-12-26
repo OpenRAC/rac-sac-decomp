@@ -24,7 +24,7 @@ typedef struct PLAYER {
 extern PLAYER *g_pActivePlayer;
 
 extern char *GetStr__Fi(int id);
-extern int HUD_PromptShow__FiPcN21i(int priority, char *text, char *text2, char *text3, int width);
+extern void HUD_PromptShow__FiPcN21i(int priority, char *text, char *text2, char *text3, int width);
 extern int HUD_PromptGetLastInput__FPCc(const char *text);
 extern void CONTROLLER_SetActiveContext__FUi(unsigned int context);
 extern void SCRNQUICKSEL_RefreshNoQuickSelect__FUi(unsigned int mode);

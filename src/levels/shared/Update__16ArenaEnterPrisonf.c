@@ -81,7 +81,7 @@ extern void Update__13ArenaBehaviorf(ArenaEnter *self, float elapsed);
 extern int rand(void);
 extern int GU_ClampToFloor__FP4VEC3fPfb(VEC3 *position, float height, float *floor, int snap);
 extern void Arena_UpdateMobyMover__FP4MobyP9MobyMoverT0(Moby *moby, void *mover, Moby *parent);
-extern int Arena_FindMoverMoby__FP4MobyP9MobyMover(Moby *moby, void *mover);
+extern void Arena_FindMoverMoby__FP4MobyP9MobyMover(Moby *moby, void *mover);
 extern void Arena1CellDoor_Open__FP4Moby(Moby *door);
 extern void Arena1CellDoor_Close__FP4Moby(Moby *door);
 extern void Arena1CellBridge_Extend__FP4Moby(Moby *bridge);

@@ -85,7 +85,7 @@ extern float G_yClampDist;
 extern float MOBY_GetMobyAnimTime__FPC4Moby(const Moby *moby);
 extern void Alert_UpdateDetection__FP4MobyT0PC12Alert_ConfigP10Alert_DataPC7MATRIX4Ui(void *moby, void *moby2, const void *config, void *data, const void *matrix, unsigned int level);
 extern int Navigate_GoToPoint__FP8NavigateP4MobyPC14NavigateParamsUif(void *navigate, Moby *moby, const NavigateParams *params, unsigned int flags, float yClamp);
-extern int StaticMidge_Moved__FP4Moby(Moby *moby);
+extern void StaticMidge_Moved__FP4Moby(Moby *moby);
 extern void ChangeSubstate__22StaticMidge_ReturnHomeUi(StaticMidge_ReturnHome *self, unsigned int substate);
 extern void GU_DamageBreakables__FPC4VEC3fUi(const VEC3 *pos, float radius, unsigned int flags);
 extern int GU_ClampToFloor__FP4VEC3fPfb(VEC3 *position, float height, float *floor, int snap);

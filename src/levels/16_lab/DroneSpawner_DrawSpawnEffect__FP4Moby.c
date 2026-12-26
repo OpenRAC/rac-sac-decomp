@@ -52,7 +52,7 @@ extern unsigned int D_L16_002762BC;
 extern const char D_L16_002B8D50[];
 
 extern void VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(VEC3 *out, const MATRIX4 *m, const VEC3 *v);
-extern int EmitParticles__FP19PAR_SystemIdOrGroupPC16SmokeConeEmitteriff(
+extern void EmitParticles__FP19PAR_SystemIdOrGroupPC16SmokeConeEmitteriff(
     PAR_SystemIdOrGroup *system, const SmokeConeEmitter *emitter, int count, float time,
     float step);
 

@@ -10,7 +10,7 @@ extern void UPDATE_BeginFrame__Fb(unsigned char clear);
 extern void LEVELSTARTUP_Core_Render__Fv(void);
 extern void FADEOVERLAY_Render__Fv(void);
 extern void HUD_ResetHudRenderStates__Fv(void);
-extern int HUD_SetGuWidgetRenderState__Fv(void);
+extern void HUD_SetGuWidgetRenderState__Fv(void);
 extern void SYSTEM_EndFrame__Fv(void);
 
 void func_FE_008048(void)

@@ -91,7 +91,7 @@ extern void sceGifPkEnd(sceGifPacket *packet, unsigned int opt1, unsigned int op
 extern int sceDmaSend(void *channel, void *tag);
 extern AglTexture *GetDefault__13AglTextureMgrQ213AglTextureMgr18DefaultTextureType(int type);
 extern AgxTexture *__as__10AgxTextureRC10AgxTexture(AgxTexture *self, const AgxTexture *other);
-extern int DownloadTexture__10McpLoadingP12sceGifPacketR10AgxTextureRUiT3(McpLoading *self, sceGifPacket *packet, AgxTexture *texture, unsigned int *address, unsigned int *size);
+extern void DownloadTexture__10McpLoadingP12sceGifPacketR10AgxTextureRUiT3(McpLoading *self, sceGifPacket *packet, AgxTexture *texture, unsigned int *address, unsigned int *size);
 
 static __inline__ void FlushDataCache(void)
 {

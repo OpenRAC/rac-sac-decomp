@@ -76,7 +76,7 @@ extern int GLOBALVARS_IsInReplayMode__Fv(void);
 extern float ENEMYSTATS_GetAttackDamage__FUiUiUib(unsigned int enemy, unsigned int attack, unsigned int level, int replay);
 extern int ENEMYSTATS_GetAttackType__FUiUiUib(unsigned int enemy, unsigned int attack, unsigned int level, int replay);
 extern int ENEMYSTATS_GetAttackStrength__FUiUiUib(unsigned int enemy, unsigned int attack, unsigned int level, int replay);
-extern int MobyFlame_Spawn__FP4MobyPC15MobyFlameConfigfUiP6PLAYER18MobyDamageStrengthbPC15MobyFlameEffectPC4VEC3(Moby *moby, const MobyFlameConfig *config, float duration, unsigned int flags, PLAYER *player, int strength, int b, const MobyFlameEffect *effect, const VEC3 *offset);
+extern void MobyFlame_Spawn__FP4MobyPC15MobyFlameConfigfUiP6PLAYER18MobyDamageStrengthbPC15MobyFlameEffectPC4VEC3(Moby *moby, const MobyFlameConfig *config, float duration, unsigned int flags, PLAYER *player, int strength, int b, const MobyFlameEffect *effect, const VEC3 *offset);
 extern void VEC_InverseMat4__FP7MATRIX4PC7MATRIX4(MATRIX4 *out, const MATRIX4 *in);
 extern int SOUND_IsDone__FUi(unsigned int handle);
 extern void MOBY_StopSound__FUi(unsigned int handle);

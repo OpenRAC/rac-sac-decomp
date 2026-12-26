@@ -40,7 +40,7 @@ typedef struct {
 } LizardThug_FireShot;
 
 extern float sqrtf(float x);
-extern int ENEMYTARGET_GetAimPos__FUiP4VEC3(unsigned int index, VEC3 *out);
+extern void ENEMYTARGET_GetAimPos__FUiP4VEC3(unsigned int index, VEC3 *out);
 extern VEC3 *ENEMYTARGET_GetTargetPos__FUi(unsigned int index);
 extern int GU_ClampToFloor__FP4VEC3fPfb(VEC3 *position, float height, float *floor, int snap);
 extern void ArenaLizardThugShot_Fire__FP4MobyPC4VEC3T1(Moby *moby, const VEC3 *origin, const VEC3 *dir);

@@ -4,7 +4,7 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g;
+extern int g_L27_20BA3C;
 
 typedef struct MobyType {
     char pad[0xC];
@@ -13,5 +13,5 @@ typedef struct MobyType {
 
 void DamPlane_InitType__FP8MobyType(MobyType *type)
 {
-    g = type->field;
+    g_L27_20BA3C = type->field;
 }

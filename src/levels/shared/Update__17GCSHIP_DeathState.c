@@ -28,7 +28,7 @@ extern struct GcshipState g_gcship;
 extern void LEVEL_RequestRestart__Fv(void);
 extern void FADEOVERLAY_SetColor__FUiUcUc(unsigned int, unsigned char, unsigned char);
 extern void GLOBALVARS_TemporarilyOverrideGlobalGameVolume__Ff(float);
-extern int GCSHIP_AnimBlendActive__F10GCS_AnimIDff(int, float, float);
+extern void GCSHIP_AnimBlendActive__F10GCS_AnimIDff(int, float, float);
 
 static __inline__ float *MinP(float *a, float *b) { return (*a < *b) ? a : b; }
 

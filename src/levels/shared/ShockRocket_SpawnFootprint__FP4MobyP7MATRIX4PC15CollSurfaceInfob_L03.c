@@ -31,7 +31,7 @@ extern DECAL_CSRampConfig D_L03_002965D0;
 extern DECAL_CircleVolume D_L03_002965F0;
 extern int D_L03_00296600;
 extern void Footprint_Spawn__FiP7MATRIX4PC15CollSurfaceInfoPC18DECAL_CSRampConfigPC18DECAL_CircleVolumebf(int kind, MATRIX4 *matrix, const CollSurfaceInfo *surface, const DECAL_CSRampConfig *ramp, const DECAL_CircleVolume *circle, int flag, float scale);
-extern int LightningTree_Spawn__FP4MobyPC19LightningTreeConfig(Moby *moby, const LightningTreeConfig *config);
+extern void LightningTree_Spawn__FP4MobyPC19LightningTreeConfig(Moby *moby, const LightningTreeConfig *config);
 
 static __inline__ void CopyVector(VEC3 *out, const VEC3 *in)
 {

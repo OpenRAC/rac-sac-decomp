@@ -51,12 +51,12 @@ typedef struct GadgetBotStack {
 
 typedef struct CircleConfig { char data[4]; } CircleConfig;
 typedef struct DistortPulseConfig { char data[4]; } DistortPulseConfig;
-extern GadgetBotStack L_3D26B0;
+extern GadgetBotStack D_L04_003D26B0;
 extern int g_frameCount;
-extern int L_289A24;
-extern int L_289A28;
-extern const CircleConfig L_2CCD48;
-extern const DistortPulseConfig L_289A40;
+extern int D_L04_00289A24;
+extern int D_L04_00289A28;
+extern const CircleConfig D_L04_002CCD48;
+extern const DistortPulseConfig D_L04_00289A40;
 extern void MOBY_Moved__FP4Moby(Moby *moby);
 extern int IsInPosition__16GadgetBotInStack(GadgetBotInStack *self);
 extern void Circle_Emit__FPC4VEC3N20PC12CircleConfigi(const VEC3 *pos, const VEC3 *right, const VEC3 *forward, const CircleConfig *config, int group);
@@ -103,37 +103,37 @@ void Update__19GadgetBotGetOnStackf(GadgetBotGetOnStack *self, float dt)
     VEC3 center;
     int i, k;
 
-    CopyXZ(&L_3D26B0.pos, &moby->pos);
-    if (L_3D26B0.phase != 1)
+    CopyXZ(&D_L04_003D26B0.pos, &moby->pos);
+    if (D_L04_003D26B0.phase != 1)
         return;
     if (moby->pos.y >= jump->ceiling) {
-        L_3D26B0.phase = 0;
+        D_L04_003D26B0.phase = 0;
         return;
     }
     if (jump->time < 0.75f) {
         jump->time += 1.0f / 30.0f;
         if (jump->time > 0.75f)
             jump->time = 0.75f;
-        moby->pos.y = L_3D26B0.pos.y + jump->time * 3.0f + jump->gravity * 0.5f * (jump->time * jump->time);
+        moby->pos.y = D_L04_003D26B0.pos.y + jump->time * 3.0f + jump->gravity * 0.5f * (jump->time * jump->time);
         MOBY_Moved__FP4Moby(moby);
         if ((g_frameCount & 7) == 0)
-            Circle_Emit__FPC4VEC3N20PC12CircleConfigi(&L_3D26B0.pos, (VEC3 *)&moby->row[0], (VEC3 *)&moby->row[2], &L_2CCD48, L_289A24);
+            Circle_Emit__FPC4VEC3N20PC12CircleConfigi(&D_L04_003D26B0.pos, (VEC3 *)&moby->row[0], (VEC3 *)&moby->row[2], &D_L04_002CCD48, D_L04_00289A24);
     } else {
-        for (k = 0; k < L_3D26B0.count - 1; k++) {
-            if (!IsInPosition__16GadgetBotInStack(&L_3D26B0.bots[k]->state->inStack))
+        for (k = 0; k < D_L04_003D26B0.count - 1; k++) {
+            if (!IsInPosition__16GadgetBotInStack(&D_L04_003D26B0.bots[k]->state->inStack))
                 return;
         }
-        L_3D26B0.phase = 2;
+        D_L04_003D26B0.phase = 2;
     }
 
     Copy(&center, &moby->pos);
     center.y += 0.275f;
-    for (i = 0; i < L_3D26B0.count - 1; i++) {
+    for (i = 0; i < D_L04_003D26B0.count - 1; i++) {
         VEC3 dir;
-        Moby **bot = &L_3D26B0.bots[i];
+        Moby **bot = &D_L04_003D26B0.bots[i];
 
         Subtract(&dir, &(*bot)->pos, &center);
         Normalize(&dir);
-        DistortPulse_Emit__FPC4VEC3T0PC18DistortPulseConfigiP4VEC3(&center, &dir, &L_289A40, L_289A28, &(*bot)->pos);
+        DistortPulse_Emit__FPC4VEC3T0PC18DistortPulseConfigiP4VEC3(&center, &dir, &D_L04_00289A40, D_L04_00289A28, &(*bot)->pos);
     }
 }

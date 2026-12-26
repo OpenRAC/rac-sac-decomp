@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern unsigned char g_laserReset;
+extern unsigned char g_laserReset_L02_21212C;
 
 void Lvl01TimingLaser_ResetLasers__Fv(void)
 {
-    g_laserReset++;
+    g_laserReset_L02_21212C++;
 }

@@ -60,7 +60,7 @@ typedef struct BoltThief_Patrol {
     unsigned char point;              /* +0x0D */
 } BoltThief_Patrol;
 
-extern int ChangeSubstate__16BoltThief_PatrolUi(BoltThief_Patrol *self, unsigned int substate);
+extern void ChangeSubstate__16BoltThief_PatrolUi(BoltThief_Patrol *self, unsigned int substate);
 
 static __inline__ void CopyPos(VEC3 *out, const VEC4 *in)
 {

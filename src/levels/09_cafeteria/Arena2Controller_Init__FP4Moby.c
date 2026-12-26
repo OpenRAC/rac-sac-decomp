@@ -25,7 +25,7 @@ typedef struct SkillPointTempData {
 
 extern SkillPointTempData g_skillPointTempData;
 
-extern int Arena_Init__FP4Moby(Moby *self);
+extern void Arena_Init__FP4Moby(Moby *self);
 extern void Arena_SetLevelToLoad__FUi(unsigned int level);
 extern void Arena_SetEnterMovie__FUi(unsigned int movie);
 extern void Arena_SetExitMovie__FUi(unsigned int movie);

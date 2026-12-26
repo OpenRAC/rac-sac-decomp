@@ -38,7 +38,7 @@ extern ApeLevelDef *__11ApeLevelDef(ApeLevelDef *self);
 extern const char *Attribute__C12TiXmlElementPCc(const TiXmlElement *self, const char *name);
 extern unsigned int GenerateHash32__7ApeHashPCc(const char *text);
 extern char *Strncpy__9ApeStringPcPCci(char *dst, const char *src, int n);
-extern int Add__t10ApeTBinMap2ZUiZP11ApeLevelDefRCUiP11ApeLevelDef(LevelDefMap *self, const unsigned int *key, ApeLevelDef *value);
+extern void Add__t10ApeTBinMap2ZUiZP11ApeLevelDefRCUiP11ApeLevelDef(LevelDefMap *self, const unsigned int *key, ApeLevelDef *value);
 extern int Append__t9ApeTArray1ZUiRCUi(struct ApeArray *self, const unsigned int *value);
 
 int LevelCB__11ApeLevelDefP12TiXmlElement(TiXmlElement *elem)

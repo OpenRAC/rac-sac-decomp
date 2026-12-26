@@ -13,7 +13,7 @@
 
 typedef struct SpringCoeffs SpringCoeffs;
 
-extern SpringCoeffs g_springCoefficients;
+extern SpringCoeffs g_springCoefficients_L01_31A668;
 
 extern void MU_UnderdampedSpringSetup__FP11SpringCoefffff(SpringCoeffs *coefficients,
                                                           float frequency,
@@ -22,7 +22,7 @@ extern void MU_UnderdampedSpringSetup__FP11SpringCoefffff(SpringCoeffs *coeffici
 
 void func_L01_017B00(void)
 {
-    MU_UnderdampedSpringSetup__FP11SpringCoefffff(&g_springCoefficients,
+    MU_UnderdampedSpringSetup__FP11SpringCoefffff(&g_springCoefficients_L01_31A668,
                                                    62.831851959228516f,
                                                    20.0f,
                                                    0.03333333507180214f);

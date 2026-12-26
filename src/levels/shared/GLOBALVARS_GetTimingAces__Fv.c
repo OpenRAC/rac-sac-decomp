@@ -7,9 +7,9 @@
 extern struct {
     char pad[0x4D2];
     unsigned char field;
-} *g_vars;
+} *pGV;
 
 unsigned char GLOBALVARS_GetTimingAces__Fv(void)
 {
-    return g_vars->field;
+    return pGV->field;
 }

@@ -41,7 +41,7 @@ extern unsigned char D_L21_0028D188;
 extern const TowelConfig D_L21_002CC2E8[4];
 
 extern int Arena4_EnemyIsToweled__FP4Moby(Moby *moby);
-extern int CensorBar_Spawn__FP4MobyPC15CensorBarConfig(Moby *moby, const CensorBarConfig *config);
+extern void CensorBar_Spawn__FP4MobyPC15CensorBarConfig(Moby *moby, const CensorBarConfig *config);
 extern Moby *MOBY_CreateMoby__FUiUiPC7MATRIX4Uc(unsigned int type, unsigned int id,
     const MATRIX4 *matrix, int form);
 extern void MOBY_SetMeshGroupVisibility__FP4MobyUcb(Moby *moby, unsigned int group, int visible);

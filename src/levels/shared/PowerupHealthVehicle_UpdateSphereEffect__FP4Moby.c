@@ -64,7 +64,7 @@ extern Particle *MobyOffsetGlow_Spawn__FiffUiP4MobyPC4VEC4iUif14DRAW_BlendModeb(
     int system, float size, float grow, unsigned int color, Moby *moby, const VEC4 *offset, int joint,
     unsigned int texture, float spin, int blend, int flag);
 extern void MobyOffsetGlow_Update__FP8Particle(Particle *particle);
-extern void *SimpleFlame_Spawn__FUiPC4VEC4T1ffUiUifffP7MATRIX414DRAW_BlendModeUi(
+extern void SimpleFlame_Spawn__FUiPC4VEC4T1ffUiUifffP7MATRIX414DRAW_BlendModeUi(
     unsigned int system, const VEC4 *pos, const VEC4 *velocity, float drag, float size, unsigned int color,
     unsigned int colorEnd, float life, float spin, float sizeEnd, MATRIX4 *mtx, int blend, unsigned int flags);
 extern void VEC_RotateVec3AroundAxis__FP4VEC3PC4VEC3T0f(VEC3 *out, const VEC3 *v, VEC3 *axis, float angle);

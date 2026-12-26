@@ -67,7 +67,8 @@ extern const char D_L10_002AE590[];
 extern int HandleDamage__17EnemyStateMachinef14MobyDamageType18MobyDamageStrengthPC4VEC4T4P4Moby(
     StateMachine *machine, float damage, int type, int strength,
     const VEC4 *direction, const VEC4 *impact, Moby *source);
-extern int AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d,
+struct AudioEvent;
+extern struct AudioEvent *AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d,
     const VEC3 *pos, unsigned int flags, int g);
 extern int CanActivate__11BasicGetHit(GetHit *self);
 extern void SetActiveState__12StateMachineP5State(StateMachine *machine, State *state);

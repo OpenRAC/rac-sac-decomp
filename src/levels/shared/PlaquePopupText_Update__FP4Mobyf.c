@@ -30,7 +30,7 @@ typedef struct PLAYER {
 extern PLAYER *g_pActivePlayer;
 
 extern char *GetStr__Fi(int id);
-extern int HUD_PromptShow__FiPcN21i(int button, char *text, int a2, int a3, int a4);
+extern void HUD_PromptShow__FiPcN21i(int button, char *text, int a2, int a3, int a4);
 extern int HUD_PromptGetLastInput__FPCc(const char *text);
 extern void HUDHELP_ForgetHelpWasShown__Fi(int id);
 extern void HUDHELP_showHelp__FPCciUibT3(const char *text, int id, unsigned int flags, int a3, int a4);

@@ -37,7 +37,7 @@ typedef struct Moby {
 
 extern int rand(void);
 extern unsigned int MU_LerpColor__FUiUif(unsigned int from, unsigned int to, float t);
-extern int LightningTree_Spawn__FP4MobyPC19LightningTreeConfig(Moby *moby, const LightningTreeConfig *config);
+extern void LightningTree_Spawn__FP4MobyPC19LightningTreeConfig(Moby *moby, const LightningTreeConfig *config);
 
 static __inline__ void CopyVec3(VEC3 *dst, const VEC3 *src)
 {

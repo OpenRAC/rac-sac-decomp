@@ -158,7 +158,8 @@ extern void MatrixMul__FP8MATRIX4317MatrixOpScaleEnumPC7MATRIX4fff(MATRIX43 *out
 extern void BREAKABLE_EmitSmokeCenter__FPC4VEC3f(const VEC3 *position, float radius);
 extern void BREAKABLE_EmitSmokePiece__FPC4VEC3f(const VEC3 *position, float radius);
 extern int SOUND_PlayPositionalSound__FRC18SOUND_ASSET_HANDLEPC4VEC3ffbfff(const SOUND_ASSET_HANDLE *sound, const VEC3 *position, float volume, float pitch, int a, float b, float c, float d);
-extern int AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *position, unsigned int type, int flag);
+struct AudioEvent;
+extern struct AudioEvent *AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *position, unsigned int type, int flag);
 extern void WORLDGRID_RemoveBoundedEntry__FP9WorldGridi(WorldGrid *grid, int index);
 extern void SetVisible__6ApeObjbT1(ApeObj *self, int visible, int recurse);
 extern void LWSHRAPNEL_ComputeTrajectory__FP21LWSHRAPNEL_TrajectoryPC17LWSHRAPNEL_TroupePC4VEC3PC8MATRIX43ff(LWSHRAPNEL_Trajectory *out, const LWSHRAPNEL_Troupe *troupe, const VEC3 *spread, const MATRIX43 *matrix, float speed, float seed);

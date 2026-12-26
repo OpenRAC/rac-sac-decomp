@@ -39,7 +39,7 @@ typedef struct Moby {
 typedef struct SpringParams SpringParams;
 extern unsigned char g_cam_HasBeenUpdated;
 extern MATRIX4 g_cam_worldMat;
-extern const SpringParams L_242828;
+extern const SpringParams D_L27_00242828;
 extern float sqrtf(float x);
 extern void *CONTROLLER_GetData__FUi(unsigned int port);
 extern unsigned int CONTROLLER_GetButtonsPressedRightNow__FUi(unsigned int port);
@@ -48,7 +48,7 @@ extern unsigned int CONTROLLER_GetWorldLy__FPC14ControllerData(void *data);
 extern unsigned int CONTROLLER_GetWorldButtonLeft__FUi(unsigned int buttons);
 extern unsigned int CONTROLLER_GetWorldButtonRight__FUi(unsigned int buttons);
 extern float PLAYER_IN_NormalizeJoyVals__Fl(long value);
-extern int GU_RotateAboutYSafe__FP7MATRIX4PfT1RC4VEC3RC12SpringParams(MATRIX4 *matrix, float *speed, float *accel, const VEC3 *dir, const SpringParams *params);
+extern void GU_RotateAboutYSafe__FP7MATRIX4PfT1RC4VEC3RC12SpringParams(MATRIX4 *matrix, float *speed, float *accel, const VEC3 *dir, const SpringParams *params);
 
 static __inline__ const MATRIX4 *GetCameraMatrix(void)
 {
@@ -113,5 +113,5 @@ void DamLawnmower_UpdatePlayerInput__FP4Moby(Moby *self)
         CopyXZ(&state->wantedHeading, &dir);
         state->wantedHeading.y = 0.0f;
     }
-    GU_RotateAboutYSafe__FP7MATRIX4PfT1RC4VEC3RC12SpringParams(&self->matrix, &state->turnSpeed, &state->turnAccel, &state->wantedHeading, &L_242828);
+    GU_RotateAboutYSafe__FP7MATRIX4PfT1RC4VEC3RC12SpringParams(&self->matrix, &state->turnSpeed, &state->turnAccel, &state->wantedHeading, &D_L27_00242828);
 }

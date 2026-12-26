@@ -8,9 +8,9 @@ typedef struct SnowmobileSound {
     unsigned char pad[8];
 } SnowmobileSound;
 
-extern SnowmobileSound g_snowmobileSounds[];
+extern SnowmobileSound g_smSoundHandle[];
 
 SnowmobileSound *Snowmobile_GetSound__F15SnowmobileSound(int sound)
 {
-    return &g_snowmobileSounds[sound];
+    return &g_smSoundHandle[sound];
 }

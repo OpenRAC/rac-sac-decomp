@@ -59,10 +59,11 @@ extern Material D_L10_003B58BC;
 
 extern const DRAW_RenderContext *DRAW_GetRenderContext__Fb(int offscreen);
 extern void DRAW_GetTextureSize__FPiT0i(int *width, int *height, int texture);
-extern int DRAW_Draw2DRotatedCardUV__FPC18DRAW_RenderContextPC4VEC3UiffUififfff(
+struct DRAW_Card;
+extern struct DRAW_Card *DRAW_Draw2DRotatedCardUV__FPC18DRAW_RenderContextPC4VEC3UiffUififfff(
     const DRAW_RenderContext *context, const VEC3 *pos, unsigned int material, float width,
     float height, unsigned int color, float angle, int index, float u0, float v0, float u1, float v1);
-extern int DRAW_Draw2DCardUV__FPC18DRAW_RenderContextPC4VEC3UiffUiiffff(
+extern struct DRAW_Card *DRAW_Draw2DCardUV__FPC18DRAW_RenderContextPC4VEC3UiffUiiffff(
     const DRAW_RenderContext *context, const VEC3 *pos, unsigned int material, float width,
     float height, unsigned int color, int index, float u0, float v0, float u1, float v1);
 

@@ -70,7 +70,7 @@ extern int GLOBALVARS_IsInReplayMode__Fv(void);
 extern float ENEMYSTATS_GetAttackDamage__FUiUiUib(unsigned int enemy, unsigned int attack, unsigned int level, int replay);
 extern int ENEMYSTATS_GetAttackType__FUiUiUib(unsigned int enemy, unsigned int attack, unsigned int level, int replay);
 extern int ENEMYSTATS_GetAttackStrength__FUiUiUib(unsigned int enemy, unsigned int attack, unsigned int level, int replay);
-extern int FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3(int id, const VEC4 *position);
+extern void FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3(int id, const VEC4 *position);
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *moby, const struct SOUND_ASSET_HANDLE *sound, float volume, float pitch, int follow, float range, unsigned char group, int loop);
 extern void GooSplash_Spawn__FP7MATRIX4PC15GooSplashConfig(MATRIX4 *matrix, const struct GooSplashConfig *config);
 extern void AmoeboidSmall_FireExplode__FP4Moby(Moby *self);

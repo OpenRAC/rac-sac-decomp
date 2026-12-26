@@ -90,19 +90,19 @@ typedef struct SpringParams {
 extern SpringParams D_L10_002AE0A0;
 
 extern int MOBY_CheckMobyAnimDone__FPC4Mobyb(const Moby *moby, int checkLoop);
-extern int MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend, int a, int b, float start);
-extern int VEC_MulMat4Vec4__FP4VEC4PC7MATRIX4PC4VEC4(VEC4 *out, const void *m, const VEC4 *v);
-extern int ExpatGuard_BlendToWalk__FP4Moby(Moby *moby);
+extern void MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend, int a, int b, float start);
+extern void VEC_MulMat4Vec4__FP4VEC4PC7MATRIX4PC4VEC4(VEC4 *out, const void *m, const VEC4 *v);
+extern void ExpatGuard_BlendToWalk__FP4Moby(Moby *moby);
 extern void ExpatGuard_SetNavPoint__FP4MobyP4VEC4(Moby *moby, VEC4 *point);
 extern const NavigateParams *ExpatShared_GetNavParamsWalk__Fv(void);
 extern int ExpatGuard_GoToPoint__FP4MobyPC14NavigateParams(Moby *moby, const NavigateParams *params);
 extern int GU_ClampToFloor__FP4VEC3fPfb(VEC3 *position, float height, float *floor, int snap);
-extern int ExpatGuard_Moved__FP4Moby(Moby *moby);
+extern void ExpatGuard_Moved__FP4Moby(Moby *moby);
 extern int GU_FollowCurveSmooth__FP4VEC4P4VEC3PC5CurvePUcffbT1PfT6(VEC3 *position, VEC3 *curvePos, const Curve *curve,
                                                                    unsigned char *point, float speed, float distance,
                                                                    int a6, VEC3 *a7, float *a8, int a9);
-extern int GU_DamageBreakables__FPC7MATRIX4ffUi(const Moby *moby, float radius, float height, unsigned int flags);
-extern int GU_RotateTowardsPos__FP7MATRIX4PfT1PC4VEC3RC12SpringParams(Moby *moby, float *speed, float *angle,
+extern void GU_DamageBreakables__FPC7MATRIX4ffUi(const Moby *moby, float radius, float height, unsigned int flags);
+extern float GU_RotateTowardsPos__FP7MATRIX4PfT1PC4VEC3RC12SpringParams(Moby *moby, float *speed, float *angle,
                                                                       const VEC3 *target, const SpringParams *spring);
 extern void ChangeSubstate__26ExpatGuardState_LeftBehindUi(ExpatGuardState_LeftBehind *self, unsigned int substate);
 

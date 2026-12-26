@@ -85,7 +85,8 @@ extern BlendToCameraContext D_L16_003BCA10;
 extern const char D_L16_002B4D30[];
 extern const char D_L16_002B4D40[];
 
-extern int VID_MovieRequest__FUibPFPv_vPviT1(unsigned int movie, int skippable, void (*finished)(void *), void *context, int a4, int a5);
+struct AglMovie;
+extern struct AglMovie *VID_MovieRequest__FUibPFPv_vPviT1(unsigned int movie, int skippable, void (*finished)(void *), void *context, int a4, int a5);
 extern void Level06LabController_FirstUpdate__FP4Moby(Moby *self);
 extern void Level06LabController_MovieFinishedCB__FPv(void *context);
 extern void Level06LabController_MovieBFinishedCB__FPv(void *context);

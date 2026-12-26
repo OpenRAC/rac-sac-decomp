@@ -43,7 +43,7 @@ extern unsigned int g_powAmmoGlow2Mat;
 extern unsigned int fptoui(float x);
 extern int DRAW_DeferDraw2DCard__FPC4VEC3UiffUiifb(const VEC3 *pos, unsigned int material, float width, float height,
                                                     unsigned int color, int blend, float depth, int flag);
-extern int DRAW_DeferDraw2DRotatedCard__FPC4VEC3UiffUifi(const VEC3 *pos, unsigned int material, float width,
+extern void DRAW_DeferDraw2DRotatedCard__FPC4VEC3UiffUifi(const VEC3 *pos, unsigned int material, float width,
                                                           float height, unsigned int color, float angle, int blend);
 
 static __inline__ void Add(VEC3 *out, const VEC3 *a, const VEC3 *b)

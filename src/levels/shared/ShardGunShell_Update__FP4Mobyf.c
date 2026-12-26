@@ -75,7 +75,7 @@ extern DustEmitter D_L03_002963F8;
 
 extern float sqrtf(float x);
 extern float floorf(float x);
-extern int BALLPHYSICS_BodySimulate__FP16BALLPHYSICS_BodyP22BALLPHYSICS_DispatcherP4VEC3P15CollSurfaceInfoPC18BALLPHYSICS_Configff(ShellState *body, void *dispatcher, VEC4 *pos, CollSurfaceInfo *surface, const BallConfig *config, float radius, float speed);
+extern void BALLPHYSICS_BodySimulate__FP16BALLPHYSICS_BodyP22BALLPHYSICS_DispatcherP4VEC3P15CollSurfaceInfoPC18BALLPHYSICS_Configff(ShellState *body, void *dispatcher, VEC4 *pos, CollSurfaceInfo *surface, const BallConfig *config, float radius, float speed);
 extern void VEC_CopyMat4Mat3__FP7MATRIX3PC7MATRIX4(MATRIX3 *out, const MATRIX4 *in);
 extern void VEC_CopyMat3Mat4__FP7MATRIX4PC7MATRIX3(MATRIX4 *out, const MATRIX3 *in);
 extern void MatrixMul__FP7MATRIX3PC7MATRIX322MatrixOpRotateAxisEnumfffff(MATRIX3 *out, const MATRIX3 *m, int op, float x, float y, float z, float s, float c);

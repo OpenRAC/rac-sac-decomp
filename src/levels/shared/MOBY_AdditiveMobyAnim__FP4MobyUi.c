@@ -64,7 +64,8 @@ extern unsigned int GenerateHash32__7ApeHashPCc(const char *text);
 extern int FindIndex__t10ApeTBinMap2ZUiZP19ApeAnimationLibraryRCUiRi(HashMap *map, const unsigned int *key, int *index);
 extern AnimLibrary *GetAnimationLibrary__19ApeAnimationLibraryUi(unsigned int hash);
 extern int FindIndex__t10ApeTBinMap2ZUiZP10ApeAnimDefRCUiRi(HashMap *map, const unsigned int *key, int *index);
-extern int PlayAnimAdditive__17ApeAnimCompositorUiP10ApeAnimDeffffQ219ApeAnimPlayAnimNode8EndState(void *self, unsigned int channel, ApeAnimDef *anim, float weight, float blend, float time, int endState);
+struct ApeAnimTreeNode;
+extern struct ApeAnimTreeNode *PlayAnimAdditive__17ApeAnimCompositorUiP10ApeAnimDeffffQ219ApeAnimPlayAnimNode8EndState(void *self, unsigned int channel, ApeAnimDef *anim, float weight, float blend, float time, int endState);
 
 static __inline__ unsigned char SelectLibrary(HashMap *map, const unsigned int *key)
 {

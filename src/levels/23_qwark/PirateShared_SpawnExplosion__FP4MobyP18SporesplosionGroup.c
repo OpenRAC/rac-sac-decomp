@@ -59,8 +59,8 @@ extern SOUND_ASSET_HANDLE D_L23_00340C10;
 extern int rand(void);
 extern void MOBY_GetMobyTargetPos__FPC4MobyP4VEC3bT2(const Moby *moby, VEC3 *out, int predict, int useBone);
 extern void VEC_RotateVec3AroundY__FP4VEC3PC4VEC3f(VEC3 *out, const VEC3 *v, float angle);
-extern int Sporesplosion_Spawn__FPC20SporesplosionEmitterPC19SporesplosionConfigP18SporesplosionGroupUii(const SporesplosionEmitter *emitter, const void *config, SporesplosionGroup *group, unsigned int count, int system);
-extern int EmitParticles__FiPC18DUST_SphereEmitteriff(int system, const DUST_SphereEmitter *emitter, int count, float a, float b);
+extern void Sporesplosion_Spawn__FPC20SporesplosionEmitterPC19SporesplosionConfigP18SporesplosionGroupUii(const SporesplosionEmitter *emitter, const void *config, SporesplosionGroup *group, unsigned int count, int system);
+extern void EmitParticles__FiPC18DUST_SphereEmitteriff(int system, const DUST_SphereEmitter *emitter, int count, float a, float b);
 extern int SOUND_PlayPositionalSound__FRC18SOUND_ASSET_HANDLEPC4VEC3ffbfff(const SOUND_ASSET_HANDLE *sound, const VEC3 *pos, float volume, float pitch, int flag, float a, float b, float c);
 
 static __inline__ float RandomFloat(float low, float high)

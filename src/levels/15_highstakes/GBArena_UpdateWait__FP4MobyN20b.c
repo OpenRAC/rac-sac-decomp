@@ -37,7 +37,7 @@ typedef struct Moby {
 } Moby;
 
 extern unsigned int ArenaWave_GetNextWaveCount__FP4Moby(Moby *self);
-extern int ArenaWave_StartWave__FP4Moby(Moby *self);
+extern void ArenaWave_StartWave__FP4Moby(Moby *self);
 
 /* Runs a wave timer down to one frame and leaves it there; zero means no timer. */
 static __inline__ float CountDown(Moby *wave)

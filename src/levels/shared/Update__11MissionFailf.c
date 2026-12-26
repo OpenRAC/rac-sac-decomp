@@ -65,7 +65,7 @@ extern void CLANK_MissionFailedText__FPv(void *data);
 extern int CALLBACKQUEUE_Register__FP19tCALLBACKQUEUE_DATAPFPv_vPv(tCALLBACKQUEUE_DATA *queue,
     void (*callback)(void *), void *data);
 extern char *GetStr__Fi(int id);
-extern int HUD_PromptShow__FiPcN21i(int slot, char *text, char *b, char *c, int d);
+extern void HUD_PromptShow__FiPcN21i(int slot, char *text, char *b, char *c, int d);
 extern void CLANK_MissionFailedScreenColor__Ff(float amount);
 extern void FADEOVERLAY_Refresh__FUiUcUcUcb(unsigned int color, unsigned char alpha,
     unsigned char layer, unsigned char frames, int force);

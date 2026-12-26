@@ -16,7 +16,7 @@ typedef struct VEC3 {
 } VEC3;
 typedef struct DRAW_RenderContext DRAW_RenderContext;
 
-extern unsigned int g_par_screen_depth;
+extern unsigned int g_par_screen_depth_L01_325414;
 
 extern unsigned int DRAW_GetScreenDepth__FPC4VEC3PC18DRAW_RenderContext(
     VEC3 *pos, DRAW_RenderContext *rctx);
@@ -25,6 +25,6 @@ void PAR_SetGroupCenter__FPC9PAR_GroupPC4VEC3PC18DRAW_RenderContext(
     PAR_Group *group, VEC3 *center, DRAW_RenderContext *rctx)
 {
     (void)group;
-    g_par_screen_depth =
+    g_par_screen_depth_L01_325414 =
         DRAW_GetScreenDepth__FPC4VEC3PC18DRAW_RenderContext(center, rctx);
 }

@@ -58,7 +58,7 @@ extern void CALLBACKQUEUE_Register__FP19tCALLBACKQUEUE_DATAPFPv_vPv(tCALLBACKQUE
                                                                   void *data);
 extern unsigned int GLOBAL_GetFlagBit__FUiUc(unsigned int flag, unsigned char bit);
 extern void GLOBAL_SetFlagBit__FUiUcUc(unsigned int flag, unsigned char value, unsigned char bit);
-extern int HUD_oneLiner__FPCcUi(const char *text, unsigned int id);
+extern void HUD_oneLiner__FPCcUi(const char *text, unsigned int id);
 
 void OperaTicketManager_Update__FP4Mobyf(Moby *self, float dt)
 {

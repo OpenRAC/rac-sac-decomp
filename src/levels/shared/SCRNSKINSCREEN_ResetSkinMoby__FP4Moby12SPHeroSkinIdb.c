@@ -36,10 +36,10 @@ typedef struct {
 } Moby;
 
 extern unsigned char D_L01_00264FE0;
-extern int ANIM_CreateInstance__FPC19GDE_AnimationHeaderUiPP16GDE_SkeletonInfoP13ANIM_Instance(const GDE_AnimationHeader *anims, unsigned int index, GDE_SkeletonInfo **skeleton, ANIM_Instance *instance);
+extern void ANIM_CreateInstance__FPC19GDE_AnimationHeaderUiPP16GDE_SkeletonInfoP13ANIM_Instance(const GDE_AnimationHeader *anims, unsigned int index, GDE_SkeletonInfo **skeleton, ANIM_Instance *instance);
 extern void MOBY_SnapMobyAnim__FP4MobyUif(Moby *moby, unsigned int anim, float t);
 extern int HEROSKIN_BeginLoadSinglePlayerSkin__F12SPHeroSkinIdb(int skin, int async);
-extern int HEROSKIN_EndLoadSinglePlayerSkin__Fv(void);
+extern void HEROSKIN_EndLoadSinglePlayerSkin__Fv(void);
 extern void HEROSKIN_ResetMobyWithNewSkeleton__FP4Moby(Moby *moby);
 
 void SCRNSKINSCREEN_ResetSkinMoby__FP4Moby12SPHeroSkinIdb(Moby *moby, int skin, int apply)

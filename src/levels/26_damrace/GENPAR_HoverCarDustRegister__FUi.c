@@ -12,7 +12,7 @@
  */
 
 extern char D_L26_000F3260[];
-extern int PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(
+extern void PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(
     void *, unsigned int, void *, int, int, int, int);
 extern int PAR_RegisterSystem__FPC10PAR_System(void *);
 

@@ -223,11 +223,11 @@ typedef struct LevelBackup {
 } LevelBackup;
 
 extern UberBOGRef G_UberBOG;
-extern LevelBackup *L_24D44C;
+extern LevelBackup *D_L01_0024D44C;
 
 void LEVEL_RestoreBackupShrubMatrix__FP5Shrub(Shrub *shrub)
 {
-    ShrubBackup *backup = &L_24D44C->shrubs[shrub - G_UberBOG.instance->shrubs];
+    ShrubBackup *backup = &D_L01_0024D44C->shrubs[shrub - G_UberBOG.instance->shrubs];
 
     shrub->mat = backup->mat;
     if (shrub->object != 0) {

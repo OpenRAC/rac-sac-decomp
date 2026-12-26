@@ -8,10 +8,10 @@
  */
 
 struct ChannelGroup;
-extern float L_0F4E20;
-extern struct ChannelGroup *L_141C4C;
-extern struct ChannelGroup *L_141C50;
-extern struct ChannelGroup *L_141C54;
+extern float D_FE_000F4E20;
+extern struct ChannelGroup *D_FE_00141C4C;
+extern struct ChannelGroup *D_FE_00141C50;
+extern struct ChannelGroup *D_FE_00141C54;
 extern int getVolume__Q24FMOD12ChannelGroupPf(struct ChannelGroup *group, float *volume);
 
 float SNDSTREAM_GetGlobalVolume__F11STREAM_TYPE(int type)
@@ -24,14 +24,14 @@ float SNDSTREAM_GetGlobalVolume__F11STREAM_TYPE(int type)
     case 0:
     case 3:
     case 4:
-        scale = 1.0f / L_0F4E20;
-        group = L_141C4C;
+        scale = 1.0f / D_FE_000F4E20;
+        group = D_FE_00141C4C;
         break;
     case 1:
-        group = L_141C50;
+        group = D_FE_00141C50;
         break;
     case 2:
-        group = L_141C54;
+        group = D_FE_00141C54;
         break;
     }
     getVolume__Q24FMOD12ChannelGroupPf(group, &volume);

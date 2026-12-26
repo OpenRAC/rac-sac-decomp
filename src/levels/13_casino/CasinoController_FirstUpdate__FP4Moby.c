@@ -113,7 +113,7 @@ typedef struct CasinoControllerState {
 extern unsigned char D_L13_0025F1D0;
 extern int LEVEL_GetContinuePoint__FP7MATRIX4PUiPUc(MATRIX4 *matrix, unsigned int *id, unsigned char *index);
 extern int CAMERA_ReturnMatrixUpdateCallback__FPfT014CameraSystemIDPv(float *a, float *b, int id, void *arg);
-extern int CAMERA_PushSystemUpdate__F14CameraSystemIDPFPfPf14CameraSystemIDPv_P7MATRIX4Pv(int id, void *fn, void *arg);
+extern void CAMERA_PushSystemUpdate__F14CameraSystemIDPFPfPf14CameraSystemIDPv_P7MATRIX4Pv(int id, void *fn, void *arg);
 extern int GADGET_PlayerHasGadget__FUi(unsigned int gadget);
 extern void CONTROLLER_SetActiveContext__FUi(unsigned int context);
 extern int Navigate_MakeValidPos__FPC8NavigateP4VEC4PbUi(const struct Navigate *navigate,

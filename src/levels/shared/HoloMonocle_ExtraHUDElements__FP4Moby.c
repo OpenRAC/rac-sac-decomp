@@ -127,7 +127,7 @@ extern int GetHeight__17HUD_BoundingBox16(HUD_BoundingBox16 *box);
 extern AglTexture *GetTextureIDUseTxtName__14DrawObjManagerUi(unsigned int hash);
 extern int TEXMGR_GetWidth__FP10AglTexture(AglTexture *texture);
 extern int TEXMGR_GetHeight__FP10AglTexture(AglTexture *texture);
-extern int HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(AglTexture *texture, short x0, short y0, short x1, short y1, unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned int color);
+extern DrawObj *HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(AglTexture *texture, short x0, short y0, short x1, short y1, unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned int color);
 extern void HUD_DrawTextureSimple__FP10AglTexturessUsUsUsUsUsUsUi(AglTexture *texture, short x, short y, unsigned short w, unsigned short h, unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned int color);
 extern void HUD_DrawTexture__FP10AglTexturessUsUsffUiUiUiUif(AglTexture *texture, short x, short y, unsigned short w, unsigned short h, float scaleX, float scaleY, unsigned int color0, unsigned int color1, unsigned int color2, unsigned int color3, float angle);
 extern DrawObj *HUD_DrawRectangleSimpleArea__FssssUi(short x0, short y0, short x1, short y1, unsigned int color);

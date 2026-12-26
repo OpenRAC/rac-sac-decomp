@@ -73,7 +73,7 @@ extern PLAYER *g_pActivePlayer;
 extern const VEC3 G_ZeroVector;
 
 extern void MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int a, int b, int c);
-extern void *SimpleFlame_Spawn__FUiPC4VEC4T1ffUiUifffP7MATRIX414DRAW_BlendModeUi(unsigned int system, const VEC3 *pos,
+extern void SimpleFlame_Spawn__FUiPC4VEC4T1ffUiUifffP7MATRIX414DRAW_BlendModeUi(unsigned int system, const VEC3 *pos,
     const VEC3 *velocity, float drag, float size, unsigned int color, unsigned int colorEnd, float life, float spin,
     float sizeEnd, void *matrix, int blend, unsigned int flags);
 extern void PiggyMeat_Flying__FP4Moby(Moby *self);

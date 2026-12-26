@@ -58,7 +58,7 @@ extern const VEC3 G_UpVector;
 extern float sqrtf(float x);
 extern void MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend, int a, int b,
                                                float start);
-extern int Kingpin_FollowJack__FP4Moby(Moby *moby);
+extern void Kingpin_FollowJack__FP4Moby(Moby *moby);
 
 static __inline__ void Copy(VEC3 *out, const VEC3 *v)
 {

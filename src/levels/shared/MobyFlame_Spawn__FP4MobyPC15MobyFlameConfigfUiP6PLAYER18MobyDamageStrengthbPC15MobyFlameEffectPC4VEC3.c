@@ -68,7 +68,7 @@ extern char _vt$9MobyFlame[];
 
 extern int MobyFlame_CanBurn__FP4Moby(struct Moby *moby);
 extern void MOBY_GetMobyTargetPos__FPC4MobyP4VEC3bT2(struct Moby *moby, VEC3 *out, int predict, int useBone);
-extern int FIRECRACKER_Emit__F28FIRECRACKER_NoSmokeBuiltinIDPC4VEC3(int id, const VEC3 *pos);
+extern void FIRECRACKER_Emit__F28FIRECRACKER_NoSmokeBuiltinIDPC4VEC3(int id, const VEC3 *pos);
 extern void *ACTOR_Emit__FPiP12ACTOR_Troupei(int *ok, ACTOR_Troupe *troupe, int count);
 extern void Spawn__9MobyFlameP4MobyPC15MobyFlameConfigfUiP6PLAYER18MobyDamageStrengthPC15MobyFlameEffect(MobyFlame *self, struct Moby *moby, const MobyFlameConfig *config, float damage, unsigned int flags, struct PLAYER *player, int strength, const MobyFlameEffect *effect);
 

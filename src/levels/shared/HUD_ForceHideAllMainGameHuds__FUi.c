@@ -2,7 +2,7 @@ extern void HUD_HideHealth__FUi(unsigned int player);
 extern void HUD_HideAmmoCounter__FUi(unsigned int player);
 extern void HUD_HideAmmoCounter_R__FUi(unsigned int player);
 extern void HUD_HideBoltCounter__FUi(unsigned int player);
-extern unsigned int HUD_HideOneLiner__FUi(unsigned int player);
+extern void HUD_HideOneLiner__FUi(unsigned int player);
 
 void HUD_ForceHideAllMainGameHuds__FUi(unsigned int player)
 {

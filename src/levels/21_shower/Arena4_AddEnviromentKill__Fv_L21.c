@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g_enviromentKills;
+extern int g_enviromentKills_L21_28D1A0;
 
 void Arena4_AddEnviromentKill__Fv(void)
 {
-    g_enviromentKills++;
+    g_enviromentKills_L21_28D1A0++;
 }

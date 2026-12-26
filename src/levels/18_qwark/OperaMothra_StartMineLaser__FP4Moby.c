@@ -65,7 +65,7 @@ extern const VEC3 D_L18_0024CEE8;
 extern MothraTunable D_L18_00214444;
 extern const Line_Params D_L18_0024CFA0[];
 extern int SOUND_PlayPositionalSound__FRC18SOUND_ASSET_HANDLEPC4VEC3ffbfff(const SOUND_ASSET_HANDLE *h, const VEC3 *pos, float volume, float pitch, int a, float b, float c, float d);
-extern int OperaMothra_GetShootPos__FP4MobyUi(Moby *self, unsigned int index);
+extern void OperaMothra_GetShootPos__FP4MobyUi(Moby *self, unsigned int index);
 extern void Line_Start__FP10Line_GroupiPC4VEC3T2PC11Line_Params(Line_Group *lines, int count, const VEC3 *from, const VEC3 *to, const Line_Params *params);
 
 static __inline__ void AddScaled(VEC3 *out, const VEC3 *base, const VEC3 *dir, float scale)

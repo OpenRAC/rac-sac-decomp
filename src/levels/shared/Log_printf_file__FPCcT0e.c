@@ -11,7 +11,7 @@ typedef char *va_list;
 
 #define va_start(AP, LASTARG) (AP = ((va_list)__builtin_next_arg(LASTARG) - 0x30))
 
-extern const char L_124CC8[];
+extern const char D_FE_00124CC8[];
 
 extern int vsnprintf(char *out, unsigned int size, const char *format, va_list args);
 extern int *HIT_fopen_easy__FPCcT0(const char *path, const char *mode);
@@ -30,7 +30,7 @@ int Log_printf_file__FPCcT0e(const char *path, const char *format, ...)
     va_start(args, format);
     vsnprintf(text, sizeof(text) - 1, format, args);
     text[sizeof(text) - 1] = 0;
-    file = HIT_fopen_easy__FPCcT0(path, L_124CC8);
+    file = HIT_fopen_easy__FPCcT0(path, D_FE_00124CC8);
     if (!file)
         result = 0;
     else {

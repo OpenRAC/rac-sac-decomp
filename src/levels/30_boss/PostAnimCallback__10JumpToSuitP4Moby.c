@@ -51,8 +51,8 @@ extern MATRIX4 *FinalBossFightController_GetKlunkDesiredMatrix__FP4Moby(Moby *co
 extern void MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend, int a, int b,
                                                float start);
 extern void VEC_LookAtUpLeft__FP4VEC3T0PC4VEC3(VEC3 *up, VEC3 *left, const VEC3 *forward);
-extern int Klunk_Moved__FP4Moby(Moby *moby);
-extern int Klunk_UpdateCamera__FP4Moby(Moby *moby);
+extern void Klunk_Moved__FP4Moby(Moby *moby);
+extern void Klunk_UpdateCamera__FP4Moby(Moby *moby);
 
 static __inline__ void Copy(VEC3 *out, const VEC3 *v)
 {

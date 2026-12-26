@@ -22,12 +22,12 @@ typedef struct SphereMesh {
     DRAW_VertexUVPos *verts;
 } SphereMesh;
 
-extern SphereMesh L_214238;
-extern SphereMesh L_21423C;
-extern int L_214240;
+extern SphereMesh D_L18_00214238;
+extern SphereMesh D_L18_0021423C;
+extern int D_L18_00214240;
 
 /* vertex counts */
-extern int L_214244;
+extern int D_L18_00214244;
 
 extern int DRAW_GetSphereVertexCount__Fii(int slices, int stacks);
 extern void *VRAM_Alloc__FUi(unsigned int size);
@@ -69,15 +69,15 @@ void OperaEye_InitType__FP8MobyType(struct MobyType *type)
     int i, count;
 
     count = DRAW_GetSphereVertexCount__Fii(10, 10);
-    AllocVertices(&L_214238.verts, count);
-    DRAW_FormSphere__FP16DRAW_VertexUVPosiiiff(L_214238.verts, count, 10, 10, 0.0f, 1.5707964f);
-    L_214240 = count;
+    AllocVertices(&D_L18_00214238.verts, count);
+    DRAW_FormSphere__FP16DRAW_VertexUVPosiiiff(D_L18_00214238.verts, count, 10, 10, 0.0f, 1.5707964f);
+    D_L18_00214240 = count;
     for (i = 0; i < count; i++) {
-        L_214238.verts[i].u = MapCoord(L_214238.verts[i].x);
-        L_214238.verts[i].v = MapCoord(L_214238.verts[i].y);
+        D_L18_00214238.verts[i].u = MapCoord(D_L18_00214238.verts[i].x);
+        D_L18_00214238.verts[i].v = MapCoord(D_L18_00214238.verts[i].y);
     }
     count = DRAW_GetSphereVertexCount__Fii(10, 10);
-    AllocVertices(&L_21423C.verts, count);
-    DRAW_FormSphere__FP16DRAW_VertexUVPosiiiff(L_21423C.verts, count, 10, 10, 0.0f, 1.5707964f);
-    L_214244 = count;
+    AllocVertices(&D_L18_0021423C.verts, count);
+    DRAW_FormSphere__FP16DRAW_VertexUVPosiiiff(D_L18_0021423C.verts, count, 10, 10, 0.0f, 1.5707964f);
+    D_L18_00214244 = count;
 }

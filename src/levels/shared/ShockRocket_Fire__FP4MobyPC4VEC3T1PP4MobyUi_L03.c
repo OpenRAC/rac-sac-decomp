@@ -47,7 +47,7 @@ extern int D_L03_00296604;
 extern FLASH_EmitterConfig D_L03_00296608;
 extern GadgetData *GADGET_GetData__FUi(unsigned int gadget);
 extern void *PAR_Emit__FPiii(int *count, int system, int wanted);
-extern int ShockRocketShot_Spawn__FP6PLAYERPC4VEC3T1UsP4Mobybff(PLAYER *player, const VEC3 *pos, const VEC3 *direction, unsigned short level, Moby *target, int flag, float power, float charge);
+extern Moby *ShockRocketShot_Spawn__FP6PLAYERPC4VEC3T1UsP4Mobybff(PLAYER *player, const VEC3 *pos, const VEC3 *direction, unsigned short level, Moby *target, int flag, float power, float charge);
 extern void ShockRocket_HasFired__FP4Moby(Moby *moby);
 
 static __inline__ void EmitFlash(int system, const VEC3 *pos, const FLASH_EmitterConfig *config)

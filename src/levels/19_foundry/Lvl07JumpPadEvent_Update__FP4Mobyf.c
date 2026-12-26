@@ -48,7 +48,7 @@ extern void CONTROLLER_SetActiveContext__FUi(unsigned int context);
 extern int HUDHELP_showHelp__FPCciUibT3(const char *text, int id, unsigned int flags, int a3, int a4);
 extern void CAMDRIVER_UpdateCallback__FPfT014CameraSystemIDPv(void);
 extern void CAMERA_ReturnMatrixUpdateCallback__FPfT014CameraSystemIDPv(void);
-extern int CAMERA_BlendToCamera__F14CameraSystemIDPFPfPf14CameraSystemIDPv_P7MATRIX4PvPC7MATRIX4fP20BlendToCameraContext(
+extern void CAMERA_BlendToCamera__F14CameraSystemIDPFPfPf14CameraSystemIDPv_P7MATRIX4PvPC7MATRIX4fP20BlendToCameraContext(
     int system, void (*update)(void), void *data, const MATRIX4 *matrix, float rate,
     struct BlendToCameraContext *context);
 extern void MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int flag1, int flag2, int flag3);

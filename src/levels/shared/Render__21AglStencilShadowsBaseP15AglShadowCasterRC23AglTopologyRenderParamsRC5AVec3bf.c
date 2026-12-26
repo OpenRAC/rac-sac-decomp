@@ -46,7 +46,7 @@ extern AglShadowRenderingElem _21AglStencilShadowsBase$s_shadowRenderingQueue[];
 extern const char D_FE_00129AA8[];  /* "Too many shadow casters in this frame.\n" */
 
 extern void Warn__6ApeLogPCce(const char *format, ...);
-extern int Normalize__4AMtx(AMtx *self);
+extern AMtx *Normalize__4AMtx(AMtx *self);
 
 static __inline__ void CopyMatrix(AMtx *out, const AMtx *in)
 {

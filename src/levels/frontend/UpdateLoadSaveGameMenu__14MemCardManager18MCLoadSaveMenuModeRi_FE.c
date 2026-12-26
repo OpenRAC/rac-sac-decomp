@@ -362,7 +362,7 @@ extern void HUD_DrawRectangleOutline__FsssssUi(short x0, short y0, short x1, sho
 extern void HUD_DrawRectangleSimple__FssUsUsUi(short x, short y, unsigned short w, unsigned short h, unsigned int color);
 extern int HUD_DrawTextureSimple__FP10AglTexturessUsUsUi(AglTexture *texture, short x, short y, unsigned short w, unsigned short h, unsigned int color);
 extern AglTexture *GetFrontEndTextureID__14DrawObjManagerUi(unsigned int id);
-extern int HUD_DrawTextureSimpleArea__FP10AglTexturessssUi(AglTexture *texture, short x0, short y0, short x1, short y1, unsigned int color);
+extern struct DrawObj *HUD_DrawTextureSimpleArea__FP10AglTexturessssUi(AglTexture *texture, short x0, short y0, short x1, short y1, unsigned int color);
 extern const char *GAMELOCDBASE_GetPlanetName__FUi(unsigned int planet);
 extern const char *Make__9ApeStringPCce(const char *format, ...);
 

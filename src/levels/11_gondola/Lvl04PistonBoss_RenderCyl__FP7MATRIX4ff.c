@@ -48,7 +48,8 @@ extern unsigned int D_L11_003CC650;
 extern const UV D_L11_002C61B8;
 extern const UV D_L11_002C61C0;
 
-extern int DRAW_DrawVertices__FPC16DRAW_VertexUVPosUiPC8MATRIX43PC2UVT3UiUiQ216DRAW_ExtMaterial8CullMode(
+struct DrawObj;
+extern struct DrawObj *DRAW_DrawVertices__FPC16DRAW_VertexUVPosUiPC8MATRIX43PC2UVT3UiUiQ216DRAW_ExtMaterial8CullMode(
     const struct DRAW_VertexUVPos *vertices, unsigned int count, const MATRIX43 *matrix, const UV *offset,
     const UV *scale, unsigned int color, unsigned int texture, int cullMode);
 

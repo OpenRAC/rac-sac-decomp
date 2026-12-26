@@ -9,9 +9,9 @@ typedef struct OperaMoby {
     unsigned char state;
 } OperaMoby;
 
-extern OperaMoby *g_lemurVerse;
+extern OperaMoby *g_lemurVerse_L18_214270;
 
 void OperaLemurVerse_End__Fv(void)
 {
-    g_lemurVerse->state = 3;
+    g_lemurVerse_L18_214270->state = 3;
 }

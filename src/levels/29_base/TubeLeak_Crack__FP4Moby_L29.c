@@ -56,7 +56,7 @@ extern void HUDHELP_ForgetHelpWasShown__Fi(int id);
 extern int HUDHELP_showHelp__FPCciUibT3(const char *text, int id, unsigned int flags, int a3, int a4);
 extern int SOUND_IsHandleValid__FUi(unsigned int handle);
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *m, const SOUND_ASSET_HANDLE *h, float vol, float pitch, int b, float dist, unsigned char c, int d);
-extern int GENPAR_UVColorRotVelGravEmit__FiPC30GENPAR_UVColorRotVelGravConfigPC19GENPAR_SphereVolumePC4VEC3iff(int system, const void *config, const GENPAR_SphereVolume *volume, const VEC3 *velocity, int count, float a, float b);
+extern void GENPAR_UVColorRotVelGravEmit__FiPC30GENPAR_UVColorRotVelGravConfigPC19GENPAR_SphereVolumePC4VEC3iff(int system, const void *config, const GENPAR_SphereVolume *volume, const VEC3 *velocity, int count, float a, float b);
 
 /* Shows a help message even when it was shown before. */
 #define SHOW_HELP_AGAIN(text, id) do { \

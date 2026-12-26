@@ -127,7 +127,7 @@ extern void EmitParticles__FiPC17SPARK_ConeEmitteriff(int layer, const SPARK_Con
                                                      int count, float a, float b);
 extern void EmitParticles__FiPC18DUST_SphereEmitteriff(int layer, const DUST_SphereEmitter *emitter,
                                                       int count, float a, float b);
-extern int SparkSpriteNew_EmitNormFlat__FiPC4VEC4T1PC20SpriteFlatEmitParams(
+extern void SparkSpriteNew_EmitNormFlat__FiPC4VEC4T1PC20SpriteFlatEmitParams(
     int layer, const VEC4 *pos, const VEC4 *normal, const struct SpriteFlatEmitParams *params);
 
 static __inline__ void CopyVector(VEC3 *out, const VEC3 *in)

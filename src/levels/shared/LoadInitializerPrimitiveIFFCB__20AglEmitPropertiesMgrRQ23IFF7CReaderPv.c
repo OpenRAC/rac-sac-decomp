@@ -109,7 +109,7 @@ extern const char D_FE_00129568[];
 extern const char D_FE_00129578[];
 extern const char D_FE_00128DD8[];
 extern void *memset(void *dst, int value, unsigned int size);
-extern int Read__Q23IFF7CReaderRUcPCc(void *self, unsigned char *out, const char *name);
+extern void Read__Q23IFF7CReaderRUcPCc(void *self, unsigned char *out, const char *name);
 extern int Read__Q23IFF7CReaderRfPCc(void *self, float *out, const char *name);
 extern int Read__Q23IFF7CReaderRQ23IFF6Float3PCc(void *self, VEC3 *out, const char *name);
 extern void *_Alloc__6ApeMemUi10ApeMemPooli(unsigned int size, int pool, int alignment);

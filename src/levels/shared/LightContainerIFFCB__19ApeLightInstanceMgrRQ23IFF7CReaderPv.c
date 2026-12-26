@@ -73,7 +73,7 @@ static __inline__ void InitFreeList(ApeFreeList *list, const char *name)
 typedef struct CReader CReader;
 extern WorldMgrRef _t12ApeTWorldMgr1Z16ApeLightInstance$s_pInst;
 extern const VMethod _vt$t12ApeTFreeList1Z16ApeLightInstance[];
-extern const char L_133EE8[];
+extern const char D_FE_00133EE8[];
 
 static __inline__ void ConstructTFreeList(ApeFreeList *list, u32 count, const char *name)
 {
@@ -88,7 +88,7 @@ static __inline__ ApeFreeList *GetAllocator(WorldMgr *mgr)
     if (mgr->allocator == 0) {
         ApeFreeList *list = _Alloc__6ApeMemUi10ApeMemPooli(sizeof(ApeFreeList), 0, 16);
 
-        ConstructTFreeList(list, mgr->count, L_133EE8);
+        ConstructTFreeList(list, mgr->count, D_FE_00133EE8);
         mgr->allocator = list;
     }
     return mgr->allocator;

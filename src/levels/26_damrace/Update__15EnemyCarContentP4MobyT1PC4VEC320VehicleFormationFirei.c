@@ -41,7 +41,7 @@ typedef struct Moby {
 } Moby;
 
 struct EnemyCarContent;
-extern const SoundCrossfaderConfig L_2039D0;
+extern const SoundCrossfaderConfig D_L26_002039D0;
 extern void EnemyCar_UpdateNormal__FP4MobyT0PC4VEC3i(Moby *moby, Moby *target, const VEC3 *slot, int index);
 extern void EnemyCar_UpdatePushed__FP4Moby(Moby *moby);
 extern void EnemyCar_UpdateFire__FP4Moby20VehicleFormationFire(Moby *moby, int fire);
@@ -114,5 +114,5 @@ void Update__15EnemyCarContentP4MobyT1PC4VEC320VehicleFormationFirei(struct Enem
     MU_DampedSpringSlerp__FP4QUATPfPC4QUATff(&vars->rotation, &vars->rotationSpeed, &vars->targetRotation, 0.3f, 0.7408182f);
     CopyVec3(&vars->lastPosition, &moby->position);
     speed = Clamp01((vars->speed - 0.41723734f) / 0.35763204f);
-    SoundCrossfader_Update__FP15SoundCrossfaderPC21SoundCrossfaderConfigf(&vars->engineSound, &L_2039D0, speed);
+    SoundCrossfader_Update__FP15SoundCrossfaderPC21SoundCrossfaderConfigf(&vars->engineSound, &D_L26_002039D0, speed);
 }

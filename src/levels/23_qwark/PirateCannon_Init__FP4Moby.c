@@ -194,7 +194,7 @@ extern void ANIM_InitManipulator__FP16ANIM_ManipulatorUiUi(ANIM_Manipulator *man
                                                            unsigned int bone, unsigned int mode);
 extern void ANIM_AddManipulator__FP10ANIM_MixerP16ANIM_Manipulator(ANIM_Mixer *mixer,
                                                                     ANIM_Manipulator *manipulator);
-extern int ENEMYTARGET_GetNextTarget__FPUi(unsigned int *target);
+extern Moby *ENEMYTARGET_GetNextTarget__FPUi(unsigned int *target);
 extern int rand(void);
 extern int GLOBALVARS_IsInReplayMode__Fv(void);
 extern float ENEMYSTATS_GetHealth__FUiUib(unsigned int enemy, unsigned int level, int replay);

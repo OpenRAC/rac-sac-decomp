@@ -14,12 +14,12 @@ typedef struct Moby {
     ZillaVars *vars;
 } Moby;
 
-extern Moby *g_zillaBot;
+extern Moby *g_zillaBot_L05_203554;
 
 void ZillaBot_AlertCapacitorDestroyed__FP4Moby(Moby *moby)
 {
     ZillaVars *vars;
 
-    vars = g_zillaBot->vars;
+    vars = g_zillaBot_L05_203554->vars;
     vars->capacitor = moby;
 }

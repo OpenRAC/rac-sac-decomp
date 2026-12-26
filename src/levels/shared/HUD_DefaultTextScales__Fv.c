@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g;
+extern int g_FE_0FB420;
 
 int *HUD_DefaultTextScales__Fv(void)
 {
-    return &g;
+    return &g_FE_0FB420;
 }

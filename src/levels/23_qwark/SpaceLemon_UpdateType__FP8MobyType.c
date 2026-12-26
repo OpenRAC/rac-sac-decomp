@@ -19,7 +19,7 @@ typedef struct {
 extern int KudzuEye_CanItemUpdate__F19KudzuEyeAttackTypesi(int attack, int index);
 extern struct Trigger *KudzuEye_GetLemonTrigger__Fv(void);
 extern int SpaceLemon_Spawn__FP7Trigger(struct Trigger *trigger);
-extern int KudzuEye_ReleaseLemonTrigger__FP7Trigger(struct Trigger *trigger);
+extern void KudzuEye_ReleaseLemonTrigger__FP7Trigger(struct Trigger *trigger);
 extern float D_L23_0020CB88;
 
 void SpaceLemon_UpdateType__FP8MobyType(MobyType *type)

@@ -87,7 +87,7 @@ extern unsigned char LizardThugMeshGroup_Molotov;
 
 extern int rand(void);
 extern void Arena_UpdateMobyMover__FP4MobyP9MobyMoverT0(Moby *moby, MobyMover *mover, Moby *base);
-extern int Arena_FindMoverMoby__FP4MobyP9MobyMover(Moby *moby, MobyMover *mover);
+extern void Arena_FindMoverMoby__FP4MobyP9MobyMover(Moby *moby, MobyMover *mover);
 extern void Arena1CellDoor_Open__FP4Moby(Moby *door);
 extern void Arena1CellDoor_Close__FP4Moby(Moby *door);
 extern void Arena1CellBridge_Extend__FP4Moby(Moby *bridge);
@@ -100,7 +100,7 @@ extern void Update__13ArenaBehaviorf(EnterPrison *self, float dt);
 extern void MOBY_SetGroupVisibilityMask__FPUsUcb(unsigned short *mask, unsigned char group, int visible);
 extern Moby *ArenaMLP_GetLandingPos__FP4VEC3P4MobyPC4VEC3(VEC3 *out, Moby *zone, const VEC3 *from);
 extern int ArenaMolotovManager_IsTriggerAvailable__FP4Moby(Moby *manager);
-extern int ArenaMolotovManager_FindAvailableTrigger__FP4MobyPiP11TriggerLink(Moby *manager, int *index,
+extern void ArenaMolotovManager_FindAvailableTrigger__FP4MobyPiP11TriggerLink(Moby *manager, int *index,
                                                                             Trigger **trigger);
 extern int ArenaMolotovCocktail_Spawn__FP4MobyP4VEC3T1iP7TriggerT0ibf(Moby *manager, VEC3 *from,
     VEC3 *to, int index, Trigger *trigger, Moby *zone, Moby *target, int flag, float scale);

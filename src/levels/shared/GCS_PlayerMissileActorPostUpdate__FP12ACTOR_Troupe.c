@@ -91,7 +91,7 @@ extern Effect *GCS_FIRECRACKER_Emit__F36GCS_FIRECRACKER_SortedTrailBuiltinIDPC4V
 extern void GCS_PlayerMissileDestroy__FP22GCS_PlayerMissileActor(Particle *p);
 extern void GCSSOUND_Play__F17GCSSOUND_SourceIDPC4VEC3P15GCSSOUND_HandlebT3(int source, const VEC3 *pos, void *sound, unsigned char loop, unsigned char force);
 extern Target *GCSWORLD_FindNearestInCircle__FPC4VEC3fii(const VEC3 *pos, float range, int mask, int want);
-extern int GCSWORLD_CollideSphere__FPfP4VEC3T1PC4VEC3fii(float *range, VEC3 *point, VEC3 *normal, const VEC3 *center, float radius, int filter, int flags);
+extern void *GCSWORLD_CollideSphere__FPfP4VEC3T1PC4VEC3fii(float *range, VEC3 *point, VEC3 *normal, const VEC3 *center, float radius, int filter, int flags);
 extern void GCSWORLD_DamageInSphere__FPC4VEC3fPC11GCS_HitInfoii(const VEC3 *point, float range, const void *hit, int filter, int flags);
 
 static __inline__ float Sqrt(float x)

@@ -252,7 +252,7 @@ typedef struct UberBOG {
 } UberBOG;
 
 extern UberBOG *G_UberBOG;
-extern float L_226B18;
+extern float D_L24_00226B18;
 extern const Sphere *LWMODEL_StaticGetBoundingSphere__FPC12LWMODEL_FilePC10ApeGeomDef(const void *model, const void *geom);
 extern char *LWMODEL_GetInstanceBuffer__Fv(void);
 extern int LWMODEL_GetInstanceSpace__Fv(void);
@@ -309,7 +309,7 @@ void GCS_PlayerMissileActorRender__FP12ACTOR_Troupe(ACTOR_Troupe *self)
                 if (missile->object != 0) {
                     SetVisible__6ApeObjbT1(missile->object, DISPLAY_IsSphereVisible__FPC6Sphere(&bounds), 0);
                     SetObjectMatrix43(missile->object, &missile->matrix);
-                    SetSize(missile, L_226B18);
+                    SetSize(missile, D_L24_00226B18);
                 }
                 if (DISPLAY_IsSphereVisible__FPC6Sphere(&bounds)) {
                     LWMODEL_PackInstance__FP22LWMODEL_PackedInstancePC12LWMODEL_FilePC8MATRIX43Ui(inst, model, &mtx, color);

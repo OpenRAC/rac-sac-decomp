@@ -93,7 +93,7 @@ extern unsigned int CONTROLLER_GetButtonsPressed__FUi(unsigned int pad);
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *moby,
     const struct SOUND_ASSET_HANDLE *sound, float volume, float pitch, int b, float distance,
     unsigned char c, int d);
-extern int Reticle_LockOn__FP7ReticlebPv17ReticleLockOnType(Reticle *reticle, int locked,
+extern void Reticle_LockOn__FP7ReticlebPv17ReticleLockOnType(Reticle *reticle, int locked,
     void *target, int type);
 extern const MATRIX4 *PLAYER_GetAimMatrix__FP6PLAYER(PLAYER *player);
 extern int FIRSTPERSON_IsActive__FP6PLAYER(PLAYER *player);

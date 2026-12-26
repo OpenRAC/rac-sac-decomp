@@ -137,7 +137,8 @@ extern void Update__12StateMachinef(StateMachine *machine, float dt);
 extern void SetActiveState__12StateMachineP5State(StateMachine *machine, State *state);
 extern int TRIGGER_CheckPointInside__FPC7TriggerPC4VEC3(const struct Trigger *trigger, const VEC3 *point);
 extern unsigned int GLOBAL_GetFlagBitU16__FUiUc(unsigned int flag, unsigned char bit);
-extern int VID_MovieRequest__FUibPFPv_vPviT1(unsigned int movie, int a1, void (*finished)(void *), void *data, int a4, int a5);
+struct AglMovie;
+extern struct AglMovie *VID_MovieRequest__FUibPFPv_vPviT1(unsigned int movie, int a1, void (*finished)(void *), void *data, int a4, int a5);
 extern float *CAMERA_ReturnMatrixUpdateCallback__FPfT014CameraSystemIDPv(float *out, float *in, int id, void *arg);
 extern float *CAMDRIVER_UpdateCallback__FPfT014CameraSystemIDPv(float *out, float *in, int id, void *arg);
 extern void CAMERA_BlendToCamera__F14CameraSystemIDPFPfPf14CameraSystemIDPv_P7MATRIX4PvPC7MATRIX4fP20BlendToCameraContext(

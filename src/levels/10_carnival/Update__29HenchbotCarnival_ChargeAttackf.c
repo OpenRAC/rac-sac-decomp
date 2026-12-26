@@ -97,7 +97,8 @@ extern int Navigate_GoToPoint__FP8NavigateP4MobyPC14NavigateParamsUif(Navigate *
 extern void GU_DamageBreakables__FPC7MATRIX4ffUi(const Moby *moby, float radius, float height, unsigned int flags);
 extern int AttackTarget__29HenchbotCarnival_ChargeAttackP4Moby(State *self, Moby *moby);
 extern void ChangeSubstate__29HenchbotCarnival_ChargeAttackUi(State *self, unsigned int substate);
-extern int AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC4 *pos, unsigned int type, int flag);
+struct AudioEvent;
+extern struct AudioEvent *AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC4 *pos, unsigned int type, int flag);
 extern float MobyUtil_GetEnemyAttackDelayCoefficient__Fv(void);
 extern void SetActiveState__12StateMachineP5State(StateMachine *machine, State *state);
 extern int GU_ClampToFloor__FP4VEC3fPfb(VEC4 *position, float height, float *floor, int snap);

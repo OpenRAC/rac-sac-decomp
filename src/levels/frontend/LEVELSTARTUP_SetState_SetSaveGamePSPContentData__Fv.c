@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g_state;
+extern int g_UpdateLoopState;
 
 void LEVELSTARTUP_SetState_SetSaveGamePSPContentData__Fv(void)
 {
-    g_state = 0x32;
+    g_UpdateLoopState = 0x32;
 }

@@ -174,7 +174,7 @@ extern unsigned int *D_L29_0026EFA4;
 extern unsigned char D_L29_0026EF8A;
 extern unsigned int D_L29_0026EF74;
 extern unsigned int *HUD_ParseBoundingBox__FPUiPiN31f(unsigned int *src, int *left, int *top, int *right, int *bottom, float time);
-extern int HUD_DrawRectangleSimpleArea__FssssUi(short left, short top, short right, short bottom, unsigned int color);
+extern DrawObj *HUD_DrawRectangleSimpleArea__FssssUi(short left, short top, short right, short bottom, unsigned int color);
 extern void HUD_SetGuWidgetRenderState__Fv(void);
 extern unsigned int *func_L29_086EF8(unsigned int *data, int texture, int textureId, unsigned int count, int x, int y, int scaleX, int scaleY, int cosine, int sine, int time);
 extern unsigned int *func_L29_086810(unsigned int *data, int texture, int textureId, unsigned int count, int x, int y, int scaleX, int scaleY, int cosine, int sine, int time);

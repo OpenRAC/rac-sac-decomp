@@ -17,7 +17,7 @@ typedef struct tPAUSEMENU tPAUSEMENU;
 
 extern tPAUSEMENU D_L01_003A6350;
 
-extern int HUD_SetGuWidgetRenderState__Fv(void);
+extern void HUD_SetGuWidgetRenderState__Fv(void);
 extern void HUD_DrawScreen__FUiUif(unsigned int screen, unsigned int color, float time);
 extern void HUD_FontSetColor__FUi(unsigned int color);
 extern int HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(unsigned int widget, HUD_BoundingBox16 *box, float time);

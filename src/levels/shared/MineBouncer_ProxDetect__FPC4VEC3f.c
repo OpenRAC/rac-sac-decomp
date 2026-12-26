@@ -10,7 +10,8 @@ typedef struct Vec3 {
     float x, y, z;
 } Vec3;
 
-extern int MOBYCOLL_FindMobyWithSphere__FPC4VEC3fiii25MobyFormCollisionCategoryUi(const Vec3 *pos, float radius, int kind, int a, int b, int c, unsigned int d);
+struct Moby;
+extern struct Moby *MOBYCOLL_FindMobyWithSphere__FPC4VEC3fiii25MobyFormCollisionCategoryUi(const Vec3 *pos, float radius, int kind, int a, int b, int c, unsigned int d);
 
 int MineBouncer_ProxDetect__FPC4VEC3f(const Vec3 *pos, float radius)
 {

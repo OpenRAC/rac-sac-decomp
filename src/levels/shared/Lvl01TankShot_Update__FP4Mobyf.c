@@ -79,7 +79,7 @@ extern const float g_reticle_defaultNormalOffset;
 extern float sqrtf(float x);
 extern int MOBYCOLL_CollideRayWithWorld__FPfP15CollSurfaceInfoPC4VEC3T2fiiiUi(float *outDistance, CollSurfaceInfo *outInfo, const VEC3 *origin, const VEC3 *dir, float length, int flags, int arg7, int arg8, unsigned int arg9);
 extern unsigned int COLOR_Lerp__FUiUif(unsigned int from, unsigned int to, float t);
-extern int Reticle_RenderNormal__FP7ReticlePC4VEC3T1fUi(Reticle *reticle, const VEC3 *pos, const VEC3 *normal, float offset, unsigned int color);
+extern void Reticle_RenderNormal__FP7ReticlePC4VEC3T1fUi(Reticle *reticle, const VEC3 *pos, const VEC3 *normal, float offset, unsigned int color);
 extern void DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi(void (*callback)(const struct DRAW_RenderContext *context, void *arg), void *arg, unsigned int priority);
 extern void Lvl01TankShot_DrawGlow__FPC18DRAW_RenderContextPv(const struct DRAW_RenderContext *context, void *object);
 extern void Lvl01TankShot_Explode__FP4Moby(Moby *self);

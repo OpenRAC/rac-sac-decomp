@@ -27,10 +27,13 @@ typedef struct DryerParams {
 typedef struct DryerState {
     VEC3 home;                  /* 0x00 */
     float height;               /* 0x0C */
-    Moby *enemies[48];          /* 0x10 */
+    Moby *enemies[12];          /* 0x10 */
+    float heights[12];          /* 0x40 */
+    float radii[12];            /* 0x70 */
+    float angles[12];           /* 0xA0 */
     unsigned int enemyCount;    /* 0xD0 */
-    int unk_D4;                 /* 0xD4 */
-    int unk_D8;                 /* 0xD8 */
+    unsigned int suckedCount;   /* 0xD4 */
+    float emitCount;            /* 0xD8 */
     unsigned int burnSound;     /* 0xDC */
     unsigned char deactivated;  /* 0xE0 */
 } DryerState;

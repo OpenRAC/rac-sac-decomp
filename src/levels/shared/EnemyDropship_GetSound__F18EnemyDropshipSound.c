@@ -9,9 +9,9 @@ typedef struct EnemyDropshipSound {
     int b;
 } EnemyDropshipSound;
 
-extern EnemyDropshipSound g_dropshipSounds[];
+extern EnemyDropshipSound g_dropshipSounds_L08_321BD0[];
 
 EnemyDropshipSound *EnemyDropship_GetSound__F18EnemyDropshipSound(int id)
 {
-    return g_dropshipSounds + id;
+    return g_dropshipSounds_L08_321BD0 + id;
 }

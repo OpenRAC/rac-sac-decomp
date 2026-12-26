@@ -6,10 +6,10 @@
  * Ported from OpenRAC/rac5-sm-decomp src/levels/01_pokitaru/LEVEL_01_01AFF8.c.
  */
 
-extern unsigned int g_ob_help_timer;
+extern float g_ob_help_timer;
 extern unsigned int D_L18_002141E4;
 
 void OperaButterfly_ResetType__FP8MobyType(void) {
-    g_ob_help_timer = 0;
+    g_ob_help_timer = 0.0f;
     D_L18_002141E4 = 0;
 }

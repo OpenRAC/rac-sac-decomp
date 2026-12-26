@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern unsigned char g_countessAnimSounds;
+extern unsigned char g_countessAnimSounds_L07_25AF64;
 
 void Countess_EnableAnimSounds__Fb(int enable)
 {
-    g_countessAnimSounds = enable ^ 1;
+    g_countessAnimSounds_L07_25AF64 = enable ^ 1;
 }

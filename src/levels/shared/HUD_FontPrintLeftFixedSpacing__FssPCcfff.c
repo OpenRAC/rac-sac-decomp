@@ -21,10 +21,11 @@ extern int HUD_FontStringLength__FPCc(const char *str);
 extern int LOCDBASE_Utf8ToU32__FPA6_UcPUi(const char *p, unsigned int *used);
 extern struct Col func_FE_028FE0(unsigned char idx, unsigned char sel);
 extern void *GetFontTextureID__14DrawObjManagerUi(unsigned int index);
-extern int HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(void *texture, short x0, short y0, short x1, short y1,
+struct DrawObj;
+extern struct DrawObj *HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(void *texture, short x0, short y0, short x1, short y1,
     unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned int color);
 extern unsigned int GetIconTextureID__14DrawObjManagerUi(unsigned int iconId);
-extern int HUD_DrawTextureSimpleArea__FP10AglTexturessssUi(unsigned int texture, short x0, short y0, short x1, short y1,
+extern struct DrawObj *HUD_DrawTextureSimpleArea__FP10AglTexturessssUi(unsigned int texture, short x0, short y0, short x1, short y1,
     unsigned int color);
 
 static __inline__ int IsColorCode(unsigned char c)

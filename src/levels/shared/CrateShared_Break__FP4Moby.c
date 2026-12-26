@@ -61,7 +61,8 @@ extern char g_identityMatrix[];
 
 extern int rand(void);
 extern void *memset(void *dst, int value, unsigned int size);
-extern int AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, VEC4 *pos, unsigned int e,
+struct AudioEvent;
+extern struct AudioEvent *AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, VEC4 *pos, unsigned int e,
                                               unsigned char f);
 extern void VEC_MulMat4Vec3ZeroW__FP4VEC3PC7MATRIX4PC4VEC3(VEC4 *out, Moby *m, VEC4 *v);
 extern void GENPAR_CrateSmokeOuterEmit__FiPC28GENPAR_CrateSmokeOuterConfigPC18GENPAR_PointVolumePC4VEC3iff(

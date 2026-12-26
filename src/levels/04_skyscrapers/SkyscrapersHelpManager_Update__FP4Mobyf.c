@@ -42,7 +42,7 @@ extern int HUDHELP_PretendHelpWasShown__Fi(int id);
 extern void HUDHELP_showHelp__FPCciUibT3(const char *text, int id, unsigned int flags, int a3, int a4);
 extern int GAMETARGET_CheckInsideTrigger__FPC7Trigger(const void *trigger);
 extern int CAMDRIVER_GetFramesSinceInput__Fv(void);
-extern int HUD_oneLiner__FPCcUi(const char *text, unsigned int id);
+extern void HUD_oneLiner__FPCcUi(const char *text, unsigned int id);
 extern void GLOBAL_SetFlagBit__FUiUcUc(unsigned int index, unsigned char value, unsigned char bit);
 
 #define SHOW_HELP(text, id) \

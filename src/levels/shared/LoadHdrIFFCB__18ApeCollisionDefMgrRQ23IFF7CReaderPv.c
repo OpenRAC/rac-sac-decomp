@@ -49,7 +49,7 @@ typedef struct ApeCollisionDef {
 
 extern void *memset(void *dst, int value, u32 size);
 extern void *_Alloc__6ApeMemUi10ApeMemPooli(u32 size, int pool, int align);
-extern int Read__Q23IFF7CReaderRUcPCc(CReader *reader, unsigned char *value, const char *name);
+extern void Read__Q23IFF7CReaderRUcPCc(CReader *reader, unsigned char *value, const char *name);
 extern int Read__Q23IFF7CReaderRUiPCc(CReader *reader, u32 *value, const char *name);
 extern int Read__Q23IFF7CReaderRA31_cPCc(CReader *reader, char (*value)[31], const char *name);
 extern int Read__Q23IFF7CReaderRQ23IFF6Float3PCc(CReader *reader, Float3 *value, const char *name);

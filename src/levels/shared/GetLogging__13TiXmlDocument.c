@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern unsigned char g_logging;
+extern unsigned char g_logging_FE_13F548;
 
 unsigned char GetLogging__13TiXmlDocument(void)
 {
-    return g_logging;
+    return g_logging_FE_13F548;
 }

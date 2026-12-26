@@ -38,7 +38,8 @@ extern void HUD_DrawScreen__FUiUif(unsigned int screen, unsigned int color, floa
 extern int HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(unsigned int widget, HUD_BoundingBox16 *box, float z);
 extern void HUD_DrawWidget3d__FUiUciifffUif(unsigned int widget, unsigned char a, int b, int c, float sx, float sy,
     float z, unsigned int color, float w);
-extern int HUD_DrawRectangleSimpleArea__FssssUi(short x0, short y0, short x1, short y1, unsigned int color);
+struct DrawObj;
+extern struct DrawObj *HUD_DrawRectangleSimpleArea__FssssUi(short x0, short y0, short x1, short y1, unsigned int color);
 extern void HUD_DrawRectangleArea__FssssffUiUiUiUif(short x0, short y0, short x1, short y1, float sx, float sy,
     unsigned int c0, unsigned int c1, unsigned int c2, unsigned int c3, float z);
 extern float ceilf(float value);

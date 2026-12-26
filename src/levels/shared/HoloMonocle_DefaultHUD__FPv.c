@@ -27,7 +27,8 @@ extern tFontPrintWindowData D_L01_003B1DB8;
 extern tFontPrintWindowData D_L01_003B1E10;
 
 extern AglTexture *GetTextureIDUseTxtName__14DrawObjManagerUi(unsigned int hash);
-extern int HUD_DrawTextureSimpleArea__FP10AglTexturessssUi(AglTexture *texture, short left, short top, short right, short bottom, unsigned int color);
+struct DrawObj;
+extern struct DrawObj *HUD_DrawTextureSimpleArea__FP10AglTexturessssUi(AglTexture *texture, short left, short top, short right, short bottom, unsigned int color);
 extern void HoloMonocle_ResetDetailTextBox__FP4Mobyb(Moby *moby, int hide);
 extern void HUD_FontPrintWindowInitAutoScroll__FP20tFontPrintWindowData(tFontPrintWindowData *window);
 extern void HoloMonocle_ExtraHUDElements__FP4Moby(Moby *moby);

@@ -9,10 +9,10 @@ typedef struct CensorBar {
     int active;
 } CensorBar;
 
-extern char g_censorCount[];
+extern char g_censorCount_L21_28F1D4[];
 
 void KillEffect__9CensorBarP4Moby(CensorBar *self)
 {
     self->active = 0;
-    *(int *)g_censorCount = *(int *)g_censorCount - 1;
+    *(int *)g_censorCount_L21_28F1D4 = *(int *)g_censorCount_L21_28F1D4 - 1;
 }

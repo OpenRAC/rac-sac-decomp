@@ -42,7 +42,7 @@ extern MATRIX43 D_L24_003A3078;
 extern const GCSLASER_Type g_gcslancer_laser_type;
 extern float sqrtf(float x);
 extern void GCSENEMY_IdentityMotorUpdate__FP8MATRIX43P26GCSENEMY_MotorInstanceDataf(MATRIX43 *matrix, void *data, float dt);
-extern int GCSENEMY_MotorBlendActive__FP14GCSENEMY_MotorPFP8MATRIX43P26GCSENEMY_MotorInstanceDataf_vf(GCSENEMY_Motor *motor,
+extern char *GCSENEMY_MotorBlendActive__FP14GCSENEMY_MotorPFP8MATRIX43P26GCSENEMY_MotorInstanceDataf_vf(GCSENEMY_Motor *motor,
     void (*update)(MATRIX43 *, void *, float), float rate);
 extern void GCSLANCER_GetFacingMatrix__FP7MATRIX3PC4VEC3(MATRIX3 *m, const VEC3 *dir);
 extern void GCSLANCER_GetStrafeTarget__FP4VEC3PC4VEC3PC16GCSLANCER_Config(VEC3 *target, const VEC3 *from, const GCSLANCER_Config *config);

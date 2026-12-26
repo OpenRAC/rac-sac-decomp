@@ -16,12 +16,12 @@ struct CHEAT_TABLE {
     unsigned int active_cheats;
 };
 
-extern CHEAT_TABLE *CHEAT_table;
+extern CHEAT_TABLE *pGV;
 
 unsigned int CHEAT_IsActive__FUi(unsigned int cheat_number)
 {
     unsigned int mask;
 
     mask = 1u << cheat_number;
-    return (CHEAT_table->active_cheats & mask) != 0;
+    return (pGV->active_cheats & mask) != 0;
 }

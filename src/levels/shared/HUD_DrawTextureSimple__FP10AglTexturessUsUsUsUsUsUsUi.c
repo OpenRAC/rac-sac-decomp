@@ -8,7 +8,8 @@
 
 typedef struct AglTexture AglTexture;
 
-extern int HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(
+struct DrawObj;
+extern struct DrawObj *HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(
     AglTexture *texture, short left, short top, short right, short bottom, unsigned short u0,
     unsigned short v0, unsigned short u1, unsigned short v1, unsigned int color);
 

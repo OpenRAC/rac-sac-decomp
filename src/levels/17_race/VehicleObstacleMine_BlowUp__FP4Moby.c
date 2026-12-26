@@ -28,7 +28,7 @@ typedef struct Moby {
 
 extern SOUND_ASSET_HANDLE g_l06rSoundHandle[];
 extern int SOUND_PlayPositionalSound__FRC18SOUND_ASSET_HANDLEPC4VEC3ffbfff(const SOUND_ASSET_HANDLE *h, const VEC3 *pos, float volume, float pitch, int a, float b, float c, float d);
-extern int VehicleObstacleMineShared_ExplosionStart__FP4MobyPC4VEC3(Moby *moby, const VEC3 *pos);
+extern void VehicleObstacleMineShared_ExplosionStart__FP4MobyPC4VEC3(Moby *moby, const VEC3 *pos);
 
 static __inline__ SOUND_ASSET_HANDLE *Sound(int i)
 {

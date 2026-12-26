@@ -57,7 +57,7 @@ extern void Create__11ApeFreeListUiUiP12ApeAllocatorb(ApeFreeList *self, unsigne
 extern ChunkDesc *GetFirstObject__t12ApeTFreeList1ZQ23IFF9ChunkDesc(ApeFreeList *self);
 extern ChunkDesc *GetNextObject__t12ApeTFreeList1ZQ23IFF9ChunkDescPQ23IFF9ChunkDesc(ApeFreeList *self,
                                                                                 ChunkDesc *desc);
-extern int Warn__6ApeLogPCce(const char *format, ...);
+extern void Warn__6ApeLogPCce(const char *format, ...);
 extern ChunkHeader *OpenChunk__Q23IFF7CReader(CReader *self);
 extern int CloseChunk__Q23IFF7CReader(CReader *self);
 extern int GetBytesLeftInChunk__CQ23IFF7CReader(const CReader *self);

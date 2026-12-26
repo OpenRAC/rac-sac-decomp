@@ -14,9 +14,9 @@ typedef struct DamCtrl {
     DamFields *fields;
 } DamCtrl;
 
-extern DamCtrl *g_damController;
+extern DamCtrl *g_damController_L27_20B730;
 
 void *DamController_GetPillController__Fv(void)
 {
-    return g_damController->fields->pillController;
+    return g_damController_L27_20B730->fields->pillController;
 }

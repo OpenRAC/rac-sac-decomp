@@ -85,7 +85,7 @@ extern void HUD_ShowHealth__Fi(int frames);
 extern int Clank_GetBestBounceLand__FP17MU_ParabolaConfigP4VEC3P5CLANKf(MU_ParabolaConfig *config, VEC3 *land, PLAYER *clank, float time);
 extern void PLAYER_SetMatrix__FP6PLAYERPC7MATRIX4(PLAYER *player, const MATRIX4 *matrix);
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *moby, const SoundHandle *sound, float volume, float pitch, int follow, float distance, unsigned char group, int loop);
-extern Moby *MobyFlame_Spawn__FP4MobyPC15MobyFlameConfigfUiP6PLAYER18MobyDamageStrengthbPC15MobyFlameEffectPC4VEC3(Moby *moby, const MobyFlameConfig *config, float damage, unsigned int flags, PLAYER *owner, int strength, int attach, const MobyFlameEffect *effect, const VEC3 *offset);
+extern void MobyFlame_Spawn__FP4MobyPC15MobyFlameConfigfUiP6PLAYER18MobyDamageStrengthbPC15MobyFlameEffectPC4VEC3(Moby *moby, const MobyFlameConfig *config, float damage, unsigned int flags, PLAYER *owner, int strength, int attach, const MobyFlameEffect *effect, const VEC3 *offset);
 extern void MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend, int a, int b, float start);
 extern VEC3 *MU_Parabola__FP17MU_ParabolaConfigf(MU_ParabolaConfig *config, float time);
 

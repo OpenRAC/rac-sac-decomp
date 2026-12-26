@@ -121,7 +121,7 @@ extern float acosf(float x);
 extern float cosf(float x);
 extern float sqrtf(float x);
 extern Particle *PAR_Emit__FPiii(int *granted, int emitter, int wanted);
-extern int SimpleSpark_Spawn__FUcPC4VEC4T1fffUiUiffUcfUcb(int kind, const VEC4 *pos, const VEC4 *velocity, float size, float startScale, float endScale,
+extern void SimpleSpark_Spawn__FUcPC4VEC4T1fffUiUiffUcfUcb(int kind, const VEC4 *pos, const VEC4 *velocity, float size, float startScale, float endScale,
                                                           unsigned int startColor, unsigned int endColor, float drag, float life, int fade, float spin,
                                                           int flag, int force);
 

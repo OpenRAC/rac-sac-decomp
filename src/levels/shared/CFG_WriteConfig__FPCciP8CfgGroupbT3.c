@@ -46,7 +46,7 @@ extern int HIT_fclose__FPi(int *file);
 extern const char *func_FE_041088(const char *line);
 extern int func_FE_0410C8(const char *line);
 extern int CFG_MatchTextLine__FPCcPcG8CfgGroup(const char *line, char *groupName, CfgGroup group);
-extern int CFG_WriteField__FPcR8CfgField(char *text, CfgField *field);
+extern void CFG_WriteField__FPcR8CfgField(char *text, CfgField *field);
 
 static __inline__ void *Allocate(unsigned int size)
 {

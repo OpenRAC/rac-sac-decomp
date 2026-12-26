@@ -52,7 +52,7 @@ extern unsigned char GLOBAL_GetFlag__FUiUc(unsigned int index, unsigned char mas
 extern void GLOBAL_SetFlag__FUiUcUc(unsigned int id, unsigned char value, unsigned char mask);
 extern void *memset(void *dst, int value, u32 size);
 extern void GLOBALVARS_CompressedFogInit__Fb(unsigned char enable);
-extern int GLOBALVARS_PlayerHasWonGame__Fv(void);
+extern void GLOBALVARS_PlayerHasWonGame__Fv(void);
 
 void GLOBALVARS_SetReplay__Fv(void)
 {

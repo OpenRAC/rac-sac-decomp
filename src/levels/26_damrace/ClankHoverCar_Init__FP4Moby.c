@@ -46,7 +46,7 @@ typedef struct Moby {
 extern const char _vt$20ClankHoverCarContent[];
 extern const char D_L26_00203610[];
 extern const char D_L26_003367B0[];
-extern int ClankVehicleHover_Init__FP4MobyPC23ClankVehicleHoverConfig(Moby *moby, const void *config);
+extern void ClankVehicleHover_Init__FP4MobyPC23ClankVehicleHoverConfig(Moby *moby, const void *config);
 extern void ClankHoverCar_PostAnimCallback__FP4Moby(Moby *moby);
 extern void Level09RaceSound_Init__Fv(void);
 

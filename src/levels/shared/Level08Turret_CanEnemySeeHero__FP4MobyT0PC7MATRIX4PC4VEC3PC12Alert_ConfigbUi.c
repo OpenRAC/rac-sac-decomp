@@ -31,7 +31,7 @@ extern const VEC4 D_L22_002BB1F0;
 
 extern void VEC_MulMat4Vec4__FP4VEC4PC7MATRIX4PC4VEC4(VEC4 *out, const MATRIX4 *m, const VEC4 *v);
 extern Moby *ENEMYTARGET_GetTargetMoby__FUi(unsigned int index);
-extern int MOBY_GetMobyTargetPos__FPC4MobyP4VEC4bT2(const Moby *moby, VEC4 *pos, int a, int b);
+extern void MOBY_GetMobyTargetPos__FPC4MobyP4VEC4bT2(const Moby *moby, VEC4 *pos, int a, int b);
 extern int Alert_CanEnemySeeHeroDefault__FP4MobyT0PC7MATRIX4PC4VEC3PC12Alert_ConfigbUi(
     Moby *enemy, Moby *alert, const MATRIX4 *eye, const VEC3 *pos, const Alert_Config *config,
     int flag, unsigned int mask);

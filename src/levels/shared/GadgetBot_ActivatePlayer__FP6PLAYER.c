@@ -81,7 +81,7 @@ extern ActiveBot D_L04_00289A14;
 extern GBP_PlayerData D_L04_003D2638;
 extern ActivePlayer g_pActivePlayer;
 
-extern int HUD_SetMainHudMode__F16eHUD_MAINHUDMODEUi(int mode, unsigned int flags);
+extern void HUD_SetMainHudMode__F16eHUD_MAINHUDMODEUi(int mode, unsigned int flags);
 extern void HUD_SetMaxHealth__Ff(float health);
 extern void HUD_SetCurrentHealth__Ff(float health);
 extern void GadgetBot_ResetPlayerData__FP14GBP_PlayerDataP4Moby(GBP_PlayerData *data, Moby *moby);

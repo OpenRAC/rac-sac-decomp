@@ -55,7 +55,7 @@ extern const char D_L17_0032CDB0[];
 extern const char D_L17_0022F240[];
 extern const SoundCrossfaderConfig D_L17_001FA058;
 extern SoundHandle g_l06rSoundHandle[];
-extern int ClankVehicleHover_Init__FP4MobyPC23ClankVehicleHoverConfig(Moby *moby, const void *config);
+extern void ClankVehicleHover_Init__FP4MobyPC23ClankVehicleHoverConfig(Moby *moby, const void *config);
 extern void ClankHoverBoat_PostAnimCallback__FP4Moby(Moby *moby);
 extern void BoatSpray_Reset__FP9BoatSpray(void *spray);
 extern void BoatTrail_Init__FP9BoatTrailPC15BoatTrailConfig(void *trail, const void *config);

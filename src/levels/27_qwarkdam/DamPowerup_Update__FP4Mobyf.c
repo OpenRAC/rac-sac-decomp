@@ -95,7 +95,7 @@ extern void DamPill_SpawnGroup__FbPC4VEC3(int big, const VEC3 *pos);
 extern void DamLawnmower_Activate__FP7MATRIX4(MATRIX4 *m);
 extern void MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int flag1, int flag2, int flag3);
 extern void DamPowerup_Draw__FPC18DRAW_RenderContextPv(const struct DRAW_RenderContext *context, void *arg);
-extern int DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi(void (*draw)(const struct DRAW_RenderContext *, void *), void *arg, unsigned int order);
+extern void DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi(void (*draw)(const struct DRAW_RenderContext *, void *), void *arg, unsigned int order);
 
 static __inline__ void VEC_Copy(VEC3 *out, const VEC3 *v)
 {

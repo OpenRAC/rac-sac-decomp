@@ -24,7 +24,7 @@ extern tGAMEMAP_Memory GAMEMAP_g_Memory;
 extern int GAMEMAP_IsMapValid__Fv(void);
 extern int GADGET_PlayerHasGadget__FUi(unsigned int gadget);
 extern int GAMEMAP_GetFogPixel__FUsUs(unsigned short x, unsigned short y);
-extern int GAMEMAP_SetMapPixelTexture__FUsUsUi17eGAMEMAP_MAP_TYPE(unsigned short x, unsigned short y,
+extern void GAMEMAP_SetMapPixelTexture__FUsUsUi17eGAMEMAP_MAP_TYPE(unsigned short x, unsigned short y,
                                                                 unsigned int color, int type);
 
 enum {

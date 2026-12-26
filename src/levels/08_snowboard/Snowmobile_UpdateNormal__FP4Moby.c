@@ -72,7 +72,7 @@ extern const SoundCrossfaderConfig D_L08_001F0698;
 extern float ClankVehicle_GetYaw__FPC4Moby(const Moby *m);
 extern float ClankVehicle_GetSpeed__FPC4Moby(const Moby *m);
 extern int VehicleObstacle_ReactToObstacles__FP4VEC3PPC4MobyPC4VEC3UiT0(VEC3 *goal, const Moby **hit, const VEC3 *dir, unsigned int mask, VEC3 *extra);
-extern int VehicleObstacle_AvoidMustGoObstacle__FPC4MobyP4VEC3(const Moby *obstacle, VEC3 *pos);
+extern void VehicleObstacle_AvoidMustGoObstacle__FPC4MobyP4VEC3(const Moby *obstacle, VEC3 *pos);
 extern void VehicleEnemy_Update__FP4MobyP4VEC3PC4VEC3fbPC18VehicleEnemyConfig(Moby *m, VEC3 *look, const VEC3 *goal, float yaw, int avoid, const VehicleEnemyConfig *c);
 extern void Snowmobile_Ignore__FP4Mobyb(Moby *m, int ignore);
 extern int Vehicle_UpdateCollision__FP4MobyPC13VehicleConfigPb(Moby *m, const VehicleConfig *c, unsigned char *hit);

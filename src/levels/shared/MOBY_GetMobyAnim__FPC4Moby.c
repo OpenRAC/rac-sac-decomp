@@ -6,7 +6,7 @@
 
 typedef struct Anim {
     char pad[0xC4];
-    void *current;
+    int current;                    /* 0xC4: number of the animation */
 } Anim;
 
 typedef struct Moby {
@@ -14,10 +14,10 @@ typedef struct Moby {
     Anim *anim;
 } Moby;
 
-void *MOBY_GetMobyAnim__FPC4Moby(const Moby *self)
+int MOBY_GetMobyAnim__FPC4Moby(const Moby *self)
 {
     Anim *anim;
-    void *current;
+    int current;
 
     current = 0;
     anim = self->anim;

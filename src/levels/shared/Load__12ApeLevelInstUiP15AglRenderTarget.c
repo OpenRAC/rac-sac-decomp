@@ -28,7 +28,7 @@ typedef struct LevelDefMap {
 
 extern LevelDefMap _11ApeLevelDef$s_levelDef;
 extern int FindIndex__t10ApeTBinMap2ZUiZP11ApeLevelDefRCUiRi(LevelDefMap *map, const unsigned int *key, int *index);
-extern int Load__12ApeLevelInstP11ApeLevelDefP15AglRenderTarget(ApeLevelInst *self, ApeLevelDef *def, AglRenderTarget *target);
+extern void Load__12ApeLevelInstP11ApeLevelDefP15AglRenderTarget(ApeLevelInst *self, ApeLevelDef *def, AglRenderTarget *target);
 
 /* Makes the entry with this key the current one; false when there is none. */
 static __inline__ unsigned char Select(LevelDefMap *map, const unsigned int *key)

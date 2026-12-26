@@ -19,7 +19,7 @@ typedef struct {
     ActorInfo *info;
 } Actor;
 
-extern int SOUND_StopPositionalSound__FUib(int entry, int enabled);
+extern void SOUND_StopPositionalSound__FUib(int entry, int enabled);
 
 void WindWall_Term__FP4Moby(void *context)
 {

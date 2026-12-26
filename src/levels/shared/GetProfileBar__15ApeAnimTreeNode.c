@@ -4,11 +4,11 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int *g_profileBar;
+extern int *_15ApeAnimTreeNode$s_profileBar;
 
 int *GetProfileBar__15ApeAnimTreeNode(void)
 {
-    if (g_profileBar == 0)
-        g_profileBar = 0;
-    return g_profileBar;
+    if (_15ApeAnimTreeNode$s_profileBar == 0)
+        _15ApeAnimTreeNode$s_profileBar = 0;
+    return _15ApeAnimTreeNode$s_profileBar;
 }

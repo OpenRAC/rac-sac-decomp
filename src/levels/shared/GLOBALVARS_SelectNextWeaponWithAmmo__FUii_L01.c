@@ -41,7 +41,8 @@ typedef struct GadgetData {
 extern GlobalVars *pGV;
 extern PLAYER *g_pActivePlayer;
 extern int GLOBALVARS_FindWhichSlotGadgetIsIn__FUi(unsigned int gadget);
-extern int GADGET_IsWeapon__FUi(unsigned int gadget);
+struct GadgetInfo;
+extern struct GadgetInfo *GADGET_IsWeapon__FUi(unsigned int gadget);
 extern int GADGET_WeaponUsesAmmo__FUi(unsigned int gadget);
 extern GadgetData *GADGET_GetData__FUi(unsigned int gadget);
 

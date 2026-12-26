@@ -51,9 +51,9 @@ extern NavigateParams *ExpatShared_GetNavParamsStrafe__Fv(void);
 extern float GU_RotateTowardsTarget__FP7MATRIX4PfT1UiRC12SpringParams(Moby *matrix, float *speed, float *angle, unsigned int flags, const SpringParams *spring);
 extern int Navigate_GoToPointStrafe__FP8NavigateP4VEC4P4VEC2PC14NavigateParamsUi(Navigate *navigate, VEC4 *pos, VEC2 *strafe, const NavigateParams *params, unsigned int flags);
 extern void GU_DamageBreakables__FPC7MATRIX4ffUi(const Moby *moby, float radius, float height, unsigned int flags);
-extern int ChangeSubstate__24ExpatGuardState_EngagingUi(ExpatGuardState_Engaging *self, unsigned int substate);
-extern int ExpatGuard_Moved__FP4Moby(Moby *moby);
-extern int ExpatGuard_UpdateStrafeAnimations__FP4Moby(Moby *moby);
+extern void ChangeSubstate__24ExpatGuardState_EngagingUi(ExpatGuardState_Engaging *self, unsigned int substate);
+extern void ExpatGuard_Moved__FP4Moby(Moby *moby);
+extern void ExpatGuard_UpdateStrafeAnimations__FP4Moby(Moby *moby);
 
 static __inline__ void SetVec2(VEC2 *v, float x, float y)
 {

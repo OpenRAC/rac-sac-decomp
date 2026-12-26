@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern float g_height;
+extern float g_height_L01_2D5C2C;
 
 float CAMDRIVER_GetHeight__Fv(void)
 {
-    return g_height;
+    return g_height_L01_2D5C2C;
 }

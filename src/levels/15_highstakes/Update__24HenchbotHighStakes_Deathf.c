@@ -54,7 +54,8 @@ typedef struct SoundParams {
 extern LaunchAnims D_L15_002982E8;
 extern SoundParams D_L15_00298348;
 extern int Launch_AnimUpdate__FP6LaunchP4MobyfPUcG11LaunchAnims(Launch *launch, Moby *moby, float speed, unsigned char *phase, LaunchAnims anims);
-extern int AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *position, unsigned int sound, int flag);
+struct AudioEvent;
+extern struct AudioEvent *AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *position, unsigned int sound, int flag);
 extern void HenchbotShared_Explode__FP4Moby(Moby *moby);
 extern void MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int a, int b, int c);
 

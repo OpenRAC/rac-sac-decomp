@@ -28,9 +28,9 @@ typedef struct Moby {
 extern void CAMDRIVER_SetCollision__FbN20(int a, int b, int c);
 extern unsigned int CONTROLLER_GetButtonsPressedWithAnalog__FUi(unsigned int port);
 extern const VEC3 *GAMETARGET_GetTargetPos__Fv(void);
-extern int CAMDRIVER_SetTargetPos__FPC4VEC3bfP15ApeGeomInstance(const VEC3 *pos, int flag, float time, void *instance);
-extern int MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int a, int b, int c);
-extern int PLAYER_SetUserCam__Fb(int on);
+extern void CAMDRIVER_SetTargetPos__FPC4VEC3bfP15ApeGeomInstance(const VEC3 *pos, int flag, float time, void *instance);
+extern void MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int a, int b, int c);
+extern void PLAYER_SetUserCam__Fb(int on);
 
 void InitialCamera_Update__FP4Mobyf(Moby *self, float dt)
 {

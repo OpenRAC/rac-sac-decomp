@@ -87,7 +87,7 @@ extern const char D_FE_001174E8[];
 extern void Warn__6ApeLogPCce(const char *format, ...);
 extern int FindIndex__t10ApeTBinMap2ZUiZP15SOUND_SoundBankRCUiRi(BankMap *self, const u32 *key, int *result);
 extern int Process__Q23IFF7CReaderPv(CReader *reader, void *object);
-extern int Read__Q23IFF7CReaderRUcPCc(CReader *reader, unsigned char *value, const char *name);
+extern void Read__Q23IFF7CReaderRUcPCc(CReader *reader, unsigned char *value, const char *name);
 extern int Read__Q23IFF7CReaderRScPCc(CReader *reader, signed char *value, const char *name);
 extern u32 Read__Q23IFF7CReaderPvUi(CReader *reader, void *data, u32 size);
 extern u32 GetChunkSize__CQ23IFF7CReader(const CReader *reader);

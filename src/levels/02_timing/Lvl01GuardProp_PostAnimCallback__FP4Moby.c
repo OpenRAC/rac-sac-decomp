@@ -113,13 +113,13 @@ typedef struct DrawObjManagerRef {
 extern unsigned char g_cam_HasBeenUpdated;
 extern MATRIX4 g_cam_worldMat;
 extern DrawObjManagerRef _14DrawObjManager$s_singletonInstance;
-extern const VEC3 L_2498E0;
-extern const FloatRange L_2498F0;
-extern const SpotlightParams L_212098;
-extern const int L_247B28;
-extern int L_2C1B20;
-extern float L_3471A0;
-extern int L_3471A4;
+extern const VEC3 D_L02_002498E0;
+extern const FloatRange D_L02_002498F0;
+extern const SpotlightParams D_L02_00212098;
+extern const int D_L02_00247B28;
+extern int D_L02_002C1B20;
+extern float D_L02_003471A0;
+extern int D_L02_003471A4;
 extern int rand(void);
 extern float sqrtf(float x);
 extern int MOBY_GetMobyAnim__FPC4Moby(const Moby *moby);
@@ -273,21 +273,21 @@ void Lvl01GuardProp_PostAnimCallback__FP4Moby(Moby *self)
         unsigned int material;
         unsigned int i;
         int dimmest;
-        const int *range = &L_247B28;
+        const int *range = &D_L02_00247B28;
 
         MOBY_GetBoneWorldMatrix__FPC4MobyP7MATRIX4UibT3(self, &hand, 14, 1, 0);
-        TransformPoint(&matrix.pos, &hand, &L_2498E0);
+        TransformPoint(&matrix.pos, &hand, &D_L02_002498E0);
         PointAhead(&target, &matrix.pos, &self->matrix.forward, 6.0f);
         Subtract(&matrix.forward, &target, &matrix.pos);
         Normalize(&matrix.forward);
         LookAt(&matrix);
         if (state->light == 0) {
-            state->light = Spotlight_Create__FPC8MATRIX43PC15SpotlightParams(&matrix, &L_212098);
+            state->light = Spotlight_Create__FPC8MATRIX43PC15SpotlightParams(&matrix, &D_L02_00212098);
         } else {
             Spotlight_UpdateMatrix__FP9SpotlightPC8MATRIX43(state->light, &matrix);
         }
         material = DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(
-            16, L_2C1B20, 0, 0, 1, 1, 0, 3, 10, 0);
+            16, D_L02_002C1B20, 0, 0, 1, 1, 0, 3, 10, 0);
         if (GetCameraMatrix() == 0) {
             return;
         }
@@ -307,17 +307,17 @@ void Lvl01GuardProp_PostAnimCallback__FP4Moby(Moby *self)
             float length;
             float radius;
 
-            size = RandomRange(&L_2498F0);
+            size = RandomRange(&D_L02_002498F0);
             DRAW_Draw2DRotatedCard__FPC4VEC3UiffUifi(&light->pos, material, size, size, color, angle, 200);
-            size = RandomRange(&L_2498F0);
+            size = RandomRange(&D_L02_002498F0);
             DRAW_Draw2DRotatedCard__FPC4VEC3UiffUifi(&light->pos, material, size, size, color, angle, 200);
 
             length = Spotlight_GetLength__FP9Spotlight(state->light);
-            if (!L_3471A4) {
-                L_3471A0 = Spotlight_GetParams__FP9Spotlight(state->light)->tangent;
-                L_3471A4 = 1;
+            if (!D_L02_003471A4) {
+                D_L02_003471A0 = Spotlight_GetParams__FP9Spotlight(state->light)->tangent;
+                D_L02_003471A4 = 1;
             }
-            radius = length * L_3471A0;
+            radius = length * D_L02_003471A0;
             if (DRAW_DrawCone__FifPC8MATRIX43UiUifb(16, radius, light, 0xFFFFFFFF, material, Min(length, 25.0f), 0)) {
                 unsigned int coneColor = color + 0x60000000;
 

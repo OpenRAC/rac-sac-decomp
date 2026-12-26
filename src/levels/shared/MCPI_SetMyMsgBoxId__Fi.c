@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g_myMsgBoxId;
+extern int g_MyMsgBoxId;
 
 void MCPI_SetMyMsgBoxId__Fi(int id)
 {
-    g_myMsgBoxId = id;
+    g_MyMsgBoxId = id;
 }

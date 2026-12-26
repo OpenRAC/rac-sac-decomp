@@ -44,7 +44,7 @@ typedef struct SparkleEmitter {
     const void *look;                       /* 0x14 */
 } SparkleEmitter;
 
-extern unsigned int g_ob_help_timer;
+extern float g_ob_help_timer;
 extern unsigned int D_L18_002141EC;
 extern int D_L18_002141D8;
 extern int D_L18_002141DC;
@@ -109,7 +109,7 @@ void Update__21OperaButterflyExplodef(OperaButterflyExplode *self, float dt)
     FIRESMOKE_SphereEmitter smoke;
     SparkleEmitter sparkle;
 
-    g_ob_help_timer = 0;
+    g_ob_help_timer = 0.0f;
     OperaMothra_AlertButterflyDied__FUi(D_L18_002141EC);
     CopyMatrix(&matrix, &self->machine->moby->matrix);
     ScaleMatrix(&matrix, 2.5f);

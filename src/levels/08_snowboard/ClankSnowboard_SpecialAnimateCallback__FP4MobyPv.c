@@ -47,7 +47,7 @@ extern const char D_L08_00222D90[];
 extern void ANIM_Begin__Fv(void);
 extern void ANIM_End__Fv(void);
 extern void ANIM_SetLODLevel__FUi(unsigned int level);
-extern int ANIM_Animate__FP13ANIM_InstanceT0iib(ANIM_Instance *instance, ANIM_Instance *other, int a2, int a3, int a4);
+extern void ANIM_Animate__FP13ANIM_InstanceT0iib(ANIM_Instance *instance, ANIM_Instance *other, int a2, int a3, int a4);
 extern void ANIM_ApplyManipulators__FP10ANIM_Mixerb(ANIM_Mixer *mixer, int apply);
 extern void ClankSnowboard_MixGroundAnims__FP4Moby(Moby *moby);
 extern float MOBY_GetMobyAnimTime__FPC4Moby(const Moby *moby);

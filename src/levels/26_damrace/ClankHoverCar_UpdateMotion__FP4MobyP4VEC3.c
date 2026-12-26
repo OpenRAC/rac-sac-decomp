@@ -33,12 +33,12 @@ typedef struct Moby {
 extern float D_L26_002037A8;
 extern float D_L26_002037AC;
 extern int ClankHoverCar_IsSpinningOut__FP4Moby(struct Moby *moby);
-extern int ClankHoverCar_UpdateTwoWheels__FP4MobyPUi(struct Moby *moby, unsigned int *buttons);
+extern void ClankHoverCar_UpdateTwoWheels__FP4MobyPUi(struct Moby *moby, unsigned int *buttons);
 extern void PLAYER_UpdateControls__FP6PLAYER(PLAYER *player);
 extern int CONTROLLER_GetWorldButtonRight__FUi(unsigned int b);
 extern int CONTROLLER_GetWorldButtonLeft__FUi(unsigned int b);
-extern int ClankVehicle_UpdateMotion__FP4MobyP4VEC3ffUi(struct Moby *moby, VEC3 *motion, float steer, float throttle, unsigned int buttons);
-extern int ClankVehicleHover_UpdateEngineSound__FP4Moby(struct Moby *moby);
+extern void ClankVehicle_UpdateMotion__FP4MobyP4VEC3ffUi(struct Moby *moby, VEC3 *motion, float steer, float throttle, unsigned int buttons);
+extern void ClankVehicleHover_UpdateEngineSound__FP4Moby(struct Moby *moby);
 
 static __inline__ const float *Min(const float *a, const float *b)
 {

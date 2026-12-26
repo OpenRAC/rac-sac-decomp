@@ -12,7 +12,8 @@ struct GadgetDataDef {
     int ammo40;                 /* 0x40 */
 };
 
-extern int GADGET_IsWeapon__FUi(unsigned int id);
+struct GadgetInfo;
+extern struct GadgetInfo *GADGET_IsWeapon__FUi(unsigned int id);
 extern struct GadgetDataDef *GADGET_GetDataDef__FUi(unsigned int id);
 
 int GADGET_WeaponUsesAmmo__FUi(unsigned int id)

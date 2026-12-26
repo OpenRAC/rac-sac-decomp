@@ -23,7 +23,8 @@ extern unsigned int D_L01_0025CD04;
 extern TimerBarLength D_L01_0025CD08;
 
 extern int HUD_GetBoundingBox__FUiP17HUD_BoundingBox16f(unsigned int widget, HUD_BoundingBox16 *box, float time);
-extern int HUD_DrawRectangleSimpleArea__FssssUi(short x0, short y0, short x1, short y1, unsigned int color);
+struct DrawObj;
+extern struct DrawObj *HUD_DrawRectangleSimpleArea__FssssUi(short x0, short y0, short x1, short y1, unsigned int color);
 extern int GetWidth__17HUD_BoundingBox16(HUD_BoundingBox16 *box);
 
 static __inline__ const float *Clamp(const float *value, const float *low, const float *high)

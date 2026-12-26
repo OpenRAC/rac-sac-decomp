@@ -46,7 +46,8 @@ typedef struct MobyList {
 extern MobyList s_pThermOpticObjectsForRender;
 extern unsigned int D_L01_003B0DE0[];
 
-extern int DRAW_DrawCardWithNormalAndUp__FP4VEC3N20UiffUi(VEC3 *pos, VEC3 *normal, VEC3 *up, unsigned int material, float width, float height, unsigned int color);
+struct DrawObj;
+extern struct DrawObj *DRAW_DrawCardWithNormalAndUp__FP4VEC3N20UiffUi(VEC3 *pos, VEC3 *normal, VEC3 *up, unsigned int material, float width, float height, unsigned int color);
 extern unsigned int DRAW_SetMaterialBlend__FUi14DRAW_BlendMode(unsigned int material, int blend);
 
 static __inline__ Moby **At(MobyList *list, unsigned int index)

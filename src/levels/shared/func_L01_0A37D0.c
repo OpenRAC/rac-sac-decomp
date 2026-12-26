@@ -42,7 +42,7 @@ extern char D_L01_003A95A8[11][4];
 extern CheatInfo D_L01_002A1350[];
 extern char D_L01_0029FB70[];
 
-extern int PAUSEMENU_BeginAddingMenuItems__FP10tPAUSEMENUPUcUiUi(tPAUSEMENU *menu,
+extern void PAUSEMENU_BeginAddingMenuItems__FP10tPAUSEMENUPUcUiUi(tPAUSEMENU *menu,
                                                                  unsigned char *buffer,
                                                                  unsigned int size,
                                                                  unsigned int flags);

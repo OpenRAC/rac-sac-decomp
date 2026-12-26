@@ -15,7 +15,7 @@ extern float sinf(float x);
 extern float cosf(float x);
 extern int DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(int layer, int unk1, int zWrite, int colorKey, int alphaKey, int texWrap, int bloom, int blend, int vertFormat, int prim);
 extern void EffectsManager_AddEffectType__FP10EffectType(EffectType *type);
-extern const char _vt10EffectType[];
+extern const char _vt$10EffectType[];
 
 typedef struct DirectionEntry {
     int unk_00;
@@ -156,26 +156,26 @@ extern Handle D_L02_00347E20;
 extern unsigned int D_L02_00347E28;
 extern LightningTreeConfig g_ccLTConfig2;
 extern EffectType ContagiousChargeType;
-extern const char _vt20ContagiousChargeType[];
+extern const char _vt$20ContagiousChargeType[];
 extern EffectType FistStreakType;
-extern const char _vt14FistStreakType[];
+extern const char _vt$14FistStreakType[];
 extern Handle g_lightningStorm_SoundHandles[2];
 extern LightningTreeConfig g_lsLTConfig2;
 extern EffectType LightningStormType;
-extern const char _vt18LightningStormType[];
+extern const char _vt$18LightningStormType[];
 extern EffectType LightningTreeType;
-extern const char _vt17LightningTreeType[];
+extern const char _vt$17LightningTreeType[];
 extern EffectType D_L02_00347F50;
-extern const char _vt23MobyColorAndFlashEffect[];
+extern const char _vt$23MobyColorAndFlashEffect[];
 extern EffectType MobyFlameType;
-extern const char _vt13MobyFlameType[];
+extern const char _vt$13MobyFlameType[];
 extern EffectType MobyShockedType;
-extern const char _vt15MobyShockedType[];
+extern const char _vt$15MobyShockedType[];
 extern EffectType D_L02_00347F68;
-extern const char _vt9PunchCard[];
+extern const char _vt$9PunchCard[];
 extern Teleport D_L02_00347F98;
 extern EffectType TeleportType;
-extern const char _vt12TeleportType[];
+extern const char _vt$12TeleportType[];
 extern FlareConfig g_AttentionGetter_flareConfig[3];
 extern EffectMaterialSet D_L02_003481A8[13];
 extern const char D_L02_00212860[];
@@ -189,7 +189,7 @@ extern const char D_L02_002131C8[];
 extern const char D_L02_00213320[];
 extern const char D_L02_00213478[];
 extern const char D_L02_002135D0[];
-extern const char _vt8Teleport[];
+extern const char _vt$8Teleport[];
 
 static __inline__ void Handle_Init(Handle *handle)
 {
@@ -207,7 +207,7 @@ static __inline__ void Vec4_Init(Vec4 *v, float x, float y, float z, float w)
 
 static __inline__ void EffectType_Init(EffectType *type)
 {
-    type->vtable = _vt10EffectType;
+    type->vtable = _vt$10EffectType;
     EffectsManager_AddEffectType__FP10EffectType(type);
 }
 
@@ -220,7 +220,7 @@ static __inline__ void TeleportObject_Init(Teleport *self)
 {
     self->unk_00 = 0;
     self->unk_04 = 0;
-    self->unk_08 = _vt8Teleport;
+    self->unk_08 = _vt$8Teleport;
     self->unk_1C = 0;
 }
 
@@ -440,9 +440,9 @@ void func_L02_108150(int initialize, int priority)
             4, 8, {0}, D_L02_00248A54, 0, 1.5f, 2.0f, 2, 2, 3, 4, 0.2f, 0.5f, 0.16f, 0xFFFF9999
         };
         EffectType_Init(&ContagiousChargeType);
-        ContagiousChargeType.vtable = _vt20ContagiousChargeType;
+        ContagiousChargeType.vtable = _vt$20ContagiousChargeType;
         EffectType_Init(&FistStreakType);
-        FistStreakType.vtable = _vt14FistStreakType;
+        FistStreakType.vtable = _vt$14FistStreakType;
         {
             Handle *element = g_lightningStorm_SoundHandles;
             int left = 1;
@@ -457,20 +457,20 @@ void func_L02_108150(int initialize, int priority)
             0xFFFF9999
         };
         EffectType_Init(&LightningStormType);
-        LightningStormType.vtable = _vt18LightningStormType;
+        LightningStormType.vtable = _vt$18LightningStormType;
         EffectType_Init(&LightningTreeType);
-        LightningTreeType.vtable = _vt17LightningTreeType;
+        LightningTreeType.vtable = _vt$17LightningTreeType;
         EffectType_Init(&D_L02_00347F50);
-        D_L02_00347F50.vtable = _vt23MobyColorAndFlashEffect;
+        D_L02_00347F50.vtable = _vt$23MobyColorAndFlashEffect;
         EffectType_Init(&MobyFlameType);
-        MobyFlameType.vtable = _vt13MobyFlameType;
+        MobyFlameType.vtable = _vt$13MobyFlameType;
         EffectType_Init(&MobyShockedType);
-        MobyShockedType.vtable = _vt15MobyShockedType;
+        MobyShockedType.vtable = _vt$15MobyShockedType;
         EffectType_Init(&D_L02_00347F68);
-        D_L02_00347F68.vtable = _vt9PunchCard;
+        D_L02_00347F68.vtable = _vt$9PunchCard;
         TeleportObject_Init(&D_L02_00347F98);
         EffectType_Init(&TeleportType);
-        TeleportType.vtable = _vt12TeleportType;
+        TeleportType.vtable = _vt$12TeleportType;
         {
             FlareConfig *entry = g_AttentionGetter_flareConfig;
             *entry = (FlareConfig){

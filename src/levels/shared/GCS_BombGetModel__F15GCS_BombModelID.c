@@ -8,9 +8,9 @@ typedef struct GCS_BombModel {
     char pad[0x14];
 } GCS_BombModel;
 
-extern GCS_BombModel g_bombModels[];
+extern GCS_BombModel g_bombModels_L24_3A4270[];
 
 GCS_BombModel *GCS_BombGetModel__F15GCS_BombModelID(int id)
 {
-    return g_bombModels + id;
+    return g_bombModels_L24_3A4270 + id;
 }

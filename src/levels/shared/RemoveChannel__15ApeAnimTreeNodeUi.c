@@ -37,7 +37,7 @@ struct ApeAnimTreeNode {
 };
 
 extern int FindIndex__t10ApeTBinMap2ZUiZP14ApeAnimChannelRCUiRi(struct ApeAnimChannelMap *map, const unsigned int *key, int *index);
-extern int Remove__t10ApeTBinMap2ZUiZP14ApeAnimChannelRCUi(struct ApeAnimChannelMap *map, const unsigned int *key);
+extern void Remove__t10ApeTBinMap2ZUiZP14ApeAnimChannelRCUi(struct ApeAnimChannelMap *map, const unsigned int *key);
 
 static __inline__ unsigned char Contains(struct ApeAnimChannelMap *map, const unsigned int *key)
 {

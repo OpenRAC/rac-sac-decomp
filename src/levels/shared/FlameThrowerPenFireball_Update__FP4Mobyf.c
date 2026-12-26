@@ -102,7 +102,7 @@ extern int MOBYCOLL_FindMobysWithSphere__FPP4MobyiPC4VEC3fiii25MobyFormCollision
     Moby **out, int max, const VEC3 *center, float radius, int required, int any, int excluded,
     int category);
 extern GadgetData *GADGET_GetData__FUi(unsigned int gadget);
-extern int MobyFlame_Spawn__FP4MobyPC15MobyFlameConfigfUiP6PLAYER18MobyDamageStrengthbPC15MobyFlameEffectPC4VEC3(
+extern void MobyFlame_Spawn__FP4MobyPC15MobyFlameConfigfUiP6PLAYER18MobyDamageStrengthbPC15MobyFlameEffectPC4VEC3(
     Moby *target, const MobyFlameConfig *config, float damage, unsigned int gadget, PLAYER *player,
     int strength, int flag, const MobyFlameEffect *effect, const VEC3 *pos);
 extern void FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3(int id, const VEC3 *pos);

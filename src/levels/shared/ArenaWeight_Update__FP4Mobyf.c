@@ -49,7 +49,7 @@ extern SpringCoef D_L14_003DC580;
 
 extern float expf(float x);
 extern int ArenaWeight_UpdateCollision__FP4Moby(Moby *moby);
-extern int ArenaWeight_BlowUp__FP4Moby(Moby *moby);
+extern void ArenaWeight_BlowUp__FP4Moby(Moby *moby);
 extern void MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int flag1, int flag2, int flag3);
 
 /* One step of a critically damped spring towards the rest height. */

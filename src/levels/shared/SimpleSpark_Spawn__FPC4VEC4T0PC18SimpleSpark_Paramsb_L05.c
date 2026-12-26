@@ -68,7 +68,7 @@ typedef struct SimpleSpark_Params {
     unsigned char kind;                     /* 0x3A */
 } SimpleSpark_Params;
 
-extern int SimpleSpark_Spawn__FUcPC4VEC4T1fffUiUiffUcfUcb(int kind, const VEC4 *pos, const VEC4 *velocity,
+extern void SimpleSpark_Spawn__FUcPC4VEC4T1fffUiUiffUcfUcb(int kind, const VEC4 *pos, const VEC4 *velocity,
     float size, float startScale, float endScale, unsigned int startColor, unsigned int endColor, float drag, float life,
     int fade, float spin, int flag, int force);
 

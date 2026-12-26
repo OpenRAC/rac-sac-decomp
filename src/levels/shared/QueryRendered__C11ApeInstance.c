@@ -9,9 +9,9 @@ typedef struct {
     unsigned int renderedTime;
 } ApeInstance;
 
-extern unsigned int g_renderedTime;
+extern unsigned int _12AglRenderMgr$s_prevRenderTimestamp;
 
 int QueryRendered__C11ApeInstance(ApeInstance *self)
 {
-    return self->renderedTime >= g_renderedTime;
+    return self->renderedTime >= _12AglRenderMgr$s_prevRenderTimestamp;
 }

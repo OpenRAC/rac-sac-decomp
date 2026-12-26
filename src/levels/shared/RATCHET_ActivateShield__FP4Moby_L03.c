@@ -7,7 +7,7 @@
  */
 
 extern void * g_pRatchetPlayer;
-extern int RATCHET_ActivateShield__FP7RATCHETP4Moby(int a, int b);
+extern void RATCHET_ActivateShield__FP7RATCHETP4Moby(int a, int b);
 
 void RATCHET_ActivateShield__FP4Moby(void *value)
 {

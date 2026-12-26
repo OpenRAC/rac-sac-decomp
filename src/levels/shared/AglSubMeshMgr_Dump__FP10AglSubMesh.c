@@ -38,8 +38,8 @@ typedef struct UsageName {
     const char *name;
 } UsageName;
 
-extern UsageName L_108C68[];
-extern const char L_128FB8[];
+extern UsageName D_FE_00108C68[];
+extern const char D_FE_00128FB8[];
 extern AgxVertexElement *FindElement__13AgxVertexDecl18AgxVertexDeclUsageUi(AgxVertexDecl *decl, int usage, unsigned int index);
 extern void Printf__6ApeLogPCce(const char *format, ...);
 extern void AglSubMeshMgr_DumpArray__FUiPfUiUi(unsigned int count, float *values, unsigned int size, unsigned int stride);
@@ -66,12 +66,12 @@ void AglSubMeshMgr_Dump__FP10AglSubMesh(AglSubMesh *mesh)
     unsigned int i;
 
     for (i = 0; i < 10; i++) {
-        AgxVertexElement *element = FindElement__13AgxVertexDecl18AgxVertexDeclUsageUi(decl, L_108C68[i].usage, 0);
+        AgxVertexElement *element = FindElement__13AgxVertexDecl18AgxVertexDeclUsageUi(decl, D_FE_00108C68[i].usage, 0);
 
         if (element != 0) {
             char *values = data + element->offset;
 
-            Printf__6ApeLogPCce(L_128FB8, L_108C68[i].name);
+            Printf__6ApeLogPCce(D_FE_00128FB8, D_FE_00108C68[i].name);
             switch (element->type) {
             case 0:
                 AglSubMeshMgr_DumpArray__FUiPfUiUi(count, (float *)values, 1, decl->stride);

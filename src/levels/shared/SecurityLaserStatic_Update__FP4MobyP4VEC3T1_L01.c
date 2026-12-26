@@ -73,7 +73,7 @@ extern void SecurityLaserStatic_BurstsRenderCallback__FPC18DRAW_RenderContextPv(
     const DRAW_RenderContext *context, void *data);
 extern void SecurityLaserStatic_StaticScorchRenderCallback__FPC18DRAW_RenderContextPv(
     const DRAW_RenderContext *context, void *data);
-extern int DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi(
+extern void DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi(
     RenderCallback callback, void *data, unsigned int layer);
 extern int MOBYCOLL_CollideRayWithPrims__FPfP4VEC3PC4VEC3T2fPC12MobyCollPrimiPC7MATRIX4(
     float *distance, VEC3 *normal, const VEC3 *start, const VEC3 *direction, float length,

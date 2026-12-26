@@ -155,7 +155,7 @@ typedef struct CrowdConfig {
 extern const CrowdConfig D_L10_003B6730[];
 extern const VEC3 G_UpVector;
 extern int rand(void);
-extern void F_112B20(Actor *self);
+extern void func_L10_112B20(Actor *self);
 extern void Dirty__6ApeObj(ApeObj *self);
 extern void LWANIM_AccumulatorUpdateBegin__FP18LWANIM_Accumulator(void *accumulator);
 extern void LWANIM_TableUpdate__FP12LWANIM_Table(void *table);
@@ -293,7 +293,7 @@ void func_L10_112B90(Troupe *self)
             MakeMatrix(&matrix, actor);
             SetObjectMatrix(actor->model, &matrix);
             if ((self->removed & (1 << actor->group)) || actor->mode == 4) {
-                F_112B20(actor);
+                func_L10_112B20(actor);
                 if (previous != 0)
                     previous->next = next;
                 else

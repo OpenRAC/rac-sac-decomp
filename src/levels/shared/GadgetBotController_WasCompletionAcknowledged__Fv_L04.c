@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern unsigned char g;
+extern unsigned char g_L20_2069DC;
 
 int GadgetBotController_WasCompletionAcknowledged__Fv(void)
 {
-    return g ^ 1;
+    return g_L20_2069DC ^ 1;
 }

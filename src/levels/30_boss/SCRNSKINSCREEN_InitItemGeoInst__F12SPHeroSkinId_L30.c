@@ -294,7 +294,7 @@ typedef struct GeomKey {
 
 extern void SCRNSKINSCREEN_ReleaseItemGeoInst__Fb(int unload);
 extern const char *HEROSKIN_GetPlayerSkinName__F12SPHeroSkinId(int skin);
-extern int HEROSKIN_GetCookedCharName__F12SPHeroSkinIdPc(int skin, char *name);
+extern char *HEROSKIN_GetCookedCharName__F12SPHeroSkinIdPc(int skin, char *name);
 extern unsigned int GenerateHash32__7ApeHashPCc(const char *text);
 extern void *BeginLoad__8ApeWorldUi(unsigned int slot);
 extern int Load__8ApeWorldPCcb(void *world, const char *path, int async);

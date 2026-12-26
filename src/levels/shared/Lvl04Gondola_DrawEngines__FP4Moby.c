@@ -141,7 +141,8 @@ extern void VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(VEC3 *out, const MATRIX4 *
 extern void JET_EffectUpdate__FP10JET_EffectPC16JET_EffectConfigf(JET_Effect *effect, const JET_EffectConfig *config,
     float power);
 
-extern int FLARE_Draw__FP22DRAW_VertexUVColorPosFPC13FLARE_ClusterPC19FLARE_ClusterConfigifPC4VEC3N35Ui(void *vertices,
+struct DRAW_VertexUVColorPosF;
+extern struct DRAW_VertexUVColorPosF *FLARE_Draw__FP22DRAW_VertexUVColorPosFPC13FLARE_ClusterPC19FLARE_ClusterConfigifPC4VEC3N35Ui(void *vertices,
     const void *cluster, const FLARE_ClusterConfig *config, int count, float size, const VEC3 *left, const VEC3 *up,
     const VEC3 *forward, const VEC3 *pos, u32 texture);
 

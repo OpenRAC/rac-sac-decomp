@@ -19,7 +19,7 @@ typedef struct {
     ActorInfo *info;
 } Actor;
 
-extern int Nefarious_UpdateMovement__FP4Mobyb(int entry, int enabled);
+extern void Nefarious_UpdateMovement__FP4Mobyb(int entry, int enabled);
 
 void Update__10BombAttackf(void *context)
 {

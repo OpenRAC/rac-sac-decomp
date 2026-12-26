@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern void *g_arenaSpawners[];
+extern void *g_arenaWave_CrateTeleporters[];
 
 void ArenaWave_SetSpawner__FP4Mobyi(void *moby, int index)
 {
-    g_arenaSpawners[index] = moby;
+    g_arenaWave_CrateTeleporters[index] = moby;
 }

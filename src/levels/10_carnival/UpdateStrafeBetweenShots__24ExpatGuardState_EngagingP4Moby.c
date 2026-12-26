@@ -80,7 +80,7 @@ extern int Navigate_GoToPointStrafe__FP8NavigateP4VEC4P4VEC2PC14NavigateParamsUi
 extern void ChangeSubstate__24ExpatGuardState_EngagingUi(ExpatGuardState_Engaging *self, unsigned int substate);
 extern int ExpatGuard_MoveIntoFrustum__FP4Moby(Moby *moby);
 extern void ExpatGuard_Moved__FP4Moby(Moby *moby);
-extern int ExpatGuard_UpdateStrafeAnimations__FP4Moby(Moby *moby);
+extern void ExpatGuard_UpdateStrafeAnimations__FP4Moby(Moby *moby);
 extern void GU_DamageBreakables__FPC7MATRIX4ffUi(const Moby *moby, float radius, float height, unsigned int flags);
 
 static __inline__ const float *Min(const float *a, const float *b)

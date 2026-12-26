@@ -19,7 +19,7 @@ typedef struct {
     ActorInfo *info;
 } Actor;
 
-extern int PLAYER_ShowPlayerWeapon__FP6PLAYERb(int entry, int enabled);
+extern void PLAYER_ShowPlayerWeapon__FP6PLAYERb(int entry, int enabled);
 
 void End__9LedgeGrab(void *context)
 {

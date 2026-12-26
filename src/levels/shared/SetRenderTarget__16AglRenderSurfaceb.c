@@ -23,9 +23,9 @@ typedef struct AglRenderSurface {
     unsigned int current : 1;               /* 0x24 */
 } AglRenderSurface;
 
-extern int agxSurfaceSetRenderTarget__FP11_AgxSurfaceUi(AgxSurface *surface, unsigned int index);
+extern void agxSurfaceSetRenderTarget__FP11_AgxSurfaceUi(AgxSurface *surface, unsigned int index);
 extern void agxSetColorWrite__FUi12AgxWriteMask(unsigned int index, unsigned int mask);
-extern int agxSurfaceSetDepthStencil__FP11_AgxSurface(AgxSurface *surface);
+extern void agxSurfaceSetDepthStencil__FP11_AgxSurface(AgxSurface *surface);
 extern void agxSetZTest__F10AgxCmpMode(int mode);
 extern void SetViewport__16AglRenderSurfaceP7ApeRectT1(AglRenderSurface *self, void *viewport, void *scissor);
 extern void agxSurfaceClear__F19AgxSurfaceClearMaskUifUi(int mask, unsigned int color, float depth,

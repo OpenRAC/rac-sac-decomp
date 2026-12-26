@@ -82,7 +82,7 @@ extern void MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, fl
 extern float G_yClampDist;
 extern int Alert_UpdateDetection__FP4MobyT0PC12Alert_ConfigP10Alert_DataPC7MATRIX4Ui(Moby *sensor, Moby *moby, const struct Alert_Config *config, Alert_Data *data, const Moby *matrix, unsigned int level);
 extern int Navigate_GoToPoint__FP8NavigateP4MobyPC14NavigateParamsUif(Navigate *navigate, Moby *moby, const NavigateParams *params, unsigned int flags, float yClamp);
-extern int MOBY_Moved__FP4Moby(Moby *moby);
+extern void MOBY_Moved__FP4Moby(Moby *moby);
 extern float GU_RotateTowardsPos__FP7MATRIX4PfT1PC4VEC3RC12SpringParams(Moby *matrix, float *speed, float *angle, const VEC3 *target, const SpringParams *spring);
 
 void Update__14AlertDefensivef(AlertDefensive *self, float dt)

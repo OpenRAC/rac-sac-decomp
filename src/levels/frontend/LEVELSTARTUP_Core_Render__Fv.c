@@ -178,7 +178,7 @@ extern void HUD_SetGuWidgetRenderState__Fv(void);
 extern void HUD_ResetHudRenderStates__Fv(void);
 extern void HUD_DisableScissoring__Fv(void);
 extern DrawObj *HUD_DrawRectangleSimpleArea__FssssUi(short x0, short y0, short x1, short y1, unsigned int color);
-extern int HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(AglTexture *texture, short x0, short y0,
+extern DrawObj *HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(AglTexture *texture, short x0, short y0,
     short x1, short y1, unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1,
     unsigned int color);
 extern AglTexture *GetFrontEndTextureID__14DrawObjManagerUi(unsigned int id);

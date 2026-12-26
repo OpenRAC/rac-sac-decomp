@@ -27,7 +27,7 @@ extern const char D_FE_00128290[];        /* "bpp" */
 extern const char D_FE_00128298[];        /* "type" */
 extern const char D_FE_001282A0[];        /* "name" */
 extern void *memset(void *dst, int value, unsigned int size);
-extern int Read__Q23IFF7CReaderRUcPCc(CReader *self, unsigned char *value, const char *name);
+extern void Read__Q23IFF7CReaderRUcPCc(CReader *self, unsigned char *value, const char *name);
 extern int Read__Q23IFF7CReaderRUsPCc(CReader *self, unsigned short *value, const char *name);
 extern int Read__Q23IFF7CReaderRUiPCc(CReader *self, unsigned int *value, const char *name);
 extern int Read__Q23IFF7CReaderRA31_cPCc(CReader *self, char (*value)[31], const char *name);

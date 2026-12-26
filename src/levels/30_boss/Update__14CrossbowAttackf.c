@@ -71,7 +71,7 @@ extern void RoboRatchetCrossbow_Fire__FP4Moby(Moby *crossbow);
 extern const VEC3 *CAMDRIVER_GetTargetPos__Fv(void);
 extern float CAMERA_GetFov__Fv(void);
 extern void CAMDRIVER_SetSecondaryTarget__FPC4VEC3ffb(const VEC3 *target, float weight, float fov, int snap);
-extern int RoboRatchet_UpdateCircleStrafe__FP4Moby(Moby *self);
+extern void RoboRatchet_UpdateCircleStrafe__FP4Moby(Moby *self);
 
 static __inline__ void Copy(VEC3 *out, const VEC3 *in)
 {

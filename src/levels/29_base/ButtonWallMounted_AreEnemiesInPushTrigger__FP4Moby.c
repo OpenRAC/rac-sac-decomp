@@ -23,7 +23,7 @@ typedef struct {
     ButtonParams *params; /* 0x54 */
 } Moby;
 
-extern int TRIGGER_GetAABB__FPC7TriggerP4VEC3T1(const void *trigger, VEC3 *min, VEC3 *max);
+extern void TRIGGER_GetAABB__FPC7TriggerP4VEC3T1(const void *trigger, VEC3 *min, VEC3 *max);
 extern int TRIGGER_CheckPointInside__FPC7TriggerPC4VEC3(const void *trigger, const void *point);
 extern int MOBYCOLL_FindMobysInAABB_LowerUpper__FPP4MobyiPC4VEC3T2iii(Moby **found, int max, const VEC3 *lower,
     const VEC3 *upper, int a, int b, int c);

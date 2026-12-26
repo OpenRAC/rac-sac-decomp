@@ -34,7 +34,7 @@ struct Moby {
     int flags;                      /* 0x64 */
 };
 
-extern int CanalBuildingCollapse_NotifySupportPostBroken__FP4Moby(Moby *building);
+extern void CanalBuildingCollapse_NotifySupportPostBroken__FP4Moby(Moby *building);
 
 int CanalSupportPost_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0(
     Moby *self, float amount, int type, int strength, const VEC4 *position, const VEC4 *direction,

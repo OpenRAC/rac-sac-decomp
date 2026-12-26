@@ -38,7 +38,7 @@ extern BobData D_L08_001F06D8;
 
 extern float sinf(float x);
 extern int VehicleSection_GetCurrentGroupID__Fv(void);
-extern int VehicleObstacle_GapDamage__FP4Moby(Moby *self);
+extern void VehicleObstacle_GapDamage__FP4Moby(Moby *self);
 
 void VehicleObstacle_RunTypeSpecificLogic__FP4Moby(Moby *self)
 {

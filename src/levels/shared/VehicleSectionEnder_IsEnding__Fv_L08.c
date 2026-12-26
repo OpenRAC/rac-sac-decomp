@@ -9,9 +9,9 @@ typedef struct Ender {
     unsigned char state;
 } Ender;
 
-extern Ender *g_vehicleSectionEnder;
+extern Ender *g_vehicleSectionEnder_L17_1FAB18;
 
 int VehicleSectionEnder_IsEnding__Fv(void)
 {
-    return (unsigned)(g_vehicleSectionEnder->state - 2) < 2u;
+    return (unsigned)(g_vehicleSectionEnder_L17_1FAB18->state - 2) < 2u;
 }

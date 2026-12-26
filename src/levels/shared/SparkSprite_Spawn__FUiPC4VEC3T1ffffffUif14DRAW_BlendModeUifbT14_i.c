@@ -19,7 +19,7 @@ typedef struct {
 
 extern void func_L01_164CC8(PAR_System *system, unsigned int texture, unsigned int layer, int blend, int a4);
 extern int PAR_HackRegisterSystemPostInit__FPC10PAR_System(const PAR_System *system);
-extern int SparkSprite_Emit__FiPC4VEC3T1ffffffUiffi(int system, const VEC3 *pos, const VEC3 *dir, float a3, float a4, float a5,
+extern void SparkSprite_Emit__FiPC4VEC3T1ffffffUiffi(int system, const VEC3 *pos, const VEC3 *dir, float a3, float a4, float a5,
     float a6, float a7, float a8, unsigned int color, float a10, float a11, int count);
 
 void SparkSprite_Spawn__FUiPC4VEC3T1ffffffUif14DRAW_BlendModeUifbT14_i(unsigned int texture, const VEC3 *pos, const VEC3 *dir, float a3,

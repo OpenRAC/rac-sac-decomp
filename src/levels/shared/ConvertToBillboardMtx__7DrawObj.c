@@ -39,7 +39,7 @@ typedef struct McpGlobalsRef {
 extern McpGlobalsRef g_pMcpGlobals;
 extern const AMtx _9AMtxConst$IDENTITY;
 extern const AVec3 _10AVec3Const$ZERO;
-extern int Transpose__4AMtx(AMtx *self);
+extern AMtx *Transpose__4AMtx(AMtx *self);
 extern void *Mul__4AMtxRC4AMtxT1(AMtx *self, const AMtx *a, const AMtx *b);
 
 static __inline__ void SetRows(AMtx *out, AVec3 a, AVec3 b, AVec3 c, AVec3 d)

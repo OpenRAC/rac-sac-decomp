@@ -90,7 +90,7 @@ extern void PostAnimCallback__21EffectCallbackManagerP4Moby(EffectCallbackManage
 extern void FloatingMine2_UpdateFlashlight__FP4Moby(Moby *self);
 extern int FloatingMine2_CanSeePlayer__FP4MobyPC16FlashlightParams(Moby *self, const FlashlightParams *params);
 extern int HUDHELP_showHelp__FPCciUibT3(const char *text, int id, unsigned int flags, int a3, int a4);
-extern int MobyColor_Flash__FP4MobyUi15MobyFlashSpeedsb(Moby *moby, unsigned int color, int speed, int loop);
+extern void MobyColor_Flash__FP4MobyUi15MobyFlashSpeedsb(Moby *moby, unsigned int color, int speed, int loop);
 extern void MobyColor_StopFlash__FP4Moby(Moby *moby);
 extern int MobyColor_IsFlashing__FP4Moby(Moby *moby);
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *moby, const SOUND_ASSET_HANDLE *sound,

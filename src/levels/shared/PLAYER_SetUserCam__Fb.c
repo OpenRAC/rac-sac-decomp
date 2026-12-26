@@ -7,7 +7,7 @@
  */
 
 extern void * g_pActivePlayer;
-extern int PLAYER_SetUserCam__FP6PLAYERb(int a, int b);
+extern void PLAYER_SetUserCam__FP6PLAYERb(int a, int b);
 
 void PLAYER_SetUserCam__Fb(void *value)
 {

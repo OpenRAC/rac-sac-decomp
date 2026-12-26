@@ -41,8 +41,8 @@ typedef struct {
     VEC4 row[4];
 } MATRIX4;
 
-extern int VEC_InvertMat4x3__FP7MATRIX4PC7MATRIX419HintOrthonormalEnum(MATRIX4 *out, const void *in, int hint);
-extern int VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(void *out, const void *m, const void *v);
+extern void VEC_InvertMat4x3__FP7MATRIX4PC7MATRIX419HintOrthonormalEnum(MATRIX4 *out, const void *in, int hint);
+extern void VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(void *out, const void *m, const void *v);
 
 int Lvl04Gondola_IsInEnemyBounds__FP4MobyP4VEC3b(Moby *self, VEC3 *position, int clamp)
 {

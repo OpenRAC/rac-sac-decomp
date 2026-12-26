@@ -82,7 +82,7 @@ extern int MOBY_GetCollisionAABB__FP4VEC3T0PC4Moby(VEC4 *min, VEC4 *max, const M
 extern void WORLDGRID_Add__FP9WorldGridP24WorldGridIntersectResultPC4VEC3T2i(WorldGrid *grid, SignState *link, const VEC4 *min, const VEC4 *max, unsigned int attributes);
 extern float sqrtf(float x);
 extern int GLOBALVARS_IsDoorOpen__FUi(unsigned int id);
-extern int Lvl02Sign_SnapDown__FP4Moby(Moby *self);
+extern void Lvl02Sign_SnapDown__FP4Moby(Moby *self);
 
 static __inline__ void AddToGrid(SignState *link, VEC4 *min, VEC4 *max, unsigned int attributes, int grid)
 {

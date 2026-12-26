@@ -34,7 +34,7 @@ typedef struct Moby {
 extern Moby *pA4Controller_pMoby;
 
 extern int ArenaWave_GetEnemyWaveCount__FP4Moby(Moby *wave);
-extern int Arena_ReCalcXPForChallenge_PunishmentWave__FP4Moby(Moby *wave);
+extern void Arena_ReCalcXPForChallenge_PunishmentWave__FP4Moby(Moby *wave);
 
 void Arena4_StartPunishMent__FUi(unsigned int start)
 {

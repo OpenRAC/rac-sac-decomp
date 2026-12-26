@@ -63,8 +63,8 @@ extern int GAMETARGET_CheckInsideTrigger__FPC7Trigger(const struct Trigger *trig
 extern void MOBY_BlendMobyAnim__FP4MobyUifbT3f(Moby *moby, unsigned int anim, float blend, int a, int b, float start);
 extern int MOBY_GetMobyAnim__FPC4Moby(const Moby *moby);
 extern float MOBY_GetMobyAnimTime__FPC4Moby(const Moby *moby);
-extern int GU_RotateTowardsTarget__FP7MATRIX4PfT1UiRC12SpringParams(MATRIX4 *matrix, float *angle, float *speed, unsigned int target, const struct SpringParams *spring);
-extern int DogBee_Spawn__FPC4VEC3P7MATRIX4(const VEC3 *position, MATRIX4 *matrix);
+extern float GU_RotateTowardsTarget__FP7MATRIX4PfT1UiRC12SpringParams(MATRIX4 *matrix, float *angle, float *speed, unsigned int target, const struct SpringParams *spring);
+extern void DogBee_Spawn__FPC4VEC3P7MATRIX4(const VEC3 *position, MATRIX4 *matrix);
 
 static __inline__ void AddScaled(VEC3 *out, const VEC3 *a, const VEC3 *b, float scale)
 {

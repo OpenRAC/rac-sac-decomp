@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g_mcpGlobals;
+extern int g_pMcpGlobals;
 
 void MCPI_SetMcpGlobals__Fi(int globals)
 {
-    g_mcpGlobals = globals;
+    g_pMcpGlobals = globals;
 }

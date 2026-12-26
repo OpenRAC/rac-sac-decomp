@@ -74,7 +74,7 @@ extern SinCosEntry D_L03_003DD3D8[];
 extern int G_levelId;
 extern float sqrtf(float x);
 extern void RIBBON_CreateLinearRibbonGroup__FP18RIBBON_LinearGroupiPC21RIBBON_LinearSettings(RIBBON_LinearGroup *group, int capacity, const RIBBON_LinearSettings *settings);
-extern int RIBBON_MoveEndpoint__FP18RIBBON_LinearGroupPC18RIBBON_LinearPointfb(RIBBON_LinearGroup *group, const RIBBON_LinearPoint *point, float distance, int restart);
+extern void RIBBON_MoveEndpoint__FP18RIBBON_LinearGroupPC18RIBBON_LinearPointfb(RIBBON_LinearGroup *group, const RIBBON_LinearPoint *point, float distance, int restart);
 extern unsigned int MU_LerpColor__FUiUif(unsigned int from, unsigned int to, float t);
 extern void MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int flag1, int flag2, int flag3);
 extern float FlatShockWave_GetCurScale__FP4Moby(Moby *self);

@@ -42,7 +42,7 @@ typedef struct World {
 
 extern World g_gcs_world;
 
-extern int GCSWORLD_LoadTies__Fv(void);
+extern void GCSWORLD_LoadTies__Fv(void);
 extern void *_Alloc__6ApeMemUi10ApeMemPooli(unsigned int size, int pool, int alignment);
 
 #define Allocate(size) ((size) != 0 ? _Alloc__6ApeMemUi10ApeMemPooli((size), 0, 0x10) : 0)

@@ -11,11 +11,11 @@ typedef struct GCS_Payload {
 
 typedef struct GCS_CurvePoint GCS_CurvePoint;
 
-extern GCS_Payload *g_payloadHead;
+extern GCS_Payload *g_gcsasteroid;
 
 void GCSASTEROID_PayloadProcess__FP11GCS_PayloadPC14GCS_CurvePoint(
     GCS_Payload *payload, const GCS_CurvePoint *point)
 {
-    payload->next = g_payloadHead;
-    g_payloadHead = payload;
+    payload->next = g_gcsasteroid;
+    g_gcsasteroid = payload;
 }

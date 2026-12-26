@@ -4,9 +4,9 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern unsigned char g;
+extern unsigned char g_L01_2D5BE0;
 
 int func_L01_00EDA0(void)
 {
-    return g & 1;
+    return g_L01_2D5BE0 & 1;
 }

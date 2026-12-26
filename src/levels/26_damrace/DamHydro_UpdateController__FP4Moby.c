@@ -7,7 +7,6 @@
  * between the generator and the obstacle, then draws it and hurts what it touches. Away from it all stops.
  */
 
-#define DOM_W4_H
 /* Absolute value as the engine's math library takes it: retail never moves code across it. */
 static __inline__ float EeAbs(float x)
 {

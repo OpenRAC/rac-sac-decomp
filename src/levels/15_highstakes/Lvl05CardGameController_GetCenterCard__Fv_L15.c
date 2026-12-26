@@ -14,9 +14,9 @@ typedef struct CardCtrl {
     CardVars *vars;
 } CardCtrl;
 
-extern CardCtrl *g_cardCtrl;
+extern CardCtrl *g_cardCtrl_L15_25A1F4;
 
 int Lvl05CardGameController_GetCenterCard__Fv(void)
 {
-    return g_cardCtrl->vars->center;
+    return g_cardCtrl_L15_25A1F4->vars->center;
 }

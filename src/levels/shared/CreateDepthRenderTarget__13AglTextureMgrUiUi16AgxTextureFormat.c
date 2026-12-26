@@ -108,7 +108,7 @@ static __inline__ AglTexture *NewAglTexture(void)
 
 typedef struct AgxSurface AgxSurface;
 extern void SetName__14AglTextureBasePCcb(AglTexture *self, const char *name, int flag);
-extern int agxTextureCreate__FR10AgxTextureUiUiUi16AgxTextureFormatbPP11_AgxSurface(void *texture, u32 width, u32 height, u32 levels, int format, int renderTarget, AgxSurface **surface);
+extern void agxTextureCreate__FR10AgxTextureUiUiUi16AgxTextureFormatbPP11_AgxSurface(void *texture, u32 width, u32 height, u32 levels, int format, int renderTarget, AgxSurface **surface);
 extern void *Create__16AglRenderSurfacePP11_AgxSurfaceT1P10AglTexture(AgxSurface **color, AgxSurface **depth, AglTexture *texture);
 extern const char D_FE_001287E0[];             /* "Z-RenderTarget" */
 

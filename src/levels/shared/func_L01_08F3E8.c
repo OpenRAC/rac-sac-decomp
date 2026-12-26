@@ -43,7 +43,7 @@ extern HelpWindow D_L01_003A2EA8;
 extern HelpFade D_L01_003A2F30;
 
 extern int HUDHELP_WasHelpForgotten__Fi(int help);
-extern int LevelMusic_PlayVO__FPCcf(const char *name, float duckVolume);
+extern void LevelMusic_PlayVO__FPCcf(const char *name, float duckVolume);
 extern char *GetHelpStr__Fi(int help);
 extern unsigned int strlen(const char *s);
 extern unsigned int fptoui(float x);

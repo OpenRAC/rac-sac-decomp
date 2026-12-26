@@ -18,7 +18,7 @@ struct AMtx {
 };
 
 extern const AVec3 _10AVec3Const$ONE;
-extern int CalcScale__C4AMtxR5AVec3(const struct AMtx *self, AVec3 *scale);
+extern AVec3 *CalcScale__C4AMtxR5AVec3(const struct AMtx *self, AVec3 *scale);
 extern float fabsf(float x);
 
 /* C++ bool result. */

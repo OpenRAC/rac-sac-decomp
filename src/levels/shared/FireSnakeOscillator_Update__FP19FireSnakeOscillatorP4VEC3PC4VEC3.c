@@ -20,8 +20,8 @@ typedef struct {
     int timer;              /* 0x1C */
 } FireSnakeOscillator;
 
-extern int FireSnakeOscillator_Reset__FP19FireSnakeOscillator(FireSnakeOscillator *self);
-extern int VEC_LookAtUpLeft__FP4VEC3T0PC4VEC3T2(VEC3 *left, VEC3 *up, const VEC3 *reference, const VEC3 *forward);
+extern void FireSnakeOscillator_Reset__FP19FireSnakeOscillator(FireSnakeOscillator *self);
+extern void VEC_LookAtUpLeft__FP4VEC3T0PC4VEC3T2(VEC3 *left, VEC3 *up, const VEC3 *reference, const VEC3 *forward);
 
 static __inline__ void Set(VEC3 *out, float x, float y, float z)
 {

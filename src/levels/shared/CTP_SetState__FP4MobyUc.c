@@ -34,8 +34,8 @@ struct Moby {
     float drawDistance;
 };
 
-extern unsigned int L_2AEC88[];
-extern unsigned int L_2AEC98[];
+extern unsigned int D_L01_002AEC88[];
+extern unsigned int D_L01_002AEC98[];
 extern Moby *MOBY_CreateMoby__FUiUiPC7MATRIX4Uc(unsigned int form, unsigned int size, const void *matrix, unsigned char group);
 
 void CTP_SetState__FP4MobyUc(Moby *moby, unsigned char state)
@@ -53,7 +53,7 @@ void CTP_SetState__FP4MobyUc(Moby *moby, unsigned char state)
         break;
     case 3:
         if (vars->kind != 0) {
-            vars->created = MOBY_CreateMoby__FUiUiPC7MATRIX4Uc(L_2AEC88[vars->kind], L_2AEC98[vars->kind], moby, 0);
+            vars->created = MOBY_CreateMoby__FUiUiPC7MATRIX4Uc(D_L01_002AEC88[vars->kind], D_L01_002AEC98[vars->kind], moby, 0);
             if (vars->created != 0 && vars->kind == 1)
                 vars->created->params->owner = params->id;
         }

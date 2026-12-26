@@ -66,7 +66,7 @@ extern int SOUND_PlayPositionalSound__FUiUiPC4VEC3ffbfff(unsigned int bank, unsi
 extern void SetVisible__6ApeObjbT1(void *self, int visible, int recurse);
 extern void CardDrawCB__12GBM_TeleportPC18DRAW_RenderContextPv(const DRAW_RenderContext *context,
                                                                void *data);
-extern int DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi(
+extern void DRAW_AddPreRenderCallback__FPFPC18DRAW_RenderContextPv_vPvUi(
     void (*callback)(const DRAW_RenderContext *context, void *data), void *data,
     unsigned int flags);
 

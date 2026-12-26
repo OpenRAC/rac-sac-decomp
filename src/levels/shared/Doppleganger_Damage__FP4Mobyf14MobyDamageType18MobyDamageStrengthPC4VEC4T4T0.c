@@ -86,7 +86,8 @@ typedef struct EnemyCryForHelp {
 
 extern EnemyCryForHelp G_defaultEnemyCryForHelp;
 extern const char D_L19_002BA7D8[];
-extern int AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos, unsigned int e, int f);
+struct AudioEvent;
+extern struct AudioEvent *AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos, unsigned int e, int f);
 extern void Alert_CheckDamageAlertChange__FP4MobyT0PC12Alert_ConfigP10Alert_DataPC7MATRIX4PC4VEC3Ui(Moby *group, Moby *moby, const void *config, AlertData *data, const MATRIX4 *mat, const VEC4 *pos, unsigned int level);
 extern void Alert_SwitchThreatLevel__FP4MobyT0P10Alert_Data17Alert_ThreatLevelPC4VEC3(Moby *group, Moby *moby, AlertData *data, int level, const VEC3 *pos);
 extern int HandleDamage__17EnemyStateMachinef14MobyDamageType18MobyDamageStrengthPC4VEC4T4P4Moby(void *machine, float damage, int type, int strength, const VEC4 *point, const VEC4 *direction, Moby *source);

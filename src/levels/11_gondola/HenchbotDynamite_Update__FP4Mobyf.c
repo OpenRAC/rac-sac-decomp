@@ -56,7 +56,7 @@ typedef struct Moby {
 extern const SOUND_ASSET_HANDLE D_L11_003C6210[2];
 
 extern float sqrtf(float x);
-extern int MOBYCOLL_FindMobyWithDownRay__FPC4VEC3fiii25MobyFormCollisionCategory(const VEC3 *start, float length, int formFlags, int typeFlags, int ignoreFlags, int category);
+extern void *MOBYCOLL_FindMobyWithDownRay__FPC4VEC3fiii25MobyFormCollisionCategory(const VEC3 *start, float length, int formFlags, int typeFlags, int ignoreFlags, int category);
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *moby, const SOUND_ASSET_HANDLE *sound, float volume, float pitch, int a, float range, unsigned char b, int c);
 extern void FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3(int id, const VEC3 *position);
 extern int MOBYCOLL_FindMobysWithSphere__FPP4MobyiPC4VEC3fiii25MobyFormCollisionCategory(Moby **out, int max, const VEC3 *center, float radius, int formFlags, int typeFlags, int ignoreFlags, int category);

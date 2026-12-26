@@ -166,7 +166,7 @@ extern int g_ParticleTextureHandles[];
 extern unsigned int DRAW_SetMaterialTexHandle__FUii(unsigned int material, int handle);
 extern unsigned int DRAW_SetMaterialPrimType__FUi13DRAW_PrimType(unsigned int material, int prim);
 
-extern int HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(AglTexture *texture, short left, short top, short right, short bottom,
+extern DrawObj *HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(AglTexture *texture, short left, short top, short right, short bottom,
     unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned int color);
 
 void TimedButtonController_DrawIcon__FffUiUiUii(float beat, float now, unsigned int color, unsigned int material, unsigned int texture, int row)

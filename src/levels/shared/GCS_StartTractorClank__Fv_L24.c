@@ -9,9 +9,9 @@ typedef struct GCS {
     int tractorClank;
 } GCS;
 
-extern GCS g_tractorBase;
+extern GCS g_gcship;
 
 void GCS_StartTractorClank__Fv(void)
 {
-    g_tractorBase.tractorClank++;
+    g_gcship.tractorClank++;
 }

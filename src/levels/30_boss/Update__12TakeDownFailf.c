@@ -66,7 +66,7 @@ extern EffectCallback g_klunkJet;
 extern PLAYER *g_pActivePlayer;
 extern const ButtonConfig D_L30_00298C40;
 
-extern int StealthTakeDownButtonData_Update__FP25StealthTakeDownButtonDatafPCQ221StealthTakeDownConfig12ButtonConfig(StealthTakeDownButtonData *button, float time, const ButtonConfig *config);
+extern void StealthTakeDownButtonData_Update__FP25StealthTakeDownButtonDatafPCQ221StealthTakeDownConfig12ButtonConfig(StealthTakeDownButtonData *button, float time, const ButtonConfig *config);
 extern const VEC3 *AnimTranslator_GetFrameTrans__FP14AnimTranslator(AnimTranslator *translator);
 extern float MOBY_GetMobyAnimTime__FPC4Moby(const Moby *moby);
 extern int SOUND_PlayPositionalSound__FUiUiPC4VEC3ffbfff(unsigned int bank, unsigned int id, const VEC3 *pos, float f0, float f1, int flag, float f2, float f3, float f4);

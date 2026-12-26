@@ -33,7 +33,7 @@ extern int D_L02_001F3A68;
 
 extern float fabsf(float x);
 extern void func_L02_00C520(float azimuth, int frames, float speed, int blend);
-extern int CAMDRIVER_SetElevation__Ffif16CamPropertyBlend(float elevation, int frames, float speed, int blend);
+extern void CAMDRIVER_SetElevation__Ffif16CamPropertyBlend(float elevation, int frames, float speed, int blend);
 extern int func_L02_00CB70(void);
 extern int func_L02_00CDE0(void);
 extern int func_L02_00D538(void);

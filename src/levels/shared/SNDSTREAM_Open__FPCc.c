@@ -4,10 +4,10 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int g;
+extern int g_FE_0F4EC8;
 
 int *SNDSTREAM_Open__FPCc(const char *name)
 {
     (void)name;
-    return &g;
+    return &g_FE_0F4EC8;
 }

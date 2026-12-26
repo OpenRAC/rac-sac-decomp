@@ -9,10 +9,10 @@ typedef struct Buttons {
     unsigned int prev;
 } Buttons;
 
-extern Buttons g_buttonsPressed;
+extern Buttons g_buttonsPressed_FE_140C68;
 
 void CONTROLLER_SetButtonsPressed__FUiUi(unsigned int unused, unsigned int pressed)
 {
-    g_buttonsPressed.prev = 0;
-    g_buttonsPressed.pressed = pressed;
+    g_buttonsPressed_FE_140C68.prev = 0;
+    g_buttonsPressed_FE_140C68.pressed = pressed;
 }

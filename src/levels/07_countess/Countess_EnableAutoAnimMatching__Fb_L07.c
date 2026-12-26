@@ -14,12 +14,12 @@ typedef struct Moby {
     CountessVars *vars;
 } Moby;
 
-extern Moby *g_countess;
+extern Moby *g_countess_L07_25AF5C;
 
 void Countess_EnableAutoAnimMatching__Fb(int enable)
 {
     CountessVars *vars;
 
-    vars = g_countess->vars;
+    vars = g_countess_L07_25AF5C->vars;
     vars->autoAnimMatching = enable;
 }

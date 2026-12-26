@@ -204,7 +204,7 @@ extern PLAYER *g_pActivePlayer;
 extern const MATRIX3 D_L01_003B26B0;
 extern SoundHandle G_invalidSoundHandle;
 
-extern int MatrixMul__FP7MATRIX4PC7MATRIX3PC7MATRIX4(MATRIX4 *out, const MATRIX3 *a,
+extern void MatrixMul__FP7MATRIX4PC7MATRIX3PC7MATRIX4(MATRIX4 *out, const MATRIX3 *a,
                                                      const MATRIX4 *b);
 extern int MOBYCOLL_CollideRayWithWorld__FPfP15CollSurfaceInfoPC4VEC3T2fiiiUi(
     float *outDistance, CollSurfaceInfo *outInfo, const VEC3 *origin, const VEC3 *dir, float length,

@@ -1,6 +1,7 @@
 /* Forward the operation to the existing handler. */
 
-extern int HenchbotGondola_GetDesiredState__FP4Moby(int);
+struct State;
+extern struct State *HenchbotGondola_GetDesiredState__FP4Moby(int);
 
 void GetDesiredState__20HenchbotGondola_Idle(int argument1)
 {

@@ -38,7 +38,7 @@ extern const char D_FE_00129228[];
 extern const char D_FE_00129230[];
 extern const char D_FE_00129238[];
 extern void *memset(void *s, int c, unsigned int n);
-extern int Read__Q23IFF7CReaderRUcPCc(struct CReader *self, unsigned char *value, const char *label);
+extern void Read__Q23IFF7CReaderRUcPCc(struct CReader *self, unsigned char *value, const char *label);
 extern int Read__Q23IFF7CReaderRUiPCc(struct CReader *self, unsigned int *value, const char *label);
 extern int Read__Q23IFF7CReaderRfPCc(struct CReader *self, float *value, const char *label);
 extern int Read__Q23IFF7CReaderRQ23IFF6Float3PCc(struct CReader *self, struct IFFFloat3 *value, const char *label);

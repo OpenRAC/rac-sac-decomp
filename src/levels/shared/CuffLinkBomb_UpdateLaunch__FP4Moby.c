@@ -135,7 +135,8 @@ extern float sqrtf(float x);
 extern void MOBY_DestroyMoby__FP4MobybN21(Moby *moby, int flag1, int flag2, int flag3);
 extern unsigned int CONTROLLER_GetButtonsDown__FUi(unsigned int pad);
 extern int MOBYCOLL_CollideRayWithWorld__FPfP15CollSurfaceInfoPC4VEC3T2fiiiUi(float *outDistance, CollSurfaceInfo *outInfo, const VEC3 *origin, const VEC3 *dir, float length, int flags, int arg7, int arg8, unsigned int arg9);
-extern int AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos, unsigned int sound, int flag);
+struct AudioEvent;
+extern struct AudioEvent *AudioEvent_Create__FffffPC4VEC3Uib(float a, float b, float c, float d, const VEC3 *pos, unsigned int sound, int flag);
 extern void CuffLinkBomb_Explode__FP4MobyPC4VEC3(Moby *moby, const VEC3 *pos);
 extern void CuffLinkBomb_HitEnemy__FP4MobyT0(Moby *moby, Moby *enemy);
 extern void Quat_ConvertFromMatrix__FP4QUATPC7MATRIX4(QUAT *q, const MATRIX4 *m);
@@ -150,7 +151,7 @@ extern void MOVERMOBY_SetMoverMoby__FP9MoverMobyP4Moby(MoverMoby *mover, Moby *m
 extern void RIBBON_MoveEndpoint__FP24RIBBON_Linear2DFlatGroupPC20RIBBON_Linear2DPointfb(RIBBON_Linear2DFlatGroup *group, const RIBBON_Linear2DPoint *point, float distance, int force);
 extern GadgetData *GADGET_GetData__FUi(unsigned int gadget);
 extern int GADGET_IsTransformed__FUi(unsigned int id);
-extern int DRAW_DeferDraw2DRotatedCard__FPC4VEC3UiffUifi(const VEC3 *pos, unsigned int texture, float width, float height, unsigned int color, float angle, int blend);
+extern void DRAW_DeferDraw2DRotatedCard__FPC4VEC3UiffUifi(const VEC3 *pos, unsigned int texture, float width, float height, unsigned int color, float angle, int blend);
 
 static __inline__ void Vec3_Copy(VEC3 *out, const VEC3 *in)
 {

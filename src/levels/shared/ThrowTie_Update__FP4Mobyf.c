@@ -110,14 +110,14 @@ extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *m, const 
 extern unsigned int ThrowTieTether_GetAllOnScreen__FPP4MobyUiPC4VEC3fb(Moby **out, unsigned int max, const VEC3 *pos, float radius, int tethersOnly);
 extern int FIRSTPERSON_IsActive__FP6PLAYER(PLAYER *player);
 extern Moby *PLAYER_AutoAim__FP6PLAYERP4VEC3PC7MATRIX4PC4VEC3fbPC20PLAYER_AutoAimConfig(PLAYER *player, const VEC3 *dir, const MATRIX4 *aim, const VEC3 *pos, float range, int firstPerson, const PLAYER_AutoAimConfig *config);
-extern int CLANK_RegisterInterestingObject__FP5CLANKP4MobyibPC4VEC3(PLAYER *clank, Moby *moby, int priority, int b, const VEC3 *offset);
+extern void CLANK_RegisterInterestingObject__FP5CLANKP4MobyibPC4VEC3(PLAYER *clank, Moby *moby, int priority, int b, const VEC3 *offset);
 extern Moby *GadgetTarget_GetClosestOnScreen__FPC4VEC3fUiPb(const VEC3 *pos, float radius, unsigned int gadget, unsigned char *marked);
 extern void ThrowTie_DrawReticle__FP4Moby(Moby *self);
 extern void ThrowTie_Finished__FP4Moby(Moby *self);
-extern int ThrowTie_UpdateMotion__FP4MobyP15ThrowTieContentP6PLAYER(Moby *self, ThrowTieContent *state, PLAYER *player);
-extern int ThrowTie_UpdateBounce__FP4MobyP15ThrowTieContentP6PLAYER(Moby *self, ThrowTieContent *state, PLAYER *player);
+extern void ThrowTie_UpdateMotion__FP4MobyP15ThrowTieContentP6PLAYER(Moby *self, ThrowTieContent *state, PLAYER *player);
+extern void ThrowTie_UpdateBounce__FP4MobyP15ThrowTieContentP6PLAYER(Moby *self, ThrowTieContent *state, PLAYER *player);
 extern void FIRECRACKER_Emit__F27FIRECRACKER_SortedBuiltinIDPC4VEC3(unsigned int id, const VEC3 *pos);
-extern int RIBBON_GetCurrentPoint__FPC18RIBBON_LinearGroupP18RIBBON_LinearPoint(const RIBBON_LinearGroup *group, RIBBON_LinearPoint *point);
+extern void RIBBON_GetCurrentPoint__FPC18RIBBON_LinearGroupP18RIBBON_LinearPoint(const RIBBON_LinearGroup *group, RIBBON_LinearPoint *point);
 extern void RIBBON_MoveEndpoint__FP18RIBBON_LinearGroupPC18RIBBON_LinearPointfb(RIBBON_LinearGroup *group, const RIBBON_LinearPoint *point, float width, int b);
 extern int CLANK_IsCatchingThrowTie__FP6PLAYER(PLAYER *player);
 extern float SECANIM_GetAnimTime__FPC6PLAYER(const PLAYER *player);

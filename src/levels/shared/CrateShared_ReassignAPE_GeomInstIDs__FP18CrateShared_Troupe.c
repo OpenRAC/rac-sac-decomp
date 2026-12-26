@@ -58,10 +58,10 @@ typedef struct AMtx {
     AVec3 row[4];
 } AMtx;
 
-/* Four rows of three floats, each padded to 16 bytes. */
-typedef struct MATRIX43 {
+/* Four rows of four floats. */
+typedef struct MATRIX4 {
     float m[4][4];
-} MATRIX43;
+} MATRIX4;
 
 typedef struct ApeDef {
     char pad_00[0x60];
@@ -155,7 +155,7 @@ static __inline__ AVec3 *Row(AMtx *m, int i)
 }
 
 /* A plain matrix as an aligned one. */
-static __inline__ void AMtx_FromMatrix43(AMtx *m, const MATRIX43 *src)
+static __inline__ void AMtx_FromMatrix4(AMtx *m, const MATRIX4 *src)
 {
     AVec3_FromRow(Row(m, 0), src->m[0]);
     AVec3_FromRow(Row(m, 1), src->m[1]);
@@ -174,14 +174,14 @@ static __inline__ void Normalize(AVec3 *v)
 }
 
 /* Gives the model the matrix, its scale kept apart from its axes. */
-static __inline__ void Object_SetScaledMatrix(ApeObj *object, const MATRIX43 *src)
+static __inline__ void Object_SetScaledMatrix(ApeObj *object, const MATRIX4 *src)
 {
     AVec3 scale;
     AMtx m;
     AMtx tmp;
     int scaled = 0;
 
-    AMtx_FromMatrix43(&tmp, src);
+    AMtx_FromMatrix4(&tmp, src);
     CopyMatrix(&m, &tmp);
     scale.v.x = Dot(Row(&m, 0), Row(&m, 0));
     scale.v.y = Dot(Row(&m, 1), Row(&m, 1));
@@ -222,7 +222,7 @@ typedef struct MobyType {
 } MobyType;
 
 struct Moby {
-    MATRIX43 mtx;                   /* 0x00 */
+    MATRIX4 mtx;                    /* 0x00 */
     MobyType *type;                 /* 0x40 */
     unsigned char form;             /* 0x44 */
     unsigned char mode;             /* 0x45 */

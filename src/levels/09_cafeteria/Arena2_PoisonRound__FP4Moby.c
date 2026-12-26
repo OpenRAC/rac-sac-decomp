@@ -48,7 +48,7 @@ typedef struct PoisonTimer {
 } PoisonTimer;
 
 extern PoisonTimer D_L09_00292BEC;
-extern int MobyPoison_Spawn__FP4MobyPC16MobyPoisonConfig(Moby *moby, const MobyPoisonConfig *config);
+extern void MobyPoison_Spawn__FP4MobyPC16MobyPoisonConfig(Moby *moby, const MobyPoisonConfig *config);
 
 static __inline__ void SetVec3(VEC3 *v, float x, float y, float z)
 {

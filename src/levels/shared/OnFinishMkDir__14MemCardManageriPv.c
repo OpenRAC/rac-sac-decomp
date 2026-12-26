@@ -15,7 +15,7 @@ struct MemCardManager {
 };
 
 extern struct MemCardManager *_14MemCardManager$s_singletonInstance;
-extern int SetTaskError__14MemCardManagerPCciiii(struct MemCardManager *self, const char *msg, int a, int b, int c, int d);
+extern void SetTaskError__14MemCardManagerPCciiii(struct MemCardManager *self, const char *msg, int a, int b, int c, int d);
 
 int OnFinishMkDir__14MemCardManageriPv(int result, void *unused)
 {

@@ -81,7 +81,7 @@ typedef struct FloatingText {
     FloatingTextInfo info;          /* 0x40 */
 } FloatingText;
 
-extern FloatingText L_34D748[20];
+extern FloatingText D_L18_0034D748[20];
 extern const DRAW_RenderContext *DRAW_GetRenderContext__Fb(int offscreen);
 extern void HUD_FontSetColor__FUi(unsigned int color);
 extern void HUD_FontPrintCenterScaled__FssPCcff(short x, short y, const char *text, float scaleX, float scaleY);
@@ -134,7 +134,7 @@ void OperaTicketManager_DrawFloatingText__Fv(void)
     unsigned int i;
 
     for (i = 0; i < 20; i++) {
-        FloatingText *text = &L_34D748[i];
+        FloatingText *text = &D_L18_0034D748[i];
         unsigned int color;
         VEC3 pos;
         int x, y;

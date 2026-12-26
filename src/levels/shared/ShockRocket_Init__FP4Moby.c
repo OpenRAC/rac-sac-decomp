@@ -90,11 +90,11 @@ extern SOUND_ASSET_HANDLE D_L03_003DABC8;
 
 extern void Reticle_Init__FP7Reticle11ReticleTypeUiUiPC13ReticleParams(
     Reticle *reticle, int type, unsigned int a, unsigned int b, const void *params);
-extern int FIRSTPERSON_SetGun__FP6PLAYERPC4VEC3T1fffb(PLAYER *player, const VEC3 *a, const VEC3 *b,
+extern void FIRSTPERSON_SetGun__FP6PLAYERPC4VEC3T1fffb(PLAYER *player, const VEC3 *a, const VEC3 *b,
                                                        float f0, float f1, float f2, int flag);
 extern void WEAPON_GetGroupMask__FRUsUii(unsigned short *mask, unsigned int group, int id);
 extern void ShockRocket_PostAnimCallback__FP4Moby(Moby *moby);
-extern int FLARE_Reset__FP13FLARE_ClusterPC19FLARE_ClusterConfigi(
+extern void FLARE_Reset__FP13FLARE_ClusterPC19FLARE_ClusterConfigi(
     FLARE_Cluster *cluster, const FLARE_ClusterConfig *config, int count);
 extern void HUDHELP_showHelp__FPCciUibT3(const char *text, int id, unsigned int flags, int a3,
                                          int a4);

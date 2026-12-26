@@ -23,7 +23,7 @@ typedef struct RoboRatchetWait {
     StateMachine *machine; /* 0x04 */
 } RoboRatchetWait;
 
-extern int RoboRatchet_UpdateCircleStrafe__FP4Moby(struct Moby *moby);
+extern void RoboRatchet_UpdateCircleStrafe__FP4Moby(struct Moby *moby);
 
 void Update__15RoboRatchetWaitf(RoboRatchetWait *self, float deltaTime)
 {

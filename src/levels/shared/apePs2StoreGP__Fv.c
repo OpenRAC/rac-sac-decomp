@@ -6,7 +6,7 @@
  * Keeps the global pointer of the game, for callbacks that run with another one.
  */
 
-extern void *L_226B28;
+extern void *D_FE_00226B28;
 
 /* Stores the global pointer, which C cannot name, at an address held in a register. */
 static __inline__ void EeStoreGpAt(void **p)
@@ -16,5 +16,5 @@ static __inline__ void EeStoreGpAt(void **p)
 
 void apePs2StoreGP__Fv(void)
 {
-    EeStoreGpAt(&L_226B28);
+    EeStoreGpAt(&D_FE_00226B28);
 }

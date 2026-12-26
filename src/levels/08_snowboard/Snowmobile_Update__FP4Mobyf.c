@@ -60,10 +60,10 @@ typedef struct AMtx {
     AVec3 row[4];
 } AMtx;
 
-/* Four rows of three floats, each padded to 16 bytes. */
-typedef struct MATRIX43 {
+/* Four rows of four floats. */
+typedef struct MATRIX4 {
     float m[4][4];
-} MATRIX43;
+} MATRIX4;
 
 typedef struct ApeDef {
     char pad_00[0x60];
@@ -157,7 +157,7 @@ static __inline__ AVec3 *Row(AMtx *m, int i)
 }
 
 /* A plain matrix as an aligned one. */
-static __inline__ void AMtx_FromMatrix43(AMtx *m, const MATRIX43 *src)
+static __inline__ void AMtx_FromMatrix4(AMtx *m, const MATRIX4 *src)
 {
     AVec3_FromRow(Row(m, 0), src->m[0]);
     AVec3_FromRow(Row(m, 1), src->m[1]);
@@ -176,14 +176,14 @@ static __inline__ void Normalize(AVec3 *v)
 }
 
 /* Gives the model the matrix, its scale kept apart from its axes. */
-static __inline__ void Object_SetScaledMatrix(ApeObj *object, const MATRIX43 *src)
+static __inline__ void Object_SetScaledMatrix(ApeObj *object, const MATRIX4 *src)
 {
     AVec3 scale;
     AMtx m;
     AMtx tmp;
     int scaled = 0;
 
-    AMtx_FromMatrix43(&tmp, src);
+    AMtx_FromMatrix4(&tmp, src);
     CopyMatrix(&m, &tmp);
     scale.v.x = Dot(Row(&m, 0), Row(&m, 0));
     scale.v.y = Dot(Row(&m, 1), Row(&m, 1));
@@ -224,7 +224,7 @@ typedef struct MobyType {
 } MobyType;
 
 struct Moby {
-    MATRIX43 mtx;                   /* 0x00 */
+    MATRIX4 mtx;                    /* 0x00 */
     MobyType *type;                 /* 0x40 */
     unsigned char form;             /* 0x44 */
     unsigned char mode;             /* 0x45 */
@@ -292,10 +292,10 @@ typedef struct Snowmobile {
     char pad_0EC[8];
     int soundDelay;                 /* 0x0F4 */
     char pad_0F8[0x24];
-    MATRIX43 lastMtx;               /* 0x11C */
+    MATRIX4 lastMtx;                /* 0x11C */
 } Snowmobile;
 
-extern const MATRIX43 g_identityMatrix;
+extern const MATRIX4 g_identityMatrix;
 extern Moby *g_vsPCurrentSection;
 
 typedef struct MobyRef {
@@ -304,9 +304,9 @@ typedef struct MobyRef {
 
 extern MobyRef g_cvPMoby;
 extern const SOUND_ASSET_HANDLE D_L08_00321C30;
-extern void VEC_InverseMat4__FP7MATRIX4PC7MATRIX4(MATRIX43 *out, const MATRIX43 *in);
-extern void VEC_MultiplyMatrix4__FP7MATRIX4PC7MATRIX4T1(MATRIX43 *out, const MATRIX43 *a, const MATRIX43 *b);
-extern void SnowTrail_Transform__FP9SnowTrailPC7MATRIX4(SnowTrail *trail, const MATRIX43 *mtx);
+extern void VEC_InverseMat4__FP7MATRIX4PC7MATRIX4(MATRIX4 *out, const MATRIX4 *in);
+extern void VEC_MultiplyMatrix4__FP7MATRIX4PC7MATRIX4T1(MATRIX4 *out, const MATRIX4 *a, const MATRIX4 *b);
+extern void SnowTrail_Transform__FP9SnowTrailPC7MATRIX4(SnowTrail *trail, const MATRIX4 *mtx);
 extern int SnowTrail_IsEmpty__FP9SnowTraili(const SnowTrail *trail, int count);
 extern int VehicleSectionEnder_IsEnding__Fv(void);
 extern int TRIGGER_CheckPointInside__FPC7TriggerPC4VEC3(const void *trigger, const VEC3 *point);
@@ -331,8 +331,8 @@ void Snowmobile_Update__FP4Mobyf(Moby *self, float dt)
     SetVec3(&state->velocity, 0.0f, 0.0f, 0.0f);
     if (state->onGround) {
         int rose = state->lastMtx.m[3][1] < self->mtx.m[3][1];
-        MATRIX43 move = g_identityMatrix;
-        MATRIX43 inverse;
+        MATRIX4 move = g_identityMatrix;
+        MATRIX4 inverse;
         unsigned int i;
 
         if (rose) {

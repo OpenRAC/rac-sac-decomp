@@ -46,8 +46,8 @@ extern const float D_L27_00340FCC;  /* climb speed */
 extern int SOUND_PlayPositionalSound__FUiUiPC4VEC3ffbfff(unsigned int bank, unsigned int id, const VEC4 *pos,
     float volume, float pitch, int flag, float f2, float f3, float f4);
 extern int SOUND_IsHandleValid__FUi(unsigned int handle);
-extern int SOUND_SetPosition__FUiPC4VEC3(unsigned int handle, const VEC4 *pos);
-extern int SOUND_StopPositionalSound__FUib(unsigned int handle, int now);
+extern void SOUND_SetPosition__FUiPC4VEC3(unsigned int handle, const VEC4 *pos);
+extern void SOUND_StopPositionalSound__FUib(unsigned int handle, int now);
 extern void DamPlaneGas_RestartEmitter__Ff(float x);
 extern void DamPlaneGas_UpdateEmitter__FPC4VEC4(const VEC4 *pos);
 extern const VEC3 *GAMETARGET_GetTargetPos__Fv(void);

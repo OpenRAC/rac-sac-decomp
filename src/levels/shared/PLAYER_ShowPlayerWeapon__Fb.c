@@ -7,7 +7,7 @@
  */
 
 extern void * g_pActivePlayer;
-extern int PLAYER_ShowPlayerWeapon__FP6PLAYERb(int a, int b);
+extern void PLAYER_ShowPlayerWeapon__FP6PLAYERb(int a, int b);
 
 void PLAYER_ShowPlayerWeapon__Fb(void *value)
 {

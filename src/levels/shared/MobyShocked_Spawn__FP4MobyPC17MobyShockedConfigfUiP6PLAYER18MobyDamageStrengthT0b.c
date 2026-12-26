@@ -48,7 +48,7 @@ typedef struct ACTOR_Troupe {
 extern ACTOR_Troupe D_L01_003B31C8;
 extern const char _vt$11MobyShocked[];
 extern void *ACTOR_Emit__FPiP12ACTOR_Troupei(int *ok, ACTOR_Troupe *troupe, int count);
-extern int Spawn__11MobyShockedP4MobyPC17MobyShockedConfigfUiP6PLAYER18MobyDamageStrengthbT1(
+extern void Spawn__11MobyShockedP4MobyPC17MobyShockedConfigfUiP6PLAYER18MobyDamageStrengthbT1(
     MobyShocked *self, Moby *moby, const MobyShockedConfig *config, float damage, unsigned int flags,
     struct PLAYER *player, int strength, int first, Moby *source);
 

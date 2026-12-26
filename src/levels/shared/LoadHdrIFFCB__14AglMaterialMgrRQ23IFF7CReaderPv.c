@@ -43,7 +43,7 @@ typedef struct MaterialHeader {
 } MaterialHeader;
 
 extern void *memset(void *dst, int value, u32 size);
-extern int Read__Q23IFF7CReaderRUcPCc(CReader *reader, unsigned char *value, const char *name);
+extern void Read__Q23IFF7CReaderRUcPCc(CReader *reader, unsigned char *value, const char *name);
 extern int Read__Q23IFF7CReaderRUiPCc(CReader *reader, u32 *value, const char *name);
 extern int Read__Q23IFF7CReaderRA31_cPCc(CReader *reader, char (*value)[31], const char *name);
 extern int Read__Q23IFF7CReaderRQ23IFF4RGBAPCc(CReader *reader, RGBA *value, const char *name);

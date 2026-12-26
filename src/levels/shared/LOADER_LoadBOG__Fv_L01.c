@@ -87,7 +87,7 @@ extern void func_L01_1B8368(ModelEntry *tie, char *wad);
 extern void func_L01_1B7960(MobyType *type, char *name);
 extern void func_L01_1B8240(Moby *moby);
 extern void *_Alloc__6ApeMemUi10ApeMemPooli(unsigned int size, int pool, int alignment);
-extern int LOADER_cleanupIgnoreData__Fv(void);
+extern void LOADER_cleanupIgnoreData__Fv(void);
 
 /* Bytes one moby of a type needs for its state, with the class's extra part. */
 static __inline__ int GetStateSize(const MobyType *type)
