@@ -11,11 +11,11 @@
 extern int sscanf(const char *str, const char *format, ...);
 extern const char D_FE_00124A48[];
 
-unsigned long long func_FE_0413B0(const char *str,
-                               unsigned int *out,
-                               unsigned int min,
-                               unsigned int max,
-                               int context)
+int func_FE_0413B0(const char *str,
+                   unsigned int *out,
+                   unsigned int min,
+                   unsigned int max,
+                   int context)
 {
     if (sscanf(str, D_FE_00124A48, out) != 1)
         return 0;

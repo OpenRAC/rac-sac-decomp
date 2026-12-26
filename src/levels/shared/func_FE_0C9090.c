@@ -4,7 +4,8 @@
  * the placements are listed in config/levels/bodies.tsv.
  *
  * Marks every pad slot as closed, sends the init request with the flush rate to
- * the pad server and installs the command handler for its interrupts.
+ * the pad server and installs the command handler for its interrupts. The mode
+ * that the caller passes is not used.
  */
 
 typedef struct {
@@ -37,7 +38,7 @@ extern int EIntr(void);
 extern void sceSifAddCmdHandler(unsigned int id, void *handler, void *data);
 extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
 
-int func_FE_0C9090(void)
+int func_FE_0C9090(int mode)
 {
     struct PadInitData *d;
     int intr;

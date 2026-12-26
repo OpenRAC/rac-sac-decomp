@@ -53,7 +53,7 @@ class SourceNameTest(unittest.TestCase):
                       self.problems({"src/a.c": "pinned", "src/a.cc": "plus"})[0])
 
     def test_pinned_cxx_profiles(self) -> None:
-        self.assertEqual(fu.cxx_profiles(), {"linelabels-cxx", "linelabels-start-cxx"})
+        self.assertEqual(fu.cxx_profiles(), {"linelabels-cxx", "linelabels-start-cxx", "sdk991111-cxx"})
         toolchain = json.loads(fu.TOOLCHAIN.read_text(encoding="utf-8"))
         for item in toolchain["profiles"]:
             if item["id"] in fu.cxx_profiles():

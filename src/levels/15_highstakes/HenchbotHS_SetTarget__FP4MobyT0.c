@@ -39,7 +39,7 @@ struct Moby {
     HenchbotState *state;           /* 0x58 */
 };
 
-extern void Navigate_SetTargetPos__FP8NavigatePC4VEC3b(Navigate *navigate, const VEC3 *pos, int now);
+extern int Navigate_SetTargetPos__FP8NavigatePC4VEC3b(Navigate *navigate, const VEC3 *pos, int now);
 extern void SetActiveState__12StateMachineP5State(StateMachine *machine, State *state);
 
 void HenchbotHS_SetTarget__FP4MobyT0(Moby *self, Moby *target)

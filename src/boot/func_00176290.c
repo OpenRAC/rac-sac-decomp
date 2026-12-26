@@ -2,7 +2,7 @@
  *
  * Waits until the graphics path is idle: the DMA channels of both vector
  * interfaces, the first vector interface itself, vector unit 1 and the graphics
- * interface. Returns 0.
+ * interface. Returns 0. The retail code uses neither argument.
  *
  * Adapted from OpenRAC/rac4-decomp, src/core/00131A08.c (GPL-3.0).
  */
@@ -23,7 +23,7 @@ static __inline__ unsigned int EeVectorStatus(void)
     return r;
 }
 
-int func_00176290(void)
+int func_00176290(int mode, int timeout)
 {
     int busy;
 

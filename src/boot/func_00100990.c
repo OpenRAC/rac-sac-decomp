@@ -27,7 +27,7 @@ extern int D_0019EF24;
 extern const char D_001FAC28[];
 extern int func_00190D60(SemaParam *param);
 extern int func_00176AE0(int callback);
-extern int func_00100918(int cause);
+extern int func_00100918(void);
 
 void func_00100990(void)
 {

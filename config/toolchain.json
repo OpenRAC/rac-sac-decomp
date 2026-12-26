@@ -74,6 +74,29 @@
       "verdict": "route measured per source."
     },
     {
+      "id": "sdk991111-cxx",
+      "scope": "C++ sources (.cc) of the boot executable: the exception runtime",
+      "provenance": "The C++ compiler and preprocessor of version 2.9-ee-991111 in the SN Systems distribution of ee-gcc, the same version as the cc1 of sdk991111, with the assembler of the boot-frame routes.  External binaries: pinned by hash, never committed.",
+      "toolchain": {
+        "cpp_sha256": "8f282abc89a6d2281e87617a7de7ebb0edbdc8dbb02d3e0a9ecc5d4825146a19",
+        "cc1plus_sha256": "65b5134f24377544bb2e5d1d2dd3436807cc50ce2ce77d759e4fca1add18f9a4",
+        "as_sha256": "c71a15dba889fc273b0b699986de7316d056b94ae2155ad2c2573eaa62b8d902"
+      },
+      "flags": {
+        "cpp": [
+          "-lang-c++"
+        ],
+        "cc1plus": [
+          "-quiet",
+          "-O2",
+          "-G0"
+        ]
+      },
+      "measured_cause": "operator delete, the check of an exception specification and the two throw functions of the runtime use throw, catch and exception specifications, which have no C form.",
+      "regression_control": "No C source uses this profile. The proof covers the code with its addresses; the exception tables and the frame records of the objects are not compared.",
+      "verdict": "route accepted for the .cc sources of the boot only."
+    },
+    {
       "id": "gnu-ee-20261015-ee-sdk-as",
       "scope": "the __pack_d routine in the USA level modules",
       "provenance": "The gnu-ee-20261015 preprocessor and compiler with the ee-as-sdk assembler pinned by OpenRAC/rac5-sm-decomp. The same assembler is used by sdk991111-ee-sdk-as.",
@@ -848,6 +871,27 @@
       "regression_control": "Chosen for three sources: no accepted body changes.",
       "verdict": "route accepted for the ported boot sources that need it.",
       "reproduce": "tools/compiler/build_gnu_ee.sh of rac5-sm-decomp, selectors sdk991111 and ee-delay-swap"
+    },
+    {
+      "id": "linelabels-vu",
+      "scope": "bodies of the level modules that hold single operations of the vector unit VU0 between ordinary instructions",
+      "provenance": "The sources of the linelabels route with docs/toolchains/linelabels-vu.patch, written from the bytes of the level modules: the 32 vector registers as a class that only an asm operand can ask for. Preprocessor and assembler: the ones of linelabels. External binaries: pinned by hash, never committed.",
+      "toolchain": {
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1_sha256": "8d1447f9ff489e1af3c20df434428c9d38664bcc1e65d4370d8f67e282d41e8e",
+        "as_sha256": "fecf259cbb7aaac2675cc2e127ede37c90b7552f6768fb54db22daf34642c777"
+      },
+      "flags": {
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0"
+        ]
+      },
+      "measured_cause": "The retail code has one VU0 instruction at a time on registers that the allocator chose, mixed by the scheduler with the instructions around it, and vectors kept in 16-byte stack slots. Without a register class such an operand cannot be written. The units of the APE library with min.s and max.s need -ffast-math too.",
+      "regression_control": "The 1,515 sources accepted on linelabels were compiled with both compilers: all have the same code. The profile is chosen per source, so no accepted body changes.",
+      "verdict": "route accepted for the bodies that need it.",
+      "reproduce": "apply docs/toolchains/linelabels.patch, then docs/toolchains/linelabels-vu.patch; the binary of this profile was built from them"
     },
     {
       "id": "linelabels-boot-frame-down",

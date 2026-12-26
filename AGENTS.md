@@ -154,7 +154,8 @@ checks; cite their rule in the pull request. The rulings they share:
 
 The game reaches some instructions of the R5900 that C cannot name: the
 floating-point accumulator, `rsqrt.s`, the VU0 vector unit, the system
-control registers, the data cache, the global pointer. Its engine also takes the absolute value and the square
+control registers, the data cache, the multimedia unit, the global pointer. Its
+engine also takes the absolute value and the square
 root through its own small assembly functions. A source may use a helper for
 them under these conditions:
 
@@ -169,10 +170,15 @@ them under these conditions:
   accepted only where the retail code shows the helper (no code moved across
   the `abs.s`; no comparison and library call after the `sqrt.s`) and plain C
   does not match. No other ordinary instruction is accepted: no move, no
-  branch, no integer operation. The number of a kernel call is the one
-  exception: `syscall` reads it from `$3`, so it is in the same statement.
-- No fixed registers, no raw words, no barrier, and no helper whose purpose is
-  to move a value or to order other code.
+  branch, no integer operation. Two exceptions, for registers that C cannot
+  name: a kernel call puts its number in `$3` and leaves its result in `$2`,
+  and a library copies, stores and loads the global pointer `$gp`.
+- One instruction per helper. A helper with more stands for an operation of
+  several instructions (an accumulator chain, a kernel call, an exchange of
+  `$gp`), or for a sequence that the retail code shows to be one statement.
+- No fixed register variables, no raw words, no barrier, and no helper whose
+  purpose is to move a value or to order other code. A clobber is part of the
+  text in the list: it says what the instruction changes.
 - Such a function is a match, but not pure C. The progress report gives the
   pure C percentage apart (category `pure_c`).
 

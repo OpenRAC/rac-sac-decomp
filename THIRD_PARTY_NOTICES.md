@@ -109,7 +109,9 @@ of `libgcc2.c` (`L_eh`) under the same licence and keep its notice:
 `func_00116180.c` (`__sjthrow`), `func_00116B58.c` (`__throw`) and
 `func_00116D38.c` (`__rethrow`). `src/levels/shared/__sjthrow.c` does the same.
 `src/boot/func_001171A8.c` follows `__cp_pop_exception` of GCC's
-`cp/exception.cc`.
+`cp/exception.cc`; `func_001172A0.cc` (`__check_eh_spec`), `func_00117458.cc`
+(`__throw_bad_cast`) and `func_001174D8.cc` (`__throw_bad_typeid`) follow the
+same file, and `func_00115858.cc` its `new2.cc` (`operator delete`).
 
 More boot sources follow the same files under the same licence and keep the
 notice: `func_00114BB8.c` (`__negdf2`), `func_00114E18.c` (`_fpadd_parts`),

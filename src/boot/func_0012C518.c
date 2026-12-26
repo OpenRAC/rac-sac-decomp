@@ -7,8 +7,8 @@
  * after the other from the highest. In each plane it first grows the
  * coefficients found before, then walks a list of groups that splits into
  * smaller groups and single coefficients, and adds each new coefficient with
- * its sign. Stops when the given number of changes is reached and stores the
- * stream position back.
+ * its sign. Stops after the change with the given number, counted from 0, and
+ * stores the stream position back.
  *
  * Ported from OpenRAC/rac5-sm-decomp src/boot/func_01EB43E8.c.
  */

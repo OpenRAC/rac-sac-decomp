@@ -272,6 +272,54 @@ class PolicyTest(unittest.TestCase):
         "EeTagLo": '__asm__ __volatile__("mfc0 %0,$28" : "=r"(r));',
         "EeVectorStatus": '__asm__ __volatile__("cfc2.ni %0,$vi29" : "=r"(r));',
         "EeStoreGp": '__asm__ __volatile__("sw $28,%0" : "=m"(*p));',
+        "EeStoreGpClobber": '__asm__ __volatile__("sw $28,%0" : "=m"(*p) : : "memory");',
+        "EeGetGp": '__asm__ __volatile__("move %0,$28" : "=r"(r));',
+        "EeSetGp": '__asm__ __volatile__("move $28,%0" : : "r"(p) : "memory");',
+        "EeSwapGp": '__asm__ __volatile__("move %0,$28\\n\\tmove $28,%1" '
+                    ': "=&r"(r) : "r"(p) : "memory");',
+        "EeSwapInGp": '__asm__ __volatile__("move %0,$28\\n\\tlw $28,%1" : "=&r"(r) : "m"(*p));',
+        "EeSyscallResult": '__asm__ __volatile__("li $3,%1\\n\\tsyscall\\n\\tmove %0,$2" '
+                           ': "=r"(r) : "i"(n) : "$2", "$3");',
+        "EeDisableInterruptsStatus": '__asm__ __volatile__("di\\n\\tsync.p\\n\\tmfc0 %0,$12" '
+                                     ': "=r"(r));',
+        "EeSetStatus": '__asm__ __volatile__("mtc0 %0,$12" : : "r"(s));',
+        "EeSetErrorEpcToReturn": '__asm__ __volatile__("mtc0 $31,$30");',
+        "EeExceptionReturn": '__asm__ __volatile__(".set noreorder\\n\\teret\\n\\t.set reorder");',
+        "EeBreak": '__asm__ __volatile__("break 0,1");',
+        "EeTrap": '__asm__ __volatile__("teq $0,$0");',
+        "EeLoadGp": '__asm__ __volatile__("lw $28,%0" : : "m"(*p) : "memory");',
+        "EePlzcw": '__asm__("plzcw %0,%1" : "=r"(r) : "r"(a));',
+        "EePextlw": '__asm__("pextlw %0,%1,%2" : "=r"(r) : "r"(a), "r"(b));',
+        "EePpach": '__asm__("ppach %0,$0,%1" : "=r"(r) : "r"(a));',
+        "EeCycles": ('__asm__ __volatile__(".set noreorder\\n\\tmfc0 %0,$9\\n\\t.set '
+            'reorder" : "=r"(x));'),
+        "EeVuStatus": ('__asm__ __volatile__(".set noreorder\\n\\tcfc2.ni '
+            '%0,$vi29\\n\\t.set reorder" : "=r"(x));'),
+        "EeVuAdd": ('__asm__("vadd.xyzw %0,%1,%2" : "=j"(x) : "j"(x), "j"(x));'),
+        "EeVuSub": ('__asm__("vsub.xyzw %0,%1,%2" : "=j"(x) : "j"(x), "j"(x));'),
+        "EeVuMul": ('__asm__("vmul.xyzw %0,%1,%2" : "=j"(x) : "j"(x), "j"(x));'),
+        "EeVuMax": ('__asm__("vmax.xyzw %0,%1,%2" : "=j"(x) : "j"(x), "j"(x));'),
+        "EeVuMin": ('__asm__("vmini.xyzw %0,%1,%2" : "=j"(x) : "j"(x), "j"(x));'),
+        "EeVuNeg": ('__asm__("vsub.xyzw %0,$vf0,%1" : "=j"(x) : "j"(x));'),
+        "EeVuMulX": ('__asm__("vmulx.xyzw %0,%1,%2x" : "=j"(x) : "j"(x), "j"(x));'),
+        "EeVuAddX": ('__asm__("vaddx.xyzw %0,%1,%2x" : "=j"(x) : "j"(x), "j"(x));'),
+        "EeVuSubX": ('__asm__("vsubx.xyzw %0,%1,%2x" : "=j"(x) : "j"(x), "j"(x));'),
+        "EeVuFloatBits": ('__asm__("mfc1 %0,%1" : "=d"(x) : "f"(x));'),
+        "EeVuFromBits": ('__asm__("qmtc2.ni %1,%0" : "=j"(x) : "d"(x));'),
+        "EeVuMAddX": ('__asm__("vadda.xyzw ACC,$vf0,%1\\n\\tvmaddx.xyzw %0,%2,%3x" : '
+            '"=j"(x) : "j"(x), "j"(x), "j"(x));'),
+        "EeVuRotate": ('__asm__("vmulax.xyz ACC,%2,%1x\\n\\tvmadday.xyz '
+            'ACC,%3,%1y\\n\\tvmaddz.xyz %0,%4,%1z" : "=j"(x) : "j"(x), "j"(x), '
+            '"j"(x), "j"(x));'),
+        "EeVuTransform": ('__asm__("vmulaw.xyz ACC,%5,$vf0w\\n\\tvmaddax.xyz '
+            'ACC,%2,%1x\\n\\tvmadday.xyz ACC,%3,%1y\\n\\tvmaddz.xyz %0,%4,%1z" : '
+            '"=j"(x) : "j"(x), "j"(x), "j"(x), "j"(x), "j"(x));'),
+        "EeVuCross": ('__asm__("vsub.w %0,$vf0,$vf0\\n\\tvopmula.xyz '
+            'ACC,%1,%2\\n\\tvopmsub.xyz %0,%2,%1" : "=j"(x) : "j"(x), "j"(x));'),
+        "EeVuLerp": ('__asm__ __volatile__("mfc1 $8,%2\\n\\tqmtc2.ni '
+            '$8,$vf8\\n\\tvadda.xyz ACC,%0,$vf0\\n\\tvmsubax.xyz '
+            'ACC,%0,$vf8x\\n\\tvmaddx.xyz %0,%1,$vf8x" : "=j"(x) : "j"(x), '
+            '"f"(x), "0"(x) : "$8", "$vf8");'),
     }
 
     def test_instruction_helpers_are_allowed_and_named(self) -> None:
@@ -299,6 +347,14 @@ class PolicyTest(unittest.TestCase):
             self.HELPERS["EeSync"].replace('"sync"', '"sync" : : : "memory"'),
             self.HELPERS["EeSyscall"].replace("$3", "$4"),
             self.HELPERS["EeStatus"].replace("$12", "$14"),
+            self.HELPERS["EeSetGp"].replace(' : "memory"', ""),
+            self.HELPERS["EeGetGp"].replace(")", ' : : "memory")', 1),
+            self.HELPERS["EeSetGp"].replace('"memory"', '"$4"'),
+            self.HELPERS["EeSyscallResult"].replace(', "$3"', ""),
+            self.HELPERS["EeVuAdd"].replace("xyzw", "xyz"),
+            self.HELPERS["EeVuMulX"].replace("%2x", "%2y"),
+            self.HELPERS["EeVuFromBits"].replace('"d"', '"r"'),
+            self.HELPERS["EeVuLerp"].replace('"$vf8"', '"$vf9"'),
         ):
             with self.subTest(statement=statement):
                 self.assertTrue(policy_errors(f"float f(float x) {{ {statement} }}"))

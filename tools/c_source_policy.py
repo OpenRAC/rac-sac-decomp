@@ -72,12 +72,62 @@ INSTRUCTION_HELPERS = {
     "EeCount": (True, '"mfc0 %0,$9"', ('"=r"',), ()),
     "EeStatus": (True, '"mfc0 %0,$12"', ('"=r"',), ()),
     "EeSyscall": (True, r'"li $3,%0\n\tsyscall"', (), ('"i"',)),
+    "EeSyscallResult": (True, r'"li $3,%1\n\tsyscall\n\tmove %0,$2"', ('"=r"',), ('"i"',),
+                        ('"$2"', '"$3"')),
+    "EeDisableInterruptsStatus": (True, r'"di\n\tsync.p\n\tmfc0 %0,$12"', ('"=r"',), ()),
+    "EeSetStatus": (True, '"mtc0 %0,$12"', (), ('"r"',)),
+    "EeSetErrorEpcToReturn": (True, '"mtc0 $31,$30"', (), ()),
+    "EeExceptionReturn": (True, r'".set noreorder\n\teret\n\t.set reorder"', (), ()),
+    "EeBreak": (True, '"break 0,1"', (), ()),
+    "EeTrap": (True, '"teq $0,$0"', (), ()),
     # One operation of the data cache, the tag it reads, and the status of the vector units.
     "EeCache": (True, '"cache %0,%1(%2)"', (), ('"i"', '"i"', '"r"')),
     "EeTagLo": (True, '"mfc0 %0,$28"', ('"=r"',), ()),
     "EeVectorStatus": (True, '"cfc2.ni %0,$vi29"', ('"=r"',), ()),
-    # The global pointer of the caller, kept for a callback; C cannot name the register.
+    # The global pointer. A library keeps its own for its callbacks and changes it around
+    # a call, so the data reached through it changes too: "memory".
+    "EeGetGp": (True, '"move %0,$28"', ('"=r"',), ()),
     "EeStoreGp": (True, '"sw $28,%0"', ('"=m"',), ()),
+    "EeStoreGpClobber": (True, '"sw $28,%0"', ('"=m"',), (), ('"memory"',)),
+    "EeLoadGp": (True, '"lw $28,%0"', (), ('"m"',), ('"memory"',)),
+    "EeSetGp": (True, '"move $28,%0"', (), ('"r"',), ('"memory"',)),
+    "EeSwapGp": (True, r'"move %0,$28\n\tmove $28,%1"', ('"=&r"',), ('"r"',), ('"memory"',)),
+    "EeSwapInGp": (True, r'"move %0,$28\n\tlw $28,%1"', ('"=&r"',), ('"m"',)),
+    # The same count, without the nop that the assembler adds behind it; the same status.
+    "EeCycles": (True, r'".set noreorder\n\tmfc0 %0,$9\n\t.set reorder"', ('"=r"',), ()),
+    "EeVuStatus": (True, r'".set noreorder\n\tcfc2.ni %0,$vi29\n\t.set reorder"', ('"=r"',), ()),
+    # Operations of the 128-bit multimedia unit: count of leading sign bits, interleave, pack.
+    "EePlzcw": (False, '"plzcw %0,%1"', ('"=r"',), ('"r"',)),
+    "EePextlw": (False, '"pextlw %0,%1,%2"', ('"=r"',), ('"r"', '"r"')),
+    "EePpach": (False, '"ppach %0,$0,%1"', ('"=r"',), ('"r"',)),
+    # One operation of the vector unit VU0 on registers that the compiler chooses, class j of
+    # docs/toolchains/linelabels-vu.patch. Loads and stores of vectors are plain C.
+    "EeVuAdd": (False, '"vadd.xyzw %0,%1,%2"', ('"=j"',), ('"j"', '"j"')),
+    "EeVuSub": (False, '"vsub.xyzw %0,%1,%2"', ('"=j"',), ('"j"', '"j"')),
+    "EeVuMul": (False, '"vmul.xyzw %0,%1,%2"', ('"=j"',), ('"j"', '"j"')),
+    "EeVuMax": (False, '"vmax.xyzw %0,%1,%2"', ('"=j"',), ('"j"', '"j"')),
+    "EeVuMin": (False, '"vmini.xyzw %0,%1,%2"', ('"=j"',), ('"j"', '"j"')),
+    "EeVuNeg": (False, '"vsub.xyzw %0,$vf0,%1"', ('"=j"',), ('"j"',)),
+    "EeVuMulX": (False, '"vmulx.xyzw %0,%1,%2x"', ('"=j"',), ('"j"', '"j"')),
+    "EeVuAddX": (False, '"vaddx.xyzw %0,%1,%2x"', ('"=j"',), ('"j"', '"j"')),
+    "EeVuSubX": (False, '"vsubx.xyzw %0,%1,%2x"', ('"=j"',), ('"j"', '"j"')),
+    # A float on its way to a vector register: its bits, then the register.
+    "EeVuFloatBits": (False, '"mfc1 %0,%1"', ('"=d"',), ('"f"',)),
+    "EeVuFromBits": (False, '"qmtc2.ni %1,%0"', ('"=j"',), ('"d"',)),
+    # Operations through the accumulator: a + b * s, a vector through the axes of a matrix,
+    # the same with its translation, the cross product, a step from one vector to another.
+    "EeVuMAddX": (False, r'"vadda.xyzw ACC,$vf0,%1\n\tvmaddx.xyzw %0,%2,%3x"', ('"=j"',),
+                  ('"j"',) * 3),
+    "EeVuRotate": (False, r'"vmulax.xyz ACC,%2,%1x\n\tvmadday.xyz ACC,%3,%1y\n\t'
+                   r'vmaddz.xyz %0,%4,%1z"', ('"=j"',), ('"j"',) * 4),
+    "EeVuTransform": (False, r'"vmulaw.xyz ACC,%5,$vf0w\n\tvmaddax.xyz ACC,%2,%1x\n\t'
+                      r'vmadday.xyz ACC,%3,%1y\n\tvmaddz.xyz %0,%4,%1z"', ('"=j"',),
+                      ('"j"',) * 5),
+    "EeVuCross": (False, r'"vsub.w %0,$vf0,$vf0\n\tvopmula.xyz ACC,%1,%2\n\t'
+                  r'vopmsub.xyz %0,%2,%1"', ('"=j"',), ('"j"', '"j"')),
+    "EeVuLerp": (True, r'"mfc1 $8,%2\n\tqmtc2.ni $8,$vf8\n\tvadda.xyz ACC,%0,$vf0\n\t'
+                 r'vmsubax.xyz ACC,%0,$vf8x\n\tvmaddx.xyz %0,%1,$vf8x"', ('"=j"',),
+                 ('"j"', '"f"', '"0"'), ('"$8"', '"$vf8"')),
 }
 
 
@@ -118,8 +168,8 @@ def _operands_end(tokens: list, at: int, constraints: tuple[str, ...]) -> int | 
 
 
 def _fixed_statement(tokens: list, at: int, template: str, outputs: tuple[str, ...],
-                     inputs: tuple[str, ...]) -> bool:
-    """Whether TOKENS[AT] opens an asm statement of exactly this template and these constraints."""
+                     inputs: tuple[str, ...], clobbers: tuple[str, ...] = ()) -> bool:
+    """Whether TOKENS[AT] opens an asm statement of exactly this template, constraints, clobbers."""
     text = [item[0] for item in tokens[at:at + 3]]
     if text == ["(", template, ")"]:
         return not outputs and not inputs
@@ -128,12 +178,16 @@ def _fixed_statement(tokens: list, at: int, template: str, outputs: tuple[str, .
     end = _operands_end(tokens, at + 3, outputs)
     if end is None or end >= len(tokens):
         return False
-    if not inputs:
+    if not inputs and not clobbers:
         return bool(outputs) and tokens[end][0] == ")"
     if tokens[end][0] != ":":
         return False
     end = _operands_end(tokens, end + 1, inputs)
-    return end is not None and end < len(tokens) and tokens[end][0] == ")"
+    if end is None:
+        return False
+    wanted = [mark for name in clobbers for mark in (",", name)]
+    wanted[:1] = [":"] * bool(clobbers)
+    return [item[0] for item in tokens[end:end + len(wanted) + 1]] == [*wanted, ")"]
 
 
 def runtime_primitive(tokens: list, index: int) -> bool:

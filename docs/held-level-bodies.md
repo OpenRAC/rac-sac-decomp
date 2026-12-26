@@ -1,6 +1,6 @@
 # Matching level bodies held back
 
-These 109 functions (144,568 bytes) have a C source that links exactly at every
+These 115 functions (154,256 bytes) have a C source that links exactly at every
 placement, but the source is not in the repository: it needs a form that the
 project does not accept, or not without the maintainer's agreement. The
 functions whose redundant operation is visible in the retail code were added
@@ -45,13 +45,19 @@ notes and is a guide, not a measurement; one function can have several forms.
 | `__14DrawObjManager_L02` | 1,948 | empty loop that the retail code performs |
 | `__14DrawObjManager_L04` | 1,948 | empty loop that the retail code performs |
 | `Arena4Controller_Update__FP4Mobyf` | 1,916 | branch with equal bodies that leaves no test in the retail code |
+| `Evaluate__24ApeAnimMergeOperatorNodef` | 1,832 | counter cleared twice; the retail code copies the first cleared value |
+| `GadgetBotScanner_DrawEffect__FPC18DRAW_RenderContextPv` | 1,780 | operation without a retail instruction |
 | `ZillaBotWave_Update__FP4Mobyf` | 1,776 | repeated or always-true test |
 | `EnemyEliteCar_PostAnimCallback__FP4Moby` | 1,572 | self-copy in a helper, without a retail instruction |
+| `func_FE_0417E8` | 1,544 | counter cleared twice; the retail code copies the first cleared value |
 | `ExplosiveBee_Spawn__FP4MobyT0P4VEC4T2UiUi16ExplosiveBeeType_L03` | 1,536 | self-copy in a helper, without a retail instruction |
 | `Kingpin_DrawDistanceMeter__FPv` | 1,520 | callee declared against its definition |
 | `HoloKnuckles_UpdateHolo__FP4MobyRUiRUcRfPC20ClankPunchAnimConfigP16ANIM_ManipulatorT5_L01` | 1,448 | reads the entry before a list, as in the retail code |
+| `Evaluate__22ApeAnimAddOperatorNodef` | 1,440 | counter cleared twice; the retail code copies the first cleared value |
 | `WEAPON_Update__FP6PLAYERf` | 1,428 | equal branches; repeated or always-true test |
 | `SetRenderState__15AglRenderTarget` | 1,300 | empty loop that the retail code performs |
+| `ICONHORMENU_CalculateSlotBoxAndColor__FP12tICONHORMENUUiP17HUD_BoundingBox16PUiT2N62` | 1,292 | operation without a retail instruction |
+| `Lvl04GondalaCombatCtrl_SpawnWaveStuff__FP4Moby` | 1,212 | pointer to a member that only orders two loads |
 | `RENDEREFFECT_DoFilmNoise__Fv` | 1,200 | empty loop of the retail code, and an access past an array |
 | `Update__20ChuuninStealthAppearf` | 1,144 | unset value read, as in the retail code |
 | `WrenchShared_UpdateSpheres__FP12WrenchSharedP4VEC3P4Moby` | 1,092 | unused array element that only the stack frame shows |
@@ -68,6 +74,7 @@ notes and is a guide, not a measurement; one function can have several forms.
 | `PostAnimCallback__9MobyFlameP4Moby` | 864 | unset value read, as in the retail code |
 | `YetiBoulder_DrawCallback__FP4Moby` | 852 | unset value read, as in the retail code |
 | `UpdateFireSubstate__24ExpatGuardState_EngagingP4Moby` | 848 | unset value read, as in the retail code |
+| `KlunkGadgetbot_Climb__FP4Moby` | 788 | one local for two values |
 | `OperaMothra_GetShootPos__FP4MobyUi` | 784 | unset value read, as in the retail code |
 | `AmoeboidSmall_RemoveIntro__FP4Moby_L16` | 768 | read of an unset vector component, as in the retail code |
 | `Amoeboid_RemoveIntro__FP4Moby_L16` | 768 | read of an unset vector component, as in the retail code |
@@ -117,7 +124,6 @@ notes and is a guide, not a measurement; one function can have several forms.
 | `CreateIconFile__14MemCardManagerPCcN21` | 216 | callee declared against its definition |
 | `PostAnimCallback__10GBM_AttackP4Moby` | 216 | extra parameter without a trace in the retail code |
 | `OperaShared_InitMoby__FP4MobyP22OperaSharedExposedData` | 204 | two branches with one body that the retail code holds once |
-| `sceGszbufaddr` | 200 | `volatile` on memory whose other writer is not shown |
 | `Spore_InitType__FP8MobyType` | 196 | callee declared void against its definition |
 | `_sceCdSC` | 176 | `volatile` on memory whose other writer is not shown |
 | `PLAYER_GetBaseMeleeDamage__FP6PLAYER` | 164 | two cases with one body that the retail code holds once |
@@ -136,7 +142,7 @@ notes and is a guide, not a measurement; one function can have several forms.
 | `LOADER_LoadGdeFile__FP15WAD_FILE_HEADERb_L01` | 28 | helper without evidence in the retail code |
 | `OperaShared_Init__Fv` | 28 | `volatile` on memory whose other writer is not shown |
 
-These 16 boot functions (12,640 bytes) are held back as well:
+These 17 boot functions (12,968 bytes) are held back as well:
 
 | Function | Bytes | Form |
 | --- | ---: | --- |
@@ -150,6 +156,7 @@ These 16 boot functions (12,640 bytes) are held back as well:
 | `func_0011CBC8` | 636 | unset value read when a part of the picture is empty, as in the retail code |
 | `func_0018DDD0` | 464 | newlib text (`locale.c`), notice to confirm |
 | `func_0016C028` | 328 | unset value read, as in the retail code |
+| `func_00194078` | 328 | `volatile` on a local copy that nothing else writes; the retail code reads the number twice from it |
 | `func_00113B68` | 192 | unset value read, as in the retail code |
 | `func_00148860` | 168 | base table store without a retail instruction |
 | `func_00174C28` | 124 | base table store without a retail instruction |
@@ -164,6 +171,11 @@ retail code performs it. The list holds the clear cases from the review notes
 and is not complete. In addition, many sources store a base virtual table and
 then the derived one, as inlined C++ constructors do. The maintainer accepted
 the form on 2026-12-22, under the conditions given in `AGENTS.md`.
+
+Many vector sources build a result in a temporary on the stack that nothing
+reads again, or copy the fourth component of a vector without setting it. The
+retail code has these stores and copies; they come from the operators of the
+engine's vector classes, which return their result by value.
 
 | Form | Sources |
 | --- | --- |

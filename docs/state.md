@@ -4,7 +4,38 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-25** (143 more level functions, 62 more boot functions,
+Last update: **2026-12-25** (210 more level functions, 34 more boot functions,
+and the vector unit).
+
+The tables report 22,275/22,925 level functions (6,589,804 of 7,505,896 bytes)
+and 3,193/3,331 boot functions (573,348 of 643,888 bytes); the report gives
+87.89% of the code, from 86.11%, and 83.59% without the sources that use an
+instruction helper.
+
+**The vector unit.** The retail code puts one VU0 instruction at a time between
+ordinary ones, on registers that the compiler chose. `linelabels-vu` is
+`linelabels` with the 32 vector registers as a class that only an asm operand
+can ask for (`docs/toolchains/linelabels-vu.patch`). The 1,515 sources accepted
+on `linelabels` give the same code with it. The helpers for single vector
+operations are in the closed list. This ends the class "The vector bodies are
+not reproducible in pure C" below: they are matches, but not pure C.
+
+The library units that show `min.s` and `max.s`, or `rsqrt.s` without a helper,
+were compiled with `-ffast-math`; plain C gives these instructions with it, so
+those units stay pure C.
+
+`sdk991111-cxx` compiles four C++ units of the exception runtime of the boot.
+The proof covers their code and addresses; the exception tables and the frame
+records of the objects are not compared.
+
+Every new source went through an
+independent review, a correction with a new proof, and a check of the
+corrections. Eight sources that match were taken back out by it and are in
+`docs/held-level-bodies.md`. The review also found external names that are not
+symbols of the game; every external name of a new source now exists in the
+symbol tables of the modules or carries its address.
+
+Last update before: **2026-12-25** (143 more level functions, 62 more boot functions,
 and five compiler routes).
 
 The tables report 22,065/22,925 level functions (6,453,468 of 7,505,896 bytes)

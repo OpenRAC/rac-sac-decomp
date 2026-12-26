@@ -8,12 +8,13 @@
  */
 
 struct AglTexture;
+struct DrawObj;
 extern unsigned char jamo_c1_to_index[];
 extern unsigned char jamo_v_to_index[];
 extern unsigned char jamo_c2_to_index[];
-extern unsigned int hangul_to_jamo__FUsPUc(unsigned short character, unsigned char *jamo);
-extern struct AglTexture *GetFontTextureID__14DOMUi(unsigned int font);
-extern void HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(struct AglTexture *texture, short x0, short y0, short x1, short y1, unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned int color);
+extern int hangul_to_jamo__FUsPUc(unsigned short character, unsigned char *jamo);
+extern struct AglTexture *GetFontTextureID__14DrawObjManagerUi(unsigned int font);
+extern struct DrawObj *HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(struct AglTexture *texture, short x0, short y0, short x1, short y1, unsigned short u0, unsigned short v0, unsigned short u1, unsigned short v1, unsigned int color);
 
 int HUD_DrawHangul__FUsssUi(unsigned short character, short x, short y, unsigned int color)
 {
@@ -60,21 +61,21 @@ int HUD_DrawHangul__FUsssUi(unsigned short character, short x, short y, unsigned
         unsigned char u = ((index & 1) << 7) + (c1Row << 4);
         unsigned char v = (index >> 1) << 4;
 
-        HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(GetFontTextureID__14DOMUi(1), x, y - 14, x + 16, y, u, v, u + 16, v + 16, color);
+        HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(GetFontTextureID__14DrawObjManagerUi(1), x, y - 14, x + 16, y, u, v, u + 16, v + 16, color);
     }
     if (vRow != 0xFF) {
         unsigned char index = jamo_v_to_index[jamo[1]];
         unsigned char u = ((index & 7) << 5) + (vRow << 4);
         unsigned char v = ((index >> 3) << 4) - 96;
 
-        HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(GetFontTextureID__14DOMUi(1), x, y - 14, x + 16, y, u, v, u + 16, v + 16, color);
+        HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(GetFontTextureID__14DrawObjManagerUi(1), x, y - 14, x + 16, y, u, v, u + 16, v + 16, color);
     }
     if (c2Row != 0xFF) {
         unsigned char index = jamo_c2_to_index[jamo[2]];
         unsigned char u = (index & 15) << 4;
         unsigned char v = (index & 0xF0) - 48;
 
-        HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(GetFontTextureID__14DOMUi(1), x, y - 14, x + 16, y, u, v, u + 16, v + 16, color);
+        HUD_DrawTextureSimpleArea__FP10AglTexturessssUsUsUsUsUi(GetFontTextureID__14DrawObjManagerUi(1), x, y - 14, x + 16, y, u, v, u + 16, v + 16, color);
     }
     return 16;
 }

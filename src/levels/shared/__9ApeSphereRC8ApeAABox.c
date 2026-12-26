@@ -6,10 +6,13 @@
  * Ported from OpenRAC/rac5-sm-decomp src/levels/frontend/FRONTEND_022FA0.c.
  */
 
-void Set__9ApeSphereRC8ApeAABox(void *);
+typedef struct ApeSphere ApeSphere;
+typedef struct ApeAABox ApeAABox;
 
-void *__9ApeSphereRC8ApeAABox(void *p)
+extern void Set__9ApeSphereRC8ApeAABox(ApeSphere *self, const ApeAABox *box);
+
+ApeSphere *__9ApeSphereRC8ApeAABox(ApeSphere *self, const ApeAABox *box)
 {
-    Set__9ApeSphereRC8ApeAABox(p);
-    return p;
+    Set__9ApeSphereRC8ApeAABox(self, box);
+    return self;
 }
