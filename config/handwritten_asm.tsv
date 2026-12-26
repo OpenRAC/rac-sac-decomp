@@ -1,0 +1,88 @@
+# Retail code that was written as assembly: original assembly, finished work that
+# no C source reproduces. Read by tools/handwritten_asm.py (structure in CI, the
+# evidence against the retail bytes with --retail) and counted by
+# tools/gen_progress_report.py in categories of its own, never as matched C.
+#
+# The rule is the one of OpenRAC/rac5-sm-decomp (config/handwritten_asm.tsv),
+# accepted for this repository by its maintainer on 2026-12-26. A row is one whole
+# unit of config/boot/units.tsv or config/levels/units.tsv without a source.
+#
+# scope       boot, or the level module of the first placement
+# name        the unit: the name of the boot table, the file name of the level table
+# start       boot: virtual address; levels: offset in the module
+# bytes       the size of the unit
+# class       cop0         coprocessor-0 access (mfc0, mtc0, bc0, ei, di, eret)
+#             vu0          operations of the vector unit VU0 with a register contract
+#                          or with ordinary instructions in the same statement
+#             mmi          128-bit operations of the multimedia unit
+#             fpu          saves or loads the control register of the FPU
+#             syscall      a system call without a return
+#             system       cache operations
+#             at-register  a call through $at, the register of the assembler
+#             tail         the last word of the routine in front of it
+# confidence  proven  an instruction, or a use of $at, $sp or of vector registers
+#                     across a call, that no compiler of the project gives and that
+#                     no instruction helper covers
+#             likely  the instructions alone are no proof: a compiler or a helper
+#                     could give them, and other evidence points to assembly
+# evidence    what the retail code holds and, where one exists, the sister project
+#             that keeps an identical twin as assembly
+scope	name	start	bytes	class	confidence	evidence
+boot	func_00100008	0x00100008	576	cop0	proven	the entry of the program: clears every general register with padduw, then the multiplier, the shift amount and the FPU accumulator, turns interrupts on and makes two system calls; rac3-decomp and rac5-sm-decomp keep it as assembly
+boot	func_00100250	0x00100250	8	syscall	likely	the system call that ends the thread, without a return behind it: the last code of the start-up module and the address that the entry gives the kernel as the root of the thread; rac5-sm-decomp lists it
+boot	func_00101428	0x00101428	152	fpu	proven	stores the 32 float registers by number and the control register of the FPU, without scheduling, through $t0 while $v1 is free; one assembly statement
+boot	func_001014C0	0x001014C0	152	fpu	proven	loads the 32 float registers by number and the control register of the FPU, without scheduling, through $t0 while $v1 is free; one assembly statement
+boot	func_00101558	0x00101558	316	vu0	proven	saves the vector registers vf1 to vf31 and the control registers of VU0 in number order through $v0 and $t0, without a frame and without scheduling
+boot	func_00101698	0x00101698	316	vu0	proven	loads the vector registers vf1 to vf31 and the control registers of VU0 in number order through $v0 and $t0, without a frame and without scheduling
+boot	func_00129770	0x00129770	880	mmi	proven	converts blocks of YUV pixels; aligns the stack through $at, keeps the old stack pointer in the frame and reads every global in place; rac5-sm-decomp lists its twin YUV_32_4x2_even
+boot	func_00129AE0	0x00129AE0	1072	mmi	proven	converts blocks of YUV pixels; aligns the stack through $at, keeps the old stack pointer in the frame and reads every global in place; rac5-sm-decomp lists its twin YUV_32a_4x2_even
+boot	func_00129F10	0x00129F10	944	mmi	proven	converts blocks of YUV pixels; aligns the stack through $at, keeps the old stack pointer in the frame and reads every global in place; rac5-sm-decomp lists its twin YUV_16_4x2_even
+boot	func_0012A2C0	0x0012A2C0	1136	mmi	proven	converts blocks of YUV pixels; aligns the stack through $at, keeps the old stack pointer in the frame and reads every global in place, like the three routines in front of it
+boot	func_001764D8	0x001764D8	104	cop0	proven	reads and writes the return address of the exception through $k0 and returns from it with eret in the middle of the routine, with a second hand-made frame
+boot	func_001790F0	0x001790F0	144	vu0	proven	a C frame with interrupts off and on round one unscheduled block that starts at vf4: the product of two matrices, with a counter in $a3 and a trapping addi
+boot	func_001792E0	0x001792E0	132	mmi	likely	a C frame with interrupts off and on round one unscheduled block of the multimedia unit: a transposed matrix in $t0 to $t7 while $v1 and $a0 to $a3 are free
+boot	func_00179368	0x00179368	172	vu0	likely	a C frame with interrupts off and on round one unscheduled block that starts at vf4: the inverse of a placement, with $t0 to $t7 while $v1 and $a0 are free
+boot	func_00179720	0x00179720	124	vu0	likely	a C frame with interrupts off and on round one unscheduled block that starts at vf4: a moved matrix, with copies in $a3, $t0 and $t1 while $v1 and $a0 are free
+boot	func_001799F0	0x001799F0	116	vu0	proven	sine and cosine of an angle in vf6 for the rotations: no frame, input in vf6 and $a3, output in vf4 and vf7, a contract that no compiler uses; rac2-gc-decomp and rac3-decomp keep it as assembly
+boot	func_00179A68	0x00179A68	240	vu0	proven	compares $f20 through $at, keeps the return address in $a2, passes the angle to the routine in front in vf6 and $a3 and counts with a trapping addi; rac3-decomp keeps the same routine as assembly
+boot	func_00179B58	0x00179B58	244	vu0	proven	compares $f20 through $at, keeps the return address in $a2, passes the angle to the routine in front in vf6 and $a3 and counts with a trapping addi; rac3-decomp keeps the same routine as assembly
+boot	func_00179C50	0x00179C50	244	vu0	proven	compares $f20 through $at, keeps the return address in $a2, passes the angle to the routine in front in vf6 and $a3 and counts with a trapping addi; rac3-decomp keeps the same routine as assembly
+boot	func_0017A290	0x0017A290	196	vu0	proven	a C frame with interrupts off and on round one unscheduled block that starts at vf4: several points through a matrix and the division, with a trapping addi
+boot	func_0017A358	0x0017A358	164	vu0	proven	a C frame with interrupts off and on round one unscheduled block that starts at vf4: a point through a matrix and the division, with the clipping result
+boot	func_0017A518	0x0017A518	124	vu0	proven	a C frame with interrupts off and on round one unscheduled block that starts at vf4: the clipping test of a point, with five empty vector operations
+boot	func_0017A598	0x0017A598	172	vu0	proven	a C frame with interrupts off and on round one unscheduled block that starts at vf4: the clipping test of three points, with five empty vector operations
+boot	func_0017A648	0x0017A648	236	vu0	proven	a C frame with interrupts off and on round one unscheduled block that starts at vf4: the clipping test of several points through a matrix, with a trapping addi
+boot	func_00184670	0x00184670	148	mmi	likely	works on 16 bytes at a time in the multimedia unit; rac1-decomp read the name of its source, memcmp.S, in the SDK library; rac2-gc-decomp, rac3-decomp and rac5-sm-decomp keep it as assembly
+boot	func_001848AC	0x001848AC	184	mmi	likely	works on 16 bytes at a time in the multimedia unit; it starts 4 bytes off an 8-byte boundary; rac1-decomp read the name of its source, memset.S, in the SDK library; rac5-sm-decomp lists it
+boot	func_00184964	0x00184964	304	mmi	likely	works on 16 bytes at a time in the multimedia unit; it starts, and its loop too, 4 bytes off an 8-byte boundary; rac5-sm-decomp lists it as strcat
+boot	func_00184A94	0x00184A94	416	mmi	likely	works on 16 bytes at a time in the multimedia unit; it starts, and its loop too, 4 bytes off an 8-byte boundary; rac5-sm-decomp lists it as strchr
+boot	func_00184C34	0x00184C34	332	mmi	likely	works on 16 bytes at a time in the multimedia unit; it starts 4 bytes off an 8-byte boundary, and one operand is a register with an unrelated value; rac2-gc-decomp and rac5-sm-decomp keep strcmp as assembly
+boot	func_00184D80	0x00184D80	280	mmi	likely	works on 16 bytes at a time in the multimedia unit; its loop is off the 8-byte boundary; rac1-decomp read the name of its source, strcpy.S, in the SDK library; rac2-gc-decomp and rac5-sm-decomp keep it as assembly
+boot	func_00184E98	0x00184E98	324	mmi	likely	works on 16 bytes at a time in the multimedia unit; its loop is off the 8-byte boundary; rac1-decomp read the name of its source, strlen.S, in the SDK library; rac2-gc-decomp and rac5-sm-decomp keep it as assembly
+boot	func_00185198	0x00185198	456	mmi	likely	works on 16 bytes at a time in the multimedia unit; its loop is off the 8-byte boundary, and one operand is a register with an unrelated value; rac2-gc-decomp and rac5-sm-decomp keep strncmp as assembly
+boot	func_00185360	0x00185360	456	mmi	likely	works on 16 bytes at a time in the multimedia unit; one operand is a register with an unrelated value; rac1-decomp read the name of its source, strncpy.S, in the SDK library; rac2-gc-decomp and rac5-sm-decomp keep it as assembly
+boot	func_0018E008	0x0018E008	236	mmi	likely	works on 16 bytes at a time in the multimedia unit; its loop is off the 8-byte boundary; rac5-sm-decomp lists it as memchr
+boot	func_001941C0	0x001941C0	172	system	proven	writes back the data cache: nine cache operations, each between two sync, in two loops unrolled by hand; rac2-gc-decomp, rac3-decomp and rac5-sm-decomp keep it as assembly
+boot	frag_0019426C	0x0019426C	4	tail	likely	a second return behind the return of the cache routine func_001941C0; nothing reaches it
+boot	func_0019CF00	0x0019CF00	256	cop0	proven	the entry of an exception: saves every register through $k0, reads the registers of the exception and leaves with eret; rac2-gc-decomp keeps it as assembly
+boot	func_0019D000	0x0019D000	28	at-register	proven	the code that the exception entry returns to: loads an address into $at and calls through it, sets the stack pointer to a constant and ends in a system call; rac3-decomp keeps it as assembly
+boot	func_0019D040	0x0019D040	244	cop0	proven	the end of an exception: loads every register from a fixed area and leaves with eret; rac2-gc-decomp, rac3-decomp and rac5-sm-decomp keep it as assembly
+boot	func_0019D140	0x0019D140	284	cop0	proven	the entry of a second exception, like func_0019CF00, with the code that it returns to behind it; rac2-gc-decomp and rac5-sm-decomp keep it as assembly
+FE.REL	apePs2StoreFPU__Fv	0x0814E8	152	fpu	proven	stores the 32 float registers by number and the control register of the FPU, without scheduling, through $t0 while $v1 is free; one assembly statement in a C++ function; the boot copy is func_00101428
+FE.REL	apePs2RestoreFPU__Fv	0x081580	152	fpu	proven	loads the 32 float registers by number and the control register of the FPU, without scheduling, through $t0 while $v1 is free; one assembly statement in a C++ function; the boot copy is func_001014C0
+FE.REL	apePs2StoreVU0__Fv	0x081618	348	vu0	proven	saves the vector registers vf1 to vf31 and the control registers of VU0 in number order through $v0 and $t0, without a frame and without scheduling; one assembly statement in a C++ function
+FE.REL	apePs2RestoreVU0__Fv	0x081778	348	vu0	proven	loads the vector registers vf1 to vf31 and the control registers of VU0 in number order through $v0 and $t0, without a frame and without scheduling; one assembly statement in a C++ function
+FE.REL	apePs2DmaSync__FUii	0x0A8760	228	cop0	proven	waits for the DMA channels in a loop on the DMA condition (bc0f), with a trapping addition of zero and empty instructions placed by hand
+FE.REL	sceVu0MulMatrix	0x0CB258	144	vu0	proven	the level copy of the boot routine func_001790F0: a C frame with interrupts off and on round one unscheduled block that starts at vf4: the product of two matrices, with a counter in $a3 and a trapping addi
+FE.REL	sceVu0TransposeMatrix	0x0CB448	132	mmi	likely	the level copy of the boot routine func_001792E0: a C frame with interrupts off and on round one unscheduled block of the multimedia unit: a transposed matrix in $t0 to $t7 while $v1 and $a0 to $a3 are free
+FE.REL	sceVu0InversMatrix	0x0CB4D0	172	vu0	likely	the level copy of the boot routine func_00179368: a C frame with interrupts off and on round one unscheduled block that starts at vf4: the inverse of a placement, with $t0 to $t7 while $v1 and $a0 are free
+FE.REL	sceVu0TransMatrix	0x0CB888	124	vu0	likely	the level copy of the boot routine func_00179720: a C frame with interrupts off and on round one unscheduled block that starts at vf4: a moved matrix, with copies in $a3, $t0 and $t1 while $v1 and $a0 are free
+FE.REL	func_FE_0CBB58	0x0CBB58	116	vu0	proven	the level copy of the boot routine func_001799F0: sine and cosine of an angle in vf6 for the rotations: no frame, input in vf6 and $a3, output in vf4 and vf7, a contract that no compiler uses; rac2-gc-decomp and rac3-decomp keep it as assembly
+FE.REL	sceVu0RotMatrixZ	0x0CBBD0	240	vu0	proven	the level copy of the boot routine func_00179A68: compares $f20 through $at, keeps the return address in $a2, passes the angle to the routine in front in vf6 and $a3 and counts with a trapping addi; rac3-decomp keeps the same routine as assembly
+FE.REL	sceVu0RotMatrixX	0x0CBCC0	244	vu0	proven	the level copy of the boot routine func_00179B58: compares $f20 through $at, keeps the return address in $a2, passes the angle to the routine in front in vf6 and $a3 and counts with a trapping addi; rac3-decomp keeps the same routine as assembly
+FE.REL	sceVu0RotMatrixY	0x0CBDB8	244	vu0	proven	the level copy of the boot routine func_00179C50: compares $f20 through $at, keeps the return address in $a2, passes the angle to the routine in front in vf6 and $a3 and counts with a trapping addi; rac3-decomp keeps the same routine as assembly
+FE.REL	sceVu0RotTransPersN	0x0CC3F8	196	vu0	proven	the level copy of the boot routine func_0017A290: a C frame with interrupts off and on round one unscheduled block that starts at vf4: several points through a matrix and the division, with a trapping addi
+FE.REL	sceVu0RotTransPers	0x0CC4C0	164	vu0	proven	the level copy of the boot routine func_0017A358: a C frame with interrupts off and on round one unscheduled block that starts at vf4: a point through a matrix and the division, with the clipping result
+FE.REL	sceVu0ClipScreen	0x0CC680	124	vu0	proven	the level copy of the boot routine func_0017A518: a C frame with interrupts off and on round one unscheduled block that starts at vf4: the clipping test of a point, with five empty vector operations
+FE.REL	sceVu0ClipScreen3	0x0CC700	172	vu0	proven	the level copy of the boot routine func_0017A598: a C frame with interrupts off and on round one unscheduled block that starts at vf4: the clipping test of three points, with five empty vector operations
+FE.REL	sceVu0ClipAll	0x0CC7B0	236	vu0	proven	the level copy of the boot routine func_0017A648: a C frame with interrupts off and on round one unscheduled block that starts at vf4: the clipping test of several points through a matrix, with a trapping addi

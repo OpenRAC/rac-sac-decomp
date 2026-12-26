@@ -22,6 +22,11 @@ The category "pure_c" has the same total and counts only the functions whose
 source is C alone. The other matched functions use an instruction helper of
 AGENTS.md rule 8 (tools/c_source_policy.py holds the closed list).
 
+The retail code that config/handwritten_asm.tsv lists as original assembly is
+finished work without a C source: it never counts as matched code. The category
+"original_asm" holds those units alone, and "finished" has the total of the
+whole program and counts the matched functions and that assembly.
+
 The PAL release has no gate yet: its report keeps the US denominator per
 directory and no matched C.
 
@@ -46,6 +51,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import versions  # noqa: E402
 from c_source_policy import instruction_helpers  # noqa: E402
+from handwritten_asm import read_rows as original_assembly  # noqa: E402
 from level_names import LEVEL_NAMES, MODULE_DIRS, SHARED  # noqa: E402
 
 LEVEL_UNITS = ROOT / "config/levels/units.tsv"
@@ -161,6 +167,27 @@ def pure_c(units: list[dict[str, object]]) -> list[dict[str, object]]:
     return out
 
 
+def original_units() -> set[str]:
+    """Unit names of the retail code that was written as assembly."""
+    homes = {row["file"]: row["home"] for row in read_tsv(LEVEL_UNITS)}
+    return {f"boot/{row['name']}" if row["scope"] == "boot"
+            else f"levels/{homes[row['name']]}/{row['name']}" for row in original_assembly()}
+
+
+def finished(units: list[dict[str, object]], names: set[str]) -> list[dict[str, object]]:
+    """The same units, where original assembly counts as done."""
+    out = []
+    for item in units:
+        if item["name"] in names:
+            m = item["measures"]
+            done = {**m, "fuzzy_match_percent": 100.0, "matched_code": m["total_code"]}
+            if "total_functions" in m:
+                done["matched_functions"] = m["total_functions"]
+            item = {**item, "measures": done}
+        out.append(item)
+    return out
+
+
 def directory_titles() -> dict[str, tuple[str, str]]:
     """Directory -> (category id, title) of each module."""
     out = {}
@@ -196,6 +223,12 @@ def generate_report(v: versions.Version) -> dict[str, object]:
                   category("levels", "Level modules (each function counted once)", levels),
                   category("pure_c", "Whole program, sources without an instruction helper",
                            pure_c(boot + levels))]
+    if v.key == "us":
+        names = original_units()
+        categories += [category("original_asm", "Original assembly, no C source and not in the matched code",
+                                [item for item in boot + levels if item["name"] in names]),
+                       category("finished", "Whole program, matched sources and original assembly",
+                                finished(boot + levels, names))]
     by_home: dict[str, list[dict[str, object]]] = defaultdict(list)
     for item in levels:
         by_home[item["metadata"]["progress_categories"][0]].append(item)

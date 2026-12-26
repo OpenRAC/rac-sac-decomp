@@ -131,7 +131,8 @@ checks; cite their rule in the pull request. The rulings they share:
   two branches with the same body. Two conditions apply. The operation must
   be present in the retail instructions of that function, and the source or
   `docs/held-level-bodies.md` must say so. An operation that the retail code
-  does not show, added only to steer the compiler, stays forbidden.
+  does not show, added only to steer the compiler, stays forbidden (three
+  forms with a trace are accepted, see below).
 - An empty loop that the retail code itself performs is accepted under the
   same two conditions (maintainer's decision for this repository,
   2026-12-24): the loop is present in the retail instructions of that
@@ -143,6 +144,20 @@ checks; cite their rule in the pull request. The rulings they share:
   repository, 2026-12-25): the retail instructions of that function read the
   unset value, and the source or `docs/held-level-bodies.md` says so. A
   variable left unset only to steer the compiler stays forbidden.
+- Three forms that the retail code shows only through a trace are accepted
+  (maintainer's decision for this repository, 2026-12-26). For all three, the
+  source without the form does not match with the compiler of the game, the
+  header of the source says what the form is and what shows it, and
+  `docs/inferred-forms.md` lists the function.
+  - A variable or a small object that only the stack frame shows: the retail
+    frame of that function holds its room and nothing else explains it.
+  - Two cases or branches with the same body that the compiler merged: the
+    retail code shows a trace of both.
+  - A test, a copy or a calculation without effect that the compiler removed,
+    known only by an indirect trace such as a saved register or the order of
+    two instructions. This is the last resort: at least eight other forms
+    were tried with the compiler of the game. An operation without any trace,
+    or one variable for two values, is not covered.
 - Declarations of one function may differ across sources when the EE ABI is
   preserved. Each register bank must keep its order, count and widths, and
   the stack arguments, the return contract and the side effects must match.
@@ -183,6 +198,26 @@ them under these conditions:
 - Such a function is a match, but not pure C. The progress report gives the
   pure C percentage apart (category `pure_c`).
 
+## Original assembly
+
+Some retail routines were written as assembly: the program entry, the exception
+handlers, the save and restore of the register files, the string routines of
+the SDK, and the routines of the VU0 library whose statement also holds ordinary
+instructions. `config/handwritten_asm.tsv` lists them (maintainer's decision
+for this repository, 2026-12-26, after the practice of
+`OpenRAC/rac5-sm-decomp`).
+
+- A row is one whole unit without a source. It names what the retail code holds
+  and says whether that proves assembly (`proven`) or only points to it
+  (`likely`). `tools/handwritten_asm.py` checks the table.
+- Such a routine is finished work and never counts as C or as matched code. The
+  progress report shows it in categories of its own (`original_asm`,
+  `finished`).
+- No instruction listing of it is published.
+- Compiled code that only holds one instruction out of reach of C does not
+  belong here: write it in C with an instruction helper. A routine that gets an
+  exact source leaves the table.
+
 ## Never commit
 
 Disc images, retail executables, extracted modules, instruction listings,
@@ -203,13 +238,14 @@ python3 tools/check_repository.py
 python3 -m unittest discover -s tests
 python3 tools/function_units.py --check
 python3 tools/gen_progress_report.py --check
+python3 tools/handwritten_asm.py
 python3 tools/progress.py
 python3 tools/placement_gate.py --modules <private dir> --bounds <private dir> \
                                 --harness <private harness.py>
 python3 tools/module_gate.py --modules <private dir> --harness <private harness.py>
 ```
 
-The first five need nothing but the repository. The last two need the
+The first six need nothing but the repository. The last two need the
 private workspace, and they are the only checks that measure a body again.
 After a change to a placement table, regenerate the unit tables with
 `python3 tools/function_units.py --write --modules <private dir> --boot

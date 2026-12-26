@@ -21,6 +21,14 @@ On 2026-12-25 the maintainer accepted, under the same two conditions, a read or
 a copy of a value that the retail code itself leaves unset. The level and boot
 functions listed below with only that form can now be proposed in the same way.
 
+On 2026-12-26 the maintainer accepted three forms that leave only a trace in
+the retail code: a variable or object that only the stack frame shows, two
+cases with one body that the compiler joined, and, as the last resort, an
+operation without effect that the compiler removed. `AGENTS.md` gives the
+conditions and [inferred-forms.md](inferred-forms.md) lists the functions that
+use one. A function listed below with only such a form can now be proposed once
+its source is exact with a published compiler profile and meets the conditions.
+
 The third column names the form. It was sorted by keywords from the review
 notes and is a guide, not a measurement; one function can have several forms.
 
@@ -108,20 +116,16 @@ notes and is a guide, not a measurement; one function can have several forms.
 | `aglPs2RenderSetMtlState__FP13sceVif1PacketRC15AglPs2BlitState` | 72 | unused local that only the stack frame shows |
 | `LOADER_LoadGdeFile__FP15WAD_FILE_HEADERb_L01` | 28 | helper without evidence in the retail code |
 
-These 10 boot functions (11,520 bytes) are held back as well:
+These 6 boot functions (9,100 bytes) are held back as well:
 
 | Function | Bytes | Form |
 | --- | ---: | --- |
 | `func_0018A3C0` | 4,164 | locals that only the stack frame shows |
-| `func_00166290` | 1,568 | two cases with one body that the retail code holds once |
-| `func_00163250` | 1,508 | two cases with one body that the retail code holds once |
+| `func_00166290` | 1,568 | one variable for two values, in both halves: the flags of the result, then the speaker bits of the entry; the retail code keeps both in one register |
 | `func_00128DA8` | 1,240 | one variable for four values, which the retail code keeps in one register |
 | `func_00149590` | 1,164 | matches only with the compiler of `boot-frame-up` and the assembler of `rac5-pinned-mfc1`, a pair without a profile |
-| `func_00166CF8` | 708 | two cases with one body that the retail code holds once |
 | `func_0011CBC8` | 636 | one variable for two values, twice: the size of a half, then the pixels left out; the retail code keeps both in one register |
 | `func_00194078` | 328 | `volatile` on a local copy that nothing else writes; the retail code reads the number twice from it |
-| `func_00162BF8` | 116 | always-false test without a retail instruction |
-| `func_00162C70` | 88 | always-false test without a retail instruction |
 
 ## Published sources with a similar form
 

@@ -4,7 +4,30 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-26** (Sony's vector library and constructors of the engine;
+Last update: **2026-12-26** (three accepted forms with a public list, a
+table of the original assembly routines; 13 more level functions, 11 more
+boot functions).
+
+The tables report 22,650/22,945 level functions (7,178,496 of 7,501,164 bytes)
+and 3,258/3,331 boot functions (605,016 of 643,888 bytes); the report gives
+95.56% of the code, from 95.14%, and 89.22% without the sources that use an
+instruction helper. With the original assembly routines, which never count as
+matched, 95.75% of the code is finished.
+
+**Forms known by a trace.** The maintainer accepted three forms that leave no
+instruction of their own: room in the stack frame, two cases with one body, and
+an operation that the compiler removed. `AGENTS.md` has the conditions and
+`docs/inferred-forms.md` lists each function with its trace and the best result
+without the form (11 functions so far).
+
+**Original assembly.** `config/handwritten_asm.tsv` lists 58 routines
+(15,624 bytes) that were written as assembly, with what the retail code shows for
+each. The report shows them in categories of their own.
+
+**The sound library is C++.** Its large functions match with the C++ compiler
+of the SDK and the assembler of the pinned toolchain.
+
+Last update before: **2026-12-26** (Sony's vector library and constructors of the engine;
 49 more level functions, 24 more boot functions).
 
 The tables report 22,637/22,945 level functions (7,160,916 of 7,501,164 bytes)

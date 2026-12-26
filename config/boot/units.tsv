@@ -1467,7 +1467,7 @@ func_00142690	function	0x00142690	1428	1	src/boot/func_00142690.c
 func_00142C28	function	0x00142C28	440	1	src/boot/func_00142C28.c
 func_00142DE0	function	0x00142DE0	1136	1	src/boot/func_00142DE0.c
 func_00143250	function	0x00143250	972	1	src/boot/func_00143250.c
-func_00143620	function	0x00143620	880	0	
+func_00143620	function	0x00143620	880	1	src/boot/func_00143620.cc
 func_00143990	function	0x00143990	128	1	src/boot/func_00143990.c
 func_00143A10	function	0x00143A10	212	1	src/boot/func_00143A10.c
 func_00143AE8	function	0x00143AE8	144	1	src/boot/func_00143AE8.c
@@ -1810,16 +1810,16 @@ func_001505C0	function	0x001505C0	336	1	src/boot/func_001505C0.c
 func_00150710	function	0x00150710	380	1	src/boot/func_00150710.c
 func_00150890	function	0x00150890	840	1	src/boot/func_00150890.c
 func_00150BD8	function	0x00150BD8	308	1	src/boot/func_00150BD8.c
-func_00150D10	function	0x00150D10	480	0	
+func_00150D10	function	0x00150D10	480	1	src/boot/func_00150D10.cc
 func_00150EF0	function	0x00150EF0	972	1	src/boot/func_00150EF0.c
 func_001512C0	function	0x001512C0	596	1	src/boot/func_001512C0.c
-func_00151518	function	0x00151518	916	0	
-func_001518B0	function	0x001518B0	824	0	
+func_00151518	function	0x00151518	916	1	src/boot/func_00151518.cc
+func_001518B0	function	0x001518B0	824	1	src/boot/func_001518B0.cc
 func_00151BE8	function	0x00151BE8	544	1	src/boot/func_00151BE8.c
 func_00151E08	function	0x00151E08	692	1	src/boot/func_00151E08.c
 func_001520C0	function	0x001520C0	128	1	src/boot/func_001520C0.c
 func_00152140	function	0x00152140	44	1	src/boot/func_00152140.c
-func_00152170	function	0x00152170	300	0	
+func_00152170	function	0x00152170	300	1	src/boot/func_00152170.cc
 func_001522A0	function	0x001522A0	44	1	src/boot/func_001522A0.c
 func_001522D0	function	0x001522D0	300	1	src/boot/func_001522D0.c
 func_00152400	function	0x00152400	28	1	src/boot/func_00152400.c
@@ -1894,7 +1894,7 @@ func_001543F8	function	0x001543F8	636	1	src/boot/func_001543F8.c
 func_00154678	function	0x00154678	928	1	src/boot/func_00154678.c
 func_00154A18	function	0x00154A18	440	1	src/boot/func_00154A18.c
 func_00154BD0	function	0x00154BD0	1492	1	src/boot/func_00154BD0.c
-func_001551A8	function	0x001551A8	10260	0	
+func_001551A8	function	0x001551A8	10260	1	src/boot/func_001551A8.cc
 func_001579C0	function	0x001579C0	348	1	src/boot/func_001579C0.c
 func_00157B20	function	0x00157B20	840	1	src/boot/func_00157B20.c
 func_00157E68	function	0x00157E68	540	1	src/boot/func_00157E68.c
@@ -2098,8 +2098,8 @@ func_001628C8	function	0x001628C8	252	1	src/boot/func_001628C8.c
 func_001629C8	function	0x001629C8	124	1	src/boot/func_001629C8.c
 func_00162A48	function	0x00162A48	252	1	src/boot/func_00162A48.c
 func_00162B48	function	0x00162B48	172	1	src/boot/func_00162B48.c
-func_00162BF8	function	0x00162BF8	116	0	
-func_00162C70	function	0x00162C70	88	0	
+func_00162BF8	function	0x00162BF8	116	1	src/boot/func_00162BF8.cc
+func_00162C70	function	0x00162C70	88	1	src/boot/func_00162C70.cc
 func_00162CC8	function	0x00162CC8	124	1	src/boot/func_00162CC8.c
 func_00162D48	function	0x00162D48	140	1	src/boot/func_00162D48.c
 func_00162DD8	function	0x00162DD8	124	1	src/boot/func_00162DD8.c
@@ -2111,7 +2111,7 @@ func_00163030	function	0x00163030	44	1	src/boot/func_00163030.c
 func_00163060	function	0x00163060	44	1	src/boot/func_00163060.c
 func_00163090	function	0x00163090	64	1	src/boot/func_00163090.c
 func_001630D0	function	0x001630D0	380	1	src/boot/func_001630D0.cc
-func_00163250	function	0x00163250	1508	0	
+func_00163250	function	0x00163250	1508	1	src/boot/func_00163250.cc
 func_00163838	function	0x00163838	104	1	src/boot/func_00163838.c
 func_001638A0	function	0x001638A0	36	1	src/boot/func_001638A0.c
 func_001638C8	function	0x001638C8	28	1	src/boot/func_001638C8.c
@@ -2153,7 +2153,7 @@ func_00166C58	function	0x00166C58	8	1	src/boot/func_00166C58.c
 func_00166C60	function	0x00166C60	8	1	src/boot/func_00166C60.c
 func_00166C68	function	0x00166C68	112	1	src/boot/func_00166C68.c
 func_00166CD8	function	0x00166CD8	32	1	src/boot/func_00166CD8.c
-func_00166CF8	function	0x00166CF8	708	0	
+func_00166CF8	function	0x00166CF8	708	1	src/boot/func_00166CF8.cc
 func_00166FC0	function	0x00166FC0	116	1	src/boot/func_00166FC0.c
 func_00167038	function	0x00167038	160	1	src/boot/func_00167038.c
 func_001670D8	function	0x001670D8	8	1	src/boot/func_001670D8.c
@@ -2411,7 +2411,7 @@ func_00171720	function	0x00171720	40	1	src/boot/func_00171720.c
 func_00171748	function	0x00171748	168	1	src/boot/func_00171748.c
 func_001717F0	function	0x001717F0	1220	1	src/boot/func_001717F0.c
 func_00171CB8	function	0x00171CB8	612	1	src/boot/func_00171CB8.c
-func_00171F20	function	0x00171F20	512	0	
+func_00171F20	function	0x00171F20	512	1	src/boot/func_00171F20.cc
 func_00172120	function	0x00172120	756	1	src/boot/func_00172120.c
 func_00172418	function	0x00172418	488	1	src/boot/func_00172418.c
 func_00172600	function	0x00172600	8	1	src/boot/func_00172600.c
