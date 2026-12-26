@@ -127,7 +127,7 @@ extern AglGlobals gaglGlobals;
 extern void *_19ApeAnimChannelScale$s_pAllocator;
 extern unsigned char _vt$11ApeFreeList[];
 extern unsigned char _vt$t12ApeTFreeList1Z19ApeAnimChannelScale[];
-extern const char D_FE_0012DF30[];
+extern const char D_L01_002979A0[];
 extern void *_Alloc__6ApeMemUi10ApeMemPooli(u32 size, int pool, int align);
 extern void Reset__8ApeLList(ApeLList *self);
 extern void Create__11ApeFreeListUiUiP12ApeAllocatorb(ApeFreeList *self, u32 size, u32 count, void *allocator, int clear);
@@ -218,7 +218,7 @@ static __inline__ ApeFreeList *ApeFreeList_ctor(ApeFreeList *self, const char *n
 /* Builds the free list of the scale channels. */
 static __inline__ ApeFreeList *ScaleFreeList_ctor(ApeFreeList *self, u32 capacity)
 {
-    ApeFreeList_ctor(self, D_FE_0012DF30);
+    ApeFreeList_ctor(self, D_L01_002979A0);
     self->vtable = _vt$t12ApeTFreeList1Z19ApeAnimChannelScale;
     Create__11ApeFreeListUiUiP12ApeAllocatorb(self, 0x60, capacity, 0, 0);
     return self;

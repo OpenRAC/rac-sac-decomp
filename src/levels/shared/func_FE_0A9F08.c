@@ -323,7 +323,7 @@ void *func_FE_0A9F30(mstate m, char *newbase, char *oldbase, size_t nb)
 }
 
 /* Moves top to a new segment and files the rest of the old top in a bin. */
-void func_FE_0AA460(mstate m, char *tbase, size_t tsize, flag_t mmapped)
+void func_FE_0AA470(mstate m, char *tbase, size_t tsize, flag_t mmapped)
 {
     char *old_top = (char *)m->top;
     msegmentptr oldsp = func_FE_0A9988(m, old_top);

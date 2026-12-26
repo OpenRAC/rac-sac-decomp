@@ -79,7 +79,7 @@ extern DummySkinType *G_pDummySkinType;
 extern MobyForm *g_pMobyForm;
 extern SkinLine D_L01_00264F28[];
 extern int D_L01_00264FA0[];
-extern int D_L01_00264FB0;
+extern int hideSkinMoby_L01_264FB0;
 extern float D_L01_00264FB4;
 extern SelNode D_L01_00264FB8;
 extern int D_L01_00264FBC;
@@ -148,8 +148,8 @@ void SCRNSKINSCREEN_Init__Fv(void)
     }
     D_L01_00264FBC = 0;
     D_L01_00264FE0 = 1;
-    D_L01_00264FEC = 0;
+    hideSkinMoby_L01_264FB0 = 0;
     D_L01_00264FB4 = 1.0f;
     D_L01_00264FE8 = 0;
-    D_L01_00264FB0 = 0;
+    D_L01_00264FEC = 0;
 }

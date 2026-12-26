@@ -31,7 +31,7 @@ MallocSegment *func_FE_0A9988(MallocState *m, char *addr)
     }
 }
 
-int func_FE_0A99CC(MallocState *m, MallocSegment *ss)
+int func_FE_0A99C8(MallocState *m, MallocSegment *ss)
 {
     MallocSegment *sp = &m->seg;
 

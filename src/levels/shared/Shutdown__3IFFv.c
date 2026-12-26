@@ -63,7 +63,7 @@ void func_FE_0A3838(IffWords4 *words)
     SwapBytes(&words->field_0C);
 }
 
-void func_FE_0A3970(IffWords2 *words)
+void func_FE_0A3968(IffWords2 *words)
 {
     SwapBytes(&words->field_00);
     SwapBytes(&words->field_04);

@@ -210,7 +210,7 @@ typedef struct Moby {
 } Moby;
 
 extern unsigned char D_L01_00264FE0;
-extern int D_L01_00264FB0;
+extern int hideSkinMoby_L01_264FB0;
 extern int D_L01_00264FCC;
 extern Compositor *D_L01_00264FE4;
 extern int D_L01_00264FC8;
@@ -317,7 +317,7 @@ void SCRNSKINSCREEN_RenderSkinMoby__Ff(float angle)
     PVec3 position;
     PMtx copy;
 
-    if (D_L01_00264FE0 == 0 || D_L01_00264FB0 == 1 || g_pMobyForm == 0)
+    if (D_L01_00264FE0 == 0 || hideSkinMoby_L01_264FB0 == 1 || g_pMobyForm == 0)
         return;
     SCRNSKINSCREEN_InitItemGeoInst__F12SPHeroSkinId(D_L01_00264FCC);
     if (_14DrawObjManager$s_singletonInstance->itemInst == 0)

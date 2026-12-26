@@ -4,10 +4,10 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern int D_FE_000A9D9C;
+extern int D_FE_00109D9C;
 
 void ProfileBegin__15ApeAnimTreeNode(void *node)
 {
-    if (D_FE_000A9D9C == 0)
-        D_FE_000A9D9C = 0;
+    if (D_FE_00109D9C == 0)
+        D_FE_00109D9C = 0;
 }

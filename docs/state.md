@@ -4,8 +4,27 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-26** (the hard cases: 18 more level functions, 22 more
-boot functions).
+Last update: **2026-12-26** (the gate over the whole game).
+
+The sources rebuild the code of the 31 modules. Every module, and the disc image
+that carries them, has its pinned hash; `docs/contributing/gates.md`, section 4,
+has the run and what it does not prove: the data, one link of all the objects of
+a module, and 15 names.
+
+The run compared the address of every name over all the sources of a module. Ten
+sources had correct code with a wrong name for a variable or a function; they
+are corrected and proved again. 368 object hashes came from another way to
+compile the same code and now follow `tools/build.py --check`, which passes for
+all 26,214 sources.
+
+**A name can change the code.** The order in which the compiler moves addresses
+out of a loop depends on their names. In `SCRNSKINSCREEN_Init__Fv` the right
+address names give another order than the retail code, and two of them stood
+exchanged in the source. With the descriptive name `hideSkinMoby_L01_264FB0`
+both the code and the addresses are right.
+
+Last update before: **2026-12-26** (the hard cases: 18 more level functions, 22
+more boot functions).
 
 The tables report 22,927/22,946 level functions (7,497,680 of 7,501,376 bytes)
 and 3,287/3,331 boot functions (630,704 of 643,888 bytes); the report gives
@@ -15,8 +34,8 @@ instruction helper. With the original assembly routines 100.00% is finished.
 **No function is open.** Each of the 26,277 candidate functions has a C source
 that is exact at every placement, or a row in `config/handwritten_asm.tsv` as
 original assembly (64 rows, 53 of them proven and 11 likely). What is not done:
-the module gate and the complete-program gate (`docs/contributing/gates.md`),
-which link the sources together instead of one by one; better names for
+the data of the program, one link of all the objects of a module
+(`docs/contributing/gates.md`, section 4); better names for
 functions, data and fields; and 7.73% of the code whose sources use at least one
 instruction helper or one statement of the original.
 

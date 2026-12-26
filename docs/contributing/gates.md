@@ -116,6 +116,11 @@ disc image, at their recorded extents, and requires the image to hash to
 the pinned retail hash.  That is the program-level half of the evidence
 standard, applied to the whole disc.
 
+**The object hash.** `object_sha256` of the source tables is the hash of the
+object that `tools/build.py` makes. A private harness may put each jump table
+in a section of its own; the code is the same, but the object, and so its hash,
+is not. `tools/build.py --check` decides which hash goes in the table.
+
 - It proves: the bodies belong where they are placed, they do not disturb
   their surroundings, and the module -- and the image that carries it --
   that contains them is the retail one.
@@ -125,7 +130,7 @@ standard, applied to the whole disc.
   retail bytes.  This gate is the last step before the full rebuild, not
   the full rebuild.
 
-## 4. The complete-program gate (missing -- the next root task)
+## 4. The complete-program gate (the code is done, the data is not)
 
 This is the gate the evidence standard requires before a body is *promoted*:
 rebuild the complete program, and require its hash to equal the pinned
@@ -149,13 +154,43 @@ modules**, so the gate has to treat both:
    *The module gate of section 3 already does the two halves of this: with
    `--baseline` it rebuilds the code interval from the **assembly
    baseline** and writes the proved C bodies over it, and the result is
-   byte-identical to the retail module.  What is missing is the rebuild of
-   the bodies that have no accepted source yet: today they come from the
-   assembly baseline, and they must come from C.*
+   byte-identical to the retail module.  No body is without a source any
+   more, except the original assembly routines.*
 3. **The disc rebuild.** The boot executable and the 31 modules are put back
    at their recorded extents, and the rebuilt image must hash to the pinned
    retail hash.
 
-Until the gate exists, the bodies published in `src/` are **proved, not
-promoted**: the published numbers carry the body-level proof only, and no
-percentage is published.
+**The run of 26 December 2026.** Section 3 starts its harness once for every
+placement, and there are 329,203 of them. This run used a private driver that
+applies the same rules and compiles each source once.
+
+| Step | Result |
+|---|---|
+| `tools/build.py --check` | 26,214 sources compile, and every object has the hash of the table |
+| Code interval of the 31 modules, empty at first | 68,672,572 bytes from the sources, 264,256 bytes of original assembly routines, 547,716 zero bytes between functions |
+| SHA-256 of the 31 modules | all equal to the pinned hashes |
+| Boot executable | 3,287 bodies exact at their addresses |
+| Assembly baseline | the code interval of the 31 modules, exact |
+| Disc image with the modules and the boot executable at their extents | equal to the pinned hash |
+| One address for each name over all the sources of a module | yes, but for the 15 names below |
+
+What the run does not prove:
+
+- **The data.** Outside the code interval the bytes of the modules are still
+  those of the retail, and so is the whole boot executable around its bodies.
+- **One link.** Each object was compared at its place, with the address of every
+  name it uses; the fields that hold an address were then taken from the retail.
+  No linker has joined all the objects of a module.
+- **15 names.** `func_FE_037A20`, `func_FE_037A28`, `func_FE_066548`,
+  `func_FE_089908`, `func_FE_089A50`, `func_FE_089B98`, `func_FE_089BB8`,
+  `func_FE_099B40`, `func_L01_150818`, `func_L01_150820`, `func_L01_16B090`,
+  `func_L01_16B098`, `func_L01_16BCB8`, `func_L01_16C3D8` and `func_L01_16C450`
+  are right in the module of the name, but in some other modules a caller and
+  the source of that name mean different functions. Eleven have 8 or 28 bytes
+  and exist many times with the same code, so the code does not tell which copy
+  is which. `func_FE_089908` and `func_FE_089A50` are called by such copies.
+  `func_FE_037A20` and `func_FE_037A28` have 8 bytes in the front end and a long
+  body in the levels. One link needs a name for each function first.
+
+Until the data and the single link are done, the bodies published in `src/` are
+**proved, not promoted**.
