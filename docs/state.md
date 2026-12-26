@@ -1,10 +1,34 @@
-# STATE â€” the anchor of the workspace
+# STATE — the anchor of the workspace
 
 > **Convention** : this file is the resume. Read it first, update it at every
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-25** (210 more level functions, 34 more boot functions,
+Last update: **2026-12-26** (193 more level functions, 21 more boot functions,
+and four static initialisers in C++).
+
+The tables report 22,468/22,925 level functions (7,010,304 of 7,505,896 bytes)
+and 3,214/3,331 boot functions (580,228 of 643,888 bytes); the report gives
+93.14% of the code, from 87.89%, and 87.37% without the sources that use an
+instruction helper.
+
+**The static initialisers.** The largest functions of the levels, 28 KB each,
+are the initialisers of C++ files with static objects. They are written as
+such files and compiled with `linelabels-start-cxx`; `tools/startup_object.py`
+compares the initialiser, its constructors and the zero-filled objects.
+
+**Names of unnamed data.** The compiler orders some address loads by the name
+of the object. Data without a symbol has a name of ours, which describes it and
+carries its address; where the order depends on it, the header says so.
+
+**The constructor of the draw manager** matches with the compiler of the video
+library and `-fopt-stack`, in all 15 forms.
+
+Every new source went through one review by another reader, and every
+correction was proved again. Sources that match but need a form that is not
+accepted are in `docs/held-level-bodies.md`.
+
+Last update before: **2026-12-25** (210 more level functions, 34 more boot functions,
 and the vector unit).
 
 The tables report 22,275/22,925 level functions (6,589,804 of 7,505,896 bytes)
@@ -50,9 +74,9 @@ compiler and an assembler that other routes already use. Two groups of the boot
 have a clear pair now: the sound library matches with `prodg2952+ee-sdk-as`,
 the video library with the `rac5-prodg2953` routes and `-fopt-stack`.
 
-Three functions of the video library (`func_00124B40`, `func_00128DA8`,
-`func_00129478`) match only with `-g`. The object then holds the path of the
-working directory, so its hash cannot be checked elsewhere; they wait.
+Two functions of the video library (`func_00124B40`, `func_00129478`) need the
+code that the compiler makes with debug information. They are built with
+`-gcoff`, which puts no path in the object.
 
 Four more instruction helpers are in the list: a data cache operation, the
 cache tag, the status of the vector units, and the store of `$gp` that a
@@ -498,10 +522,10 @@ short sequences of typed calls and constructor initialization. Six
 constructor variants remain in `nonmatching/levels/`. The rebuilt USA
 modules and disc reproduce their retail hashes.
 
-The S055â€“S062 wave now has 112 C sources at 2,030 level placements: 88 sources
+The S055–S062 wave now has 112 C sources at 2,030 level placements: 88 sources
 had already been staged, and 24 were integrated after this wave was resumed.
 Each final source was independently recompiled at every placement, with
-1,290/1,290 placements for S057â€“S062 and 740/740 for S055â€“S056. The targeted
+1,290/1,290 placements for S057–S062 and 740/740 for S055–S056. The targeted
 placement gate accepts all 2,030 bounds and detects no overlap. The targeted
 module gate reassembles the 31 affected modules, replaces those placements,
 recovers the retail bytes in every module, and reproduces the pinned USA disc
@@ -558,7 +582,7 @@ command written next to it.
       verify images against the pinned targets; `tools/rel.py` validates
       module headers and tables.
 - [x] **The extraction.** The disc holds 31 SNR2 modules under `BIN/`:
-      `FE.REL` (the frontend) and `LEVEL1.REL` â€¦ `LEVEL32.REL` (no 6, no 12),
+      `FE.REL` (the frontend) and `LEVEL1.REL` … `LEVEL32.REL` (no 6, no 12),
       plus the boot ELF, the Bink videos, the FSB banks and `IMAGE.ZIP`.
       `tools/rel.py` reads the module tables; the modules themselves stay in
       the private workspace.

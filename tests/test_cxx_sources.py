@@ -218,6 +218,19 @@ def elf(sections, symbols, relocs) -> bytes:
     return head + body + headers
 
 
+class LocalNameTest(unittest.TestCase):
+    def test_a_description_with_tag_and_address_is_a_local_name(self) -> None:
+        for name, tag, address in (("D_L01_254B30", "L01", "254B30"),
+                                   ("func_00113B68", None, "00113B68"),
+                                   ("soundTable_L03_3D5AF0", "L03", "3D5AF0"),
+                                   ("sound_table_FE_0D1A58", "FE", "0D1A58")):
+            self.assertEqual(so.LOCAL_NAME.match(name).groups(), (tag, address))
+
+    def test_a_description_without_a_tag_or_an_address_is_not(self) -> None:
+        for name in ("soundTable", "soundTable_3D5AF0", "soundTable_L03", "Sound_L03_3D5AF0"):
+            self.assertIsNone(so.LOCAL_NAME.match(name))
+
+
 class StartupObjectTest(unittest.TestCase):
     """An initializer of 40 bytes at 0x100, two objects, a constructor and the caller."""
 

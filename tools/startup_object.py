@@ -53,7 +53,10 @@ DATA_SECTIONS = {".data", ".bss", ".sbss", ".sdata"}
 CALLER = "_GLOBAL_$I$"
 # GCC 2.95 names a constructor "__" and the class: a length, a nested or a template name.
 CONSTRUCTOR = re.compile(r"__(\d|Q[\d_]|t\d)")
-LOCAL_NAME = re.compile(r"(?:func|D)_(?:(FE|L\d\d)_)?([0-9A-Fa-f]{6,8})\Z")
+# A name of ours carries its address: D_L01_254B30, or a description of the data in
+# place of the D, mobyLevels_L01_254B30, which needs the tag of the module.
+LOCAL_NAME = re.compile(r"(?:(?:func|D)_|[a-z]\w*?_(?=(?:FE|L\d\d)_))"
+                        r"(?:(FE|L\d\d)_)?([0-9A-Fa-f]{5,8})\Z")
 ALIGNMENT = 8
 
 

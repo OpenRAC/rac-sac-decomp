@@ -82,9 +82,10 @@ Copyright Free Software Foundation, Inc., licensed under the GNU General
 Public License version 2 or later with the libgcc linking exception; that
 licence and its copyright are retained for the parts that come from them.
 
-Three more bodies follow GCC sources under the same licence: `sitofp.c`
-(`fp-bit.c`), `__sjpopnthrow.c` (`libgcc2.c`) and `func_FE_0D7548.c`
-(`execute_cfa_insn` of `frame.c`).
+Five more bodies follow GCC sources under the same licence: `sitofp.c`
+(`fp-bit.c`), `__sjpopnthrow.c` (`libgcc2.c`), `func_FE_0D7548.c`
+(`execute_cfa_insn`), `__register_frame_info.c` and
+`__register_frame_info_table.c` of `frame.c`.
 
 The 64-bit division routines are modules of `libgcc2.c` with the parts of
 `longlong.h` they use, under the same licence and with the `umul_ppmm`
@@ -159,7 +160,7 @@ of `src/levels/shared/` follow the double-precision routines of newlib's
 
 The level bodies `__ieee754_acosf.c`, `__ieee754_asinf.c`, `__ieee754_atan2f.c`,
 `__ieee754_expf.c`, `__ieee754_fmodf.c`, `__ieee754_rem_pio2f.c`,
-`__ieee754_sqrtf.c`, `__kernel_cosf.c`, `__kernel_sinf.c`,
+`__ieee754_sqrtf.c`, `__kernel_cosf.c`, `__kernel_sinf.c`, `__kernel_tanf.c`,
 `__kernel_rem_pio2f.c`, `acosf.c`, `asinf.c`, `atan2f.c`, `atanf.c`, `expf.c`,
 `floorf.c`, `fmodf.c` and `sqrtf.c` of `src/levels/shared/` follow the
 single-precision routines of newlib's `libm/math` (`ef_*.c`, `kf_*.c`,
@@ -192,6 +193,8 @@ notice of its upstream file:
 - `libc/reent`: `func_0018EEF0.c` (`closer.c`), `func_0018EF48.c`
   (`fstatr.c`) and `func_0018F0C8.c` (`sbrkr.c`).
 - `libc/stdlib/mbtowc_r.c`: `func_00187870.c`.
+- `libc/stdlib/qsort.c`: `func_00187C50.c`, as ported in `OpenRAC/rac4-decomp`.
+  Copyright (c) 1992, 1993 The Regents of the University of California.
 
 These boot bodies were written from knowledge of the library, not ported, and
 keep the notice of the upstream file they follow:
@@ -206,6 +209,7 @@ keep the notice of the upstream file they follow:
   California.
 - `libc/stdlib/mprec.c`: `func_00190810.c` (`_mprec_log10`), by David M. Gay
   (Copyright (c) 1991 by AT&T).
+- `libc/locale/locale.c`: `func_0018DDD0.c` (`_setlocale_r`).
 
 `func_0017A7B8.c` (`s_cos.c`) and `func_0018E730.c` (`e_log.c`) of `src/boot/`
 follow newlib's `libm/math` under the fdlibm notice above.
@@ -215,7 +219,8 @@ follow newlib's `libm/math` under the fdlibm notice above.
 The level modules link zlib 1.2.3. The bodies of `src/levels/shared/` whose
 header names zlib follow its public source: `inflate.c`, `inflate_fast.c`,
 `inflateCopy.c`, `inflateInit_.c`, `inflateInit2_.c`, `inflatePrime.c`,
-`inflateSetDictionary.c`, `inflateSync.c`, `inflateSyncPoint.c`, `adler32.c`,
+`inflateSetDictionary.c`, `inflateSync.c`, `inflateSyncPoint.c`,
+`inflateEnd.c`, `inflateReset.c`, `adler32.c`, `adler32_combine.c`, `crc32.c`,
 `crc32_combine.c`, `func_FE_0C2060.c` (crc32), `func_FE_0C2968.c`
 (`gf2_matrix_times`), `func_FE_0C2D48.c` (`fixedtables`), `func_FE_0C2D78.c`
 (`updatewindow`) and `func_FE_0C4A80.c` (`syncsearch`). They are altered
@@ -247,8 +252,9 @@ The bodies of `src/levels/shared/` whose header names dlmalloc or Doug Lea's
 malloc (`dl_mspace_malloc.c`, `dl_mspace_free.c`, `func_FE_0A9B20.c`,
 `dl_mspace_calloc.c`, `dl_mspace_independent_calloc.c`, `dl_mspace_realloc.c`,
 `func_FE_0A9F08.c`, `func_FE_0AA820.c`, `func_FE_0AA898.c`, `func_FE_0AAEC8.c`,
-`func_FE_0AB238.c`, `func_FE_0AB410.c`, `func_FE_0AB650.c` and
-`destroy_mspace__17ApePs2MemHeapCodePv.c`) follow version 2.8 of that allocator, which its author
+`func_FE_0AB238.c`, `func_FE_0AB410.c`, `func_FE_0AB650.c`,
+`func_L01_2017E8.c` and `destroy_mspace__17ApePs2MemHeapCodePv.c`), and
+`src/levels/frontend/func_FE_0A9CC8.c`, follow version 2.8 of that allocator, which its author
 released to the public domain.
 
 These bodies of `src/boot/` follow the same version: `func_0015D730.c`

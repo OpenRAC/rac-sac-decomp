@@ -36,7 +36,11 @@ relocation tables, and compares **every byte** with the retail body.
   modules, at a different offset in each. As in the sibling projects, it has
   one source, linked at every placement. A local name carries the tag of the
   module it was read in (`func_L13_049CA0`, `D_FE_0031F560`; tags `FE` and
-  `L01`..`L32`), and its address holds in that module only. At the other
+  `L01`..`L32`), and its address holds in that module only. Data without a
+  symbol may have a description in place of the `D` (`soundTable_L03_3D5AF0`);
+  the tag and the address stay. The compiler orders some address loads by name,
+  so where the order depends on the description the header says that the name is
+  ours. At the other
   placements the gate takes its value from the retail relocation of the same
   site. Imported and exported names resolve by name everywhere. An untagged
   address name (`func_049CA0`) holds in every module, so it only suits a

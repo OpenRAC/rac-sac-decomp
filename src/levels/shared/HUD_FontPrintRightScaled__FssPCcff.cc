@@ -4,8 +4,8 @@
  * the placements are listed in config/levels/bodies.tsv.
  *
  * Prints a scaled string that ends at x, going through it from the last character to the first. The colour,
- * icon and alternate font codes are looked for before the character they apply to; an icon code takes
- * its room in the text but nothing is drawn for it. Stops once a glyph would be left of the screen. The
+ * icon and alternate font codes are looked for before the character they apply to; an icon is skipped:
+ * nothing is drawn for it and it takes no room. Stops once a glyph would be left of the screen. The
  * retail code also tests the font code a second time after the first test has passed, and adds a
  * spacing that is the scale times zero.
  */
@@ -44,17 +44,14 @@ static __inline__ int IsIconCode(unsigned char c)
 }
 
 /* The two codes before a character that name its font. */
-static __inline__ long IsFontCode(unsigned char c)
+static __inline__ int IsFontCode(unsigned char c)
 {
     return (unsigned char)(c - 0x92) < 2;
 }
 
-static __inline__ int GetFont(unsigned char c)
+static __inline__ int GetFont(unsigned char c, bool isFontCode)
 {
-    int font = c - 0x92;
-    int isFontCode = IsFontCode(c);
-
-    return isFontCode ? font : 0;
+    return isFontCode ? c - 0x92 : 0;
 }
 
 static __inline__ unsigned int FontColor(int index)
@@ -89,6 +86,7 @@ void HUD_FontPrintRightScaled__FssPCcff(short startX, short y, const char *str, 
 
         if (i > 0) {
             unsigned char code = str[i - 1];
+            int isFontCode;
 
             if (IsColorCode(code)) {
                 if (D_FE_000FB480)
@@ -104,9 +102,10 @@ void HUD_FontPrintRightScaled__FssPCcff(short startX, short y, const char *str, 
                 i -= used;
                 continue;
             }
-            if (IsFontCode(code)) {
+            isFontCode = IsFontCode(code);
+            if (isFontCode) {
                 i--;
-                font = GetFont(code);
+                font = GetFont(code, isFontCode);
             }
         }
         {

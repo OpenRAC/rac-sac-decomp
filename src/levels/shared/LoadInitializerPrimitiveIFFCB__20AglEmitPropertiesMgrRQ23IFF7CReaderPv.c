@@ -99,15 +99,15 @@ extern const char _vt$23AglPtlInitSphereSurface[];
 extern const char _vt$16AglPtlInitSphere[];
 extern const char _vt$20AglPtlInitBoxSurface[];
 extern const char _vt$13AglPtlInitBox[];
-extern const char L_128888[];
-extern const char L_128298[];
-extern const char L_128920[];
-extern const char L_129538[];
-extern const char L_129548[];
-extern const char L_129558[];
-extern const char L_129568[];
-extern const char L_129578[];
-extern const char L_128DD8[];
+extern const char D_FE_00128888[];
+extern const char D_FE_00128298[];
+extern const char D_FE_00128920[];
+extern const char D_FE_00129538[];
+extern const char D_FE_00129548[];
+extern const char D_FE_00129558[];
+extern const char D_FE_00129568[];
+extern const char D_FE_00129578[];
+extern const char D_FE_00128DD8[];
 extern void *memset(void *dst, int value, unsigned int size);
 extern int Read__Q23IFF7CReaderRUcPCc(void *self, unsigned char *out, const char *name);
 extern int Read__Q23IFF7CReaderRfPCc(void *self, float *out, const char *name);
@@ -125,15 +125,15 @@ static __inline__ void ReadName(void *reader)
 static __inline__ void ReadShape(void *reader, ShapeChunk *chunk)
 {
     ReadName(reader);
-    Read__Q23IFF7CReaderRUcPCc(reader, &chunk->flags, L_128888);
-    Read__Q23IFF7CReaderRUcPCc(reader, &chunk->type, L_128298);
-    Read__Q23IFF7CReaderRfPCc(reader, &chunk->speed, L_128920);
-    Read__Q23IFF7CReaderRfPCc(reader, &chunk->speedVar, L_129538);
-    Read__Q23IFF7CReaderRfPCc(reader, &chunk->axisOfstX, L_129548);
-    Read__Q23IFF7CReaderRfPCc(reader, &chunk->axisSpreadX, L_129558);
-    Read__Q23IFF7CReaderRfPCc(reader, &chunk->axisOfstZ, L_129568);
-    Read__Q23IFF7CReaderRfPCc(reader, &chunk->axisSpreadZ, L_129578);
-    Read__Q23IFF7CReaderRQ23IFF6Float3PCc(reader, &chunk->size, L_128DD8);
+    Read__Q23IFF7CReaderRUcPCc(reader, &chunk->flags, D_FE_00128888);
+    Read__Q23IFF7CReaderRUcPCc(reader, &chunk->type, D_FE_00128298);
+    Read__Q23IFF7CReaderRfPCc(reader, &chunk->speed, D_FE_00128920);
+    Read__Q23IFF7CReaderRfPCc(reader, &chunk->speedVar, D_FE_00129538);
+    Read__Q23IFF7CReaderRfPCc(reader, &chunk->axisOfstX, D_FE_00129548);
+    Read__Q23IFF7CReaderRfPCc(reader, &chunk->axisSpreadX, D_FE_00129558);
+    Read__Q23IFF7CReaderRfPCc(reader, &chunk->axisOfstZ, D_FE_00129568);
+    Read__Q23IFF7CReaderRfPCc(reader, &chunk->axisSpreadZ, D_FE_00129578);
+    Read__Q23IFF7CReaderRQ23IFF6Float3PCc(reader, &chunk->size, D_FE_00128DD8);
 }
 
 static __inline__ void InitBase(PtlInit *self)

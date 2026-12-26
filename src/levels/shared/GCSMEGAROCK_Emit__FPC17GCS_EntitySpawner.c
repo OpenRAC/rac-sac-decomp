@@ -197,17 +197,17 @@ typedef struct LWANIM_State {
 } LWANIM_State;
 
 typedef void (*MotorUpdate)(MATRIX43 *out, void *data, float weight);
-extern MegaRockTroupe L_3A4A78;
-extern LWANIM_State L_3A4FA0[];
-extern MATRIX43 L_3A3078;
-extern void (*const L_25C048[])(void);
-extern StateTable L_25C040[];
-extern TurretBone L_25BC68[4];
-extern int L_2247C4;
-extern char L_2245D8[];
-extern char L_35B7B8[];
-extern VEC3 L_25BBA0;
-extern VEC3 L_25BBE0[8];
+extern MegaRockTroupe D_L24_003A4A78;
+extern LWANIM_State D_L24_003A4FA0[];
+extern MATRIX43 D_L24_003A3078;
+extern void (*const D_L24_0025C048[])(void);
+extern StateTable D_L24_0025C040[];
+extern TurretBone D_L24_0025BC68[4];
+extern int D_L24_002247C4;
+extern char D_L24_002245D8[];
+extern char D_L24_0035B7B8[];
+extern VEC3 D_L24_0025BBA0;
+extern VEC3 D_L24_0025BBE0[8];
 extern GCSMEGAROCK_Actor *ACTOR_Emit__FPiP12ACTOR_Troupei(int *ok, void *troupe, int count);
 extern void GCSENEMY_GetPositionInVolume__FP4VEC3T0PC21GCSENEMY_VolumeHeaderf(VEC3 *position, VEC3 *direction, const GCSENEMY_VolumeHeader *volume, float t);
 extern float sqrtf(float x);
@@ -303,8 +303,8 @@ static __inline__ void UpdateMatrix(GCSMEGAROCK_Actor *self, MATRIX43 *matrix)
 
     MatrixMul__FP8MATRIX43PC8MATRIX43T1(matrix, &self->local, &self->basis);
     MatrixMul__FP8MATRIX4317MatrixOpScaleEnumPC8MATRIX43fff(&self->world, 0, matrix, self->scale, self->scale, self->scale);
-    scale = LWMODEL_GetBaseScale__FPC12LWMODEL_Filei(&L_3A4A78.model, 0);
-    MatrixMul__FP8MATRIX4321MatrixOpTranslateEnumPC8MATRIX43fff(&self->render, 0, &self->world, L_25BBA0.x, L_25BBA0.y, L_25BBA0.z);
+    scale = LWMODEL_GetBaseScale__FPC12LWMODEL_Filei(&D_L24_003A4A78.model, 0);
+    MatrixMul__FP8MATRIX4321MatrixOpTranslateEnumPC8MATRIX43fff(&self->render, 0, &self->world, D_L24_0025BBA0.x, D_L24_0025BBA0.y, D_L24_0025BBA0.z);
     MatrixMulAssign__F17MatrixOpScaleEnumP8MATRIX43fff(0, &self->render, scale, scale, scale);
 }
 
@@ -328,8 +328,8 @@ void GCSMEGAROCK_Emit__FPC17GCS_EntitySpawner(const GCS_EntitySpawner *spawner)
     VEC3 forward;
     MATRIX43 matrix;
     int ok;
-    const MATRIX43 *camera = &L_3A3078;
-    MegaRockTroupe *troupe = &L_3A4A78;
+    const MATRIX43 *camera = &D_L24_003A3078;
+    MegaRockTroupe *troupe = &D_L24_003A4A78;
     float field_28 = spawner->field_28;
     GCSENEMY_Emitter *emitter = spawner->emitter;
     float t;
@@ -374,7 +374,7 @@ void GCSMEGAROCK_Emit__FPC17GCS_EntitySpawner(const GCS_EntitySpawner *spawner)
     self->goal = goal;
     self->config = config;
     for (part = 0; part < 5; part++) {
-        self->parts[part].callbacks = L_25C048;
+        self->parts[part].callbacks = D_L24_0025C048;
         self->parts[part].actor = self;
     }
     self->field_3A8 = config->field_04;
@@ -401,32 +401,32 @@ void GCSMEGAROCK_Emit__FPC17GCS_EntitySpawner(const GCS_EntitySpawner *spawner)
         self->doors[door].position = 1.0f;
         self->doors[door].speed = 0.0f;
     }
-    LWANIM_ImmediateSetActive__FP12LWANIM_TableP14LWANIM_ContextP12LWANIM_Stateff(&L_3A4A78.table, &self->context, L_3A4FA0, 0.0f, 1.0f);
+    LWANIM_ImmediateSetActive__FP12LWANIM_TableP14LWANIM_ContextP12LWANIM_Stateff(&D_L24_003A4A78.table, &self->context, D_L24_003A4FA0, 0.0f, 1.0f);
     GCSENEMY_MotorReset__FP14GCSENEMY_Motor(self->motor);
     GCSENEMY_MotorUpdate__FP8MATRIX43P14GCSENEMY_Motor(&self->local, self->motor);
     GCSENEMY_RecoilMotorReset__FP32GCSENEMY_RecoilMotorInstanceDataPC26GCSENEMY_RecoilMotorConfig(self->recoil, config->recoil);
-    GCSENEMY_KnockMotorReset__FP31GCSENEMY_KnockMotorInstanceDataPC25GCSENEMY_KnockMotorConfig(self->knock, L_2245D8);
+    GCSENEMY_KnockMotorReset__FP31GCSENEMY_KnockMotorInstanceDataPC25GCSENEMY_KnockMotorConfig(self->knock, D_L24_002245D8);
     roll = GCSENEMY_MotorBlendActive__FP14GCSENEMY_MotorPFP8MATRIX43P26GCSENEMY_MotorInstanceDataf_vf(self->motor, GCSENEMY_RollMotorUpdate__FP8MATRIX43P26GCSENEMY_MotorInstanceDataf, 8.0f);
     GCSENEMY_RollMotorReset__FP30GCSENEMY_RollMotorInstanceDataf(roll, 0.0f);
     self->roll = roll;
     UpdateMatrix(self, &matrix);
     ClearCounters(&self->counters);
     for (i = 0; i < 8; i++) {
-        JET_EffectReset__FP10JET_EffectPC16JET_EffectConfigPC8MATRIX43PC4VEC3T3(&self->jets[i], L_35B7B8, &self->world, &L_25BBE0[i], &matrix.axis[2]);
+        JET_EffectReset__FP10JET_EffectPC16JET_EffectConfigPC8MATRIX43PC4VEC3T3(&self->jets[i], D_L24_0035B7B8, &self->world, &D_L24_0025BBE0[i], &matrix.axis[2]);
     }
     for (bone = 0; bone < 4; bone++) {
-        ANIM_InitManipulator__FP16ANIM_ManipulatorUiUi(&self->turretBones[bone], L_25BC68[bone].bone, 4);
+        ANIM_InitManipulator__FP16ANIM_ManipulatorUiUi(&self->turretBones[bone], D_L24_0025BC68[bone].bone, 4);
         ANIM_AddManipulator__FP10ANIM_MixerP16ANIM_Manipulator(&self->mixer, &self->turretBones[bone]);
         self->turretRecoil[bone] = config->field_08;
     }
-    ANIM_InitManipulator__FP16ANIM_ManipulatorUiUi(&self->manipulator, L_2247C4, 1);
+    ANIM_InitManipulator__FP16ANIM_ManipulatorUiUi(&self->manipulator, D_L24_002247C4, 1);
     ANIM_AddManipulator__FP10ANIM_MixerP16ANIM_Manipulator(&self->mixer, &self->manipulator);
     for (launcher = 0; launcher < 1; launcher++) {
         GCSMEGAROCK_LauncherReset__FP20GCSMEGAROCK_Launcher(&self->launchers[launcher]);
     }
     GCSSOUND_CreateHandle__FP15GCSSOUND_Handle(&self->sound);
     GCSSOUND_Play__F17GCSSOUND_SourceIDPC4VEC3P15GCSSOUND_HandlebT3(17, &self->world.position, &self->sound, 0, 0);
-    table = &L_25C040[self->config->stateTable];
+    table = &D_L24_0025C040[self->config->stateTable];
     state = table->states;
     end = state + table->count;
     for (; state != end; state++) {
@@ -435,7 +435,7 @@ void GCSMEGAROCK_Emit__FPC17GCS_EntitySpawner(const GCS_EntitySpawner *spawner)
         }
     }
     self->state = 0;
-    first = L_25C040[self->config->stateTable].states;
+    first = D_L24_0025C040[self->config->stateTable].states;
     if (first->enter != 0) {
         first->enter(self);
     }

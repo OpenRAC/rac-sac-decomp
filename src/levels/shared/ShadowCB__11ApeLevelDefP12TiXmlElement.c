@@ -47,28 +47,28 @@ typedef struct ApeLevelDef {
 } ApeLevelDef;
 
 /* "intensity" */
-extern const char L_111C40[];
+extern const char D_FE_00111C40[];
 
 /* "farZCull" */
-extern const char L_111E50[];
+extern const char D_FE_00111E50[];
 
 /* "algorithm" */
-extern const char L_111E60[];
+extern const char D_FE_00111E60[];
 
 /* "ZFail" */
-extern const char L_111E70[];
+extern const char D_FE_00111E70[];
 
 /* "ZPass" */
-extern const char L_111E78[];
+extern const char D_FE_00111E78[];
 
 /* "Auto" */
-extern const char L_111E80[];
+extern const char D_FE_00111E80[];
 
 /* "angle_deviation" */
-extern const char L_111E88[];
+extern const char D_FE_00111E88[];
 
 /* "vector" */
-extern const char L_111E98[];
+extern const char D_FE_00111E98[];
 
 extern ApeLevelDef *_11ApeLevelDef$s_lastLevelDef;
 
@@ -95,21 +95,21 @@ int ShadowCB__11ApeLevelDefP12TiXmlElement(const TiXmlElement *element)
     if (level == 0) {
         return 0;
     }
-    QueryFloatAttribute__C12TiXmlElementPCcPff(element, L_111C40, &level->shadowIntensity, 0.0f);
-    QueryFloatAttribute__C12TiXmlElementPCcPff(element, L_111E50, &level->farZCull, 10.0f);
-    algorithm = Attribute__C12TiXmlElementPCc(element, L_111E60);
-    if (Stricmp__9ApeStringPCcT1(algorithm, L_111E70) == 0) {
+    QueryFloatAttribute__C12TiXmlElementPCcPff(element, D_FE_00111C40, &level->shadowIntensity, 0.0f);
+    QueryFloatAttribute__C12TiXmlElementPCcPff(element, D_FE_00111E50, &level->farZCull, 10.0f);
+    algorithm = Attribute__C12TiXmlElementPCc(element, D_FE_00111E60);
+    if (Stricmp__9ApeStringPCcT1(algorithm, D_FE_00111E70) == 0) {
         level->shadowAlgorithm = 1;
     }
-    if (Stricmp__9ApeStringPCcT1(algorithm, L_111E78) == 0) {
+    if (Stricmp__9ApeStringPCcT1(algorithm, D_FE_00111E78) == 0) {
         level->shadowAlgorithm = 0;
     }
-    if (Stricmp__9ApeStringPCcT1(algorithm, L_111E80) == 0) {
+    if (Stricmp__9ApeStringPCcT1(algorithm, D_FE_00111E80) == 0) {
         level->shadowAlgorithm = 2;
     }
     level->hasShadows = 1;
-    QueryFloatAttribute__C12TiXmlElementPCcPff(element, L_111E88, &level->angleDeviation, 0.0f);
-    QueryVec3Attribute__C12TiXmlElementPCcP5AVec3RC5AVec3(element, L_111E98, &level->shadowDirection, &_10AVec3Const$NEG_UNIT_Y);
+    QueryFloatAttribute__C12TiXmlElementPCcPff(element, D_FE_00111E88, &level->angleDeviation, 0.0f);
+    QueryVec3Attribute__C12TiXmlElementPCcP5AVec3RC5AVec3(element, D_FE_00111E98, &level->shadowDirection, &_10AVec3Const$NEG_UNIT_Y);
     VecNormalize(&level->shadowDirection);
     return 1;
 }

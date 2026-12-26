@@ -288,6 +288,16 @@ class PolicyTest(unittest.TestCase):
         "EeBreak": '__asm__ __volatile__("break 0,1");',
         "EeTrap": '__asm__ __volatile__("teq $0,$0");',
         "EeLoadGp": '__asm__ __volatile__("lw $28,%0" : : "m"(*p) : "memory");',
+        "EeStoreGpAt": '__asm__ __volatile__("sw $28,0(%0)" : : "r"(p) : "memory");',
+        "EeLoadGpFrom": ('__asm__ __volatile__(".set noreorder\\n\\tlw $28,0(%0)\\n\\tnop\\n\\t'
+                         '.set reorder" : : "r"(p) : "memory");'),
+        "EeVectorControl": ('__asm__ __volatile__(".set noreorder\\n\\tcfc2.ni %0,$vi28\\n\\t'
+                            '.set reorder" : "=r"(r));'),
+        "EeVectorCounter": ('__asm__ __volatile__(".set noreorder\\n\\tcfc2.ni %0,$vi26\\n\\t'
+                            '.set reorder" : "=r"(r));'),
+        "EeSetVectorControl": '__asm__ __volatile__("ctc2.ni %0,$vi28" : : "r"(v));',
+        "EeSetVectorStart": '__asm__ __volatile__("ctc2.ni %0,$vi27" : : "r"(v));',
+        "EeVectorStart": '__asm__ __volatile__("vcallmsr $vi27");',
         "EePlzcw": '__asm__("plzcw %0,%1" : "=r"(r) : "r"(a));',
         "EePextlw": '__asm__("pextlw %0,%1,%2" : "=r"(r) : "r"(a), "r"(b));',
         "EePpach": '__asm__("ppach %0,$0,%1" : "=r"(r) : "r"(a));',

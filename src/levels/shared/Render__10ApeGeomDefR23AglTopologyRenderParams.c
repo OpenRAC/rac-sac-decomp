@@ -80,7 +80,7 @@ typedef struct AglTopologyRenderParams {
     unsigned char alpha;        /* 0x45 */
 } AglTopologyRenderParams;
 
-extern AMtx L_225780;           /* the matrix of the camera */
+extern AMtx D_FE_00225780;           /* the matrix of the camera */
 
 static __inline__ const AVec3 *MtxPosition(const AMtx *mtx)
 {
@@ -117,7 +117,7 @@ static __inline__ float Distance(const AVec3 *a, const AVec3 *b)
 int Render__10ApeGeomDefR23AglTopologyRenderParams(const ApeGeomDef *self, AglTopologyRenderParams *params)
 {
     float radius = self->radius;
-    float distance = Distance(&params->world.r[3], MtxPosition(&L_225780)) - radius;
+    float distance = Distance(&params->world.r[3], MtxPosition(&D_FE_00225780)) - radius;
     ApeGeomLod *lod = CalcLOD__10ApeGeomDeff(self, distance);
 
     if (lod == 0) {

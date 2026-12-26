@@ -129,7 +129,7 @@ extern Flashlight *Flashlight_Create__FPC8MATRIX43UiPC16FlashlightParams(const M
                                                                         const FlashlightParams *params);
 
 extern void Flashlight_UpdateMatrix__FP10FlashlightPC8MATRIX43(Flashlight *light, const MATRIX43 *m);
-extern unsigned int Flashlight_GetColor__FP10Flashlight(Flashlight *light);
+extern int Flashlight_GetColor__FP10Flashlight(Flashlight *light);
 extern void CreateMatrixFromFace__14DrawObjManagerRC5AVec3R4AMtx(const PVec3 *normal, PMtx *out);
 
 extern void SanzHotSpotEnqueueCone__FifPC8MATRIX43UiUifbT616HotSpotBlendMode(int sides, float radius,

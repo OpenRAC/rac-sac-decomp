@@ -438,7 +438,7 @@
       "measured_cause": "This tree's C++ front end is older than GCC 2.95 and puts the initialisation of static objects straight into _GLOBAL_$I$...  The retail has the form of 2.95: a function with the parameters __initialize_p and __priority, and a _GLOBAL_$I$... behind the compiler-made constructors that calls it with (1, 65535).  cxx-startup.patch adds that form; cxx-anon-struct.patch accepts anonymous structs in classes and unions.",
       "regression_control": "Both patches change gcc/cp only: cc1 built from the same tree has the same hash with and without them.  No accepted C source uses this profile.",
       "verdict": "route accepted for .cc sources only.",
-      "reproduce": "apply docs/toolchains/linelabels.patch, cxx-startup.patch and cxx-anon-struct.patch to the pinned compiler sources and build cc1plus with -DBOOL_TYPE_SIZE=8 (a one-byte bool)"
+      "reproduce": "apply docs/toolchains/linelabels.patch, cxx-startup.patch and cxx-anon-struct.patch to the pinned compiler sources and build cc1plus with -DBOOL_TYPE_SIZE=8 (a one-byte bool).  A host GCC that reuses the stack places of inner blocks must compile gcc/cp/decl.c with -fstack-reuse=none: grokdeclarator keeps the address of a variable of an inner block, and cc1plus then crashes on a destructor with a body.  A second build with that option (cc1plus sha256 36765ccb07129a775cead3eda9772db8e805088ae04df87689be85f189ad8cf4) gives the same assembly for the 27 sources accepted before it; the sources with such a destructor were compiled with it"
     },
     {
       "id": "linelabels-init",
@@ -483,7 +483,7 @@
       },
       "measured_cause": "Six start-up functions of 22 108 to 40 164 bytes are exact with it.  With linelabels-cxx one of them is exact (func_L01_174BB0); func_L09_183AE8 differs in 4 words, func_L21_17F560 in 10, func_L16_165C28 in 76, func_L29_16D470 in 241, and func_L11_171528 has another length.  Three rules of linelabels-init account for them, measured on intermediate builds.  A register that only a lone USE mentions is not counted after the combine pass (flow.c): func_L16_165C28 is exact with this rule alone, and 195 words of func_L29_16D470 are left.  The rtl codes that only the generator programs read come last (rtl.def): their place enters the hash values of the global common subexpression pass and so the order of the stack slots; func_L29_16D470 is then exact and func_L11_171528 has 6 words left.  The load of a symbol address is split at its use after reload (mips.c, mips.h, mips.md, toplev.c): these are the 6 words.  The changes of linelabels-init to constructors were made for C sources: with the compiler and assembler of linelabels-init, func_L11_171528, func_L16_165C28 and func_L29_16D470 come out 4 192 to 4 360 bytes too long.",
       "regression_control": "Not a replacement of linelabels for C.  The cc1 of the same tree and the cc1 of linelabels compiled 5 218 accepted C sources of level bodies, all 718 whose profile starts with linelabels and 4 500 others at random, each with the flags of its profile, compared at one placement.  This tree reproduces 5 038 of them, linelabels 5 049: 4 are gained and 15 are lost.  No accepted C source uses this profile.",
-      "verdict": "route accepted for start-up functions in .cc sources only; other C++ bodies take linelabels-cxx.  It was chosen on the six functions it reproduces, and four further start-up functions (func_L03_185C48, func_L14_1855D8, func_L19_1670C8, func_L25_189C58) are not exact with it.  The rules are models of the retail output, not claims about the retail compiler's sources.",
+      "verdict": "route accepted for start-up functions in .cc sources only; other C++ bodies take linelabels-cxx.  It was chosen on the six functions it reproduced first; the four other start-up functions of this kind (func_L03_185C48, func_L14_1855D8, func_L19_1670C8, func_L25_189C58) are now exact with it too, without a change of the compiler.  The rules are models of the retail output, not claims about the retail compiler's sources.",
       "reproduce": "apply docs/toolchains/linelabels-start.patch, cxx-startup.patch and cxx-anon-struct.patch to the pinned compiler sources and build cc1plus with -DBOOL_TYPE_SIZE=8 (a one-byte bool); docs/toolchains/linelabels.patch for the assembler"
     },
     {
@@ -917,7 +917,7 @@
     },
     {
       "id": "rac5-prodg2953-loop6",
-      "scope": "boot bodies ported from rac5-sm-decomp sources",
+      "scope": "boot bodies ported from rac5-sm-decomp sources, and the 15 level sources of the DrawObjManager constructor",
       "provenance": "SN ProDG 3.01 ee-gcc 2.95.3 (cpp.exe and cc1.exe), a private build tool on this workstation; rac5-sm-decomp calls this compiler prodg2953 and pins the same hashes in its config/boot/compiler_trial.json. Assembler: the r5900-loop6 build of GNU as of boot-frame-down. External binaries: pinned by hash, never committed.",
       "toolchain": {
         "cpp_sha256": "b9c50aa66f9cf5dbd80b2affe9874ec7674b7328965c629476f6ad7c77943154",
@@ -931,9 +931,9 @@
           "-G0"
         ]
       },
-      "measured_cause": "The code of the compiler is right and the short loops are padded to six instructions, which this assembler does. The video library was built with -fopt-stack -g -mno-check-zero-division, most of it also with -fstrict-aliasing, as measured by rac5-sm-decomp; its sources name these flags in their profile.",
+      "measured_cause": "The code of the compiler is right and the short loops are padded to six instructions, which this assembler does. The video library was built with -fopt-stack -g -mno-check-zero-division, most of it also with -fstrict-aliasing, as measured by rac5-sm-decomp; its sources name these flags in their profile. The level constructor uses -fopt-stack alone: without it the registers are saved and restored in another order (22 words in LEVEL1), and with the ordinary level routes the same source is 8 or 16 bytes too long.",
       "regression_control": "A new pair of a compiler and an assembler that other profiles already use. The profile is chosen per source, so no accepted body changes.",
-      "verdict": "route accepted for the boot sources that need it.",
+      "verdict": "route accepted for the boot and level sources that need it.",
       "reproduce": "the private profile table, work/E0/profiles.json"
     },
     {

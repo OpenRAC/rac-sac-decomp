@@ -152,7 +152,7 @@ typedef struct CrowdConfig {
     const IntRange *idleDelay;              /* 0x28 */
 } CrowdConfig;
 
-extern const CrowdConfig L_3B6730[];
+extern const CrowdConfig D_L10_003B6730[];
 extern const VEC3 G_UpVector;
 extern int rand(void);
 extern void F_112B20(Actor *self);
@@ -248,7 +248,7 @@ static __inline__ void MakeMatrix(PMtx *out, const Actor *actor)
 
 static __inline__ const CrowdConfig *GetConfig(void)
 {
-    return L_3B6730;
+    return D_L10_003B6730;
 }
 
 static __inline__ int RandomInt(int range)

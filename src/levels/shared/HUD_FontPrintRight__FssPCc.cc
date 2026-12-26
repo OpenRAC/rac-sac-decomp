@@ -4,9 +4,11 @@
  * the placements are listed in config/levels/bodies.tsv.
  *
  * Prints a string that ends at x, going through it from the last character to the first. The colour,
- * icon and alternate font codes are looked for before the character they apply to; an icon code takes
- * its room in the text but nothing is drawn for it. Stops once a glyph would be left of the screen. The
- * retail code also tests the font code a second time after the first test has passed.
+ * icon and alternate font codes are looked for before the character they apply to. An icon is not drawn
+ * and x does not move for it; the retail code steps over its code and also over some bytes in front of
+ * the code, as many as the character that starts two bytes after the code is long. Stops once a glyph
+ * would be left of the screen. The retail code also tests the font code a second time after the first
+ * test has passed.
  */
 
 extern "C" {

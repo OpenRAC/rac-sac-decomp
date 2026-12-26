@@ -141,7 +141,7 @@ extern Flashlight *Flashlight_Create__FPC8MATRIX43UiPC16FlashlightParams(const M
                                                                         const FlashlightParams *params);
 
 extern void Flashlight_UpdateMatrix__FP10FlashlightPC8MATRIX43(Flashlight *light, const MATRIX43 *m);
-extern unsigned int Flashlight_GetColor__FP10Flashlight(Flashlight *light);
+extern int Flashlight_GetColor__FP10Flashlight(Flashlight *light);
 
 extern int MOBYCOLL_CollideRayWithWorld__FPfP15CollSurfaceInfoPC4VEC3T2fiiiUi(float *dist, CollSurfaceInfo *info,
     const VEC3 *start, const VEC3 *dir, float length, int flags, int a, int b, unsigned int c);
@@ -150,7 +150,7 @@ extern void DEBUGDRAW_DrawLineSegment__FPC4VEC3T0Uib(const VEC3 *a, const VEC3 *
 extern void CreateMatrixFromFace__14DrawObjManagerRC5AVec3R4AMtx(const PVec3 *normal, PMtx *out);
 extern PMtx *PostScale__4AMtxRC5AVec3(PMtx *self, const PVec3 *scale);
 
-extern void SanzHotSpotEnqueueCylinder__FifPC8MATRIX43UiUifb16HotSpotBlendMode(int layer, float width,
+extern void SanzHotSpotEnqueueCylinder__FifPC8MATRIX43UiUifb16HotSpotBlendMode(int segments, float radius,
     const MATRIX43 *m, unsigned int color, unsigned int texture, float length, int unk, int blend);
 
 static __inline__ void VecMulAdd(VEC3 *out, const VEC3 *a, const VEC3 *b, float s)
@@ -226,16 +226,18 @@ void Sharkaangler_UpdateFlashlight__FP4Moby(Moby *self)
         }
         {
             PMtx shaft;
-            PVec3 forward;
+            /* Straight down for the matrix of the shaft, then the third axis of the fish: the retail
+             * code keeps both in one place. */
+            PVec3 direction;
             PVec3 pos;
 
             CopyMatrix(&shaft, &_9AMtxConst$IDENTITY);
             SetVector(Row(&shaft, 1), 0.0f, 1.0f, 0.0f);
-            SetVector(&forward, 0.0f, -1.0f, 0.0f);
-            CreateMatrixFromFace__14DrawObjManagerRC5AVec3R4AMtx(&forward, &shaft);
-            SetVector(&forward, self->matrix.row[2].x, self->matrix.row[2].y, self->matrix.row[2].z);
+            SetVector(&direction, 0.0f, -1.0f, 0.0f);
+            CreateMatrixFromFace__14DrawObjManagerRC5AVec3R4AMtx(&direction, &shaft);
+            SetVector(&direction, self->matrix.row[2].x, self->matrix.row[2].y, self->matrix.row[2].z);
             SetVector(&pos, state->lightMatrix.row[3].x, state->lightMatrix.row[3].y, state->lightMatrix.row[3].z);
-            MoveAlong(&pos, &forward, D_L29_0027F420 + (1.0f - t) * D_L29_003BF030);
+            MoveAlong(&pos, &direction, D_L29_0027F420 + (1.0f - t) * D_L29_003BF030);
             pos.v.y += D_L29_0027F414;
             {
                 PVec3 scale;

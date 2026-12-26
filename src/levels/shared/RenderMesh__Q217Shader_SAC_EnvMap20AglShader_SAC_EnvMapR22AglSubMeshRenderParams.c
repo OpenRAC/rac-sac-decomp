@@ -90,7 +90,7 @@ typedef union TexRegs {
     vfreg q;
 } TexRegs;
 
-extern const AMtx L_225740;
+extern const AMtx D_FE_00225740;
 extern AMtx *Mul__4AMtxRC4AMtxT1(AMtx *out, const AMtx *a, const AMtx *b);
 extern void sceVif1PkCnt(sceVif1Packet *packet, unsigned int opt);
 extern void sceVif1PkOpenUpkCode(sceVif1Packet *packet, unsigned int addr, unsigned int cmd, unsigned int cl, unsigned int wl);
@@ -107,7 +107,7 @@ void RenderMesh__Q217Shader_SAC_EnvMap20AglShader_SAC_EnvMapR22AglSubMeshRenderP
 
     regs.tex0[0] = params->material->texture->tex0;
     regs.tex0[1] = params->material->envMap->tex0;
-    Mul__4AMtxRC4AMtxT1(&mtx, &params->mtx, &L_225740);
+    Mul__4AMtxRC4AMtxT1(&mtx, &params->mtx, &D_FE_00225740);
     Scale(&mtx.r[0], &mtx.r[0], 0.5f);
     Scale(&mtx.r[1], &mtx.r[1], -0.5f);
     sceVif1PkCnt(((sceVif1Packet *)0x70000010), 0);

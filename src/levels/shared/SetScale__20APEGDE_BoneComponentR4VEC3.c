@@ -5,6 +5,8 @@
  *
  * Writes a scale into the scale channel of a bone and marks the instance as changed. A bone that has no
  * scale channel yet but is animated gets a new one, which starts at a uniform scale of one.
+ * As in the retail code, when the free list of the scale channels is created, the method table of its
+ * base class is stored first and then replaced without being read.
  */
 
 typedef struct VEC3 {

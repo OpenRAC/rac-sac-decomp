@@ -130,7 +130,7 @@ static __inline__ float VecLength(const AVec3 *a)
     return EeSqrt(VecDot(a, a));
 }
 
-extern float L_1306A4;              /* the largest float */
+extern float D_FE_001306A4;              /* the largest float */
 extern AVec3 *CalcPos3Bezier__9ApeSplineP5AVec3f(AVec3 *result, const AVec3 *control, float t);
 
 static __inline__ void VecSetOffset(AVec3 *out, const AVec3 *a, vfreg b)
@@ -145,7 +145,7 @@ float CalcTByPos3Bezier__9ApeSplineP5AVec3RC5AVec3RfUi(const AVec3 *control, con
 {
     AVec3 start;
     float nearestT = 0.0f;
-    float nearest = L_1306A4;
+    float nearest = D_FE_001306A4;
     float t = 0.0f;
     float step = 1.0f / steps;
     unsigned int i;

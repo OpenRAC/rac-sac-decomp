@@ -9,7 +9,8 @@
  * topology found the same way.
  *
  * Type 2 has no object to draw: the source keeps an empty case for it, whose comparison is still in
- * the retail code.
+ * the retail code. When the free list of the materials or of the topologies is created, the retail
+ * code also stores the method table of its base class first and then replaces it without reading it.
  */
 
 /* A search key kept on the stack. */
@@ -104,10 +105,10 @@ extern "C" AglTDeferredMgr *_t15AglTDeferredMgr1Z11AglTopology$s_pInst;
 extern "C" unsigned char _vt$11ApeFreeList[];
 extern "C" unsigned char _vt$t12ApeTFreeList1Z11AglMaterial[];
 extern "C" unsigned char _vt$t12ApeTFreeList1Z11AglTopology[];
-extern "C" const char L_128C00[];
-extern "C" const char L_129180[];
-extern "C" const char L_1296D0[];
-extern "C" const char L_1296F8[];
+extern "C" const char D_FE_00128C00[];
+extern "C" const char D_FE_00129180[];
+extern "C" const char D_FE_001296D0[];
+extern "C" const char D_FE_001296F8[];
 extern "C" void *_Alloc__6ApeMemUi10ApeMemPooli(unsigned int size, int pool, int alignment);
 extern "C" void Reset__8ApeLList(ApeLList *self);
 extern "C" void Create__11ApeFreeListUiUiP12ApeAllocatorb(ApeFreeList *self, unsigned int elementSize, unsigned int count, void *allocator, int clear);
@@ -147,7 +148,7 @@ static __inline__ void CreateMaterialList(AglTDeferredMgr *mgr)
 {
     ApeFreeList *list = (ApeFreeList *)_Alloc__6ApeMemUi10ApeMemPooli(sizeof(*list), 0, 16);
     unsigned int count = mgr->count;
-    const char *name = L_128C00;
+    const char *name = D_FE_00128C00;
 
     list->vtable = _vt$11ApeFreeList;
     Reset__8ApeLList(&list->lists[0]);
@@ -164,7 +165,7 @@ static __inline__ void CreateTopologyList(AglTDeferredMgr *mgr)
 {
     ApeFreeList *list = (ApeFreeList *)_Alloc__6ApeMemUi10ApeMemPooli(sizeof(*list), 0, 16);
     unsigned int count = mgr->count;
-    const char *name = L_129180;
+    const char *name = D_FE_00129180;
 
     list->vtable = _vt$11ApeFreeList;
     Reset__8ApeLList(&list->lists[0]);
@@ -309,8 +310,8 @@ extern "C" void Serialize__17AglEmitPropertiesRQ33IFF14EmitProperties6Header(Agl
         if (material == 0) {
             RenderState *state;
 
-            Warn__6ApeLogPCce(L_1296D0, header->renderHash);
-            material = CreateMaterial(L_1296F8);
+            Warn__6ApeLogPCce(D_FE_001296D0, header->renderHash);
+            material = CreateMaterial(D_FE_001296F8);
             state = &material->state;
             SetBlendMode__18AglRenderStateBaseQ218AglRenderStateBase9BlendMode(state, 3);
             SetAlpha(state, 0x48);

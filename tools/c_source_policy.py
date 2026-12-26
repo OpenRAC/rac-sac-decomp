@@ -96,6 +96,20 @@ INSTRUCTION_HELPERS = {
     # The same count, without the nop that the assembler adds behind it; the same status.
     "EeCycles": (True, r'".set noreorder\n\tmfc0 %0,$9\n\t.set reorder"', ('"=r"',), ()),
     "EeVuStatus": (True, r'".set noreorder\n\tcfc2.ni %0,$vi29\n\t.set reorder"', ('"=r"',), ()),
+    # The global pointer in a place whose address is in a register. The load has the
+    # delay slot that the retail code leaves empty.
+    "EeStoreGpAt": (True, '"sw $28,0(%0)"', (), ('"r"',), ('"memory"',)),
+    "EeLoadGpFrom": (True, r'".set noreorder\n\tlw $28,0(%0)\n\tnop\n\t.set reorder"',
+                     (), ('"r"',), ('"memory"',)),
+    # The control registers of the vector units: reset and stop, program counter, start
+    # address, and the start of the program at that address.
+    "EeVectorControl": (True, r'".set noreorder\n\tcfc2.ni %0,$vi28\n\t.set reorder"',
+                        ('"=r"',), ()),
+    "EeVectorCounter": (True, r'".set noreorder\n\tcfc2.ni %0,$vi26\n\t.set reorder"',
+                        ('"=r"',), ()),
+    "EeSetVectorControl": (True, '"ctc2.ni %0,$vi28"', (), ('"r"',)),
+    "EeSetVectorStart": (True, '"ctc2.ni %0,$vi27"', (), ('"r"',)),
+    "EeVectorStart": (True, '"vcallmsr $vi27"', (), ()),
     # Operations of the 128-bit multimedia unit: count of leading sign bits, interleave, pack.
     "EePlzcw": (False, '"plzcw %0,%1"', ('"=r"',), ('"r"',)),
     "EePextlw": (False, '"pextlw %0,%1,%2"', ('"=r"',), ('"r"', '"r"')),

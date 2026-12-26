@@ -86,8 +86,8 @@ typedef struct MobyCollResult {
 typedef struct SpringParams SpringParams;
 typedef struct NavigateParams NavigateParams;
 extern const float G_yClampDist;
-extern const NavigateParams L_2CCCB8;
-extern const SpringParams L_2CCCC4;
+extern const NavigateParams D_L04_002CCCB8;
+extern const SpringParams D_L04_002CCCC4;
 
 extern int MOBYCOLL_FindMobysInSphereSorted__FP14MobyCollResultiPC4VEC3fiii25MobyFormCollisionCategory(
     MobyCollResult *results, int max, const VEC3 *center, float radius, int flags, int a, int b, int c);
@@ -200,7 +200,7 @@ void Update__19GadgetBotAggressivef(GadgetBotAggressive *self, float dt)
             return;
         }
         Copy(&oldPos, &moby->pos);
-        Navigate_GoToPoint__FP8NavigateP4MobyPC14NavigateParamsUif(navigate, moby, &L_2CCCB8, 0, G_yClampDist);
+        Navigate_GoToPoint__FP8NavigateP4MobyPC14NavigateParamsUif(navigate, moby, &D_L04_002CCCB8, 0, G_yClampDist);
         if (!GadgetBot_SmoothClampToFloor__FP4MobyPfT1(moby, &data->floorSpeed, 0)) {
             navigate->speed = 0.0f;
             Copy(&moby->pos, &oldPos);
@@ -214,7 +214,7 @@ void Update__19GadgetBotAggressivef(GadgetBotAggressive *self, float dt)
         GadgetBot_UpdateRunAnim__FP4Mobyff(moby, navigate->speed, 0.01f);
     } else if (mode == 2) {
         if (GU_RotateTowardsPos__FP7MATRIX4PfT1PC4VEC3RC12SpringParams(
-                moby, &navigate->turnAngle, &navigate->turnSpeed, &data->target->pos, &L_2CCCC4) >= 0.98f) {
+                moby, &navigate->turnAngle, &navigate->turnSpeed, &data->target->pos, &D_L04_002CCCC4) >= 0.98f) {
             state->attackTarget = data->target;
             data->mode = 3;
         }

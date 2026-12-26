@@ -9,6 +9,7 @@
  * Adapted from rac-sac-decomp src/levels/17_race/EnemySpeedBoat_PostAnimCallback__FP4Moby.c.
  */
 
+extern "C" {
 typedef struct VEC3 { float x, y, z; } VEC3;
 typedef struct VEC4 { float x, y, z, w; } VEC4;
 typedef struct MATRIX4 { VEC4 row[4]; } MATRIX4;
@@ -46,11 +47,11 @@ typedef struct VehicleEnemy {
     EffectCallbackManager effects; /* 0x1CC */
 } VehicleEnemy;
 
-extern const VEC3 L_22F708;
-extern const char L_22F770[];
-extern const char L_22F788[];
-extern const VEC3 L_22F798;
-extern char L_32D0B8[];
+extern const VEC3 D_L17_0022F708;
+extern const char D_L17_0022F770[];
+extern const char D_L17_0022F788[];
+extern const VEC3 D_L17_0022F798;
+extern char D_L17_0032D0B8[];
 extern float sqrtf(float x);
 extern void MOBY_GetBoneWorldMatrix__FPC4MobyP7MATRIX4UibT3(const Moby *moby, MATRIX4 *out, unsigned int bone, int a, int b);
 extern void VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(VEC3 *out, const MATRIX4 *m, const VEC3 *v);
@@ -62,19 +63,19 @@ extern void BoatTrail_Update__FP9BoatTrailPC4VEC3N21PC15BoatTrailConfigfb(BoatTr
 extern void BoatSpray_Update__FP9BoatSprayPC7MATRIX4PC4VEC3fT2PC15BoatSprayConfig(BoatSpray *spray, const MATRIX4 *mat, const VEC3 *velocity, float speed, const VEC3 *offset, const void *config);
 extern void PostAnimCallback__21EffectCallbackManagerP4Moby(EffectCallbackManager *self, Moby *moby);
 
-static __inline__ float Vec3Dot(const VEC3 *a, const VEC3 *b)
+static inline float Vec3Dot(const VEC3 *a, const VEC3 *b)
 {
     return a->x * b->x + a->y * b->y + a->z * b->z;
 }
 
-static __inline__ void Vec3Scale(VEC3 *out, const VEC3 *a, float s)
+static inline void Vec3Scale(VEC3 *out, const VEC3 *a, float s)
 {
     out->x = s * a->x;
     out->y = s * a->y;
     out->z = s * a->z;
 }
 
-static __inline__ void Vec3Copy(VEC3 *out, const VEC3 *in)
+static inline void Vec3Copy(VEC3 *out, const VEC3 *in)
 {
     out->x = in->x;
     out->y = in->y;
@@ -82,7 +83,7 @@ static __inline__ void Vec3Copy(VEC3 *out, const VEC3 *in)
 }
 
 /* Fills the unused column of a transform. */
-static __inline__ void SetLastColumn(MATRIX4 *m)
+static inline void SetLastColumn(MATRIX4 *m)
 {
     m->row[0].w = 0.0f;
     m->row[1].w = 0.0f;
@@ -90,7 +91,7 @@ static __inline__ void SetLastColumn(MATRIX4 *m)
     m->row[3].w = 1.0f;
 }
 
-static __inline__ void Vec3Normalize(VEC3 *out, const VEC3 *v)
+static inline void Vec3Normalize(VEC3 *out, const VEC3 *v)
 {
     float len = sqrtf(Vec3Dot(v, v));
     float inv = 1.0f / len;
@@ -98,21 +99,11 @@ static __inline__ void Vec3Normalize(VEC3 *out, const VEC3 *v)
     Vec3Scale(out, v, inv);
 }
 
-/* Finds the muzzle in the world; bone receives the matrix of the gun. */
-static __inline__ void GetMuzzle(const Moby *moby, MATRIX4 *bone, VEC3 *pos)
+/* A vector that is too short gives the fallback direction. */
+static inline void Vec3NormalizeOr(VEC3 *out, const VEC3 *v, const VEC3 *fallback)
 {
-    MOBY_GetBoneWorldMatrix__FPC4MobyP7MATRIX4UibT3(moby, bone, 7, 1, 1);
-    VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(pos, bone, &L_22F708);
-}
+    float len2 = Vec3Dot(v, v);
 
-static __inline__ const VEC3 *Row(const MATRIX4 *m, int i)
-{
-    return (const VEC3 *)&m->row[i];
-}
-
-/* Normalizes a vector, given its squared length; one that is too short gives the fallback. */
-static __inline__ void Vec3NormalizeOr(VEC3 *out, const VEC3 *v, const VEC3 *fallback, float len2)
-{
     if (len2 < 9.5367431640625e-7f) {
         out->x = fallback->x;
         out->y = fallback->y;
@@ -125,45 +116,54 @@ static __inline__ void Vec3NormalizeOr(VEC3 *out, const VEC3 *v, const VEC3 *fal
     }
 }
 
+/* Finds the muzzle in the world. */
+static inline void GetMuzzlePos(const Moby *moby, VEC3 *pos)
+{
+    MATRIX4 bone;
+
+    MOBY_GetBoneWorldMatrix__FPC4MobyP7MATRIX4UibT3(moby, &bone, 7, 1, 1);
+    VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(pos, &bone, &D_L17_0022F708);
+}
+
+/* The same, with the direction of the gun; when the bone gives none, that of the vehicle. */
+static inline void GetMuzzle(const Moby *moby, VEC3 *pos, VEC3 *dir)
+{
+    MATRIX4 bone;
+
+    MOBY_GetBoneWorldMatrix__FPC4MobyP7MATRIX4UibT3(moby, &bone, 7, 1, 1);
+    VEC_MulMat4Vec3__FP4VEC3PC7MATRIX4PC4VEC3(pos, &bone, &D_L17_0022F708);
+    Vec3NormalizeOr(dir, (const VEC3 *)&bone.row[0], (const VEC3 *)&moby->mat.row[2]);
+}
+
 void EnemyJetSki_PostAnimCallback__FP4Moby(Moby *moby)
 {
-    VehicleEnemy *v = moby->vars;
+    VehicleEnemy *v = (VehicleEnemy *)moby->vars;
 
     if (moby->fireState == 2) {
-        {
-            VEC3 muzzle;
-            MATRIX4 bone;
+        VEC3 muzzle;
 
-            GetMuzzle(moby, &bone, &muzzle);
-            EnergyCharge_UpdateEmitter__FP17EnergyChargeGroupPC19EnergyEmitterConfigfPC4VEC3(v->charge,
-                L_22F770, moby->timer / 15.0f, &muzzle);
-        }
+        GetMuzzlePos(moby, &muzzle);
+        EnergyCharge_UpdateEmitter__FP17EnergyChargeGroupPC19EnergyEmitterConfigfPC4VEC3(v->charge,
+            D_L17_0022F770, moby->timer / 15.0f, &muzzle);
     } else if (moby->fireState == 3) {
         if (moby->timer <= 1.0f / 30.0f) {
-            {
-                VEC3 muzzle;
-                VEC3 dir;
-                MATRIX4 bone;
-                Moby *target;
+            VEC3 muzzle;
+            VEC3 dir;
+            Moby *target;
 
-                GetMuzzle(moby, &bone, &muzzle);
-                Vec3NormalizeOr(&dir, Row(&bone, 0), (VEC3 *)&moby->mat.row[2], Vec3Dot((VEC3 *)&bone.row[0], (VEC3 *)&bone.row[0]));
-                target = EnemyJetSki_AdjustDirToHitTarget__FP4MobyP4VEC3T1(moby, &muzzle, &dir);
-                SkierLaser_Shoot__FPC4VEC3T0P4MobyT2(&muzzle, &dir, moby, target);
-                if (v->burst == 3) {
-                    PAR_DestroyGroup__FP9PAR_Group(v->charge);
-                }
-                moby->fireState = 4;
+            GetMuzzle(moby, &muzzle, &dir);
+            target = EnemyJetSki_AdjustDirToHitTarget__FP4MobyP4VEC3T1(moby, &muzzle, &dir);
+            SkierLaser_Shoot__FPC4VEC3T0P4MobyT2(&muzzle, &dir, moby, target);
+            if (v->burst == 3) {
+                PAR_DestroyGroup__FP9PAR_Group(v->charge);
             }
+            moby->fireState = 4;
         } else if (v->burst == 3) {
-            {
-                VEC3 muzzle;
-                MATRIX4 bone;
+            VEC3 muzzle;
 
-                GetMuzzle(moby, &bone, &muzzle);
-                EnergyCharge_UpdateEmitter__FP17EnergyChargeGroupPC19EnergyEmitterConfigfPC4VEC3(v->charge,
-                    L_22F770, 1.0f, &muzzle);
-            }
+            GetMuzzlePos(moby, &muzzle);
+            EnergyCharge_UpdateEmitter__FP17EnergyChargeGroupPC19EnergyEmitterConfigfPC4VEC3(v->charge,
+                D_L17_0022F770, 1.0f, &muzzle);
         }
     }
 
@@ -178,9 +178,11 @@ void EnemyJetSki_PostAnimCallback__FP4Moby(Moby *moby)
         Vec3Copy((VEC3 *)&frame.row[3], (VEC3 *)&hull.row[3]);
         SetLastColumn(&frame);
         BoatTrail_Update__FP9BoatTrailPC4VEC3N21PC15BoatTrailConfigfb(&v->trail, (VEC3 *)&moby->mat.row[3],
-            &v->groundNormal, (VEC3 *)&moby->mat.row[2], L_22F788, 1.0f, 0);
+            &v->groundNormal, (VEC3 *)&moby->mat.row[2], D_L17_0022F788, 1.0f, 0);
         BoatSpray_Update__FP9BoatSprayPC7MATRIX4PC4VEC3fT2PC15BoatSprayConfig(&v->spray, &frame,
-            &v->velocity, v->speed, &L_22F798, L_32D0B8);
+            &v->velocity, v->speed, &D_L17_0022F798, D_L17_0032D0B8);
     }
     PostAnimCallback__21EffectCallbackManagerP4Moby(&v->effects, moby);
+}
+
 }

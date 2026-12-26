@@ -260,9 +260,9 @@ typedef struct BeaconVars {
     MATRIX43 local;                 /* 0x58 */
 } BeaconVars;
 
-extern const SOUND_ASSET_HANDLE L_3DACC8;
-extern const SOUND_ASSET_HANDLE L_3DACD0;
-extern const SOUND_ASSET_HANDLE L_3DACD8;
+extern const SOUND_ASSET_HANDLE D_L03_003DACC8;
+extern const SOUND_ASSET_HANDLE D_L03_003DACD0;
+extern const SOUND_ASSET_HANDLE D_L03_003DACD8;
 extern void MatrixMul__FP7MATRIX4PC8MATRIX43PC7MATRIX4(MATRIX4 *out, const MATRIX43 *a, const MATRIX4 *b);
 extern void VEC_CopyMat__FP8MATRIX43PC7MATRIX4(MATRIX43 *out, const MATRIX4 *in);
 extern void ElectroshockWave_Spawn__FPC4VEC3PC4VEC4UiUi(const VEC3 *position, const VEC4 *axis, unsigned int kind, unsigned int level);
@@ -329,17 +329,17 @@ void TripleWaveBeacon_Update__FP4Mobyf(Moby *moby, float dt)
         case 0:
             ElectroshockWave_Spawn__FPC4VEC3PC4VEC4UiUi(&position, &moby->mat.row[2], 0, 0);
             moby->state = 1;
-            MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(moby, &L_3DACD8, 1.0f, 1.0f, 1, 1.0f, 0, 0);
+            MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(moby, &D_L03_003DACD8, 1.0f, 1.0f, 1, 1.0f, 0, 0);
             break;
         case 1:
             ElectroshockWave_Spawn__FPC4VEC3PC4VEC4UiUi(&position, &moby->mat.row[2], 1, 0);
             moby->state = 2;
-            MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(moby, &L_3DACC8, 1.0f, 1.0f, 1, 1.0f, 0, 0);
+            MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(moby, &D_L03_003DACC8, 1.0f, 1.0f, 1, 1.0f, 0, 0);
             break;
         case 2:
             ElectroshockWave_Spawn__FPC4VEC3PC4VEC4UiUi(&position, &moby->mat.row[2], 2, 0);
             moby->state = 0;
-            MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(moby, &L_3DACD0, 1.0f, 1.0f, 1, 1.0f, 0, 0);
+            MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(moby, &D_L03_003DACD0, 1.0f, 1.0f, 1, 1.0f, 0, 0);
             break;
         }
     }

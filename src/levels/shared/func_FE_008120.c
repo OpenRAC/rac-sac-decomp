@@ -159,10 +159,10 @@ extern const AVec3 _10AVec3Const$UNIT_Y;
 extern const AMtx _9AMtxConst$IDENTITY;
 extern MATRIX4 g_artViewerCamWorldMat;
 extern MATRIX4 g_cam_worldMat;
-extern AVec3 L_13F570;
-extern int L_13F580;
-extern AVec3 L_13F590;
-extern int L_13F5A0;
+extern AVec3 D_FE_0013F570;
+extern int D_FE_0013F580;
+extern AVec3 D_FE_0013F590;
+extern int D_FE_0013F5A0;
 extern Ape *Inst__3Ape(void);
 extern void CONTROLLER_Update__Fv(void);
 extern void CAMERA_PreUpdate__Fv(void);
@@ -262,13 +262,13 @@ static MATRIX4 *func_FE_0081F8(float *fov, float *roll, int system, void *data)
     SetXYZ(&up, g_artViewerCamWorldMat.m[1][0], g_artViewerCamWorldMat.m[1][1], g_artViewerCamWorldMat.m[1][2]);
     Assign(&right, &_10AVec3Const$ZERO);
     SetNormalized(&forward, &forward, &result, &unit);
-    if (!L_13F580) {
-        SetXYZ(&L_13F570, 6.0f, 3.0f, 6.0f);
-        L_13F580 = 1;
+    if (!D_FE_0013F580) {
+        SetXYZ(&D_FE_0013F570, 6.0f, 3.0f, 6.0f);
+        D_FE_0013F580 = 1;
     }
-    if (!L_13F5A0) {
-        SetXYZ(&L_13F590, 1.25663706f, 0.785398163f, 0.0f);
-        L_13F5A0 = 1;
+    if (!D_FE_0013F5A0) {
+        SetXYZ(&D_FE_0013F590, 1.25663706f, 0.785398163f, 0.0f);
+        D_FE_0013F5A0 = 1;
     }
     frameTime = Inst__3Ape()->frameTime;
     {
@@ -323,7 +323,7 @@ static MATRIX4 *func_FE_0081F8(float *fov, float *roll, int system, void *data)
         move.x *= EeAbs(move.x);
         move.y *= EeAbs(move.y);
         move.z *= EeAbs(move.z);
-        EeVuStore(&result, EeVuMul(EeVuLoad(&L_13F570), EeVuLoad(&move)));
+        EeVuStore(&result, EeVuMul(EeVuLoad(&D_FE_0013F570), EeVuLoad(&move)));
         Assign(&move, &result);
         EeVuStore(&result, EeVuScaleFloat(EeVuLoad(&move), frameTime));
         Assign(&move, &result);
@@ -337,8 +337,8 @@ static MATRIX4 *func_FE_0081F8(float *fov, float *roll, int system, void *data)
             AVec3 side;
             AVec3 sideUnit;
 
-            MtxFromAxisAngle__5AMathR4AMtxRC5AVec3f(&pitch, &mtx.r[0], turn.y * L_13F590.x * frameTime);
-            MtxFromAxisAngle__5AMathR4AMtxRC5AVec3f(&yaw, &_10AVec3Const$UNIT_Y, turn.x * L_13F590.y * frameTime);
+            MtxFromAxisAngle__5AMathR4AMtxRC5AVec3f(&pitch, &mtx.r[0], turn.y * D_FE_0013F590.x * frameTime);
+            MtxFromAxisAngle__5AMathR4AMtxRC5AVec3f(&yaw, &_10AVec3Const$UNIT_Y, turn.x * D_FE_0013F590.y * frameTime);
             Mul__5AVec3RC4AMtx(&forward, &pitch);
             Mul__5AVec3RC4AMtx(&forward, &yaw);
             SetNormalized(&forward, &forward, &result, &unit);

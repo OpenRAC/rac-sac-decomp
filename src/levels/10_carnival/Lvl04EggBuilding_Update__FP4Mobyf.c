@@ -307,9 +307,9 @@ typedef struct DUST_WaveEmitter {
     const void *colors;             /* 0x20 */
 } DUST_WaveEmitter;
 
-extern const SOUND_ASSET_HANDLE L_3B2570;
-extern const char L_2AEE20[];
-extern int L_26E510;
+extern const SOUND_ASSET_HANDLE D_L10_003B2570;
+extern const char D_L10_002AEE20[];
+extern int D_L10_0026E510;
 extern const VEC3 G_UpVector;
 extern float sqrtf(float x);
 extern void Lvl04EggBuilding_Moved__FP4Moby(Moby *moby);
@@ -391,7 +391,7 @@ void Lvl04EggBuilding_Update__FP4Mobyf(Moby *moby, float dt)
             VEC3 from;
             VEC3 to;
 
-            MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(moby, &L_3B2570, 1.0f, 1.0f, 1, 1.0f, 0, 0);
+            MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(moby, &D_L10_003B2570, 1.0f, 1.0f, 1, 1.0f, 0, 0);
             CAMSHAKE_EmitRadialForce__FPC4VEC3ffffff(Position(moby), 225.0f, 2500.0f, 0.0f, 75.0f, 75.0f, 0.35f);
             vars->hasLanded = 1;
             if (config->cover != 0 && config->cover->object != 0) {
@@ -405,12 +405,12 @@ void Lvl04EggBuilding_Update__FP4Mobyf(Moby *moby, float dt)
             emitter.unk_14 = 2.0f * (1.0f / 30.0f) * (1.0f / 30.0f);
             emitter.unk_18 = 0.05f;
             emitter.unk_1C = 0.1f;
-            emitter.colors = L_2AEE20;
+            emitter.colors = D_L10_002AEE20;
             CopyVec3(&from, (VEC3 *)&moby->mat.row[3]);
             AddScaled(&to, (VEC3 *)&moby->mat.row[3], (VEC3 *)&moby->mat.row[1], 14.0f);
             from.y -= 3.0f;
             to.y -= 3.0f;
-            DUST_EmitWaveInLine__FiUiPC16DUST_WaveEmitterPC4VEC3N23(L_26E510, 50, &emitter, &from, &to, &G_UpVector);
+            DUST_EmitWaveInLine__FiUiPC16DUST_WaveEmitterPC4VEC3N23(D_L10_0026E510, 50, &emitter, &from, &to, &G_UpVector);
         }
         if (config->cover != 0 && config->cover->mat.row[3].y < vars->coverHeight) {
             config->cover->mat.row[3].y += 1.0f;

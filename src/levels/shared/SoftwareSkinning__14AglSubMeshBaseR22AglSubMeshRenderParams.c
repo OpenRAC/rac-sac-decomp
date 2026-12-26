@@ -108,7 +108,7 @@ typedef struct RenderBuffers {
 } RenderBuffers;
 
 extern RenderBuffers _15AglRenderBuffer$s_renderBuf;
-extern AMtx L_225780;
+extern AMtx D_FE_00225780;
 extern const VertexElement *FindElement__13AgxVertexDecl18AgxVertexDeclUsageUi(const VertexDecl *self, int usage, unsigned int index);
 extern unsigned int ApeAlign__H1ZUi_X01Ui_X01(unsigned int value, unsigned int alignment);
 extern AVec3 *Mul__5AVec3RC5AVec3RC4AMtx(AVec3 *self, const AVec3 *v, const AMtx *m);
@@ -195,7 +195,7 @@ void *SoftwareSkinning__14AglSubMeshBaseR22AglSubMeshRenderParams(AglSubMeshBase
     AVec3 newPosition;
     AVec3 newNormal;
 
-    if (DistanceSquared(Row(&params->world, 3), Row(&L_225780, 3)) > 64.0f) {
+    if (DistanceSquared(Row(&params->world, 3), Row(&D_FE_00225780, 3)) > 64.0f) {
         if (bones != 0) {
             do {
                 AVec3 p;

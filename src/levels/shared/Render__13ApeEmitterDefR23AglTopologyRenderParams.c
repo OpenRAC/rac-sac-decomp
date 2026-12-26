@@ -65,7 +65,7 @@ typedef struct AglTopologyRenderParams {
     unsigned char alpha;        /* 0x45 */
 } AglTopologyRenderParams;
 
-extern AMtx L_225780;           /* the matrix of the camera */
+extern AMtx D_FE_00225780;           /* the matrix of the camera */
 
 static __inline__ const AVec3 *MtxPosition(const AMtx *mtx)
 {
@@ -129,7 +129,7 @@ int Render__13ApeEmitterDefR23AglTopologyRenderParams(ApeEmitterDef *self, const
     if (!IsVisible(self->container)) {
         return 0;
     }
-    VecDifference(&offset, &params->world.r[3], MtxPosition(&L_225780));
+    VecDifference(&offset, &params->world.r[3], MtxPosition(&D_FE_00225780));
     distanceSq = VecDot(&offset, &offset);
     if (distanceSq >= self->params->cullDistance * self->params->cullDistance) {
         return 0;

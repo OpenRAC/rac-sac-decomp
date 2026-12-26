@@ -263,7 +263,7 @@ typedef struct PlatformVars {
 } PlatformVars;
 
 extern unsigned int G_invalidSoundHandle;
-extern const SOUND_ASSET_HANDLE L_33AA60;
+extern const SOUND_ASSET_HANDLE D_L20_0033AA60;
 extern int SOUND_IsHandleValid__FUi(unsigned int handle);
 extern void SOUND_StopPositionalSound__FUib(unsigned int handle, int now);
 extern int SOUND_IsSoundAssetValid__FG18SOUND_ASSET_HANDLE(const SOUND_ASSET_HANDLE *sound);
@@ -410,7 +410,7 @@ void Lvl07Platform_Update__FP4Mobyf(Moby *moby, float dt)
         Angle angle;
         float target;
 
-        PlayAlone(&vars->sound, &L_33AA60, moby);
+        PlayAlone(&vars->sound, &D_L20_0033AA60, moby);
         if (!config->either && config->switches[0] != 0 && !GadgetBotWidgetShared_IsActive__FP4Moby(config->switches[0]) &&
             !moby->unk_46) {
             moby->unk_46 = 1;

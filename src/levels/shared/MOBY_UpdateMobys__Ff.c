@@ -10,7 +10,9 @@
  * When a scale is reset to one, the retail code still compares it with one to set the scale flag.
  * As in the retail code, the fourth components of the local matrix rows, and of the scale measured from
  * them, are never set, but they are copied to the model with the others; and the draw mask, the
- * complement of a 16-bit number, is tested although it is never zero.
+ * complement of a 16-bit number, is tested although it is never zero. When the free list of the
+ * geometry definitions or of the textures is created, the method table of its base class is stored
+ * first and then replaced without being read.
  */
 
 /* Absolute value as the engine's math library takes it: retail never moves code across it. */

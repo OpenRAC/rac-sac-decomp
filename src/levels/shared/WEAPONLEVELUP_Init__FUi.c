@@ -45,13 +45,13 @@ typedef struct McpGlobals {
     Camera *camera;                 /* 0x1C094 */
 } McpGlobals;
 
-extern unsigned char L_254108;
-extern unsigned char L_254109;
-extern LevelUpWeapon L_31B6C0;
-extern WeaponView L_294130[][2];
+extern unsigned char D_L01_00254108;
+extern unsigned char D_L01_00254109;
+extern LevelUpWeapon D_L01_0031B6C0;
+extern WeaponView D_L01_00294130[][2];
 extern AMtx g_saveCamMtx;
 extern McpGlobals *g_pMcpGlobals;
-extern unsigned char L_2D7BF0[];
+extern unsigned char D_L01_002D7BF0[];
 extern int GADGET_GetCurrentPowerLevel__FUi(unsigned int gadget);
 extern void GLOBAL_SetFlag__FUiUcUc(unsigned int flag, unsigned char value, unsigned char mask);
 extern void EngineConfig_EnableRenderStaticMeshes__Fb(int enable);
@@ -82,27 +82,27 @@ void WEAPONLEVELUP_Init__FUi(unsigned int gadget)
     unsigned int i;
     float scale;
 
-    L_254109 = level - 1 >= 3;
+    D_L01_00254109 = level - 1 >= 3;
     GLOBAL_SetFlag__FUiUcUc(0x48, 0, 0xFF);
-    L_254108 = 0;
-    L_31B6C0.field_E4 = 0;
-    L_31B6C0.field_D8 = 0;
+    D_L01_00254108 = 0;
+    D_L01_0031B6C0.field_E4 = 0;
+    D_L01_0031B6C0.field_D8 = 0;
     EngineConfig_EnableRenderStaticMeshes__Fb(0);
-    L_31B6C0.field_E8 = 0;
-    L_31B6C0.field_EC = 0;
-    L_31B6C0.field_F0 = 0;
-    L_31B6C0.field_F4 = 0;
+    D_L01_0031B6C0.field_E8 = 0;
+    D_L01_0031B6C0.field_EC = 0;
+    D_L01_0031B6C0.field_F0 = 0;
+    D_L01_0031B6C0.field_F4 = 0;
     CopyMtx(&g_saveCamMtx, &g_pMcpGlobals->camera->mtx);
-    if (WEAPONLEVELUP_InitMoby__FP13LevelUpWeaponUiUi(&L_31B6C0, gadget, level - 1)) {
-        WEAPON_GetGroupMask__FRUsUii(L_31B6C0.groupMask, L_31B6C0.modelId, level - 1);
+    if (WEAPONLEVELUP_InitMoby__FP13LevelUpWeaponUiUi(&D_L01_0031B6C0, gadget, level - 1)) {
+        WEAPON_GetGroupMask__FRUsUii(D_L01_0031B6C0.groupMask, D_L01_0031B6C0.modelId, level - 1);
         scale = 1.0f;
-        if (L_294130[L_31B6C0.slot][L_254109].scale != 0.0f) {
-            scale = L_294130[L_31B6C0.slot][L_254109].scale;
+        if (D_L01_00294130[D_L01_0031B6C0.slot][D_L01_00254109].scale != 0.0f) {
+            scale = D_L01_00294130[D_L01_0031B6C0.slot][D_L01_00254109].scale;
         }
-        L_31B6C0.scale = scale;
+        D_L01_0031B6C0.scale = scale;
         SOUND_PauseAll__Fb(1);
         SNDSTREAM_Pause__Fb(1);
-        SOUND_PlayPositionalSound__FRC18SOUND_ASSET_HANDLEPC4VEC3ffbfff(L_2D7BF0, 0, 1.0f, 1.0f, 1, 1.0f, 1.0f, 1.0f);
+        SOUND_PlayPositionalSound__FRC18SOUND_ASSET_HANDLEPC4VEC3ffbfff(D_L01_002D7BF0, 0, 1.0f, 1.0f, 1, 1.0f, 1.0f, 1.0f);
         for (i = 0; i < 16; i++) {
             func_L01_03B018(i, level - 1, 0);
         }
