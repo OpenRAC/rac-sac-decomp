@@ -311,6 +311,8 @@ class PolicyTest(unittest.TestCase):
         "EeVuMul": ('__asm__("vmul.xyzw %0,%1,%2" : "=j"(x) : "j"(x), "j"(x));'),
         "EeVuMax": ('__asm__("vmax.xyzw %0,%1,%2" : "=j"(x) : "j"(x), "j"(x));'),
         "EeVuMin": ('__asm__("vmini.xyzw %0,%1,%2" : "=j"(x) : "j"(x), "j"(x));'),
+        "EeVuMaxZero": ('__asm__("vmaxx.xyzw %0,%1,$vf0x" : "=j"(x) : "j"(x));'),
+        "EeVuMinOne": ('__asm__("vminiw.xyzw %0,%1,$vf0w" : "=j"(x) : "j"(x));'),
         "EeVuNeg": ('__asm__("vsub.xyzw %0,$vf0,%1" : "=j"(x) : "j"(x));'),
         "EeVuMulX": ('__asm__("vmulx.xyzw %0,%1,%2x" : "=j"(x) : "j"(x), "j"(x));'),
         "EeVuAddX": ('__asm__("vaddx.xyzw %0,%1,%2x" : "=j"(x) : "j"(x), "j"(x));'),

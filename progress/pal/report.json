@@ -1,6 +1,6 @@
 {
  "version": 2,
- "measures": {"fuzzy_match_percent":0.0,"total_code":"8145052","matched_code":"0","matched_code_percent":0.0,"total_functions":26276,"matched_functions":0,"matched_functions_percent":0.0,"complete_code":"0","complete_code_percent":0.0,"total_units":33,"complete_units":0},
+ "measures": {"fuzzy_match_percent":0.0,"total_code":"8145264","matched_code":"0","matched_code_percent":0.0,"total_functions":26277,"matched_functions":0,"matched_functions_percent":0.0,"complete_code":"0","complete_code_percent":0.0,"total_units":33,"complete_units":0},
  "units": [
   {"name":"boot/executable","measures":{"total_code":"643888","total_functions":3331},"metadata":{"progress_categories":["boot"]}},
   {"name":"levels/01_museum","measures":{"total_code":"86948","total_functions":199},"metadata":{"progress_categories":["01_museum"]}},
@@ -34,12 +34,12 @@
   {"name":"levels/31_treehouse","measures":{"total_code":"54600","total_functions":111},"metadata":{"progress_categories":["31_treehouse"]}},
   {"name":"levels/32_credits","measures":{"total_code":"11792","total_functions":30},"metadata":{"progress_categories":["32_credits"]}},
   {"name":"levels/frontend","measures":{"total_code":"47172","total_functions":135},"metadata":{"progress_categories":["frontend"]}},
-  {"name":"levels/shared","measures":{"total_code":"4120708","total_functions":16133},"metadata":{"progress_categories":["shared"]}}
+  {"name":"levels/shared","measures":{"total_code":"4120920","total_functions":16134},"metadata":{"progress_categories":["shared"]}}
  ],
  "categories": [
   {"id":"boot","name":"Boot executable (SCES_554.96)","measures":{"fuzzy_match_percent":0.0,"total_code":"643888","matched_code":"0","matched_code_percent":0.0,"total_functions":3331,"matched_functions":0,"matched_functions_percent":0.0,"complete_code":"0","complete_code_percent":0.0,"total_units":1,"complete_units":0}},
-  {"id":"levels","name":"Level modules (each function counted once)","measures":{"fuzzy_match_percent":0.0,"total_code":"7501164","matched_code":"0","matched_code_percent":0.0,"total_functions":22945,"matched_functions":0,"matched_functions_percent":0.0,"complete_code":"0","complete_code_percent":0.0,"total_units":32,"complete_units":0}},
-  {"id":"pure_c","name":"Whole program, sources without an instruction helper","measures":{"fuzzy_match_percent":0.0,"total_code":"8145052","matched_code":"0","matched_code_percent":0.0,"total_functions":26276,"matched_functions":0,"matched_functions_percent":0.0,"complete_code":"0","complete_code_percent":0.0,"total_units":33,"complete_units":0}},
+  {"id":"levels","name":"Level modules (each function counted once)","measures":{"fuzzy_match_percent":0.0,"total_code":"7501376","matched_code":"0","matched_code_percent":0.0,"total_functions":22946,"matched_functions":0,"matched_functions_percent":0.0,"complete_code":"0","complete_code_percent":0.0,"total_units":32,"complete_units":0}},
+  {"id":"pure_c","name":"Whole program, sources without an instruction helper","measures":{"fuzzy_match_percent":0.0,"total_code":"8145264","matched_code":"0","matched_code_percent":0.0,"total_functions":26277,"matched_functions":0,"matched_functions_percent":0.0,"complete_code":"0","complete_code_percent":0.0,"total_units":33,"complete_units":0}},
   {"id":"fe_frontend","name":"Frontend (FE.REL): functions of this module only","measures":{"fuzzy_match_percent":0.0,"total_code":"47172","matched_code":"0","matched_code_percent":0.0,"total_functions":135,"matched_functions":0,"matched_functions_percent":0.0,"complete_code":"0","complete_code_percent":0.0,"total_units":1,"complete_units":0}},
   {"id":"level1_museum","name":"Level 1: Boltaire Museum (LEVEL1.REL): functions of this module only","measures":{"fuzzy_match_percent":0.0,"total_code":"86948","matched_code":"0","matched_code_percent":0.0,"total_functions":199,"matched_functions":0,"matched_functions_percent":0.0,"complete_code":"0","complete_code_percent":0.0,"total_units":1,"complete_units":0}},
   {"id":"level2_timing","name":"Level 2: Museum Security (LEVEL2.REL): functions of this module only","measures":{"fuzzy_match_percent":0.0,"total_code":"181188","matched_code":"0","matched_code_percent":0.0,"total_functions":214,"matched_functions":0,"matched_functions_percent":0.0,"complete_code":"0","complete_code_percent":0.0,"total_units":1,"complete_units":0}},
@@ -71,6 +71,6 @@
   {"id":"level30_boss","name":"Level 30: Klunk's Lair (LEVEL30.REL): functions of this module only","measures":{"fuzzy_match_percent":0.0,"total_code":"251044","matched_code":"0","matched_code_percent":0.0,"total_functions":527,"matched_functions":0,"matched_functions_percent":0.0,"complete_code":"0","complete_code_percent":0.0,"total_units":1,"complete_units":0}},
   {"id":"level31_treehouse","name":"Level 31: HIG Treehouse (LEVEL31.REL): functions of this module only","measures":{"fuzzy_match_percent":0.0,"total_code":"54600","matched_code":"0","matched_code_percent":0.0,"total_functions":111,"matched_functions":0,"matched_functions_percent":0.0,"complete_code":"0","complete_code_percent":0.0,"total_units":1,"complete_units":0}},
   {"id":"level32_credits","name":"Level 32: HIG Credits (LEVEL32.REL): functions of this module only","measures":{"fuzzy_match_percent":0.0,"total_code":"11792","matched_code":"0","matched_code_percent":0.0,"total_functions":30,"matched_functions":0,"matched_functions_percent":0.0,"complete_code":"0","complete_code_percent":0.0,"total_units":1,"complete_units":0}},
-  {"id":"shared","name":"Level functions shared by several modules","measures":{"fuzzy_match_percent":0.0,"total_code":"4120708","matched_code":"0","matched_code_percent":0.0,"total_functions":16133,"matched_functions":0,"matched_functions_percent":0.0,"complete_code":"0","complete_code_percent":0.0,"total_units":1,"complete_units":0}}
+  {"id":"shared","name":"Level functions shared by several modules","measures":{"fuzzy_match_percent":0.0,"total_code":"4120920","matched_code":"0","matched_code_percent":0.0,"total_functions":16134,"matched_functions":0,"matched_functions_percent":0.0,"complete_code":"0","complete_code_percent":0.0,"total_units":1,"complete_units":0}}
  ]
 }

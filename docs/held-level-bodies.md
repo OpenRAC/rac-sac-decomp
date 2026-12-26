@@ -1,6 +1,6 @@
 # Matching level bodies held back
 
-These 33 functions (40,884 bytes) have a C source that links exactly at every
+These 7 functions (9,996 bytes) have a C source that links exactly at every
 placement, but the source is not in the repository: it needs a form that the
 project does not accept, or not without the maintainer's agreement. The
 functions whose redundant operation is visible in the retail code were added
@@ -34,48 +34,20 @@ notes and is a guide, not a measurement; one function can have several forms.
 
 | Function | Bytes | Form |
 | --- | ---: | --- |
-| `OperaMothra_Update__FP4Mobyf` | 5,596 | C++; a float as a one-member structure, inferred from the order of the memory accesses |
 | `Lvl07GearEventCtrl_Update__FP4Mobyf` | 2,292 | C++; a constant in a variable of its own, found by trying forms |
+| `Lvl07CameraBottom_Update__FP4Mobyf` | 2,220 | a constant in a variable of its own; written straight into the call, the compiler keeps the address of the emitter in a register, which the retail code does not |
 | `Arena2Controller_Update__FP4Mobyf` | 2,180 | one variable for two numbers: the tubes to turn on, then the pours of acid that are left |
-| `Arena4Controller_Update__FP4Mobyf` | 1,916 | branch with equal bodies that leaves no test in the retail code |
-| `Evaluate__24ApeAnimMergeOperatorNodef` | 1,832 | counter cleared twice; the retail code copies the first cleared value |
-| `GadgetBotScanner_DrawEffect__FPC18DRAW_RenderContextPv` | 1,780 | operation without a retail instruction |
-| `ZillaBotWave_Update__FP4Mobyf` | 1,776 | repeated or always-true test |
-| `EnemyEliteCar_PostAnimCallback__FP4Moby` | 1,572 | self-copy in a helper, without a retail instruction |
-| `ExplosiveBee_Spawn__FP4MobyT0P4VEC4T2UiUi16ExplosiveBeeType_L03` | 1,536 | self-copy in a helper, without a retail instruction |
-| `Kingpin_DrawDistanceMeter__FPv` | 1,520 | callee declared against its definition |
-| `ICONHORMENU_CalculateSlotBoxAndColor__FP12tICONHORMENUUiP17HUD_BoundingBox16PUiT2N62` | 1,292 | operation without a retail instruction |
-| `Lvl04GondalaCombatCtrl_SpawnWaveStuff__FP4Moby` | 1,212 | one-element array for a float, inferred from the order of a store and a load; the first of three equal loops written as a test and a do loop |
-| `Update__20ChuuninStealthAppearf` | 1,144 | unset value read, as in the retail code |
-| `WrenchShared_UpdateSpheres__FP12WrenchSharedP4VEC3P4Moby` | 1,092 | unused array element that only the stack frame shows |
-| `Update__20CasinoGuard_GetClankf` | 1,028 | self-copy in a helper, without a retail instruction |
-| `BoltThiefBomb_Update__FP4Mobyf` | 1,024 | self-copy in a helper, without a retail instruction |
-| `PiggyMeat_EatMeat__FP4MobyP6PLAYER` | 908 | operation without a retail instruction |
-| `PostAnimCallback__9CardShootP4Moby` | 896 | unset value read, as in the retail code |
-| `YetiBoulder_DrawCallback__FP4Moby` | 852 | unset value read, as in the retail code |
-| `UpdateFireSubstate__24ExpatGuardState_EngagingP4Moby` | 848 | unset value read, as in the retail code |
-| `MOBYCOLL_RayBulletCollisionFilterMoby__FPfP15CollSurfaceInfoPC4VEC3T2fiiPC4MobyUiUi` | 840 | C++; unused empty object that only the stack frame shows |
+| `DSAMP_LoadFile__FPCcPP4VEC3PUi` | 1,048 | one variable for two values, twice: the number of lines, then the points read; the place in the line, then the index of the copy |
 | `KlunkGadgetbot_Climb__FP4Moby` | 788 | one local for two values |
-| `OperaMothra_GetShootPos__FP4MobyUi` | 784 | unset value read, as in the retail code |
-| `AmoeboidSmall_RemoveIntro__FP4Moby_L16` | 768 | read of an unset vector component, as in the retail code |
-| `Amoeboid_RemoveIntro__FP4Moby_L16` | 768 | read of an unset vector component, as in the retail code |
-| `GetDesiredSubState__16StrafeController` | 768 | unset value read, as in the retail code |
 | `Lvl04GondolaChaseCtrl_TypePostReset__FP8MobyType` | 748 | local for the next mode, set and stored at once; without it the constant 2 is shared with the comparison of the stage |
-| `Arena3Dodgeball_Update__FP4Mobyf` | 720 | unset value read, as in the retail code |
-| `ShardGunShell_Spawn__FP4MobyPC4VEC3P7MATRIX4_L03` | 708 | start value and a multiplication by one without a retail instruction |
-| `Begin__11EnemyPatrol` | 684 | self-copy in a helper, without a retail instruction |
-| `Begin__23SensorDogState_JumpDown` | 492 | unset value read, as in the retail code |
-| `NefariousBomb_Launching__FP4Moby` | 492 | unset value read, as in the retail code |
-| `LOADER_LoadGdeFile__FP15WAD_FILE_HEADERb_L01` | 28 | helper without evidence in the retail code |
+| `ThrowTie_GetBounceTarget__FP4Moby` | 720 | a class with one number, the distance to the wall, that only decides a register |
 
-These 6 boot functions (9,100 bytes) are held back as well:
+These 4 boot functions (3,772 bytes) are held back as well:
 
 | Function | Bytes | Form |
 | --- | ---: | --- |
-| `func_0018A3C0` | 4,164 | locals that only the stack frame shows |
 | `func_00166290` | 1,568 | one variable for two values, in both halves: the flags of the result, then the speaker bits of the entry; the retail code keeps both in one register |
 | `func_00128DA8` | 1,240 | one variable for four values, which the retail code keeps in one register |
-| `func_00149590` | 1,164 | matches only with the compiler of `boot-frame-up` and the assembler of `rac5-pinned-mfc1`, a pair without a profile |
 | `func_0011CBC8` | 636 | one variable for two values, twice: the size of a half, then the pixels left out; the retail code keeps both in one register |
 | `func_00194078` | 328 | `volatile` on a local copy that nothing else writes; the retail code reads the number twice from it |
 

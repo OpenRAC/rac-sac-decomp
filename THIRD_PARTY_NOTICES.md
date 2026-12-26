@@ -217,6 +217,10 @@ keep the notice of the upstream file they follow:
   (Copyright (c) 1991 by AT&T).
 - `libc/locale/locale.c`: `func_0018DDD0.c` (`_setlocale_r`).
 
+`src/boot/func_0018F188.c` (`__sflags`) follows the text of newlib's
+`libc/stdio/flags.c` and keeps its notice. Copyright (c) 1990 Regents of the
+University of California.
+
 `func_0017A7B8.c` (`s_cos.c`) and `func_0018E730.c` (`e_log.c`) of `src/boot/`
 follow newlib's `libm/math` under the fdlibm notice above.
 

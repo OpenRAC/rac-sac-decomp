@@ -66,6 +66,7 @@ SUMMARY = ROOT / "config/units_summary.json"
 BODIES = ROOT / "config/levels/bodies.tsv"
 BOOT_BODIES = ROOT / "config/boot/bodies.tsv"
 BODY_SOURCES = ROOT / "config/levels/body_sources.tsv"
+UNIT_VARIANTS = ROOT / "config/levels/unit_variants.tsv"
 BOOT_BODY_SOURCES = ROOT / "config/boot/body_sources.tsv"
 TOOLCHAIN = ROOT / "config/toolchain.json"
 SOURCE_SUFFIXES = (".c", ".cc")     # a unit has one source, in C or in C++
@@ -151,14 +152,22 @@ def level_pieces(module: str, data: bytes, accepted: list[tuple[int, int]] = ())
     return out
 
 
-def identify(rows: list[dict]) -> None:
-    """Give every non-padding piece the key of its function across the modules."""
+def identify(rows: list[dict], variants: list[dict[str, str]] = ()) -> None:
+    """Give every non-padding piece the key of its function across the modules.
+
+    The masked shape hides which function a call goes to. `variants` holds the rows of
+    config/levels/unit_variants.tsv: a function whose copies in some modules call another
+    function than the rest, so that no one source covers all of them.
+    """
+    variant = {(row["name"], module): f"|{row['modules']}" for row in variants
+               for module in row["modules"].split(",")}
     anonymous: dict[tuple, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
     for row in rows:
         if row["kind"] == "padding":
             row["key"] = ""
         elif row["kind"] == "function" and row["name"]:
-            row["key"] = f"n|{row['name']}|{row['size']}|{row['masked']}"
+            row["key"] = (f"n|{row['name']}|{row['size']}|{row['masked']}"
+                          + variant.get((row["name"], row["module"]), ""))
         else:
             # Code that nothing refers to is not a copy of a function that something calls.
             kind = "unreferenced" if row.get("unreferenced") else row["kind"]
@@ -614,7 +623,7 @@ def write(modules: Path, boot: Path, placements: Path | None) -> int:
         pieces = level_pieces(path.name, path.read_bytes(), proved[path.name])
         level_bytes += sum(row["size"] for row in pieces if row["kind"] != "padding")
         rows.extend(pieces)
-    identify(rows)
+    identify(rows, records(UNIT_VARIANTS))
     level = level_units(rows, records(BODIES))
     accepted = records(BOOT_BODIES)
     pieces = boot_pieces(boot, [(int(row["offset"], 0), int(row["size"])) for row in accepted])

@@ -4,7 +4,30 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-26** (sources with one of the three accepted
+Last update: **2026-12-26** (the last large batch before the hard cases;
+161 more level functions, 7 more boot functions, a public source for thirteen
+original assembly routines).
+
+The tables report 22,909/22,946 level functions (7,477,888 of 7,501,376 bytes)
+and 3,265/3,331 boot functions (613,216 of 643,888 bytes); the report gives
+99.34% of the code, from 96.99%, and 91.82% without the sources that use an
+instruction helper. With the original assembly routines 99.54% is finished.
+
+**The string routines have a public source.** The memory and string functions
+of the boot program are the EE versions of newlib. Their files in
+`newlib/libc/machine/r5900` of `SSXModding/ps2-ee-toolchain`, the source of the
+EE toolchain, assemble to the retail bytes, all thirteen, so
+`config/handwritten_asm.tsv` calls them proven. The C
+part of the same library is the first place to look for a library function:
+`__sflags` follows its text.
+
+**What an unread test leaves.** A test of two conditions whose answer nothing
+reads disappears with its loads and constants, but it leaves the end of a block
+and the registers that its values held. Where a constant or a copy stands in
+front of its place, or two saved registers are swapped, a range check without a
+reader is a candidate. `docs/inferred-forms.md` has 191 functions now.
+
+Last update before: **2026-12-26** (sources with one of the three accepted
 forms; 98 more level functions).
 
 The tables report 22,748/22,945 level functions (7,294,968 of 7,501,164 bytes)

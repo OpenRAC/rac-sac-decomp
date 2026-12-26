@@ -1,0 +1,5 @@
+# Functions whose copies in some modules call another function than the rest. The masked
+# comparison of tools/function_units.py hides call targets, so it would join them in one
+# unit, which one source cannot cover. Each row makes the named modules a unit of their own.
+name	modules	reason
+Update__8BackAwayf	LEVEL20.REL,LEVEL27.REL,LEVEL28.REL	calls GU_AccelDescelFrameCorrect where the other modules call GU_AccelDescel

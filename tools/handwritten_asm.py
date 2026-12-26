@@ -15,8 +15,9 @@ The default check needs no game data: every row is a unit of
 config/boot/units.tsv or config/levels/units.tsv with the same start and size
 and without a source. The second form reads private copies of the executable
 and of the level modules, which are never in the repository, and checks that
-the retail code of each row holds the instructions of its class. It does not
-prove that the original was assembly: the evidence column says why.
+the retail code of each row holds the instructions of its class (a row of the
+class identity has none to look for). It does not prove that the original was
+assembly: the evidence column says why.
 """
 
 from __future__ import annotations
@@ -36,7 +37,7 @@ LEVEL_UNITS = ROOT / "config/levels/units.tsv"
 MODULES = ROOT / "config/levels/modules.tsv"
 TARGET = ROOT / "config/target.json"
 HEADER = ["scope", "name", "start", "bytes", "class", "confidence", "evidence"]
-CLASSES = ("cop0", "vu0", "mmi", "fpu", "syscall", "system", "at-register", "tail")
+CLASSES = ("cop0", "vu0", "mmi", "fpu", "syscall", "system", "at-register", "tail", "identity")
 CONFIDENCE = ("proven", "likely")
 
 # 128-bit groups (major opcode 0x1C, function field), and the operations that
@@ -114,6 +115,8 @@ def evidence_holds(kind: str, words: tuple[int, ...]) -> bool:
         return any(word >> 26 == 0x2F for word in words)
     if kind == "at-register":  # jalr $at
         return any(word & 0xFFE0003F == 0x00200009 for word in words)
+    if kind == "identity":  # ordinary instructions: the evidence is outside the retail code
+        return True
     return kind == "tail" and words == (0x03E00008,)
 
 

@@ -20,9 +20,12 @@
 #             system       cache operations
 #             at-register  a call through $at, the register of the assembler
 #             tail         the last word of the routine in front of it
+#             identity     ordinary instructions; the evidence is the public source or a
+#                          twin that sister projects keep as assembly
 # confidence  proven  an instruction, or a use of $at, $sp or of vector registers
 #                     across a call, that no compiler of the project gives and that
-#                     no instruction helper covers
+#                     no instruction helper covers, or a public assembly source that
+#                     gives the same bytes
 #             likely  the instructions alone are no proof: a compiler or a helper
 #                     could give them, and other evidence points to assembly
 # evidence    what the retail code holds and, where one exists, the sister project
@@ -38,6 +41,7 @@ boot	func_00129770	0x00129770	880	mmi	proven	converts blocks of YUV pixels; alig
 boot	func_00129AE0	0x00129AE0	1072	mmi	proven	converts blocks of YUV pixels; aligns the stack through $at, keeps the old stack pointer in the frame and reads every global in place; rac5-sm-decomp lists its twin YUV_32a_4x2_even
 boot	func_00129F10	0x00129F10	944	mmi	proven	converts blocks of YUV pixels; aligns the stack through $at, keeps the old stack pointer in the frame and reads every global in place; rac5-sm-decomp lists its twin YUV_16_4x2_even
 boot	func_0012A2C0	0x0012A2C0	1136	mmi	proven	converts blocks of YUV pixels; aligns the stack through $at, keeps the old stack pointer in the frame and reads every global in place, like the three routines in front of it
+boot	func_001761F0	0x001761F0	160	vu0	likely	resets the graphics path: one block that also resets the vector unit VU1 and waits for it in a loop with empty instructions placed by hand; rac5-sm-decomp lists it as sceGsResetPath
 boot	func_001764D8	0x001764D8	104	cop0	proven	reads and writes the return address of the exception through $k0 and returns from it with eret in the middle of the routine, with a second hand-made frame
 boot	func_001790F0	0x001790F0	144	vu0	proven	a C frame with interrupts off and on round one unscheduled block that starts at vf4: the product of two matrices, with a counter in $a3 and a trapping addi
 boot	func_001792E0	0x001792E0	132	mmi	likely	a C frame with interrupts off and on round one unscheduled block of the multimedia unit: a transposed matrix in $t0 to $t7 while $v1 and $a0 to $a3 are free
@@ -52,18 +56,22 @@ boot	func_0017A358	0x0017A358	164	vu0	proven	a C frame with interrupts off and o
 boot	func_0017A518	0x0017A518	124	vu0	proven	a C frame with interrupts off and on round one unscheduled block that starts at vf4: the clipping test of a point, with five empty vector operations
 boot	func_0017A598	0x0017A598	172	vu0	proven	a C frame with interrupts off and on round one unscheduled block that starts at vf4: the clipping test of three points, with five empty vector operations
 boot	func_0017A648	0x0017A648	236	vu0	proven	a C frame with interrupts off and on round one unscheduled block that starts at vf4: the clipping test of several points through a matrix, with a trapping addi
-boot	func_00184670	0x00184670	148	mmi	likely	works on 16 bytes at a time in the multimedia unit; rac1-decomp read the name of its source, memcmp.S, in the SDK library; rac2-gc-decomp, rac3-decomp and rac5-sm-decomp keep it as assembly
-boot	func_001848AC	0x001848AC	184	mmi	likely	works on 16 bytes at a time in the multimedia unit; it starts 4 bytes off an 8-byte boundary; rac1-decomp read the name of its source, memset.S, in the SDK library; rac5-sm-decomp lists it
-boot	func_00184964	0x00184964	304	mmi	likely	works on 16 bytes at a time in the multimedia unit; it starts, and its loop too, 4 bytes off an 8-byte boundary; rac5-sm-decomp lists it as strcat
-boot	func_00184A94	0x00184A94	416	mmi	likely	works on 16 bytes at a time in the multimedia unit; it starts, and its loop too, 4 bytes off an 8-byte boundary; rac5-sm-decomp lists it as strchr
-boot	func_00184C34	0x00184C34	332	mmi	likely	works on 16 bytes at a time in the multimedia unit; it starts 4 bytes off an 8-byte boundary, and one operand is a register with an unrelated value; rac2-gc-decomp and rac5-sm-decomp keep strcmp as assembly
-boot	func_00184D80	0x00184D80	280	mmi	likely	works on 16 bytes at a time in the multimedia unit; its loop is off the 8-byte boundary; rac1-decomp read the name of its source, strcpy.S, in the SDK library; rac2-gc-decomp and rac5-sm-decomp keep it as assembly
-boot	func_00184E98	0x00184E98	324	mmi	likely	works on 16 bytes at a time in the multimedia unit; its loop is off the 8-byte boundary; rac1-decomp read the name of its source, strlen.S, in the SDK library; rac2-gc-decomp and rac5-sm-decomp keep it as assembly
-boot	func_00185198	0x00185198	456	mmi	likely	works on 16 bytes at a time in the multimedia unit; its loop is off the 8-byte boundary, and one operand is a register with an unrelated value; rac2-gc-decomp and rac5-sm-decomp keep strncmp as assembly
-boot	func_00185360	0x00185360	456	mmi	likely	works on 16 bytes at a time in the multimedia unit; one operand is a register with an unrelated value; rac1-decomp read the name of its source, strncpy.S, in the SDK library; rac2-gc-decomp and rac5-sm-decomp keep it as assembly
-boot	func_0018E008	0x0018E008	236	mmi	likely	works on 16 bytes at a time in the multimedia unit; its loop is off the 8-byte boundary; rac5-sm-decomp lists it as memchr
+boot	func_00184670	0x00184670	148	mmi	proven	memcmp: its public source, newlib/libc/machine/r5900/memcmp.S in the source of the EE toolchain (SSXModding/ps2-ee-toolchain), assembles to the same 148 bytes; rac5-sm-decomp lists it
+boot	func_00184704	0x00184704	172	identity	proven	memcpy: its public source, newlib/libc/machine/r5900/memcpy.S in the source of the EE toolchain (SSXModding/ps2-ee-toolchain), assembles to the same 172 bytes; rac5-sm-decomp lists it
+boot	func_001847B0	0x001847B0	252	identity	proven	memmove: its public source, newlib/libc/machine/r5900/memmove.S in the source of the EE toolchain (SSXModding/ps2-ee-toolchain), assembles to the same 252 bytes; rac5-sm-decomp lists it
+boot	func_001848AC	0x001848AC	184	mmi	proven	memset: its public source, newlib/libc/machine/r5900/memset.S in the source of the EE toolchain (SSXModding/ps2-ee-toolchain), assembles to the same 184 bytes; rac5-sm-decomp lists it
+boot	func_00184964	0x00184964	304	mmi	proven	strcat: its public source, newlib/libc/machine/r5900/strcat.S in the source of the EE toolchain (SSXModding/ps2-ee-toolchain), assembles to the same 304 bytes; its one call goes to strcpy; rac5-sm-decomp lists it
+boot	func_00184A94	0x00184A94	416	mmi	proven	strchr: its public source, newlib/libc/machine/r5900/strchr.S in the source of the EE toolchain (SSXModding/ps2-ee-toolchain), assembles to the same 416 bytes; rac5-sm-decomp lists it
+boot	func_00184C34	0x00184C34	332	mmi	proven	strcmp: its public source, newlib/libc/machine/r5900/strcmp.S in the source of the EE toolchain (SSXModding/ps2-ee-toolchain), assembles to the same 332 bytes; rac5-sm-decomp lists it
+boot	func_00184D80	0x00184D80	280	mmi	proven	strcpy: its public source, newlib/libc/machine/r5900/strcpy.S in the source of the EE toolchain (SSXModding/ps2-ee-toolchain), assembles to the same 280 bytes; rac5-sm-decomp lists it
+boot	func_00184E98	0x00184E98	324	mmi	proven	strlen: its public source, newlib/libc/machine/r5900/strlen.S in the source of the EE toolchain (SSXModding/ps2-ee-toolchain), assembles to the same 324 bytes; rac5-sm-decomp lists it
+boot	func_00184FE0	0x00184FE0	436	mmi	proven	strncat: its public source, newlib/libc/machine/r5900/strncat.S in the source of the EE toolchain (SSXModding/ps2-ee-toolchain), assembles to the same 436 bytes; rac5-sm-decomp lists it
+boot	func_00185198	0x00185198	456	mmi	proven	strncmp: its public source, newlib/libc/machine/r5900/strncmp.S in the source of the EE toolchain (SSXModding/ps2-ee-toolchain), assembles to the same 456 bytes; rac5-sm-decomp lists it
+boot	func_00185360	0x00185360	456	mmi	proven	strncpy: its public source, newlib/libc/machine/r5900/strncpy.S in the source of the EE toolchain (SSXModding/ps2-ee-toolchain), assembles to the same 456 bytes; rac5-sm-decomp lists it
+boot	func_0018E008	0x0018E008	236	mmi	proven	memchr: its public source, newlib/libc/machine/r5900/memchr.S in the source of the EE toolchain (SSXModding/ps2-ee-toolchain), assembles to the same 236 bytes; rac5-sm-decomp lists it
 boot	func_001941C0	0x001941C0	172	system	proven	writes back the data cache: nine cache operations, each between two sync, in two loops unrolled by hand; rac2-gc-decomp, rac3-decomp and rac5-sm-decomp keep it as assembly
 boot	frag_0019426C	0x0019426C	4	tail	likely	a second return behind the return of the cache routine func_001941C0; nothing reaches it
+boot	func_0019B658	0x0019B658	76	identity	likely	reads the system timer: one unscheduled block that works in $t0 to $t2 while lower registers are free, with an empty return slot; rac3-decomp keeps it as assembly and rac5-sm-decomp lists it as iGetTimerSystemTime
 boot	func_0019CF00	0x0019CF00	256	cop0	proven	the entry of an exception: saves every register through $k0, reads the registers of the exception and leaves with eret; rac2-gc-decomp keeps it as assembly
 boot	func_0019D000	0x0019D000	28	at-register	proven	the code that the exception entry returns to: loads an address into $at and calls through it, sets the stack pointer to a constant and ends in a system call; rac3-decomp keeps it as assembly
 boot	func_0019D040	0x0019D040	244	cop0	proven	the end of an exception: loads every register from a fixed area and leaves with eret; rac2-gc-decomp, rac3-decomp and rac5-sm-decomp keep it as assembly
@@ -86,3 +94,4 @@ FE.REL	sceVu0RotTransPers	0x0CC4C0	164	vu0	proven	the level copy of the boot rou
 FE.REL	sceVu0ClipScreen	0x0CC680	124	vu0	proven	the level copy of the boot routine func_0017A518: a C frame with interrupts off and on round one unscheduled block that starts at vf4: the clipping test of a point, with five empty vector operations
 FE.REL	sceVu0ClipScreen3	0x0CC700	172	vu0	proven	the level copy of the boot routine func_0017A598: a C frame with interrupts off and on round one unscheduled block that starts at vf4: the clipping test of three points, with five empty vector operations
 FE.REL	sceVu0ClipAll	0x0CC7B0	236	vu0	proven	the level copy of the boot routine func_0017A648: a C frame with interrupts off and on round one unscheduled block that starts at vf4: the clipping test of several points through a matrix, with a trapping addi
+LEVEL1.REL	sceGsResetPath_L01	0x21D9C8	160	vu0	likely	the level copy of the boot routine func_001761F0: one block that also resets the vector unit VU1 and waits for it in a loop with empty instructions placed by hand

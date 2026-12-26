@@ -101,6 +101,14 @@ class PiecesTest(unittest.TestCase):
         self.assertEqual(rows[1]["key"], rows[2]["key"])
         self.assertNotEqual(rows[0]["key"], rows[1]["key"])
 
+    def test_a_variant_is_a_unit_of_its_own(self) -> None:
+        rows = [piece(f"LEVEL{n}.REL", 0x100, 8, "A") for n in (1, 2, 20, 27)]
+        fu.identify(rows, [{"name": "A", "modules": "LEVEL20.REL,LEVEL27.REL", "reason": "x"},
+                           {"name": "B", "modules": "LEVEL1.REL", "reason": "x"}])
+        units = fu.level_units(rows, [])
+        self.assertEqual([(unit["file"], unit["placements"]) for unit in units],
+                         [("A_L01", 2), ("A_L20", 2)])
+
     def test_one_source_per_function(self) -> None:
         rows = [piece("LEVEL1.REL", 0x100, 8, "A"), piece("LEVEL2.REL", 0x100, 8, "A")]
         fu.identify(rows)
