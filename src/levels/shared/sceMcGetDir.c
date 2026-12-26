@@ -30,7 +30,7 @@ extern int SignalSema(int);
 extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
 extern int sceSifWriteBackDCache(void *, int);
 extern char *strncpy(char *, const char *, unsigned int);
-extern void D_FE_000D15C8(void);
+extern void func_FE_0D15C8(void);
 
 int sceMcGetDir(int port, int slot, char *path, int maxent, int arg4, int arg5) {
     int rpc_result;
@@ -56,7 +56,7 @@ int sceMcGetDir(int port, int slot, char *path, int maxent, int arg4, int arg5) 
         sceSifWriteBackDCache((void *)arg5, arg4 << 6);
     }
     rpc_result = sceSifCallRpc(&D_FE_002522C0, 0xD, 1, &D_FE_00252370, 0x414, D_FE_00253880, 4,
-                               (void *)D_FE_000D15C8, 0);
+                               (void *)func_FE_0D15C8, 0);
     if (rpc_result != 0) {
         SignalSema(D_FE_0010A904[0]);
         return -0x5B;

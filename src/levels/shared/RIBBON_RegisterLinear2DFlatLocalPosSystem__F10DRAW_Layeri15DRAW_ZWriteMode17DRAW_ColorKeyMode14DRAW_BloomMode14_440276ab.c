@@ -24,7 +24,7 @@ extern unsigned int DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_Colo
 extern void PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(PAR_System *system,
     unsigned int material, PAR_UpdateAndTesselateFunc *update, int size, int first, int kind, PAR_ClearFunc *clear);
 extern int PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
-extern int D_L01_0016A648(void *unused, int unusedCount, const struct PAR_Group *group, const struct PAR_UpdateAndTesselateContext *context);
+extern int func_L01_16A648(void *unused, int unusedCount, const struct PAR_Group *group, const struct PAR_UpdateAndTesselateContext *context);
 
 int RIBBON_RegisterLinear2DFlatLocalPosSystem__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode14DRAW_BloomMode14DRAW_BlendMode(int layer, int texture, int zWrite, int colorKey, int bloom, int blend)
 {
@@ -33,6 +33,6 @@ int RIBBON_RegisterLinear2DFlatLocalPosSystem__F10DRAW_Layeri15DRAW_ZWriteMode17
         texture, zWrite, colorKey, 1, 1, bloom, blend, 7, 0);
 
     PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(&system,
-        material, D_L01_0016A648, 0x30, 0, -1, 0);
+        material, func_L01_16A648, 0x30, 0, -1, 0);
     return PAR_RegisterSystem__FPC10PAR_System(&system);
 }

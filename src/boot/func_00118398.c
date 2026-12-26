@@ -38,9 +38,9 @@ Boston, MA 02111-1307, USA.  */
    the executable file might be covered by the GNU General Public License.  */
 
 extern void *func_00118320(void *begin);
-extern void func_00187828(void *p);
+extern void free(void *p);
 
 void func_00118398(void *begin)
 {
-    func_00187828(func_00118320(begin));
+    free(func_00118320(begin));
 }

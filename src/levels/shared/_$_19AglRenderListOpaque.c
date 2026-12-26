@@ -6,9 +6,9 @@
  * Ported from OpenRAC/rac5-sm-decomp src/levels/frontend/FRONTEND_0036D8.c.
  */
 
-void func_FE_0E2970(void);
+void _$_14AglIRenderList(void);
 
 void _$_19AglRenderListOpaque(void)
 {
-    func_FE_0E2970();
+    _$_14AglIRenderList();
 }

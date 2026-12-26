@@ -99,14 +99,14 @@ extern float cosf(float x);
 extern float asinf(float x);
 extern float fabsf(float x);
 extern void RotateVec3__FP4VEC3PC4VEC3T1ff(VEC3 *out, const VEC3 *v, const VEC3 *n, float sine, float cosine);
-extern float func_L02_00B3F0(const VEC3 *direction, const CameraBasis *basis);
-extern void func_L02_00CB70(void);
-extern void func_L02_00CDE0(void);
-extern void func_L02_00D538(void);
-extern void func_L02_00DA28(void);
-extern void func_L02_00F518(void);
-extern void func_L02_00F2D8(void);
-extern void func_L02_00F620(void);
+extern float func_L01_00B3F0(const VEC3 *direction, const CameraBasis *basis);
+extern void func_L01_00CBA8(void);
+extern void func_L01_00CE18(void);
+extern void func_L01_00D570(void);
+extern void func_L01_00DA60(void);
+extern void func_L01_00F550(void);
+extern void func_L01_00F310(void);
+extern void func_L01_00F658(void);
 
 static __inline__ void Add(VEC3 *out, const VEC3 *a, const VEC3 *b)
 {
@@ -343,7 +343,7 @@ void func_L02_00DB68(void)
             float last;
             float facing;
 
-            facing = WrapAngle(func_L02_00B3F0(&D_L02_00272020.facingDirection, &D_L02_00272020.basis) - PI);
+            facing = WrapAngle(func_L01_00B3F0(&D_L02_00272020.facingDirection, &D_L02_00272020.basis) - PI);
             last = D_L02_00272020.azimuth.value;
             DampedAngleSpring(&D_L02_00272020.azimuth.value, &D_L02_00272020.azimuthVelocity, facing,
                               SPRING_SCALE, SPRING_STEP);
@@ -424,12 +424,12 @@ static __inline__ void SnapTarget(CameraTarget *target)
 
 void func_L02_00E878(void)
 {
-    func_L02_00CB70();
-    func_L02_00CDE0();
-    func_L02_00D538();
+    func_L01_00CBA8();
+    func_L01_00CE18();
+    func_L01_00D570();
     SnapTarget(&D_L02_00272020.target);
-    func_L02_00DA28();
-    func_L02_00F518();
-    func_L02_00F2D8();
-    func_L02_00F620();
+    func_L01_00DA60();
+    func_L01_00F550();
+    func_L01_00F310();
+    func_L01_00F658();
 }

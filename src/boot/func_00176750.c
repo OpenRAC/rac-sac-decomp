@@ -97,7 +97,7 @@ extern int func_00177318(struct GsClearEnv *clear, short ztest,
                            short x, short y, short width, short height,
                            unsigned char r, unsigned char g, unsigned char b,
                            unsigned char a, unsigned int z);
-extern short func_00177068(short psm, short width, short height);
+extern short sceGszbufaddr(short psm, short width, short height);
 
 void func_00176750(struct GsDoubleBuffer *buffer, short psm, short width,
                      short height, short ztest, short zpsm, short clear)
@@ -131,7 +131,7 @@ void func_00176750(struct GsDoubleBuffer *buffer, short psm, short width,
     buffer->packet[1].tag.bits.register_count = 1;
     buffer->packet[1].tag.bits.register_id = 14;
 
-    page = func_00177068(psm, width, height);
+    page = sceGszbufaddr(psm, width, height);
     if ((parameters->interMode == 1 && parameters->ffMode == 1) ||
         parameters->interMode == 0) {
         int half = page >> 1;

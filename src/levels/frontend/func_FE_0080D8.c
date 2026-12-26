@@ -7,9 +7,9 @@
  * form as func_FE_007BA8, with the constant 4 instead of 0x10.
  */
 
-extern void func_FE_007810(int a, int b);
+extern void UPDATE_SetGameMode__F14GAME_MODE_LISTUi(int a, int b);
 
 void func_FE_0080D8(void)
 {
-    func_FE_007810(4, 0);
+    UPDATE_SetGameMode__F14GAME_MODE_LISTUi(4, 0);
 }

@@ -1,4 +1,4 @@
-/* func_L01_1F1660 -- 8 bytes.
+/* func_L01_05DCE8 -- 8 bytes.
  *
  * One source for every placement of this function in the level modules;
  * the placements are listed in config/levels/bodies.tsv.
@@ -6,7 +6,7 @@
  * Ported from OpenRAC/rac5-sm-decomp src/levels/shared/FRONTEND_003E10.c.
  */
 
-int func_L01_1F1660(void)
+int func_L01_05DCE8(void)
 {
     return 1;
 }

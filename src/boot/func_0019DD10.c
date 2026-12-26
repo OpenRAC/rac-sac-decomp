@@ -1,4 +1,4 @@
-/* func_0019DD10 -- 1640 bytes.
+/* __moddi3 -- 1640 bytes.
  *
  * A function of the boot executable at 0x0019DD10; its placement is
  * listed in config/boot/bodies.tsv.
@@ -579,7 +579,7 @@ __udivmoddi4 (UDItype n, UDItype d, UDItype *rp)
 #ifdef L_moddi3
 UDItype __udivmoddi4 ();
 DItype
-func_0019DD10 (DItype u, DItype v)
+__moddi3 (DItype u, DItype v)
 {
   word_type c = 0;
   DIunion uu, vv;

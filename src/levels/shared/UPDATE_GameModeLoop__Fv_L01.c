@@ -34,7 +34,7 @@ extern MemCardManagerRef _14MemCardManager$s_singletonInstance;
 
 extern void SKIN_SetMirrorCull__Fb(int on);
 extern int UMD_isInErrorState__Fv(void);
-extern void func_L01_0262B0(void);
+extern void func_FE_008090(void);
 extern void func_L01_0262D0(void);
 extern void func_L01_027890(void);
 extern void func_L01_026498(void);
@@ -49,22 +49,22 @@ extern int func_L01_026D10(void);
 extern void func_L01_026E48(void);
 extern void func_L01_026EC8(void);
 extern void FADEOVERLAY_ForceBlackScreen__Fv(void);
-extern void func_L01_026EF0(void);
+extern void func_FE_0080B0(void);
 extern void func_L01_026F18(void);
-extern void func_L01_026F40(void);
+extern void func_FE_0080F8(void);
 extern void CONTROLLER_Update__Fv(void);
-extern void func_L01_026F68(void);
-extern void func_L01_027850(void);
+extern void func_FE_008120(void);
+extern void func_FE_008B20(void);
 extern void MemCardGameModeUpdate__14MemCardManager(struct MemCardManager *self);
 extern void MemCardGameModeRender__14MemCardManager(struct MemCardManager *self);
-extern void func_L01_027988(void);
+extern void func_FE_008A38(void);
 extern void func_L01_027A70(void);
-extern void func_L01_0262D8(void);
-extern void func_L01_026378(void);
+extern void func_FE_007BD0(void);
+extern void func_FE_007C70(void);
 extern void CHEAT_UpdateZoniSkinUnlocker__Fv(void);
 extern void CHEAT_UpdateDallasChalice__Fv(void);
 extern void MCPI_HandleMessages__Fb(int wait);
-extern void func_L01_025FE8(void);
+extern void func_FE_007920(void);
 extern void GLOBALVARS_UpdateGlobalSoundOverride__Fv(void);
 extern void VID_MovieRequestDispatch__Fv(void);
 
@@ -88,7 +88,7 @@ int UPDATE_GameModeLoop__Fv(void)
     }
     switch (mode) {
     case 1:
-        func_L01_0262B0();
+        func_FE_008090();
         func_L01_0262D0();
         break;
     case 11:
@@ -121,37 +121,37 @@ int UPDATE_GameModeLoop__Fv(void)
     case 8:
         func_L01_026EC8();
         FADEOVERLAY_ForceBlackScreen__Fv();
-        func_L01_026EF0();
+        func_FE_0080B0();
         break;
     case 9:
         func_L01_026F18();
-        func_L01_026F40();
+        func_FE_0080F8();
         break;
     case 12:
         CONTROLLER_Update__Fv();
         break;
     case 13:
-        func_L01_026F68();
-        func_L01_027850();
+        func_FE_008120();
+        func_FE_008B20();
         break;
     case 15:
         MemCardGameModeUpdate__14MemCardManager(_14MemCardManager$s_singletonInstance.ptr);
         MemCardGameModeRender__14MemCardManager(_14MemCardManager$s_singletonInstance.ptr);
         break;
     case 14:
-        func_L01_027988();
+        func_FE_008A38();
         func_L01_027A70();
         break;
     case 10:
-        func_L01_0262D8();
-        func_L01_026378();
+        func_FE_007BD0();
+        func_FE_007C70();
         break;
     }
     D_L01_0024D624.value++;
     CHEAT_UpdateZoniSkinUnlocker__Fv();
     CHEAT_UpdateDallasChalice__Fv();
     MCPI_HandleMessages__Fb(0);
-    func_L01_025FE8();
+    func_FE_007920();
     GLOBALVARS_UpdateGlobalSoundOverride__Fv();
     if (!IsGameInMode(1)) {
         VID_MovieRequestDispatch__Fv();

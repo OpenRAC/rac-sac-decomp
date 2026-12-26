@@ -1,4 +1,4 @@
-/* func_00116B58 -- 476 bytes.
+/* __throw -- 476 bytes.
  *
  * A function of the boot executable at 0x00116B58; its placement is
  * listed in config/boot/bodies.tsv.
@@ -81,7 +81,7 @@ extern void *func_00116828(struct eh_context *, void *, frame_state *,
    control into the handler.  */
 
 /* Throws an exception: finds the handler up the call stack and jumps to it. */
-void func_00116B58(void)
+void __throw(void)
 {
   struct eh_context *eh = (*D_001B1E94) ();
   void *pc, *handler;

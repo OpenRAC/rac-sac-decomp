@@ -53,7 +53,7 @@ extern u32 func_00184E98(char *);
 extern char *func_0018B408(char *, char *, char *, s32 *);
 extern struct lconv *func_0018DFE0(void);
 extern u8 *func_00189C00(f64, s32, s8, s32, s8 *);
-extern f64 func_0018ED48(f64);
+extern f64 sn_log10(f64);
 extern s32 func_001313B8(f64, f64);
 extern f64 func_00130E28(f64, f64);
 extern f64 func_00131408(s32);
@@ -227,7 +227,7 @@ dispatch:
                     f64 magnitude = fvalue;
                     if (fvalue < 0.0)
                         magnitude = -fvalue;
-                    exponent = func_0018ED48(magnitude);
+                    exponent = sn_log10(magnitude);
                 } else {
                     exponent = 1.0;
                 }

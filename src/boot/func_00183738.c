@@ -16,14 +16,14 @@ extern int D_001CDA74;
 extern int D_001CEC10[];
 extern char D_00204650[];
 
-extern int func_00193810(char *, ...);
+extern int scePrintf(char *, ...);
 extern int func_00191DD8(int);
 extern int func_00194DF8(void *);
 
 int sceCdSync(int arg0) {
     if (arg0 == 0) {
         if (D_001CDA50 > 0) {
-            func_00193810(D_00204650);
+            scePrintf(D_00204650);
         }
         while (D_001CDA74 != 0 || func_00194DF8(D_001CEC10) != 0) {
             func_00191DD8(0xFA0);

@@ -1,4 +1,4 @@
-/* func_00191EA0 -- 376 bytes.
+/* StartThread -- 376 bytes.
  *
  * Starts a dormant thread on a clean register context at the top of its stack,
  * with one argument. Returns -1 when the interrupts of the kernel are off, when
@@ -88,7 +88,7 @@ static __inline__ void EeClearContext(unsigned char *context, int argument)
         : "$8", "memory");
 }
 
-int func_00191EA0(int thread, int argument)
+int StartThread(int thread, int argument)
 {
     ThreadStatus info;
     int result;

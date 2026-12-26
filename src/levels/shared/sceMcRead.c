@@ -32,7 +32,7 @@ extern int PollSema(int);
 extern int SignalSema(int);
 extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
 extern int sceSifWriteBackDCache(void *, int);
-extern void D_FE_000D1A58(void);
+extern void func_FE_0D1A58(void);
 
 int sceMcRead(int fd, void *buf, int count) {
     McReadParam *request;
@@ -52,7 +52,7 @@ int sceMcRead(int fd, void *buf, int count) {
     sceSifWriteBackDCache(buf, count);
     sceSifWriteBackDCache(D_FE_002527C0, 0xC0);
     rpc_result = sceSifCallRpc(&D_FE_002522C0, 5, 1, request, 0x30, D_FE_00253880, 4,
-                               (void *)D_FE_000D1A58, D_FE_002527C0);
+                               (void *)func_FE_0D1A58, D_FE_002527C0);
     if (rpc_result != 0) {
         SignalSema(D_FE_0010A904[0]);
         return -0x5B;

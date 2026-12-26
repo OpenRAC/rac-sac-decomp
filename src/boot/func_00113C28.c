@@ -10,7 +10,7 @@
 
 extern int func_00139CD0(void *handle);
 extern int func_00139168(void *handle);
-extern void func_00187828(void *p); /* free */
+extern void free(void *p); /* free */
 
 void func_00113C28(void **system, void **memory)
 {
@@ -20,7 +20,7 @@ void func_00113C28(void **system, void **memory)
         *system = 0;
     }
     if (*memory != 0) {
-        func_00187828(*memory);
+        free(*memory);
         *memory = 0;
     }
 }

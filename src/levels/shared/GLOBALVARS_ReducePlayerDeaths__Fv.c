@@ -18,11 +18,11 @@ typedef struct GlobalVars {
 extern GlobalVars *pGV;
 extern int G_levelId;
 
-extern int func_L01_021B70(int levelId);
+extern int LEVEL_GetGameType__FUi(int levelId);
 
 void GLOBALVARS_ReducePlayerDeaths__Fv(void)
 {
-    int mode = func_L01_021B70(G_levelId);
+    int mode = LEVEL_GetGameType__FUi(G_levelId);
 
     switch (mode) {
     case 0: {

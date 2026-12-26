@@ -23,7 +23,7 @@ extern unsigned int D_001AAE60;
 extern int D_001AAE64;
 extern int D_001AAE68;
 
-extern int func_00196038(const char *path, int flags, ...);
+extern int sceOpen(const char *path, int flags, ...);
 extern int func_00100670(int fd, void *buffer, int size);
 extern int func_001962C8(unsigned int fd);
 extern void *func_001848AC(void *dest, int value, unsigned int size);
@@ -40,7 +40,7 @@ void *func_001006F8(const char *path)
     int fd;
     int count;
 
-    fd = func_00196038(path, 1);
+    fd = sceOpen(path, 1);
     if (fd >= 0) {
         size = 0;
         if (func_00100670(fd, &header, sizeof(header)) == sizeof(header)) {

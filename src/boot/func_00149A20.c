@@ -43,7 +43,7 @@ extern const char D_00200DE0[];
 extern int func_00149E38(unsigned int milliseconds);
 extern int func_00149F08(int *thread);
 extern int func_00168DA0(int start);
-extern int func_00183738(int mode);
+extern int sceCdSync(int mode);
 extern int func_00184170(unsigned int sector, unsigned int count, void *buffer, ReadMode *mode);
 extern int func_00186368(const char *format, ...);
 extern int func_00196680(int descriptor, void *buffer, int size);
@@ -67,7 +67,7 @@ int func_00149A20(File *self, void *buffer, unsigned int size, unsigned int *rea
             unsigned int sectors = size >> 11;
 
             waited = 0;
-            while (func_00183738(1)) {
+            while (sceCdSync(1)) {
                 func_00149E38(5);
                 waited += 5;
                 if (waited >= 2000) break;
@@ -77,7 +77,7 @@ int func_00149A20(File *self, void *buffer, unsigned int size, unsigned int *rea
             mode.pattern = 0;
             if (func_00184170(file->sector + (self->position >> 11), sectors, buffer, &mode)) {
                 waited = 0;
-                while (func_00183738(1)) {
+                while (sceCdSync(1)) {
                     func_00149E38(5);
                     waited += 5;
                     if (waited >= 2000) {

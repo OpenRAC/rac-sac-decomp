@@ -85,7 +85,7 @@ extern int MOBYCOLL_CollideRayWithWorld__FPfP15CollSurfaceInfoPC4VEC3T2fiiiUi(fl
 extern void AcidSplat_SpawnDecal__FiPC4VEC3T1PC15CollSurfaceInfoUiUi(int system, const VEC3 *pos, const VEC3 *side, const CollSurfaceInfo *info, unsigned int column, unsigned int row);
 extern void SparkSprite_Spawn__FUiPC4VEC3T1ffffffUif14DRAW_BlendModeUifbT14_i(unsigned int system, const VEC3 *pos, const VEC3 *velocity, float size, float growth, float life, float fade, float turn, float spin, unsigned int color, float alpha, int blend, unsigned int texture, float drag, int a, int b, int c);
 extern void PAR_UnitDestroy__FPv(void *unit);
-extern void func_L30_157C88(Particle *self);
+extern void SparkSprite_Update__FP8Particle(Particle *self);
 
 static __inline__ float RandomScaled(float range)
 {
@@ -243,7 +243,7 @@ void Acidbomb_SpriteUpdate__FP8Particle(Particle *self)
         motion->life = 30.0f;
         motion->fadeAt = 15.0f;
         motion->gravity = 0.0f;
-        self->update = func_L30_157C88;
+        self->update = SparkSprite_Update__FP8Particle;
         if (info.normal.y > 0.7f) {
             float turn;
             float speed;

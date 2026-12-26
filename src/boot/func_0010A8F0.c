@@ -8,15 +8,15 @@
  * Ported from OpenRAC/rac5-sm-decomp src/boot/VEC_MakeMat3FromYawPitch__FP7MATRIX3ff.c.
  */
 
-extern float func_0017AAA0(float);
-extern float func_0017A9B8(float);
+extern float sinf(float);
+extern float cosf(float);
 
 void func_0010A8F0(float *matrix, float first, float second)
 {
-    float sin_first = func_0017AAA0(first);
-    float cos_first = func_0017A9B8(first);
-    float sin_second = func_0017AAA0(second);
-    float cos_second = func_0017A9B8(second);
+    float sin_first = sinf(first);
+    float cos_first = cosf(first);
+    float sin_second = sinf(second);
+    float cos_second = cosf(second);
     float *r1 = matrix + 3;
     float *r2 = matrix + 6;
 

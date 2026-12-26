@@ -20,7 +20,7 @@ static __inline__ void quatIdentity(QUAT *q)
     q->w = 1.0f;
 }
 
-extern float func_0017AAA0(float);   /* sinf */
+extern float sinf(float);   /* sinf */
 
 void func_001051A0(QUAT *out, const QUAT *a, const QUAT *b, float t)
 {
@@ -45,9 +45,9 @@ void func_001051A0(QUAT *out, const QUAT *a, const QUAT *b, float t)
     }
     if (0.0001f < 1.0f - dot) {
         float theta = func_0017AC18(dot);
-        float s = func_0017AAA0(theta);
-        c0 = func_0017AAA0((1.0f - t) * theta) / s;
-        c1 = func_0017AAA0(t * theta) / s;
+        float s = sinf(theta);
+        c0 = sinf((1.0f - t) * theta) / s;
+        c1 = sinf(t * theta) / s;
     } else {
         c0 = 1.0f - t;
         c1 = t;

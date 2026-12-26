@@ -32,7 +32,7 @@ extern char D_FE_002527C0[];
 extern char D_FE_00253880[];
 extern int D_FE_0010A904;
 extern int D_FE_0010A900;
-extern char D_FE_000D15C8[];
+extern char func_FE_0D15C8[];
 
 extern int PollSema(int);
 extern int SignalSema(int);
@@ -57,7 +57,7 @@ int sceMcWriteFast(int fd, void *buf, int count)
     request->byte_count = count;
     sceSifWriteBackDCache(buf, count);
     rpc_result = sceSifCallRpc(&D_FE_002522C0, 0x1B, 1, request, 0x30, D_FE_00253880, 4,
-                               D_FE_000D15C8, 0);
+                               func_FE_0D15C8, 0);
     if (rpc_result == 0) {
         D_FE_0010A900 = 0x1B;
     } else {

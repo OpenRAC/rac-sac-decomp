@@ -10,7 +10,7 @@ Every doc of this repository. New here? Read [state.md](state.md), then [buildin
 | [setup/versions.md](setup/versions.md) | Supported releases (USA and Europe), program tables and cross-version checks |
 | [contributing/method.md](contributing/method.md) | The wave protocol, from the foundation lot to pull request integration |
 | [contributing/evidence.md](contributing/evidence.md) | What counts as matching proof, and what does not |
-| [contributing/gates.md](contributing/gates.md) | The three gates: body gate, placement gate and complete-program gate |
+| [contributing/gates.md](contributing/gates.md) | The four gates: body gate, placement gate, module gate and complete-program gate |
 | [inferred-forms.md](inferred-forms.md) | Every function whose source uses a form that the retail code shows only through a trace |
 | [system-blocks.md](system-blocks.md) | The library routines whose source keeps a statement of ordinary instructions, with the evidence |
 | [contributing/reuse.md](contributing/reuse.md) | Method and toolchain reuse from sibling OpenRAC projects (RAC1, RAC2, RAC5) |

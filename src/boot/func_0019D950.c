@@ -1,4 +1,4 @@
-/* func_0019D950 -- 92 bytes.
+/* __fixdfdi -- 92 bytes.
  *
  * A function of the boot executable at 0x0019D950; its placement is
  * listed in config/boot/bodies.tsv.
@@ -128,7 +128,7 @@ typedef union
 } DIunion;
 
 extern DItype __fixunssfdi (SFtype a);
-extern DItype func_0019D9B0 (DFtype a);
+extern DItype __fixunsdfdi (DFtype a);
 #if LIBGCC2_LONG_DOUBLE_TYPE_SIZE == 96
 extern DItype __fixunsxfdi (XFtype a);
 #endif
@@ -138,15 +138,15 @@ extern DItype __fixunstfdi (TFtype a);
 
 /* The comparison and the negation, which upstream leaves to the compiler, are
    written as calls of the double routines of this executable.  */
-extern SItype func_00114978 (DFtype a, DFtype b);
-extern DFtype func_001143E8 (DFtype a, DFtype b);
+extern SItype dpcmp (DFtype a, DFtype b);
+extern DFtype dpsub (DFtype a, DFtype b);
 
 #ifdef L_fixdfdi
 DItype
-func_0019D950 (DFtype a)
+__fixdfdi (DFtype a)
 {
-  if (func_00114978 (a, 0) < 0)
-    return - func_0019D9B0 (func_001143E8 (0, a));
-  return func_0019D9B0 (a);
+  if (dpcmp (a, 0) < 0)
+    return - __fixunsdfdi (dpsub (0, a));
+  return __fixunsdfdi (a);
 }
 #endif

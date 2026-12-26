@@ -54,8 +54,8 @@ extern int sprintf(char *out, const char *format, ...);
 extern void HUD_SetRenderDefaults__Fv(void);
 extern void CALLBACKQUEUE_Update__FP19tCALLBACKQUEUE_DATA(tCALLBACKQUEUE_DATA *queue);
 extern void HUD_DebugScreens_Render__Fv(void);
-extern void func_L01_08B288(void);
-extern void func_L01_08B0C8(void);
+extern void func_FE_032D60(void);
+extern void func_FE_032BA0(void);
 extern void HUDBOSSBAR_Refresh__FUiffUc(unsigned int name, float max, float value, unsigned char time);
 extern int GetCenterX__17HUD_BoundingBox16(HUD_BoundingBox16 *box);
 extern int GetCenterY__17HUD_BoundingBox16(HUD_BoundingBox16 *box);
@@ -112,9 +112,9 @@ void HUD_Render__Fv(void)
     }
 
     if (D_L01_0025C8C5)
-        func_L01_08B288();
+        func_FE_032D60();
     if (HUD_gRenderFont)
-        func_L01_08B0C8();
+        func_FE_032BA0();
 
     if (D_L01_0025C8C6) {
         D_L01_0025C8C6 = 0;

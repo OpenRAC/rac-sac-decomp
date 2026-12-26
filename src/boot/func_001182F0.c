@@ -45,12 +45,12 @@ struct object {
     struct object *next;
 };
 
-extern void *func_001877D8(unsigned int size);
+extern void *malloc(unsigned int size);
 extern void func_001182C8(void *begin, struct object *ob);
 
 void func_001182F0(void *begin)
 {
-    struct object *ob = func_001877D8(sizeof(struct object));
+    struct object *ob = malloc(sizeof(struct object));
 
     func_001182C8(begin, ob);
 }

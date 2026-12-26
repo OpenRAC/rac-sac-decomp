@@ -11,7 +11,7 @@
 extern int D_0019EF5C;
 extern const char D_001FAF18[];
 extern int func_001843E8(void);
-extern int func_001844A8(int media);
+extern int sceCdMmode(int media);
 extern int func_00186368(const char *format, ...);
 
 void func_00100C80(void)
@@ -33,5 +33,5 @@ void func_00100C80(void)
             break;
         }
     }
-    func_001844A8(D_0019EF5C);
+    sceCdMmode(D_0019EF5C);
 }

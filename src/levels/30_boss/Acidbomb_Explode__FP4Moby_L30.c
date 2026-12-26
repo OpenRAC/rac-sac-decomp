@@ -64,7 +64,7 @@ extern int rand(void);
 extern float sqrtf(float x);
 extern void VEC_ConstructRotAxisMat4__FP7MATRIX4ffff(MATRIX4 *out, float x, float y, float z, float angle);
 extern void VEC_MulMat4Vec4__FP4VEC4PC7MATRIX4PC4VEC4(VEC4 *out, const MATRIX4 *matrix, const VEC4 *vector);
-extern void func_L30_0B9EE8(Particle *self);
+extern void Acidbomb_SpriteUpdate__FP8Particle(Particle *self);
 extern int MOBY_PlaySound__FP4MobyRC18SOUND_ASSET_HANDLEffbfUcT4(Moby *moby, const SoundHandle *sound, float volume, float pitch, int b, float distance, unsigned char c, int d);
 extern void SparkSprite_Spawn__FUiPC4VEC3T1ffffffUif14DRAW_BlendModeUifbT14_i(unsigned int system, const VEC4 *pos, const VEC3 *velocity, float size, float growth, float life, float fade, float turn, float spin, unsigned int color, float alpha, int blend, unsigned int texture, float drag, int a, int b, int c);
 
@@ -129,7 +129,7 @@ static __inline__ float RandomSpread(float range)
 
 static __inline__ void Follow(Particle *drop, Moby *bomb)
 {
-    drop->update = func_L30_0B9EE8;
+    drop->update = Acidbomb_SpriteUpdate__FP8Particle;
     drop->bomb = bomb;
 }
 

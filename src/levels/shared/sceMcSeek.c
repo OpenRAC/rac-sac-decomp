@@ -7,7 +7,7 @@
  */
 
 /* sceMcSeek: lombyte-upstream sdk/storage/memory_card/sce_mc_seek.c.
- * The RPC end callback is D_FE_000D15C8 and the failure path returns -0x5B. */
+ * The RPC end callback is func_FE_0D15C8 and the failure path returns -0x5B. */
 typedef struct {
     unsigned char reserved_00[0x24];
     int is_initialized;
@@ -28,7 +28,7 @@ extern int D_FE_00253880[];
 extern int PollSema(int);
 extern int SignalSema(int);
 extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
-extern void D_FE_000D15C8(void);
+extern void func_FE_0D15C8(void);
 
 int sceMcSeek(int file_descriptor, int offset, int origin) {
     int rpc_result;
@@ -43,7 +43,7 @@ int sceMcSeek(int file_descriptor, int offset, int origin) {
     D_FE_00252340.offset = offset;
     D_FE_00252340.origin = origin;
     rpc_result = sceSifCallRpc(&D_FE_002522C0, 4, 1, &D_FE_00252340, 0x30, D_FE_00253880, 4,
-                               (void *)D_FE_000D15C8, 0);
+                               (void *)func_FE_0D15C8, 0);
     if (rpc_result != 0) {
         SignalSema(D_FE_0010A904[0]);
         return -0x5B;

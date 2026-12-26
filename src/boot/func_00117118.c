@@ -1,4 +1,4 @@
-/* func_00117118 -- 144 bytes.
+/* __cp_push_exception -- 144 bytes.
  *
  * A function of the boot executable at 0x00117118; its placement is
  * listed in config/boot/bodies.tsv.
@@ -8,16 +8,16 @@
  */
 
 /* -- allocates and fills a C++ exception record and pushes it on the current exception chain. Ported from OpenRAC/rac5-sm-decomp src/levels/frontend/__cp_push_exception_FRONTEND.c (__cp_push_exception_FRONTEND). */
-extern void *func_00117060(int);
+extern void *__eh_alloc(int);
 typedef struct Msg Msg;
 typedef struct Obj Obj;
 typedef int (*Matcher)(Obj *o, int (*callback)(void), Msg *msg);
 extern int func_001170A8(Obj *o, int (*callback)(void), Msg *msg);
 extern int *func_001160A0(void);
 
-void func_00117118(int first, int second, int third)
+void __cp_push_exception(int first, int second, int third)
 {
-    char *entry = (char *)func_00117060(0x30);
+    char *entry = (char *)__eh_alloc(0x30);
     int *head;
     *(int *)(entry + 0x0c) = second;
     *(int *)(entry + 0x10) = third;

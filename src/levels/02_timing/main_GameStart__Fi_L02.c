@@ -305,7 +305,7 @@ extern int GetThreadId(void);
 extern int ChangeThreadPriority(int thread, int priority);
 extern int ReferThreadStatus(int thread, ThreadStatus *status);
 extern void MCPI_SetMcpGlobals__Fi(int globals);
-extern void func_L02_023C00(void);
+extern void func_L01_023D38(void);
 extern void SetApeGlobals__Fv(void);
 extern unsigned char Initialize__3ApeQ23Ape5EInit(int what);
 extern void Printf__6ApeLogPCce(const char *fmt, ...);
@@ -320,7 +320,7 @@ extern void SOUND_Register__Fv(void);
 extern void MCPI_PowerLock__Fv(void);
 extern void MCPI_PowerUnlock__Fv(void);
 extern int func_L02_023DF0(void);
-extern void func_L02_024FB0(void);
+extern void func_L01_0250E8(void);
 extern int MCPI_SendNewLevel__Fv(void);
 extern void ReadAll__11ApeInputMgr(void);
 extern int BeginUpdate__3Ape(void);
@@ -392,7 +392,7 @@ int main_GameStart__Fi(int globals)
     ChangeThreadPriority(thread, 45);
     ReferThreadStatus(thread, &status);
     MCPI_SetMcpGlobals__Fi(globals);
-    func_L02_023C00();
+    func_L01_023D38();
     SetApeGlobals__Fv();
     D_L02_0037963A.value = 0x10;
     used = gplatformGlobals.used;
@@ -480,7 +480,7 @@ int main_GameStart__Fi(int globals)
         g_pMcpGlobals.instance->command = 0;
     }
     if (loaded) {
-        func_L02_024FB0();
+        func_L01_0250E8();
     }
     MCPI_SendNewLevel__Fv();
     return 0;

@@ -15,8 +15,8 @@ struct DmaChannel {
 };
 
 extern const char D_00203868[];
-extern void func_00193810(const char *format, ...);
-extern int func_00177CA0(struct DmaChannel *channel);
+extern void scePrintf(const char *format, ...);
+extern int sceDmaPause(struct DmaChannel *channel);
 
 void func_00177508(struct DmaChannel *channel)
 {
@@ -26,8 +26,8 @@ void func_00177508(struct DmaChannel *channel)
         do {
             --remaining;
             if (remaining < 0) {
-                func_00193810(D_00203868);
-                func_00177CA0(channel);
+                scePrintf(D_00203868);
+                sceDmaPause(channel);
             }
         } while (channel->control & 0x100);
     }

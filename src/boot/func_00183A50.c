@@ -42,7 +42,7 @@ extern int func_00182F50(void);
 extern int func_00183038(void);
 extern int func_001831B0(void);
 extern int func_001837D8(int wait);
-extern int func_00193810(const char *format, ...);
+extern int scePrintf(const char *format, ...);
 extern void func_001941C0(void *address, int size);
 extern void func_00194270(unsigned int mode);
 extern int func_00194A18(RpcClient *client, unsigned int server, int mode);
@@ -73,7 +73,7 @@ int func_00183A50(int mode)
     while (1) {
         result = func_00194A18(&D_0028EE28, 0x80000592, 0);
         if (result < 0) {
-            if (D_001CDA50 > 0) func_00193810(D_002046B0, result, D_001CDA9C);
+            if (D_001CDA50 > 0) scePrintf(D_002046B0, result, D_001CDA9C);
             spin = 0x100000;
             do {
                 spin--;
@@ -110,7 +110,7 @@ int func_00183A50(int mode)
 
     switch (mode) {
     case 5:
-        if (D_001CDA50 > 0) func_00193810(D_002046D0);
+        if (D_001CDA50 > 0) scePrintf(D_002046D0);
         func_00183038();
         D_001CDA68 = -1;
         D_001CDA6C = -1;

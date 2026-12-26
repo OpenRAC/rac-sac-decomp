@@ -28,9 +28,9 @@ extern char D_001CEC10[];
 extern const char D_00204748[];
 extern const char D_00204760[];
 extern int func_001836A0(void);
-extern int func_00183548(int);
+extern int _sceCd_ncmd_prechk(int);
 extern void func_001941C0(void *start, int size);
-extern void func_00193810(const char *format, ...);
+extern void scePrintf(const char *format, ...);
 extern void func_00182E98(void *);
 extern int func_00194BF8(void *client, int function, int mode, void *send,
                          int send_size, void *receive, int receive_size,
@@ -46,7 +46,7 @@ int func_00184170(int lba, int sectors, void *buf, unsigned char *mode)
         if (func_001836A0() == 6)
             return 0;
     }
-    if (func_00183548(4) == 0)
+    if (_sceCd_ncmd_prechk(4) == 0)
         return 0;
 
     *(int *)(req + 0x0) = lba;
@@ -78,7 +78,7 @@ int func_00184170(int lba, int sectors, void *buf, unsigned char *mode)
     func_001941C0(req, 0x18);
     func_001941C0(&D_001CEC00, 4);
     if (D_001CDA50 > 0)
-        func_00193810(D_00204748);
+        scePrintf(D_00204748);
 
     D_001CDAA0 = 1;
     D_001CDA74 = 1;
@@ -90,6 +90,6 @@ int func_00184170(int lba, int sectors, void *buf, unsigned char *mode)
         return 0;
     }
     if (D_001CDA50 > 0)
-        func_00193810(D_00204760);
+        scePrintf(D_00204760);
     return 1;
 }

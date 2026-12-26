@@ -47,10 +47,10 @@ typedef struct {
     Bigint *p5s;
 } Reent;
 
-extern void func_0018F920(Reent *, Bigint *);
-extern Bigint *func_0018F958(Reent *, Bigint *, s32, s32);
-extern Bigint *func_0018FCE0(Reent *, s32);
-extern Bigint *func_0018FD18(Reent *, Bigint *, Bigint *);
+extern void Bfree(Reent *, Bigint *);
+extern Bigint *_multadd(Reent *, Bigint *, s32, s32);
+extern Bigint *_i2b(Reent *, s32);
+extern Bigint *_multiply(Reent *, Bigint *, Bigint *);
 extern s32 D_00205408[];
 
 Bigint *_pow5mult(Reent *ptr, Bigint *b, s32 k) {
@@ -60,26 +60,26 @@ Bigint *_pow5mult(Reent *ptr, Bigint *b, s32 k) {
     s32 i;
 
     if ((i = k & 3) != 0) {
-        b = func_0018F958(ptr, b, D_00205408[i - 1], 0);
+        b = _multadd(ptr, b, D_00205408[i - 1], 0);
     }
     if (!(k >>= 2)) {
         return b;
     }
     if (!(p5 = ptr->p5s)) {
-        p5 = ptr->p5s = func_0018FCE0(ptr, 625);
+        p5 = ptr->p5s = _i2b(ptr, 625);
         p5->next = 0;
     }
     for (;;) {
         if (k & 1) {
-            b1 = func_0018FD18(ptr, b, p5);
-            func_0018F920(ptr, b);
+            b1 = _multiply(ptr, b, p5);
+            Bfree(ptr, b);
             b = b1;
         }
         if (!(k >>= 1)) {
             break;
         }
         if (!(p51 = p5->next)) {
-            p51 = p5->next = func_0018FD18(ptr, p5, p5);
+            p51 = p5->next = _multiply(ptr, p5, p5);
             p51->next = 0;
         }
         p5 = p51;

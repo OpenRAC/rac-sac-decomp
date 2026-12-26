@@ -1,8 +1,8 @@
 /* Apply this operation with its measured field and call bindings. */
 
-extern void func_L01_025E60(int mode, void *arg);
+extern void UPDATE_SetGameMode__F14GAME_MODE_LISTUi(int mode, void *arg);
 
 void LEVEL_RequestReset__Fv(void)
 {
-    func_L01_025E60(9, (void *)0);
+    UPDATE_SetGameMode__F14GAME_MODE_LISTUi(9, (void *)0);
 }

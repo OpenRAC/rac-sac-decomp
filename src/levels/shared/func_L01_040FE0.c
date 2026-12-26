@@ -21,7 +21,7 @@ typedef struct Moby {
 typedef void (*MovieCompletion)(void *context);
 
 extern GlobalVars *pGV;
-extern void D_L01_00040FB0(void *context);
+extern void func_L01_040FB0(void *context);
 extern void VID_MovieRequest__FUiUibPFPv_vPviT2(unsigned int group, unsigned int movie, unsigned char loop,
                                                 MovieCompletion completion, void *context, int arg,
                                                 unsigned char flag);
@@ -53,6 +53,6 @@ void func_L01_040FE0(Moby *self)
         movie = 5;
         break;
     }
-    VID_MovieRequest__FUiUibPFPv_vPviT2(36, movie, 0, D_L01_00040FB0, self, -1, 0);
+    VID_MovieRequest__FUiUibPFPv_vPviT2(36, movie, 0, func_L01_040FB0, self, -1, 0);
     self->mode = 2;
 }

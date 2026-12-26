@@ -64,7 +64,7 @@ extern int func_0018F008 (struct _reent *, const char *, int, int);
 extern int func_00186848 (void *, char *, int);
 extern int func_001868B0 (void *, const char *, int);
 extern long func_00186930 (void *, long, int);
-extern int func_00186998 (void *);
+extern int __sclose (void *);
 extern int func_00185C18 (FILE *, long, int);
 
 #define NULL ((void *) 0)
@@ -95,7 +95,7 @@ func_00185930 (struct _reent *ptr, const char *file, const char *mode)
   fp->_read = func_00186848;
   fp->_write = func_001868B0;
   fp->_seek = func_00186930;
-  fp->_close = func_00186998;
+  fp->_close = __sclose;
 
   if (fp->_flags & __SAPP)
     func_00185C18 (fp, 0, SEEK_END);

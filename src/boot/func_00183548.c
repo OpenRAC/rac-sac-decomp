@@ -39,8 +39,8 @@ extern char D_00204638[];
 extern void func_00182F50(void);
 extern int func_00190DB0(int);
 extern int func_00190D80(int);
-extern int func_00193810(const char *, ...);
-extern int func_00183738(int);
+extern int scePrintf(const char *, ...);
+extern int sceCdSync(int);
 extern void func_00194270(int);
 extern int func_00194A18(void *, unsigned int, int);
 
@@ -50,12 +50,12 @@ int _sceCd_ncmd_prechk(int arg0) {
     func_00182F50();
     if (D_001CDA68 != func_00190DB0(D_001CDA68)) {
         if (D_001CDA50 > 0) {
-            func_00193810(D_00204610, arg0, D_001CDA5C);
+            scePrintf(D_00204610, arg0, D_001CDA5C);
         }
         return 0;
     }
     D_001CDA5C = arg0;
-    if (func_00183738(1) != 0) {
+    if (sceCdSync(1) != 0) {
         func_00190D80(D_001CDA68);
         return 0;
     }
@@ -66,7 +66,7 @@ int _sceCd_ncmd_prechk(int arg0) {
     for (;;) {
         if (func_00194A18(&D_001CEC10, 0x80000595, 0) < 0) {
             if (D_001CDA50 > 0) {
-                func_00193810(D_00204638);
+                scePrintf(D_00204638);
             }
             for (spin = 0x100000; spin != -1; spin--) {
             }

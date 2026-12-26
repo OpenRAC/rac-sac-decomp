@@ -27,8 +27,8 @@ extern void Create__12ApeArrayBaseUiP12ApeAllocatorb(ApeArrayBase *self, unsigne
 extern const ConfigValues *HenchbotShared_GetNavToConfigHop__Fv(void);
 extern const ConfigValues *HenchbotShared_GetNavToConfigWalk__Fv(void);
 extern int SIG_CalcCaseInsensitiveSignature__FPCc(const char *text);
-extern void *func_L10_162DD8(void *self);
-extern void *func_L10_162E00(Handle *self);
+extern void *func_L01_1620C8(void *self);
+extern void *func_L01_1620F0(Handle *self);
 
 typedef union Vec3f {
     struct {
@@ -882,7 +882,7 @@ void func_L10_15B300(int initialize, int priority)
             .unk_28 = 0x3366FFFF, .unk_2C = 0x33CCFFFF, .unk_30 = 0x770066FF, .unk_34 = 0x770066FF,
             .unk_38 = 0x9BC3A26B, .unk_3C = 0x97FF872F, .unk_44 = 0x5514DCB3, .unk_48 = 3
         };
-        func_L10_162DD8(&D_L10_003AEB58.unk_4C);
+        func_L01_1620C8(&D_L10_003AEB58.unk_4C);
         Handle_Init(&D_L10_003AEBC0);
         Handle_Init(&D_L10_003AEBC8);
         Handle_Init(&D_L10_003AEBD0);
@@ -1602,7 +1602,7 @@ void func_L10_15B300(int initialize, int priority)
             .unk_38 = 0x36919224, .unk_3C = 0x3F98BF1E, .unk_40 = 0x3D34A867, .unk_44 = 0x386106A5,
             .unk_48 = 7
         };
-        func_L10_162DD8(&g_fireWhipEmitDefault.unk_4C);
+        func_L01_1620C8(&g_fireWhipEmitDefault.unk_4C);
         g_spitfireWhipInner = DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(20, 0, 0, 1, 1, 1, 0, 3, 10, 2);
         {
             Handle *element = D_L10_003B2F28;
@@ -1768,10 +1768,10 @@ void func_L10_15B300(int initialize, int priority)
                     .unk_00 = 0.33333334f, .unk_04 = 30.0f, .unk_08 = 1.0f, .unk_0C = 4, .unk_10 = 7.6f,
                     .unk_14 = 4, .unk_18 = 1, .unk_1C = 1, .unk_20 = 16424, .unk_2C = 1.0f, .unk_30 = 2.0f
                 };
-                func_L10_162E00(&object.unk_44);
+                func_L01_1620F0(&object.unk_44);
                 object.unk_4C = 0xFD27C2EC;
                 object.unk_50 = 0x5BABDAEF;
-                func_L10_162E00(&object.unk_54);
+                func_L01_1620F0(&object.unk_54);
                 object.unk_74 = 19;
                 object.unk_80 = 296;
                 object.unk_84 = DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(25, -1, 0, 0, 0, 1, 0, 5, 10, 2);

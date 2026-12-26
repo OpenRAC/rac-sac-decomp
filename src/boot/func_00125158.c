@@ -36,7 +36,7 @@ extern short *D_001B7960[2];
 extern struct SoundCallback D_00288C48[2];
 extern struct SoundCallback D_00288C88[2];
 extern void func_00191658(void *begin, void *end);
-extern int func_00193AD8(int transfer, int count);
+extern int isceSifSetDma(int transfer, int count);
 extern void func_001278F8(void *target, int value, unsigned int bytes);
 
 void func_00125158(unsigned int channel, unsigned int target)
@@ -74,5 +74,5 @@ void func_00125158(unsigned int channel, unsigned int target)
     transfer.target = target;
     transfer.size = 2048;
     transfer.mode = 0;
-    func_00193AD8((int)&transfer, 1);
+    isceSifSetDma((int)&transfer, 1);
 }

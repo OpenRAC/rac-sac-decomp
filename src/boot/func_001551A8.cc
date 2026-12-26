@@ -400,7 +400,7 @@ extern const char D_002015C0[];
 extern const char D_002015D8[];
 extern const char D_002015E0[];
 extern "C" {
-extern unsigned int func_00115718(float value);
+extern unsigned int fptoui(float value);
 extern void *func_00138058(void *pool, int size, const char *file, int line, unsigned int type, int clear);
 extern void func_00138FD8(void *pool, void *block, const char *file, int line, unsigned int type);
 extern void *func_00139130(void *pool, int size, const char *file, int line, unsigned int type);
@@ -944,7 +944,7 @@ int System::func_001551A8(const char *name, unsigned int mode, ExtraInfo *info, 
                 info->positionUnit = 2;
                 break;
             case 1:
-                info->position = func_00115718((float)info->position / 1000.0f * stream->rate);
+                info->position = fptoui((float)info->position / 1000.0f * stream->rate);
                 info->positionUnit = 2;
                 break;
             default:
@@ -1007,7 +1007,7 @@ int System::func_001551A8(const char *name, unsigned int mode, ExtraInfo *info, 
                 unsigned int samples = size;
 
                 if (this->fileBufferUnit == 1)
-                    samples = size * func_00115718(stream->rate) / 1000;
+                    samples = size * fptoui(stream->rate) / 1000;
                 else if (this->fileBufferUnit == 4)
                     func_001522D0(size, &samples, stream->channels, stream->format);
                 if (stream->length == 0xFFFFFFFF || file->size == 0xFFFFFFFF) {
@@ -1019,7 +1019,7 @@ int System::func_001551A8(const char *name, unsigned int mode, ExtraInfo *info, 
                         ratio = (float)stream->byteLength / (float)stream->length;
                     else
                         ratio = (float)file->size / (float)stream->length;
-                    bytes = func_00115718((float)samples * ratio);
+                    bytes = fptoui((float)samples * ratio);
                 }
             }
             result = func_00168AA8(file, bytes, aligned);

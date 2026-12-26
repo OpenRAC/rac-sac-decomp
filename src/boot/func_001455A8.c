@@ -3,7 +3,7 @@
  * A function of the boot executable at 0x001455A8; its placement is
  * listed in config/boot/bodies.tsv.
  *
- * Calls func_148778(self, &local) and returns its result if it is non-zero.
+ * Calls func_00148778(self, &local) and returns its result if it is non-zero.
  * Otherwise it makes a virtual call through the object's sub-table at +0x18,
  * passing the adjusted object pointer and 1, and returns the result of that
  * call.
@@ -20,12 +20,12 @@ typedef struct {
     int (*fn_34)(void *, int);
 } Vtbl_001455A8;
 
-extern int func_148778(void *self, int *out);
+extern int func_00148778(void *self, int *out);
 
 int func_001455A8(void *self)
 {
     int local;
-    int result = func_148778(self, &local);
+    int result = func_00148778(self, &local);
 
     if (result != 0) {
         return result;

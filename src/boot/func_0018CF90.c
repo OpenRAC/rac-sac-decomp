@@ -22,8 +22,8 @@ typedef struct mc {
     struct mc *bk;
 } *mchunkptr;
 
-extern void func_00187BB0(s32);
-extern void func_00187C10(s32);
+extern void __malloc_lock(s32);
+extern void __malloc_unlock(s32);
 extern void func_0018D288(s32, u32);
 extern mchunkptr D_001CFC88[];
 extern u64 D_001D0090[];
@@ -98,7 +98,7 @@ void func_0018CF90(s32 reent_ptr, void *mem) {
     if (mem == 0) {
         return;
     }
-    func_00187BB0(reent_ptr);
+    __malloc_lock(reent_ptr);
     p = (mchunkptr)((char *)mem - 8);
     hd = p->size;
     sz = hd & ~1;
@@ -117,7 +117,7 @@ void func_0018CF90(s32 reent_ptr, void *mem) {
         if ((u64)sz >= D_001D0090[0]) {
             func_0018D288(reent_ptr, D_001D0098);
         }
-        func_00187C10(reent_ptr);
+        __malloc_unlock(reent_ptr);
         return;
     }
     set_head(next, nextsz);
@@ -147,5 +147,5 @@ void func_0018CF90(s32 reent_ptr, void *mem) {
     if (!islr) {
         frontlink(p, sz, idx, bck, fwd);
     }
-    func_00187C10(reent_ptr);
+    __malloc_unlock(reent_ptr);
 }

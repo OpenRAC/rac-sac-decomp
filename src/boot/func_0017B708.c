@@ -1,4 +1,4 @@
-/* func_0017B708 -- 276 bytes.
+/* sqrtf -- 276 bytes.
  *
  * A function of the boot executable at 0x0017B708; its placement is
  * listed in config/boot/bodies.tsv.
@@ -42,23 +42,23 @@ extern const double D_00203978; /* not a number */
 extern int *func_00184660(void);
 #define errno (*func_00184660())
 extern int func_0017FB68(struct exception *e);
-extern double func_00115818(float x); /* float to double */
-extern float func_00114C20(double x); /* double to float */
+extern double fptodp(float x); /* float to double */
+extern float dptofp(double x); /* double to float */
 extern int func_00180320(float x);
-extern float func_0017DA48(float x);
+extern float __ieee754_sqrtf(float x);
 
-float func_0017B708(float x)
+float sqrtf(float x)
 {
     float z;
     struct exception exc;
-    z = func_0017DA48(x);
+    z = __ieee754_sqrtf(x);
     if (D_00204360 == _IEEE_ || func_00180320(x)) return z;
     if (x < (float)0.0) {
         /* negative argument */
         exc.type = DOMAIN;
         exc.name = (char *)D_00203970;
         exc.err = 0;
-        exc.arg1 = exc.arg2 = func_00115818(x);
+        exc.arg1 = exc.arg2 = fptodp(x);
         if (D_00204360 == _SVID_)
             exc.retval = 0.0;
         else
@@ -69,7 +69,7 @@ float func_0017B708(float x)
             errno = EDOM;
         }
         if (exc.err != 0) errno = exc.err;
-        return func_00114C20(exc.retval);
+        return dptofp(exc.retval);
     } else
         return z;
 }

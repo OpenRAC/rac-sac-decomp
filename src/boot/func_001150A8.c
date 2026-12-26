@@ -90,7 +90,7 @@ typedef union
 FLO_union_type;
 
 extern FLO_type func_00114C78 (fp_number_type *);
-extern void func_00114D88 (FLO_union_type *, fp_number_type *);
+extern void __unpack_f (FLO_union_type *, fp_number_type *);
 extern fp_number_type *func_00114E18 (fp_number_type *, fp_number_type *, fp_number_type *);
 
 FLO_type
@@ -101,8 +101,8 @@ func_001150A8 (FLO_type arg_a, FLO_type arg_b)
   fp_number_type tmp;
   fp_number_type *res;
 
-  func_00114D88 ((FLO_union_type *) & arg_a, &a);
-  func_00114D88 ((FLO_union_type *) & arg_b, &b);
+  __unpack_f ((FLO_union_type *) & arg_a, &a);
+  __unpack_f ((FLO_union_type *) & arg_b, &b);
 
   b.sign ^= 1;
 

@@ -49,7 +49,7 @@ struct cp_eh_info {
 extern "C" cp_eh_info **func_001160A0(void);
 extern "C" void *func_00118730(const void *catch_type, const void *throw_type, void *object);
 
-extern "C" void func_00116F80() __attribute__((noreturn));
+extern "C" void terminate__Fv() __attribute__((noreturn));
 extern "C" void func_00116FC8() __attribute__((noreturn));
 
 extern "C" void func_001172A0(int count, const void **spec)
@@ -78,6 +78,6 @@ extern "C" void func_001172A0(int count, const void **spec)
                 throw bad_exception();
         }
 
-        func_00116F80();
+        terminate__Fv();
     }
 }

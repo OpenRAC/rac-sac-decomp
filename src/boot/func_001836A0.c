@@ -14,14 +14,14 @@ extern int D_001CEC10[];
 extern int D_001CDAC0[];
 extern int D_001CDA68;
 
-extern int func_00183548(int);
+extern int _sceCd_ncmd_prechk(int);
 extern int func_00194BF8(void *, unsigned int, int, void *, void *, void *, int, void *, void *);
 extern int func_00190D80(int);
 
 int func_001836A0(void) {
     int r;
 
-    if (func_00183548(2) == 0) {
+    if (_sceCd_ncmd_prechk(2) == 0) {
         return 0;
     }
     if (func_00194BF8(D_001CEC10, 0xE, 0, 0, 0, D_001CDAC0, 4, 0, 0) < 0) {

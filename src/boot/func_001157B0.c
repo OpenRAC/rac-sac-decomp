@@ -4,12 +4,12 @@
  * listed in config/boot/bodies.tsv.
  *
  * Splits the float into four words (type, sign, exponent, mantissa) with
- * func_114D88, inverts the stored sign, then passes the structure to
- * func_114C78.
+ * __unpack_f, inverts the stored sign, then passes the structure to
+ * func_00114C78.
  */
 
-extern void func_114D88(void *source, void *parts);
-extern void func_114C78(void *parts);
+extern void __unpack_f(void *source, void *parts);
+extern void func_00114C78(void *parts);
 
 struct Parts
 {
@@ -24,7 +24,7 @@ void func_001157B0(float value)
     float bits = value;
     struct Parts parts;
 
-    func_114D88(&bits, &parts);
+    __unpack_f(&bits, &parts);
     parts.sign = !parts.sign;
-    func_114C78(&parts);
+    func_00114C78(&parts);
 }

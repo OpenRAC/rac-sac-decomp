@@ -27,7 +27,7 @@ struct _reent;
 typedef u32 __ULong;
 #define Storeinc(a, b, c) (((u16 *)a)[1] = (u16)b, ((u16 *)a)[0] = (u16)c, a++)
 
-extern _Bigint *func_0018F878(struct _reent *, s32);
+extern _Bigint *_Balloc(struct _reent *, s32);
 
 _Bigint *_multiply(struct _reent *ptr, _Bigint *a, _Bigint *b)
 {
@@ -48,7 +48,7 @@ _Bigint *_multiply(struct _reent *ptr, _Bigint *a, _Bigint *b)
     wc = wa + wb;
     if (wc > a->_maxwds)
         k++;
-    c = func_0018F878(ptr, k);
+    c = _Balloc(ptr, k);
     for (x = c->_x, xa = x + wc; x < xa; x++)
         *x = 0;
     xa = a->_x;

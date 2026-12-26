@@ -6,9 +6,9 @@
  * Ported from OpenRAC/rac5-sm-decomp src/levels/frontend/FRONTEND_0036D8.c.
  */
 
-void func_FE_07FA80(void);
+void _$_19AglPostProcMaskBase(void);
 
 void _$_15AglPostProcMask(void)
 {
-    func_FE_07FA80();
+    _$_19AglPostProcMaskBase();
 }

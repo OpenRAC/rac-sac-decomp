@@ -79,18 +79,18 @@ extern const double D_002054E0[];
 extern const double D_00205508[];
 
 extern void func_00184704(void *, void *, s32);
-extern Bigint *func_0018F878(s32 *, s32);
-extern void func_0018F920(s32 *, Bigint *);
+extern Bigint *_Balloc(s32 *, s32);
+extern void Bfree(s32 *, Bigint *);
 extern Bigint *func_0018FA60(s32 *, const char *, s32, s32, u32);
-extern Bigint *func_0018FCE0(s32 *, s32);
-extern Bigint *func_0018FD18(s32 *, Bigint *, Bigint *);
-extern Bigint *func_0018FF20(s32 *, Bigint *, s32);
+extern Bigint *_i2b(s32 *, s32);
+extern Bigint *_multiply(s32 *, Bigint *, Bigint *);
+extern Bigint *_pow5mult(s32 *, Bigint *, s32);
 extern Bigint *func_00190020(s32 *, Bigint *, s32);
-extern s32 func_00190178(Bigint *, Bigint *);
+extern s32 __mcmp(Bigint *, Bigint *);
 extern Bigint *func_001901E0(s32 *, Bigint *, Bigint *);
-extern double func_00190370(double);
+extern double _ulp(double);
 extern Bigint *func_001905D0(s32 *, double, s32 *, s32 *);
-extern double func_00190750(Bigint *, Bigint *);
+extern double _ratio(Bigint *, Bigint *);
 
 double func_001886D0(s32 *reent, const char *s00, char **se) {
     s32 bb2, bb5, bbe, bd2, bd5, bbbits, bs2, c, dsign, e1, esign, i, j, k, nd, nd0, nf, nz, nz0, sign;
@@ -343,10 +343,10 @@ dig_done:
     bd0 = func_0018FA60(reent, s0, nd0, nd, y);
 
     for (;;) {
-        bd = func_0018F878(reent, bd0->k);
+        bd = _Balloc(reent, bd0->k);
         func_00184704(&bd->sign, &bd0->sign, bd0->wds * sizeof(s32) + 2 * sizeof(s32));
         bb = func_001905D0(reent, rv.d, &bbe, &bbbits); /* rv.d = bb * 2^bbe */
-        bs = func_0018FCE0(reent, 1);
+        bs = _i2b(reent, 1);
 
         if (e >= 0) {
             bb2 = bb5 = 0;
@@ -379,16 +379,16 @@ dig_done:
             bs2 -= i;
         }
         if (bb5 > 0) {
-            bs = func_0018FF20(reent, bs, bb5);
-            bb1 = func_0018FD18(reent, bs, bb);
-            func_0018F920(reent, bb);
+            bs = _pow5mult(reent, bs, bb5);
+            bb1 = _multiply(reent, bs, bb);
+            Bfree(reent, bb);
             bb = bb1;
         }
         if (bb2 > 0) {
             bb = func_00190020(reent, bb, bb2);
         }
         if (bd5 > 0) {
-            bd = func_0018FF20(reent, bd, bd5);
+            bd = _pow5mult(reent, bd, bd5);
         }
         if (bd2 > 0) {
             bd = func_00190020(reent, bd, bd2);
@@ -399,14 +399,14 @@ dig_done:
         delta = func_001901E0(reent, bb, bd);
         dsign = delta->sign;
         delta->sign = 0;
-        i = func_00190178(delta, bs);
+        i = __mcmp(delta, bs);
         if (i < 0) {
             /* Error is less than half an ulp: check for special case of mantissa a power of two. */
             if (dsign || word1(rv) || word0(rv) & Bndry_mask) {
                 break;
             }
             delta = func_00190020(reent, delta, Log2P);
-            if (func_00190178(delta, bs) > 0) {
+            if (__mcmp(delta, bs) > 0) {
                 goto drop_down;
             }
             break;
@@ -432,16 +432,16 @@ dig_done:
                 break;
             }
             if (dsign) {
-                rv.d += func_00190370(rv.d);
+                rv.d += _ulp(rv.d);
             } else {
-                rv.d -= func_00190370(rv.d);
+                rv.d -= _ulp(rv.d);
                 if (!rv.d) {
                     goto undfl;
                 }
             }
             break;
         }
-        if ((aadj = func_00190750(delta, bs)) <= 2.) {
+        if ((aadj = _ratio(delta, bs)) <= 2.) {
             if (dsign) {
                 aadj = aadj1 = 1.;
             } else if (word1(rv) || word0(rv) & Bndry_mask) {
@@ -469,7 +469,7 @@ dig_done:
         if (y == Exp_msk1 * (DBL_MAX_EXP + Bias - 1)) {
             rv0.d = rv.d;
             word0(rv) -= P * Exp_msk1;
-            adj = aadj1 * func_00190370(rv.d);
+            adj = aadj1 * _ulp(rv.d);
             rv.d += adj;
             if ((word0(rv) & Exp_mask) >= Exp_msk1 * (DBL_MAX_EXP + Bias - P)) {
                 if (word0(rv0) == Big0 && word1(rv0) == Big1) {
@@ -491,7 +491,7 @@ dig_done:
                     aadj1 = -aadj1;
                 }
             }
-            adj = aadj1 * func_00190370(rv.d);
+            adj = aadj1 * _ulp(rv.d);
             rv.d += adj;
         }
         z = word0(rv) & Exp_mask;
@@ -509,17 +509,17 @@ dig_done:
             }
         }
     cont:
-        func_0018F920(reent, bb);
-        func_0018F920(reent, bd);
-        func_0018F920(reent, bs);
-        func_0018F920(reent, delta);
+        Bfree(reent, bb);
+        Bfree(reent, bd);
+        Bfree(reent, bs);
+        Bfree(reent, delta);
     }
 retfree:
-    func_0018F920(reent, bb);
-    func_0018F920(reent, bd);
-    func_0018F920(reent, bs);
-    func_0018F920(reent, bd0);
-    func_0018F920(reent, delta);
+    Bfree(reent, bb);
+    Bfree(reent, bd);
+    Bfree(reent, bs);
+    Bfree(reent, bd0);
+    Bfree(reent, delta);
 ret:
     if (se) {
         *se = (char *)s;

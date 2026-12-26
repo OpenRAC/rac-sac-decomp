@@ -13,10 +13,10 @@ struct BootState
     int f64;
 };
 
-extern void func_1029C8(void *p);
+extern void func_001029C8(void *p);
 
 void func_00103680(struct BootState *self)
 {
     self->f54 = 0;
-    func_1029C8(&g_boot_00297550);
+    func_001029C8(&g_boot_00297550);
 }

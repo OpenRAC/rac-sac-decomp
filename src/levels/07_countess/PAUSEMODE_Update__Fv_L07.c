@@ -44,7 +44,7 @@ extern void UPDATE_UpdateNoLcdDimming__Fv(void);
 extern void FADEOVERLAY_Refresh__FUiUcUcUcb(unsigned int color, unsigned char alpha, unsigned char layer, unsigned char frames, int force);
 extern void FADEOVERLAY_Update__Fv(void);
 extern void FADEOVERLAY_Pause_Update__Fv(void);
-extern void func_L07_097ED8(void);
+extern void func_FE_0379C8(void);
 extern void CHEAT_Update__Fv(void);
 extern float CAMERA_GetFov__Fv(void);
 extern void AnimeWoosh_DrawBG__Fv(void);
@@ -220,7 +220,7 @@ void PAUSEMODE_Update__Fv(void)
     }
     FADEOVERLAY_Update__Fv();
     FADEOVERLAY_Pause_Update__Fv();
-    func_L07_097ED8();
+    func_FE_0379C8();
     CHEAT_Update__Fv();
     D_L07_0024C698 = CAMERA_GetFov__Fv();
     AnimeWoosh_DrawBG__Fv();

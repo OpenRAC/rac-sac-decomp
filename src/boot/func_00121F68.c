@@ -11,7 +11,7 @@
  * Ported from OpenRAC/rac5-sm-decomp src/boot/radfree.c.
  */
 
-extern void func_00187828(void *);
+extern void free(void *);
 
 void func_00121F68(void *p)
 {
@@ -23,5 +23,5 @@ void func_00121F68(void *p)
     if (b[-2] == 3)
         ((void (**)(void *))b)[-2](b - b[-1]);
     else
-        func_00187828(b - b[-1]);
+        free(b - b[-1]);
 }

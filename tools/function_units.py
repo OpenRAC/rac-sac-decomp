@@ -18,8 +18,10 @@ modules and writes one row per function:
 * A function placement is identified across modules by its exported symbol,
   its size and its relocation-masked shape; an anonymous one (or a fragment)
   by its size, its shape and its rank among the copies of that shape in its
-  module; code that nothing refers to is ranked apart.  All placements of one
-  identity are **one function**.
+  module; code that nothing refers to is ranked apart.  Where the rank gives a
+  small function to the wrong unit, ``config/levels/unit_copies.tsv`` names the
+  unit that its callers call.  All placements of one identity are **one
+  function**.
 * Its canonical placement is the first one, FE.REL first and then the levels
   by number.  It is named after its symbol, or ``func_<tag>_<offset>`` there
   (``func_L13_049CA0``).  It lives in ``src/levels/shared/`` when it is found
@@ -67,6 +69,7 @@ BODIES = ROOT / "config/levels/bodies.tsv"
 BOOT_BODIES = ROOT / "config/boot/bodies.tsv"
 BODY_SOURCES = ROOT / "config/levels/body_sources.tsv"
 UNIT_VARIANTS = ROOT / "config/levels/unit_variants.tsv"
+UNIT_COPIES = ROOT / "config/levels/unit_copies.tsv"
 BOOT_BODY_SOURCES = ROOT / "config/boot/body_sources.tsv"
 TOOLCHAIN = ROOT / "config/toolchain.json"
 SOURCE_SUFFIXES = (".c", ".cc")     # a unit has one source, in C or in C++
@@ -152,12 +155,48 @@ def level_pieces(module: str, data: bytes, accepted: list[tuple[int, int]] = ())
     return out
 
 
-def identify(rows: list[dict], variants: list[dict[str, str]] = ()) -> None:
+def place_copies(rows: list[dict], copies: list[dict[str, str]]) -> None:
+    """Move the copies of config/levels/unit_copies.tsv to the unit their callers call.
+
+    A row names the first copy of its unit; a unit that no rank gives has a row for that
+    first copy too.  The moved copy must have the size and the shape of the first one.
+    """
+    at = {(row["module"], row["start"]): row for row in rows if row["key"]}
+    shape = {place: row["key"].rsplit("|", 1)[0] for place, row in at.items()}
+    moves = []
+    for item in copies:
+        module, offset = item["unit"].split(":")
+        first, place = (module, int(offset, 0)), (item["module"], int(item["offset"], 0))
+        for wanted in (first, place):
+            if wanted not in at or at[wanted]["name"]:
+                raise ValueError(f"unit_copies.tsv: {wanted[0]}:0x{wanted[1]:06X} is not an "
+                                 "unnamed function")
+        if shape[first] != shape[place]:
+            raise ValueError(f"unit_copies.tsv: {item['module']}:{item['offset']} is not a "
+                             f"copy of {item['unit']}")
+        moves.append((first, place))
+    # The first copies that open a unit of their own come before the copies that follow them.
+    for first, place in moves:
+        if first == place:
+            at[place]["key"] = f"{shape[place]}|{place[0]}:0x{place[1]:06X}"
+    for first, place in moves:
+        if first != place:
+            at[place]["key"] = at[first]["key"]
+    moved = {at[place]["key"] for _first, place in moves}
+    seen = Counter((row["module"], row["key"]) for row in at.values() if row["key"] in moved)
+    twice = sorted(module for (module, _key), count in seen.items() if count > 1)
+    if twice:
+        raise ValueError("unit_copies.tsv: two copies of one unit in " + ", ".join(twice))
+
+
+def identify(rows: list[dict], variants: list[dict[str, str]] = (),
+             copies: list[dict[str, str]] = ()) -> None:
     """Give every non-padding piece the key of its function across the modules.
 
     The masked shape hides which function a call goes to. `variants` holds the rows of
     config/levels/unit_variants.tsv: a function whose copies in some modules call another
-    function than the rest, so that no one source covers all of them.
+    function than the rest, so that no one source covers all of them. `copies` holds the
+    rows of config/levels/unit_copies.tsv (`place_copies`).
     """
     variant = {(row["name"], module): f"|{row['modules']}" for row in variants
                for module in row["modules"].split(",")}
@@ -173,9 +212,10 @@ def identify(rows: list[dict], variants: list[dict[str, str]] = ()) -> None:
             kind = "unreferenced" if row.get("unreferenced") else row["kind"]
             anonymous[kind, row["size"], row["masked"]][row["module"]].append(row)
     for (kind, size, masked), modules in anonymous.items():
-        for copies in modules.values():
-            for rank, row in enumerate(sorted(copies, key=lambda item: item["start"])):
+        for same in modules.values():
+            for rank, row in enumerate(sorted(same, key=lambda item: item["start"])):
                 row["key"] = f"{kind[:2]}|{size}|{masked}|{rank}"
+    place_copies(rows, copies)
 
 
 def boot_pieces(path: Path, accepted: list[tuple[int, int]]) -> list[dict]:
@@ -623,7 +663,7 @@ def write(modules: Path, boot: Path, placements: Path | None) -> int:
         pieces = level_pieces(path.name, path.read_bytes(), proved[path.name])
         level_bytes += sum(row["size"] for row in pieces if row["kind"] != "padding")
         rows.extend(pieces)
-    identify(rows, records(UNIT_VARIANTS))
+    identify(rows, records(UNIT_VARIANTS), records(UNIT_COPIES))
     level = level_units(rows, records(BODIES))
     accepted = records(BOOT_BODIES)
     pieces = boot_pieces(boot, [(int(row["offset"], 0), int(row["size"])) for row in accepted])

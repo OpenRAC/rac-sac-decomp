@@ -25,15 +25,15 @@ typedef union {
 #define Exp_shift 20
 #define P 53
 
-extern double func_00190438(_Bigint *a, s32 *e);
+extern double _b2d(_Bigint *a, s32 *e);
 
 double _ratio(_Bigint *a, _Bigint *b)
 {
     double_union da, db;
     s32 k, ka, kb;
 
-    da.d = func_00190438(a, &ka);
-    db.d = func_00190438(b, &kb);
+    da.d = _b2d(a, &ka);
+    db.d = _b2d(b, &kb);
     k = ka - kb + 32 * (a->_wds - b->_wds);
     if (k > 0) {
         word0(da) += k * Exp_msk1;

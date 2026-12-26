@@ -18,7 +18,7 @@ typedef struct {
 } float_descriptor;
 
 extern void __unpack_f(float *value, float_descriptor *out);
-extern int func_FE_0006A658(float_descriptor *left, float_descriptor *right);
+extern int __fpcmp_parts_f(float_descriptor *left, float_descriptor *right);
 
 int fpcmp(float left, float right)
 {
@@ -27,5 +27,5 @@ int fpcmp(float left, float right)
 
     __unpack_f(&left, &first);
     __unpack_f(&right, &second);
-    return func_FE_0006A658(&first, &second);
+    return __fpcmp_parts_f(&first, &second);
 }

@@ -109,6 +109,29 @@ class PiecesTest(unittest.TestCase):
         self.assertEqual([(unit["file"], unit["placements"]) for unit in units],
                          [("A_L01", 2), ("A_L20", 2)])
 
+    def test_a_copy_follows_its_callers(self) -> None:
+        # LEVEL2 has a copy of its own before the two that LEVEL1 has.
+        def rows() -> list[dict]:
+            return [piece("LEVEL1.REL", 0x100, 8), piece("LEVEL1.REL", 0x200, 8),
+                    piece("LEVEL2.REL", 0x080, 8), piece("LEVEL2.REL", 0x110, 8),
+                    piece("LEVEL2.REL", 0x210, 8), piece("LEVEL2.REL", 0x300, 12)]
+        copies = [{"unit": "LEVEL2.REL:0x000080", "module": "LEVEL2.REL", "offset": "0x000080"},
+                  {"unit": "LEVEL1.REL:0x000100", "module": "LEVEL2.REL", "offset": "0x000110"},
+                  {"unit": "LEVEL1.REL:0x000200", "module": "LEVEL2.REL", "offset": "0x000210"}]
+        placed = rows()
+        fu.identify(placed, (), copies)
+        units = {unit["name"]: unit["placements"] for unit in fu.level_units(placed, [])}
+        self.assertEqual(units, {"func_L01_000100": 2, "func_L01_000200": 2,
+                                 "func_L02_000080": 1, "func_L02_000300": 1})
+        with self.assertRaises(ValueError):         # two copies of one unit in LEVEL2
+            fu.identify(rows(), (), copies[1:2])
+        with self.assertRaises(ValueError):         # another shape
+            fu.identify(rows(), (), [{"unit": "LEVEL1.REL:0x000100", "module": "LEVEL2.REL",
+                                      "offset": "0x000300"}])
+        with self.assertRaises(ValueError):         # no function there
+            fu.identify(rows(), (), [{"unit": "LEVEL1.REL:0x000100", "module": "LEVEL2.REL",
+                                      "offset": "0x000400"}])
+
     def test_one_source_per_function(self) -> None:
         rows = [piece("LEVEL1.REL", 0x100, 8, "A"), piece("LEVEL2.REL", 0x100, 8, "A")]
         fu.identify(rows)

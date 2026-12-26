@@ -14,7 +14,7 @@ typedef struct {
 
 extern float sqrtf(float value);
 extern float func_0017AE18(float y, float x);   /* atan2f */
-extern float func_0017A9B8(float value);   /* cosf */
+extern float cosf(float value);   /* cosf */
 
 void func_00112FA8(float fraction, Vec3 *out, const Vec3 *from, const Vec3 *to)
 {
@@ -42,7 +42,7 @@ void func_00112FA8(float fraction, Vec3 *out, const Vec3 *from, const Vec3 *to)
         float ux = nx * inv;
         float uy = ny * inv;
         float uz = nz * inv;
-        float cosine = func_0017A9B8(angle);
+        float cosine = cosf(angle);
         float sine = sqrtf(1.0f - cosine * cosine);
         float projection;
         float cx, cy, cz;

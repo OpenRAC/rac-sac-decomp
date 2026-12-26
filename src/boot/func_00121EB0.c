@@ -15,7 +15,7 @@
 
 extern void *(*D_001B67D4)(unsigned int n);
 extern unsigned int D_001B67D8;
-extern void *func_001877D8(unsigned int n);
+extern void *malloc(unsigned int n);
 
 void *func_00121EB0(unsigned int numbytes)
 {
@@ -36,7 +36,7 @@ void *func_00121EB0(unsigned int numbytes)
             goto done;
         }
     }
-    ptr = func_001877D8(size);
+    ptr = malloc(size);
     if (ptr == 0)
         return 0;
     type = 0;

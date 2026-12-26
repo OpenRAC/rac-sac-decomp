@@ -1,4 +1,4 @@
-/* func_001171A8 -- 196 bytes.
+/* __cp_pop_exception -- 196 bytes.
  *
  * A function of the boot executable at 0x001171A8; its placement is
  * listed in config/boot/bodies.tsv.
@@ -29,9 +29,9 @@ typedef struct cp_eh_info {
 extern cp_eh_info **func_001160A0(void);
 extern int func_00118BF8(void *p);
 extern void func_00117088(void *p);
-extern void func_00116F80(void) __attribute__((noreturn));
+extern void terminate__Fv(void) __attribute__((noreturn));
 
-void func_001171A8(cp_eh_info *p) {
+void __cp_pop_exception(cp_eh_info *p) {
     cp_eh_info **q = func_001160A0();
 
     p->handlers--;
@@ -47,7 +47,7 @@ void func_001171A8(cp_eh_info *p) {
         }
     }
     if (*q == 0) {
-        func_00116F80();
+        terminate__Fv();
     }
     *q = p->next;
     if (p->cleanup != 0) {

@@ -4,7 +4,33 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-26** (the gate over the whole game).
+Last update: **2026-12-26** (one link of each program).
+
+`tools/link_module.py` gives all the objects of a program to one linker run. The
+31 modules and the boot executable come out with their pinned hashes, and so
+does the disc image that carries them. A function has the address that the link
+gives to its source, and the relocations, imports and exports of the modules are
+those of the linked objects. `docs/contributing/gates.md`, section 4, has the
+run, the origin of every byte and what the gate takes from the retail.
+
+**The 15 names are clear.** Short functions with the same code had one name for
+several copies. The code of their callers shows which copy is which:
+`config/levels/unit_copies.tsv` holds 559 placements that follow from it. About
+600 old names in the callers, of the levels and of the boot executable, are now
+the name that the source defines, and 29 library functions of the boot
+executable have their real name. In every program each name has one address.
+
+The tables report 22,932/22,951 level functions (7,497,912 of 7,501,608 bytes)
+and 3,287/3,331 boot functions (630,704 of 643,888 bytes): five more functions,
+because some copies are functions of the front end alone. The percentages stay
+at 99.79%, 92.06% without the sources that use an instruction helper, and
+100.00% with the original assembly routines.
+
+**What is not done.** Better names and types for functions, data and fields; the
+sources that use an instruction helper or a statement of the original (7.73% of
+the code). The data of the game stays on the user's disc (`LEGAL.md`).
+
+Last update before: **2026-12-26** (the gate over the whole game).
 
 The sources rebuild the code of the 31 modules. Every module, and the disc image
 that carries them, has its pinned hash; `docs/contributing/gates.md`, section 4,

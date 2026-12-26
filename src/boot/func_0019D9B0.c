@@ -27,7 +27,7 @@ typedef union
 
 
 DItype
-func_0019D9B0 (DFtype a)
+__fixunsdfdi (DFtype a)
 {
   DFtype b;
   UDItype v;

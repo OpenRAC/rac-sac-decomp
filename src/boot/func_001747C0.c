@@ -23,7 +23,7 @@ extern const char D_002034C0[]; /* "FMOD_Command_SendToIOP ... (src %p dest %p *
 extern const char D_00203530[]; /* "FMOD_Command_SendToIOP : ERROR - DMA failed ..." */
 extern int func_00186368(const char *format, ...);
 extern int func_00191100(int transfer);
-extern int func_00193A50(Transfer *transfer, int count);
+extern int sceSifSetDma(Transfer *transfer, int count);
 
 int func_001747C0(void *destination, void *source, int length, int wait)
 {
@@ -46,7 +46,7 @@ int func_001747C0(void *destination, void *source, int length, int wait)
     transfer.destination = destination;
     transfer.length = length;
     transfer.mode = 0;
-    id = func_00193A50(&transfer, 1);
+    id = sceSifSetDma(&transfer, 1);
     if (!id) {
         func_00186368(D_00203530, source, destination, length);
         return 13;

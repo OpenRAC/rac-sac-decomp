@@ -1,4 +1,4 @@
-/* func_001786B0 -- 164 bytes.
+/* sceGifPkCloseGifTag -- 164 bytes.
  *
  * A function of the boot executable at 0x001786B0; its placement is
  * listed in config/boot/bodies.tsv.
@@ -23,7 +23,7 @@ static __inline__ unsigned int *Align(unsigned int *current)
     return current;
 }
 
-void func_001786B0(Packet *packet)
+void sceGifPkCloseGifTag(Packet *packet)
 {
     unsigned long long *tag = packet->gifTag;
     unsigned int *current = packet->current;

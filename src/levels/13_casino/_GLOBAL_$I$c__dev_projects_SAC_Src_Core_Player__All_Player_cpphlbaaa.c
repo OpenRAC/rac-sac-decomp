@@ -10,11 +10,11 @@
  * Ported from OpenRAC/rac5-sm-decomp src/levels/frontend/FRONTEND_000330.c.
  */
 
-extern void func_L13_178510(int a0, int a1);
+extern void func_L01_184918(int a0, int a1);
 
 void _GLOBAL_$I$c__dev_projects_SAC_Src_Core_Player__All_Player_cpphlbaaa(void) __asm__("_GLOBAL_$I$c__dev_projects_SAC_Src_Core_Player__All_Player.cpphlbaaa");
 
 void _GLOBAL_$I$c__dev_projects_SAC_Src_Core_Player__All_Player_cpphlbaaa(void)
 {
-    func_L13_178510(1, 0xFFFF);
+    func_L01_184918(1, 0xFFFF);
 }

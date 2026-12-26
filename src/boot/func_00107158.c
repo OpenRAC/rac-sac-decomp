@@ -13,12 +13,12 @@ typedef struct {
     float m[9];
 } MATRIX3;
 
-extern float func_0017AAA0(float x);
-extern float func_0017A9B8(float x);
+extern float sinf(float x);
+extern float cosf(float x);
 
 void func_00107158(MATRIX3 *out, float angle) {
-    float s = func_0017AAA0(angle);
-    float c = func_0017A9B8(angle);
+    float s = sinf(angle);
+    float c = cosf(angle);
 
     out->m[0] = c;
     out->m[1] = s;

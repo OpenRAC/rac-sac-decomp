@@ -17,7 +17,7 @@ typedef int DRAW_ColorKeyMode;
 typedef int DRAW_BloomMode;
 typedef int DRAW_BlendMode;
 
-extern int func_L13_166BF0(void *a, int b, int c, int d, int e, int f, void *g);
+extern int Line_RegisterSystem__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode14DRAW_BloomMode14DRAW_BlendModePFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_i(void *a, int b, int c, int d, int e, int f, void *g);
 extern unsigned int D_L03_00161D00;
 
 int BendyLine_RegisterSystem__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode14DRAW_BloomMode14DRAW_BlendMode(
@@ -28,6 +28,6 @@ int BendyLine_RegisterSystem__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode
     DRAW_BloomMode bloom_mode,
     DRAW_BlendMode blend_mode)
 {
-    return func_L13_166BF0(layer, param1, z_write_mode, color_key_mode,
+    return Line_RegisterSystem__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode14DRAW_BloomMode14DRAW_BlendModePFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_i(layer, param1, z_write_mode, color_key_mode,
                 bloom_mode, blend_mode, &D_L03_00161D00);
 }

@@ -47,13 +47,13 @@ extern const char D_001FB0C0[];
 extern const char D_001FB100[];
 extern const char D_001FB130[];
 
-extern int func_00196038(const char *path, int flags, ...);         /* open */
+extern int sceOpen(const char *path, int flags, ...);         /* open */
 extern int func_00100670(int fd, void *buffer, int size);           /* read */
 extern int func_001962C8(unsigned int fd);                          /* close */
 extern int func_00184670(const void *a, const void *b, unsigned int size);
 extern void *func_001848AC(void *to, int value, unsigned int size);
-extern void *func_001877D8(unsigned int size);                      /* malloc */
-extern void func_00187828(void *memory);                            /* free */
+extern void *malloc(unsigned int size);                      /* malloc */
+extern void free(void *memory);                            /* free */
 extern int func_00186368(const char *fmt, ...);                     /* printf */
 extern int func_00000000() __attribute__((weak));
 
@@ -85,7 +85,7 @@ int func_00100D08(void)
     char *end;
     int length;
 
-    fd = func_00196038(path, 1);
+    fd = sceOpen(path, 1);
     if (fd < 0) {
         func_00186368(D_001FAF90, path);
         return 0;
@@ -100,7 +100,7 @@ int func_00100D08(void)
     if (header.version != 7) {
         HEADER_ERROR(D_001FB010);
     }
-    memory = func_001877D8(header.length + 0x20103);
+    memory = malloc(header.length + 0x20103);
     wad = (WadHeader *)(((int)memory + 63) & ~63);
     end = (char *)wad + header.length + sizeof(header);
     if (wad == 0 || end == 0) {
@@ -127,7 +127,7 @@ int func_00100D08(void)
     if (length != D_0019EF20->length) {
         func_00186368(D_001FB0C0);
         if (wad != 0)
-            func_00187828(wad);
+            free(wad);
         func_00186368(D_001FB100);
         return 0;
     }

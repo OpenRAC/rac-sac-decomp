@@ -48,10 +48,10 @@ extern const char D_002045F8[]; /* "search loc lbn %d\n" */
 
 extern void *memcpy(void *to, const void *from, unsigned int size);
 extern void func_00182F50(void);
-extern int func_00183738(int mode);
+extern int sceCdSync(int mode);
 extern int func_00190D80(int semaphore);
 extern int func_00190DB0(int semaphore);
-extern void func_00193810(const char *format, ...);
+extern void scePrintf(const char *format, ...);
 extern void func_001941C0(void *address, int size);
 extern void func_00194270(int mode);
 extern int func_00194A18(RpcClient *client, unsigned int server, int mode);
@@ -67,7 +67,7 @@ int func_00183228(DiscFile *file, const char *name, int layer)
     func_00182F50();
     if (D_001CDA68 != func_00190DB0(D_001CDA68)) return 0;
     D_001CDA5C = 1;
-    if (func_00183738(1) != 0) {
+    if (sceCdSync(1) != 0) {
         func_00190D80(D_001CDA68);
         return 0;
     }
@@ -75,7 +75,7 @@ int func_00183228(DiscFile *file, const char *name, int layer)
     if (D_001CDA8C < 0) {
         for (;;) {
             if (func_00194A18(&D_0028EE00, SEARCH_SERVER, 0) < 0) {
-                if (D_001CDA50 > 0) func_00193810(D_002045A0);
+                if (D_001CDA50 > 0) scePrintf(D_002045A0);
                 for (delay = RETRY_DELAY; delay != -1; delay--) {
                 }
                 continue;
@@ -92,7 +92,7 @@ int func_00183228(DiscFile *file, const char *name, int layer)
         if ((D_0028EC80.name[i] = name[i]) == 0) break;
     }
     if (i == NAME_SIZE) D_0028EC80.name[NAME_SIZE - 1] = 0;
-    if (D_001CDA50 > 0) func_00193810(D_002045C0, D_0028EC80.name);
+    if (D_001CDA50 > 0) scePrintf(D_002045C0, D_0028EC80.name);
     D_0028EC80.layer = layer;
     D_0028EC80.result = &D_0028EC80;
     func_001941C0(&D_0028EC80, sizeof(D_0028EC80));
@@ -101,9 +101,9 @@ int func_00183228(DiscFile *file, const char *name, int layer)
         return 0;
     }
     memcpy(file, UNCACHED(&D_0028EC80.file), sizeof(DiscFile));
-    if (D_001CDA50 > 0) func_00193810(D_002045D8, file->name);
-    if (D_001CDA50 > 0) func_00193810(D_002045E8, file->size);
-    if (D_001CDA50 > 0) func_00193810(D_002045F8, file->sector);
+    if (D_001CDA50 > 0) scePrintf(D_002045D8, file->name);
+    if (D_001CDA50 > 0) scePrintf(D_002045E8, file->size);
+    if (D_001CDA50 > 0) scePrintf(D_002045F8, file->sector);
     result = *(int *)UNCACHED(&D_0028EDC0);
     func_00190D80(D_001CDA68);
     return result;

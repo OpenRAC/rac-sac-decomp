@@ -35,9 +35,9 @@ typedef struct _reent {
 } _reent;
 
 extern u8 D_00204799[];
-extern u64 func_0019E950(u64, u64);
-extern u64 func_0019E380(u64, u64);
-extern u64 func_00116F20(u64, u64);
+extern u64 __umoddi3(u64, u64);
+extern u64 __udivdi3(u64, u64);
+extern u64 __muldi3(u64, u64);
 
 u64 _strtoul_r(_reent *rptr, const s8 *nptr, s8 **endptr, s32 base)
 {

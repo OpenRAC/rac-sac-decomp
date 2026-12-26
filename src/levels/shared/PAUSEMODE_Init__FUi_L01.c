@@ -60,7 +60,7 @@ extern void HUD_ForceHideAllMainGameHuds__FUi(unsigned int reason);
 extern void HUD_UpdateMainGameHud__Fv(void);
 extern void SOUND_PauseAll__Fb(unsigned char pause);
 extern void SNDSTREAM_Pause__Fb(unsigned char pause);
-extern void func_L01_097ED0(void);
+extern void func_FE_037968(void);
 extern void func_L01_0981C8(void);
 extern void GLOBALVARS_RestoreGameToTempSettings__Fv(void);
 
@@ -90,7 +90,7 @@ void PAUSEMODE_Init__FUi(unsigned int argument)
     HUD_UpdateMainGameHud__Fv();
     SOUND_PauseAll__Fb(1);
     SNDSTREAM_Pause__Fb(1);
-    func_L01_097ED0();
+    func_FE_037968();
     func_L01_0981C8();
     GLOBALVARS_RestoreGameToTempSettings__Fv();
     g_PauseModeData.gadget = 1;

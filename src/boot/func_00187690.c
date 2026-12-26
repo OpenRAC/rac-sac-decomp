@@ -46,7 +46,7 @@ struct _reent {
 /* The current reentrancy record. The retail code reads the pointer again after the store to
  * the new block; it is declared as the member of an object for that reason. */
 extern struct { struct _reent *value; } D_001CF8E4;
-extern void *func_001877D8(unsigned int n);
+extern void *malloc(unsigned int n);
 
 int func_00187690(void (*fn)(void))
 {
@@ -55,7 +55,7 @@ int func_00187690(void (*fn)(void))
     if ((p = D_001CF8E4.value->_atexit) == 0)
         D_001CF8E4.value->_atexit = p = &D_001CF8E4.value->_atexit0;
     if (p->_ind >= 32) {
-        if ((p = func_001877D8(sizeof *p)) == 0)
+        if ((p = malloc(sizeof *p)) == 0)
             return -1;
         p->_ind = 0;
         p->_next = D_001CF8E4.value->_atexit;

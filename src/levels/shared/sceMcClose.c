@@ -7,7 +7,7 @@
  */
 
 /* sceMcClose: lombyte-upstream sdk/storage/memory_card/sce_mc_close.c.
- * Two RAC1 details do not hold here: the RPC end callback is D_FE_000D15C8
+ * Two RAC1 details do not hold here: the RPC end callback is func_FE_0D15C8
  * (not null) and the failure path returns -0x5B (not the RPC code). */
 typedef struct {
     unsigned char reserved_00[0x24];
@@ -22,7 +22,7 @@ extern int D_FE_00253880[];
 extern int PollSema(int);
 extern int SignalSema(int);
 extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
-extern void D_FE_000D15C8(void);
+extern void func_FE_0D15C8(void);
 
 int sceMcClose(int file_descriptor) {
     int rpc_result;
@@ -35,7 +35,7 @@ int sceMcClose(int file_descriptor) {
     }
     D_FE_00252340[0] = file_descriptor;
     rpc_result = sceSifCallRpc(&D_FE_002522C0, 3, 1, D_FE_00252340, 0x30, D_FE_00253880, 4,
-                               (void *)D_FE_000D15C8, 0);
+                               (void *)func_FE_0D15C8, 0);
     if (rpc_result != 0) {
         SignalSema(D_FE_0010A904[0]);
         return -0x5B;

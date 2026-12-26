@@ -7,14 +7,14 @@
  * which is kept in a callee-saved register across the first call.
  */
 
-extern int func_149098(int a, int *out);
-extern int func_1490F0(int a, float b);
+extern int func_00149098(int a, int *out);
+extern int func_001490F0(int a, float b);
 
 int func_00148DE8(int a, float b)
 {
     int local;
-    int result = func_149098(a, &local);
+    int result = func_00149098(a, &local);
 
     if (result) return result;
-    return func_1490F0(local, b);
+    return func_001490F0(local, b);
 }

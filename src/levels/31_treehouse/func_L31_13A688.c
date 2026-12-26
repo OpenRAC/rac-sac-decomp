@@ -327,7 +327,7 @@ extern Handle D_L31_00384D68[4];
 extern Handle D_L31_00384D88;
 extern OrientedState g_cutcam_endblend_context;
 extern WhipEmitterConfig D_L31_00384E00;
-extern void *func_L31_13FF90(void *);
+extern void *func_L01_1620C8(void *);
 extern Handle D_L31_00384E68;
 extern Handle D_L31_00384E70;
 extern Handle D_L31_00384E78;
@@ -563,7 +563,7 @@ void func_L31_13A688(int initialize, int priority)
             0.15f, 0.2f, 0.4f, 0.025f, 0.5f, 1.0f, -0.3f, 0.05f, 0.05f, 0.25f, 0x3366FFFF, 0x33CCFFFF,
             0x770066FF, 0x770066FF, 0x9BC3A26B, 0x97FF872F, 0, 0x5514DCB3, 3
         };
-        func_L31_13FF90(&D_L31_00384E00.unk_4C);
+        func_L01_1620C8(&D_L31_00384E00.unk_4C);
         Handle_Init(&D_L31_00384E68);
         Handle_Init(&D_L31_00384E70);
         Handle_Init(&D_L31_00384E78);
@@ -1056,7 +1056,7 @@ void func_L31_13A688(int initialize, int priority)
             0.15f, 0.2f, 0.2f, 0.025f, 0.3f, 0.3f, 0.1f, 0.1f, 0.1f, 0.05f, 0x3366FFFF, 0x33CCFFFF,
             0x770066FF, 0x770066FF, 0x36919224, 0x3F98BF1E, 0x3D34A867, 0x386106A5, 7
         };
-        func_L31_13FF90(&g_fireWhipEmitDefault.unk_4C);
+        func_L01_1620C8(&g_fireWhipEmitDefault.unk_4C);
         g_spitfireWhipInner = DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(20, 0, 0, 1, 1, 1, 0, 3, 10, 2);
         {
             Handle *element = D_L31_00388938;

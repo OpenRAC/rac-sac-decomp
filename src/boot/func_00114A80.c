@@ -89,7 +89,7 @@ extern int __fpcmp_parts_d (fp_number_type *, fp_number_type *);
 
 
 SItype
-func_00114A80 (FLO_type arg_a)
+dptoli (FLO_type arg_a)
 {
   fp_number_type a;
   SItype tmp;

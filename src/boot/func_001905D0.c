@@ -36,9 +36,9 @@ typedef union {
 #define Exp_msk1 0x100000
 #define Frac_mask 0xfffff
 
-extern _Bigint *func_0018F878(struct _reent *, int);
-extern int func_0018FC20(ULong *);
-extern int func_0018FB98(ULong);
+extern _Bigint *_Balloc(struct _reent *, int);
+extern int lo0bits(ULong *);
+extern int hi0bits(ULong);
 
 _Bigint *func_001905D0(struct _reent *ptr, double _d, int *e, int *bits)
 {
@@ -50,7 +50,7 @@ _Bigint *func_001905D0(struct _reent *ptr, double _d, int *e, int *bits)
 #define d1 word1(d)
 
     d.d = _d;
-    b = func_0018F878(ptr, 1);
+    b = _Balloc(ptr, 1);
     x = b->_x;
 
     z = d0 & Frac_mask;
@@ -58,14 +58,14 @@ _Bigint *func_001905D0(struct _reent *ptr, double _d, int *e, int *bits)
     if ((de = (int)(d0 >> Exp_shift)) != 0)
         z |= Exp_msk1;
     if ((y = d1) != 0) {
-        if ((k = func_0018FC20(&y)) != 0) {
+        if ((k = lo0bits(&y)) != 0) {
             x[0] = y | z << 32 - k;
             z >>= k;
         } else
             x[0] = y;
         i = b->_wds = (x[1] = z) ? 2 : 1;
     } else {
-        k = func_0018FC20(&z);
+        k = lo0bits(&z);
         x[0] = z;
         i = b->_wds = 1;
         k += 32;
@@ -75,7 +75,7 @@ _Bigint *func_001905D0(struct _reent *ptr, double _d, int *e, int *bits)
         *bits = P - k;
     } else {
         *e = de - Bias - (P - 1) + 1 + k;
-        *bits = 32 * i - func_0018FB98(x[i - 1]);
+        *bits = 32 * i - hi0bits(x[i - 1]);
     }
     return b;
 #undef d0

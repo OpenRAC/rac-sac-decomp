@@ -23,7 +23,7 @@ typedef union {
 
 static const float one = 1.0;
 
-extern float func_0017EB10(float x, float y);
+extern float __kernel_cosf(float x, float y);
 extern float func_0017F5B8(float x, float y, int iy);
 extern int func_0017D668(float x, float *y);
 
@@ -33,7 +33,7 @@ float cosf(float x) {
     GET_FLOAT_WORD(ix, x);
     /* |x| ~< pi/4 */
     ix &= 0x7fffffff;
-    if (ix <= 0x3f490fd8) return func_0017EB10(x, z);
+    if (ix <= 0x3f490fd8) return __kernel_cosf(x, z);
     /* cos(Inf or NaN) is NaN */
     else if (ix >= 0x7f800000)
         return x - x;
@@ -42,11 +42,11 @@ float cosf(float x) {
         n = func_0017D668(x, y);
         switch (n & 3) {
         case 0:
-            return func_0017EB10(y[0], y[1]);
+            return __kernel_cosf(y[0], y[1]);
         case 1:
             return -func_0017F5B8(y[0], y[1], 1);
         case 2:
-            return -func_0017EB10(y[0], y[1]);
+            return -__kernel_cosf(y[0], y[1]);
         default:
             return func_0017F5B8(y[0], y[1], 1);
         }

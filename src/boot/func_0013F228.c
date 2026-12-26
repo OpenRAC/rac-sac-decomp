@@ -78,8 +78,8 @@ extern int func_0015BE58(System *system, int *count);
 extern int func_0015C8C0(System *system, int index, Listener **listener);
 extern int func_0015BF38(System *system, float *doppler, float *distance, float *rolloff);
 extern float func_0017AC18(float value);   /* arc cosine */
-extern float func_0017B708(float value);   /* square root */
-#define sqrtf func_0017B708
+extern float sqrtf(float value);   /* square root */
+#define sqrtf sqrtf
 
 static __inline__ float Clamp(float d) { if (d < -1.0f) d = -1.0f; else if (d > 1.0f) d = 1.0f; return d; }
 int func_0013F228(Channel *self, int elapsed)

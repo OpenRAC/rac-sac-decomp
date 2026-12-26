@@ -4,7 +4,7 @@
  * listed in config/boot/bodies.tsv.
  *
  * Converts a string to a float: converts it to a double with func_001895C8 and
- * rounds the result to single precision with func_00114C20. It follows the
+ * rounds the result to single precision with dptofp. It follows the
  * float wrapper of newlib libc/stdlib/strtod.c, by David M. Gay, whose notice is
  * below.
  */
@@ -29,9 +29,9 @@
  ***************************************************************/
 
 extern double func_001895C8(const char *str, char **endptr);
-extern float func_00114C20(double value);
+extern float dptofp(double value);
 
 float func_001895F8(const char *str, char **endptr)
 {
-    return func_00114C20(func_001895C8(str, endptr));
+    return dptofp(func_001895C8(str, endptr));
 }

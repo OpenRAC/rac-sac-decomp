@@ -12,7 +12,7 @@
 
 extern signed char D_001CDA08[14];
 extern const char D_002044F8[];
-extern int func_00196038(const char *path, int flags, ...);
+extern int sceOpen(const char *path, int flags, ...);
 extern int func_00196680(int fd, void *buffer, int size);
 extern int func_001962C8(int fd);
 
@@ -20,7 +20,7 @@ signed char *func_00182530(void)
 {
     signed char *identifier = D_001CDA08;
     if (identifier[0] == 0) {
-        int fd = func_00196038(D_002044F8, 1);
+        int fd = sceOpen(D_002044F8, 1);
         if (fd >= 0) {
             func_00196680(fd, identifier, 14);
             func_001962C8(fd);

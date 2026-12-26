@@ -6,9 +6,9 @@
  * Forwards to the boot routine at 0x001420F0.
  */
 
-int func_1420F0(int, int, int, int);
+int func_001420F0(int, int, int, int);
 
 int func_00144E08(int a, int b)
 {
-    return func_1420F0(a, b, 1, 0);
+    return func_001420F0(a, b, 1, 0);
 }

@@ -35,7 +35,7 @@ typedef union {
 #define Exp_1 ((u32)0x3ff00000L)
 #define Ebits 11
 
-extern s32 func_0018FB98(u32);
+extern s32 hi0bits(u32);
 
 double _b2d(_Bigint *a, s32 *e)
 {
@@ -46,7 +46,7 @@ double _b2d(_Bigint *a, s32 *e)
     xa0 = a->_x;
     xa = xa0 + a->_wds;
     y = *--xa;
-    k = func_0018FB98(y);
+    k = hi0bits(y);
     *e = 32 - k;
     if (k < Ebits) {
         word0(d) = Exp_1 | y >> (Ebits - k);

@@ -10,11 +10,11 @@
  * Ported from OpenRAC/rac5-sm-decomp src/levels/frontend/FRONTEND_000330.c.
  */
 
-extern void func_L28_156C48(int a0, int a1);
+extern void func_FE_064FA8(int a0, int a1);
 
 void _GLOBAL_$I$c__dev_projects_SAC_Src_Shared__All_Shared_cppyebaaa(void) __asm__("_GLOBAL_$I$c__dev_projects_SAC_Src_Shared__All_Shared.cppyebaaa");
 
 void _GLOBAL_$I$c__dev_projects_SAC_Src_Shared__All_Shared_cppyebaaa(void)
 {
-    func_L28_156C48(1, 0xFFFF);
+    func_FE_064FA8(1, 0xFFFF);
 }

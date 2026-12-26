@@ -87,18 +87,18 @@ extern unsigned char D_001AAE18[1][4];
 extern void *D_00206100;
 extern void func_00102D78(ScreenPoint *out, Matrix *matrix, Vector *point);
 extern void func_001011F8(void);
-extern void func_00177990(void *channel, unsigned int address);
+extern void sceDmaSend(void *channel, unsigned int address);
 extern void func_00178518(Packet *packet, void *buffer);
 extern void func_00178528(Packet *packet);
-extern unsigned int *func_00178538(Packet *packet);
+extern unsigned int *sceGifPkTerminate(Packet *packet);
 extern unsigned int func_00178590(Packet *packet);
-extern void func_00178620(Packet *packet, unsigned int code0, unsigned int code1, unsigned int option);
+extern void sceGifPkEnd(Packet *packet, unsigned int code0, unsigned int code1, unsigned int option);
 extern void func_00190FE0(int mode);
-extern void func_001785A8(Packet *packet, unsigned int code0, unsigned int code1, unsigned int option);
-extern void func_00178698(Packet *packet, u128 tag);
-extern void func_001786B0(Packet *packet);
-extern void func_00178758(Packet *packet, unsigned long data);
-extern void func_00178780(Packet *packet, unsigned int address, unsigned long data);
+extern void sceGifPkCnt(Packet *packet, unsigned int code0, unsigned int code1, unsigned int option);
+extern void sceGifPkOpenGifTag(Packet *packet, u128 tag);
+extern void sceGifPkCloseGifTag(Packet *packet);
+extern void sceGifPkAddGsData(Packet *packet, unsigned long data);
+extern void sceGifPkAddGsAD(Packet *packet, unsigned int address, unsigned long data);
 extern void func_001790F0(Matrix *out, Matrix *a, Matrix *b);
 extern void func_00179998(Matrix *out);
 extern void func_00179A68(Matrix *out, Matrix *in, float angle);
@@ -112,33 +112,33 @@ static __inline__ void EeBreak(void)
 
 static __inline__ void AddTexture(Packet *packet, TexturePoint *texture)
 {
-    func_00178758(packet, texture->s | ((unsigned long)texture->t << 32));
+    sceGifPkAddGsData(packet, texture->s | ((unsigned long)texture->t << 32));
 }
 
 static __inline__ void AddPlace(Packet *packet, ScreenPoint *out)
 {
-    func_00178758(packet, out->x | ((long)out->y << 16) | ((long)out->z << 32));
+    sceGifPkAddGsData(packet, out->x | ((long)out->y << 16) | ((long)out->z << 32));
 }
 
 static __inline__ void AddPoint(Packet *packet, ScreenPoint *out, Matrix *matrix, unsigned int index)
 {
     AddTexture(packet, &D_001AADD0[index]);
-    func_00178758(packet, 2);
+    sceGifPkAddGsData(packet, 2);
     func_00102D78(out, matrix, &D_001AAD90[index]);
     AddPlace(packet, out);
 }
 
 static __inline__ void AddTextureState(Packet *packet, Texture *texture)
 {
-    func_00178758(packet, 1);
-    func_00178758(packet, 0x3F);
-    func_00178758(packet, texture->tex0);
-    func_00178758(packet, 6);
-    func_00178758(packet, texture->tex1);
-    func_00178758(packet, 0x14);
-    func_00178758(packet, texture->clamp);
-    func_00178758(packet, 8);
-    func_00178758(packet, texture->alpha);
+    sceGifPkAddGsData(packet, 1);
+    sceGifPkAddGsData(packet, 0x3F);
+    sceGifPkAddGsData(packet, texture->tex0);
+    sceGifPkAddGsData(packet, 6);
+    sceGifPkAddGsData(packet, texture->tex1);
+    sceGifPkAddGsData(packet, 0x14);
+    sceGifPkAddGsData(packet, texture->clamp);
+    sceGifPkAddGsData(packet, 8);
+    sceGifPkAddGsData(packet, texture->alpha);
 }
 
 void func_00102F60(Scene *self)
@@ -167,21 +167,21 @@ void func_00102F60(Scene *self)
     func_001790F0(&all, &self->camera, &turned);
     func_00178518(&packet, buffer);
     func_00178528(&packet);
-    func_001785A8(&packet, 0, 0, 0);
+    sceGifPkCnt(&packet, 0, 0, 0);
     tag.word[0] = 0x1000000000008000UL;
     tag.word[1] = 14;
-    func_00178698(&packet, tag.all);
+    sceGifPkOpenGifTag(&packet, tag.all);
     AddTextureState(&packet, &D_001AA290);
-    func_00178758(&packet, 0x34);
-    func_00178758(&packet, 1);
-    func_00178758(&packet, 0x1A);
-    func_00178758(&packet, 0x30000);
-    func_00178758(&packet, 0x47);
-    func_00178780(&packet, 8, 0);
-    func_00178758(&packet, 0x14);
-    func_00178758(&packet, 0);
-    func_00178758(&packet, D_001AAE10);
-    func_00178758(&packet, 1);
+    sceGifPkAddGsData(&packet, 0x34);
+    sceGifPkAddGsData(&packet, 1);
+    sceGifPkAddGsData(&packet, 0x1A);
+    sceGifPkAddGsData(&packet, 0x30000);
+    sceGifPkAddGsData(&packet, 0x47);
+    sceGifPkAddGsAD(&packet, 8, 0);
+    sceGifPkAddGsData(&packet, 0x14);
+    sceGifPkAddGsData(&packet, 0);
+    sceGifPkAddGsData(&packet, D_001AAE10);
+    sceGifPkAddGsData(&packet, 1);
     i = 0;
     /* Nothing was put into the packet, although there is a texture. */
     if (packet.current == packet.base && (float)D_001AA290.width > 0.0f) {
@@ -198,20 +198,20 @@ void func_00102F60(Scene *self)
 
             AddPoint(&packet, &point, matrix, D_001AAE18[i][j]);
             if (j < 2) {
-                func_00178758(out, 0xD);
+                sceGifPkAddGsData(out, 0xD);
             } else {
-                func_00178758(out, 5);
+                sceGifPkAddGsData(out, 5);
             }
         }
     }
 
-    func_00178758(&packet, 0x70000);
-    func_00178758(&packet, 0x47);
-    func_001786B0(&packet);
-    func_00178620(&packet, 0, 0, 0);
-    func_00178538(&packet);
+    sceGifPkAddGsData(&packet, 0x70000);
+    sceGifPkAddGsData(&packet, 0x47);
+    sceGifPkCloseGifTag(&packet);
+    sceGifPkEnd(&packet, 0, 0, 0);
+    sceGifPkTerminate(&packet);
     if (func_00178590(&packet) >= 64) EeBreak();
     func_00190FE0(0);
-    func_00177990(D_00206100, (unsigned int)packet.base & 0x0FFFFFFF);
+    sceDmaSend(D_00206100, (unsigned int)packet.base & 0x0FFFFFFF);
     func_001011F8();
 }

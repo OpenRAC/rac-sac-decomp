@@ -1,4 +1,4 @@
-/* func_00178698 -- 24 bytes.
+/* sceGifPkOpenGifTag -- 24 bytes.
  *
  * A function of the boot executable at 0x00178698; its placement is
  * listed in config/boot/bodies.tsv.
@@ -16,7 +16,7 @@ typedef struct {
     u128 *gifTag;             /* 0x0C */
 } Packet;
 
-void func_00178698(Packet *packet, u128 tag)
+void sceGifPkOpenGifTag(Packet *packet, u128 tag)
 {
     packet->gifTag = packet->current;
     *packet->current++ = tag;

@@ -26,7 +26,7 @@ extern char D_00204730[];
 extern Type1 D_0028EE50;
 extern int D_0028EE90;
 extern int D_001CF4C0[];
-extern int func_00193810();
+extern int scePrintf();
 extern int func_00182F50();
 extern int func_00190DB0();
 extern int func_00190D80();
@@ -36,7 +36,7 @@ extern int func_0019A4F0();
 extern int func_0019A540();
 extern s32 func_00194A18(void *, s32, s32);
 extern s32 func_00194BF8();
-extern int func_00183D38();
+extern int sceCdDiskReady_old();
 
 int sceCdDiskReady(int arg0)
 {
@@ -46,7 +46,7 @@ int sceCdDiskReady(int arg0)
     int k;
 
     if (D_001CDA50 > 0) {
-        func_00193810(D_00204730);
+        scePrintf(D_00204730);
     }
     func_00182F50();
     if (D_001CDA70 != func_00190DB0(D_001CDA70)) {
@@ -59,7 +59,7 @@ int sceCdDiskReady(int arg0)
     L1:
         if (func_00194A18(&D_0028EE50, 0x8000059C, 0) < 0) {
             if (D_001CDA50 > 0) {
-                func_00193810(D_002046F8);
+                scePrintf(D_002046F8);
             }
             j = 0x100000;
             while (j--) {
@@ -72,7 +72,7 @@ int sceCdDiskReady(int arg0)
         }
         if (i > 16) {
             func_00190D80(D_001CDA70);
-            return func_00183D38(arg0);
+            return sceCdDiskReady_old(arg0);
         }
         k = i + 1;
         j = 0x100000;
@@ -93,7 +93,7 @@ int sceCdDiskReady(int arg0)
         return arg0 != 8 ? 6 : -1;
     }
     if (D_001CDA50 > 0) {
-        func_00193810(D_00204718);
+        scePrintf(D_00204718);
     }
     r = *(int *)((u32)D_001CF4C0 | 0x20000000);
     func_00190D80(D_001CDA70);

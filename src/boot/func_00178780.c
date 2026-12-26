@@ -1,4 +1,4 @@
-/* func_00178780 -- 36 bytes.
+/* sceGifPkAddGsAD -- 36 bytes.
  *
  * A function of the boot executable at 0x00178780; its placement is
  * listed in config/boot/bodies.tsv.
@@ -14,7 +14,7 @@ typedef struct {
     unsigned long long *gifTag;     /* 0x0C */
 } Packet;
 
-void func_00178780(Packet *packet, unsigned int address, unsigned long long data)
+void sceGifPkAddGsAD(Packet *packet, unsigned int address, unsigned long long data)
 {
     unsigned long long *current = packet->current;
 

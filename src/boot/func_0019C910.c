@@ -4,7 +4,7 @@
  * listed in config/boot/bodies.tsv.
  *
  * Hands an id and an option byte, sign extended to a word, to the debugger
- * interface call as request -7. func_0019C7F0 builds the same block for
+ * interface call as request -7. sceDeci2ReqSend builds the same block for
  * request 3.
  */
 

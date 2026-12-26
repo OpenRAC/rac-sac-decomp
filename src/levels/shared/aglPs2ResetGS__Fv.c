@@ -25,7 +25,7 @@ extern int sceGsGetGParam(void);
 extern void sceGsSyncVCallback(void *cb);
 extern void aglPs2ClearVRAM__FRC7ApeRGBA(const void *color);
 extern void aglPs2InitGsRegisters__Fv(void);
-extern char D_FE_000818D8[];
+extern char func_FE_0818D8[];
 extern unsigned char _12ApeRGBAConst$BLACK[];
 
 void aglPs2ResetGS__Fv(void)
@@ -39,7 +39,7 @@ void aglPs2ResetGS__Fv(void)
     ((short *)sceGsGetGParam())[0] = 1;
     ((short *)sceGsGetGParam())[1] = gplatformGlobals.mode.u16;
     ((short *)sceGsGetGParam())[2] = 0;
-    sceGsSyncVCallback(D_FE_000818D8);
+    sceGsSyncVCallback(func_FE_0818D8);
     aglPs2ClearVRAM__FRC7ApeRGBA(_12ApeRGBAConst$BLACK);
     aglPs2InitGsRegisters__Fv();
 }

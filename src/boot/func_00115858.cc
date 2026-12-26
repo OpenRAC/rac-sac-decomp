@@ -7,10 +7,10 @@
  * Ported from OpenRAC/rac5-sm-decomp, src/levels/shared/__builtin_delete.cc.
  */
 
-extern "C" void func_00187828(void *block);
+extern "C" void free(void *block);
 
 extern "C" void func_00115858(void *block) throw()
 {
     if (block)
-        func_00187828(block);
+        free(block);
 }

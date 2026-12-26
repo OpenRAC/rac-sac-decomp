@@ -7,9 +7,9 @@
  * UPDATE_SetGameMode switch).
  */
 
-extern void func_L01_025E60(int mode, void *arg);
+extern void UPDATE_SetGameMode__F14GAME_MODE_LISTUi(int mode, void *arg);
 
 void LEVEL_RequestRestart__Fv(void)
 {
-    func_L01_025E60(8, (void *)0);
+    UPDATE_SetGameMode__F14GAME_MODE_LISTUi(8, (void *)0);
 }

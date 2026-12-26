@@ -1,4 +1,4 @@
-/* func_001785A8 -- 116 bytes.
+/* sceGifPkCnt -- 116 bytes.
  *
  * A function of the boot executable at 0x001785A8; its placement is
  * listed in config/boot/bodies.tsv.
@@ -13,11 +13,11 @@ typedef struct {
     unsigned int *tag;        /* 0x08 */
 } Packet;
 
-extern unsigned int *func_00178538(Packet *packet);
+extern unsigned int *sceGifPkTerminate(Packet *packet);
 
-void func_001785A8(Packet *packet, unsigned int word0, unsigned int word1, unsigned int flags)
+void sceGifPkCnt(Packet *packet, unsigned int word0, unsigned int word1, unsigned int flags)
 {
-    packet->tag = func_00178538(packet);
+    packet->tag = sceGifPkTerminate(packet);
     *packet->current++ = flags | 0x10000000;
     *packet->current++ = 0;
     *packet->current++ = word0;

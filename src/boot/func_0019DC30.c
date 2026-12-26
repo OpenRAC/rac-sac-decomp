@@ -1,4 +1,4 @@
-/* func_0019DC30 -- 224 bytes.
+/* __floatdisf -- 224 bytes.
  *
  * A function of the boot executable at 0x0019DC30; its placement is
  * listed in config/boot/bodies.tsv.
@@ -40,7 +40,7 @@ typedef union
 #define REP_BIT ((USItype) 1 << (DI_SIZE - DF_SIZE))
 
 SFtype
-func_0019DC30 (DItype u)
+__floatdisf (DItype u)
 {
   DFtype f;
 

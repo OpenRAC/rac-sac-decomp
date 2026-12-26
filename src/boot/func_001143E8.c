@@ -104,7 +104,7 @@ extern void unpack_d(FLO_union_type *, fp_number_type *);
 extern fp_number_type *_fpadd_parts(fp_number_type *, fp_number_type *, fp_number_type *);
 
 /* sub (dpsub) */
-FLO_type func_001143E8 (FLO_type arg_a, FLO_type arg_b)
+FLO_type dpsub (FLO_type arg_a, FLO_type arg_b)
 {
   fp_number_type a;
   fp_number_type b;

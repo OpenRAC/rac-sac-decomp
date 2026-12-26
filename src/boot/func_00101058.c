@@ -32,8 +32,8 @@ extern void sceGifPkCloseGifTag(GifPacket *packet);
 extern void sceGifPkEnd(GifPacket *packet, int a, int b, int c);
 extern unsigned int sceGifPkTerminate(GifPacket *packet);
 extern void func_00190FE0(int mode);
-extern void *func_00177660(unsigned int channel);
-extern void func_00177990(void *channel, int address);
+extern void *sceDmaGetChan(unsigned int channel);
+extern void sceDmaSend(void *channel, int address);
 extern void func_001011F8(void);
 
 #define ADD_REGISTER(packet, address, data) \
@@ -65,6 +65,6 @@ void func_00101058(void)
     sceGifPkEnd(&packet, 0, 0, 0);
     sceGifPkTerminate(&packet);
     func_00190FE0(0);
-    func_00177990(func_00177660(2), packet.base & 0x0FFFFFFF);
+    sceDmaSend(sceDmaGetChan(2), packet.base & 0x0FFFFFFF);
     func_001011F8();
 }

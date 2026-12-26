@@ -23,8 +23,8 @@ typedef struct mc {
     struct mc *bk;
 } *mchunkptr;
 
-extern void func_00187BB0(s32);
-extern void func_00187C10(s32);
+extern void __malloc_lock(s32);
+extern void __malloc_unlock(s32);
 extern void *func_0018C860(s32 reent_ptr, u32 bytes);
 extern void func_0018CF90(s32 reent_ptr, void *mem);
 extern void *func_00184704(void *destination, const void *source, unsigned int size);
@@ -101,7 +101,7 @@ void *func_0018D3F8(s32 reent_ptr, void *oldmem, u32 bytes)
         return func_0018C860(reent_ptr, bytes);
     }
 
-    func_00187BB0(reent_ptr);
+    __malloc_lock(reent_ptr);
 
     newp = oldp = mem2chunk(oldmem);
     newsize = oldsize = chunksize(oldp);
@@ -117,7 +117,7 @@ void *func_0018D3F8(s32 reent_ptr, void *oldmem, u32 bytes)
                     top = chunk_at_offset(oldp, nb);
                     set_head(top, (newsize - nb) | PREV_INUSE);
                     set_head_size(oldp, nb);
-                    func_00187C10(reent_ptr);
+                    __malloc_unlock(reent_ptr);
                     return chunk2mem(oldp);
                 }
             } else if (nextsize + newsize >= nb) {
@@ -144,7 +144,7 @@ void *func_0018D3F8(s32 reent_ptr, void *oldmem, u32 bytes)
                         top = chunk_at_offset(newp, nb);
                         set_head(top, (newsize - nb) | PREV_INUSE);
                         set_head_size(newp, nb);
-                        func_00187C10(reent_ptr);
+                        __malloc_unlock(reent_ptr);
                         return newmem;
                     }
                 } else if (nextsize + prevsize + newsize >= nb) {
@@ -169,7 +169,7 @@ void *func_0018D3F8(s32 reent_ptr, void *oldmem, u32 bytes)
 
         newmem = func_0018C860(reent_ptr, bytes);
         if (newmem == 0) {
-            func_00187C10(reent_ptr);
+            __malloc_unlock(reent_ptr);
             return 0;
         }
         newp = mem2chunk(newmem);
@@ -180,7 +180,7 @@ void *func_0018D3F8(s32 reent_ptr, void *oldmem, u32 bytes)
         }
         MALLOC_COPY(newmem, oldmem, oldsize - SIZE_SZ);
         func_0018CF90(reent_ptr, oldmem);
-        func_00187C10(reent_ptr);
+        __malloc_unlock(reent_ptr);
         return newmem;
     }
 
@@ -196,6 +196,6 @@ split:
         set_head_size(newp, newsize);
         set_inuse_bit_at_offset(newp, newsize);
     }
-    func_00187C10(reent_ptr);
+    __malloc_unlock(reent_ptr);
     return chunk2mem(newp);
 }

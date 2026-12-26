@@ -24,8 +24,8 @@ typedef struct mc {
     struct mc *bk;
 } *mchunkptr;
 
-extern void func_00187BB0(s32);
-extern void func_00187C10(s32);
+extern void __malloc_lock(s32);
+extern void __malloc_unlock(s32);
 extern void func_0018C5F8(s32 reent_ptr, u32 size);
 extern mchunkptr D_001CFC88[];
 
@@ -113,7 +113,7 @@ void *func_0018C860(s32 reent_ptr, u32 bytes)
     mchunkptr q;
     u32 nb = request2size(bytes);
 
-    func_00187BB0(reent_ptr);
+    __malloc_lock(reent_ptr);
 
     if (nb < 504) {
         idx = smallbin_index(nb);
@@ -123,7 +123,7 @@ void *func_0018C860(s32 reent_ptr, u32 bytes)
             victim_size = chunksize(victim);
             unlink(victim, bck, fwd);
             set_inuse_bit_at_offset(victim, victim_size);
-            func_00187C10(reent_ptr);
+            __malloc_unlock(reent_ptr);
             return (char *)victim + 8;
         }
         idx += 2;
@@ -139,7 +139,7 @@ void *func_0018C860(s32 reent_ptr, u32 bytes)
             } else if (remainder_size >= 0) {
                 unlink(victim, bck, fwd);
                 set_inuse_bit_at_offset(victim, victim_size);
-                func_00187C10(reent_ptr);
+                __malloc_unlock(reent_ptr);
                 return (char *)victim + 8;
             }
         }
@@ -155,13 +155,13 @@ void *func_0018C860(s32 reent_ptr, u32 bytes)
             link_last_remainder(remainder);
             set_head(remainder, remainder_size | 1);
             set_foot(remainder, remainder_size);
-            func_00187C10(reent_ptr);
+            __malloc_unlock(reent_ptr);
             return (char *)victim + 8;
         }
         clear_last_remainder;
         if (remainder_size >= 0) {
             set_inuse_bit_at_offset(victim, victim_size);
-            func_00187C10(reent_ptr);
+            __malloc_unlock(reent_ptr);
             return (char *)victim + 8;
         }
         frontlink(victim, victim_size, remainder_index, bck, fwd);
@@ -190,12 +190,12 @@ void *func_0018C860(s32 reent_ptr, u32 bytes)
                         link_last_remainder(remainder);
                         set_head(remainder, remainder_size | 1);
                         set_foot(remainder, remainder_size);
-                        func_00187C10(reent_ptr);
+                        __malloc_unlock(reent_ptr);
                         return (char *)victim + 8;
                     } else if (remainder_size >= 0) {
                         set_inuse_bit_at_offset(victim, victim_size);
                         unlink(victim, bck, fwd);
-                        func_00187C10(reent_ptr);
+                        __malloc_unlock(reent_ptr);
                         return (char *)victim + 8;
                     }
                 }
@@ -228,7 +228,7 @@ void *func_0018C860(s32 reent_ptr, u32 bytes)
         func_0018C5F8(reent_ptr, nb);
         remainder_size = size_difference(chunksize(top), nb);
         if (chunksize(top) < nb || remainder_size < MINSIZE) {
-            func_00187C10(reent_ptr);
+            __malloc_unlock(reent_ptr);
             return 0;
         }
     }
@@ -236,6 +236,6 @@ void *func_0018C860(s32 reent_ptr, u32 bytes)
     set_head(victim, nb | 1);
     top = chunk_at_offset(victim, nb);
     set_head(top, remainder_size | 1);
-    func_00187C10(reent_ptr);
+    __malloc_unlock(reent_ptr);
     return (char *)victim + 8;
 }

@@ -45,12 +45,12 @@ extern void func_001790F0(MATRIX4 *out, MATRIX4 *a, MATRIX4 *b);
 extern void func_00102C90(Screen *self, MATRIX4 *out, float fov, float aspect, float near_z, float far_z);
 extern void func_00102AE0(Screen *self, MATRIX4 *out, Rect *rect, float near_z, float far_z);
 extern void func_00102B90(Screen *self, MATRIX4 *out, int unused, float near_z, float far_z, float scale);
-extern float func_0017AB90(float x);
+extern float tanf(float x);
 
 /* The scale of the clipping matrix. */
 static __inline__ float Scale(const Screen *self)
 {
-    return (float)self->width * 0.5f / func_0017AB90(self->fov * 0.5f);
+    return (float)self->width * 0.5f / tanf(self->fov * 0.5f);
 }
 
 void func_00102DB8(Screen *self)

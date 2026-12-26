@@ -7,12 +7,12 @@
  */
 
 extern int D_002886B0;
-extern void func_00113E80(void);
+extern void __do_global_ctors(void);
 
 void __main(void) {
     if (!D_002886B0) {
         D_002886B0 = 1;
-        func_00113E80();
+        __do_global_ctors();
     }
 }
 

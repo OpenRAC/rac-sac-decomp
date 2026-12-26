@@ -28,7 +28,7 @@ typedef struct DoubleBuffer {
 } DoubleBuffer;
 
 extern void func_00176FA8(DisplayEnv *display);
-extern int func_00177420(unsigned long long *env);
+extern int sceGsPutDrawEnv(unsigned long long *env);
 
 int func_001769E8(DoubleBuffer *buffer, int index)
 {
@@ -37,8 +37,8 @@ int func_001769E8(DoubleBuffer *buffer, int index)
 
     func_00176FA8(&buffer->display[half]);
     if (half)
-        result = func_00177420(buffer->draw1.tag);
+        result = sceGsPutDrawEnv(buffer->draw1.tag);
     else
-        result = func_00177420(buffer->draw0.tag);
+        result = sceGsPutDrawEnv(buffer->draw0.tag);
     return result;
 }

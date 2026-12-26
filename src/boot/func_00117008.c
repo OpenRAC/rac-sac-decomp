@@ -4,13 +4,13 @@
  * listed in config/boot/bodies.tsv.
  */
 
-int *func_1160A0(void);
+int *func_001160A0(void);
 
 int func_00117008(void)
 {
     int *slot;
 
-    slot = func_1160A0();
+    slot = func_001160A0();
 
     return *slot;
 }

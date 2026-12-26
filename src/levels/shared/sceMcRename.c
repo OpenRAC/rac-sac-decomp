@@ -31,7 +31,7 @@ extern int SignalSema(int);
 extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
 extern char *strncpy(char *, const char *, unsigned int);
 extern int FlushCache(int);
-extern void D_FE_000D15C8(void);
+extern void func_FE_0D15C8(void);
 
 int sceMcRename(int port, int slot, char *name1, char *name2) {
     MemoryCardRenameParam *request;
@@ -57,7 +57,7 @@ int sceMcRename(int port, int slot, char *name1, char *name2) {
     request->unk10 = D_FE_00252320 - 0x20;
     FlushCache(0);
     rpc_result = sceSifCallRpc(&D_FE_002522C0, 0xE, 1, request, 0x414, D_FE_00253880, 4,
-                               (void *)D_FE_000D15C8, 0);
+                               (void *)func_FE_0D15C8, 0);
     if (rpc_result != 0) {
         SignalSema(D_FE_0010A904[0]);
         return -0x5B;

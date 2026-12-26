@@ -36,7 +36,7 @@ extern int func_00125E48(void);
 extern int func_00126808(struct RadSoundCallback *callback);
 extern void func_00193E70(int i);
 extern int func_00199880(int, int, int, int *);
-extern int func_00199A88(int id);
+extern int sceSifUnloadModule(int id);
 
 int func_00125A38(void)
 {
@@ -53,7 +53,7 @@ int func_00125A38(void)
         while (D_00288C48[1].next != &D_00288C88[1])
             func_00126808(D_00288C48[1].next);
         func_00199880(D_00288B90, 0, 0, &result);
-        func_00199A88(D_00288B90);
+        sceSifUnloadModule(D_00288B90);
         func_00193E70(D_00288BA0);
         if (D_00288D08[0]) {
             func_00121F68(D_00288D08[0]);

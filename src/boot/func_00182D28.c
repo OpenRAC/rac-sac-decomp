@@ -22,7 +22,7 @@ extern volatile int D_0028EC14;
 extern const char D_00204518[];
 extern int func_00190BA0(void);
 extern int func_00190DA0(int semaphore);
-extern int func_00193810(const char *format, ...);
+extern int scePrintf(const char *format, ...);
 
 /* Sets the global pointer, which C cannot name. */
 static __inline__ void EeSetGp(void *p)
@@ -53,7 +53,7 @@ void func_00182D28(void)
             func_00190BA0();
         }
         if (D_001CDA50 > 0) {
-            func_00193810(D_00204518, D_0028EC00, D_001CDAA4);
+            scePrintf(D_00204518, D_0028EC00, D_001CDAA4);
         }
         callback = D_0028EC00;
         if (callback && D_001CDAA4) {

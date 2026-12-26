@@ -10,11 +10,11 @@
  * Ported from OpenRAC/rac5-sm-decomp src/levels/frontend/FRONTEND_000330.c.
  */
 
-extern void func_L01_0060D8(int a0, int a1);
+extern void func_FE_0060D8(int a0, int a1);
 
 void _GLOBAL_$I$c__dev_projects_Kraze_TnT_Engine_Components__All_Ape_Components_cpppHaaaa(void) __asm__("_GLOBAL_$I$c__dev_projects_Kraze_TnT_Engine_Components__All_Ape_Components.cpppHaaaa");
 
 void _GLOBAL_$I$c__dev_projects_Kraze_TnT_Engine_Components__All_Ape_Components_cpppHaaaa(void)
 {
-    func_L01_0060D8(1, 0xFFFF);
+    func_FE_0060D8(1, 0xFFFF);
 }

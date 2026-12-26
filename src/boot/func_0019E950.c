@@ -1,4 +1,4 @@
-/* func_0019E950 -- 1344 bytes.
+/* __umoddi3 -- 1344 bytes.
  *
  * A function of the boot executable at 0x0019E950; its placement is
  * listed in config/boot/bodies.tsv.
@@ -559,7 +559,7 @@ __udivmoddi4 (UDItype n, UDItype d, UDItype *rp)
 #ifdef L_umoddi3
 UDItype __udivmoddi4 ();
 UDItype
-func_0019E950 (UDItype u, UDItype v)
+__umoddi3 (UDItype u, UDItype v)
 {
   UDItype w;
 

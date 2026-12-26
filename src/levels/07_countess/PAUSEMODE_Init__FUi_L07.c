@@ -60,8 +60,8 @@ extern void HUD_ForceHideAllMainGameHuds__FUi(unsigned int reason);
 extern void HUD_UpdateMainGameHud__Fv(void);
 extern void SOUND_PauseAll__Fb(unsigned char pause);
 extern void SNDSTREAM_Pause__Fb(unsigned char pause);
-extern void func_L07_097E78(void);
-extern void func_L07_098170(void);
+extern void func_FE_037968(void);
+extern void func_L01_0981C8(void);
 extern void GLOBALVARS_RestoreGameToTempSettings__Fv(void);
 extern void AnimeWoosh_BackupDrawMobys__Fv(void);
 extern void AnimeWoosh_ClearDrawMobies__Fv(void);
@@ -92,8 +92,8 @@ void PAUSEMODE_Init__FUi(unsigned int argument)
     HUD_UpdateMainGameHud__Fv();
     SOUND_PauseAll__Fb(1);
     SNDSTREAM_Pause__Fb(1);
-    func_L07_097E78();
-    func_L07_098170();
+    func_FE_037968();
+    func_L01_0981C8();
     GLOBALVARS_RestoreGameToTempSettings__Fv();
     g_PauseModeData.gadget = 1;
     if (g_pActivePlayer != 0) {

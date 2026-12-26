@@ -29,8 +29,8 @@ typedef struct ConfigValues {
 extern const ConfigValues *HenchbotShared_GetChargeRunNavParams__Fv(void);
 extern const ConfigValues *HenchbotShared_GetWalkNavParams__Fv(void);
 extern int SIG_CalcCaseInsensitiveSignature__FPCc(const char *text);
-extern void *func_L15_14FBF0(void *self);
-extern void *func_L15_14FC18(Handle *self);
+extern void *func_L01_1620C8(void *self);
+extern void *func_L01_1620F0(Handle *self);
 
 typedef union Vec3f {
     struct {
@@ -576,7 +576,7 @@ void func_L15_14A3B0(int initialize, int priority)
             .unk_2C = 0x33CCFFFF, .unk_30 = 0x770066FF, .unk_34 = 0x770066FF, .unk_38 = 0x9BC3A26B,
             .unk_3C = 0x97FF872F, .unk_44 = 0x5514DCB3, .unk_48 = 3
         };
-        func_L15_14FBF0(&D_L15_00397578.unk_4C);
+        func_L01_1620C8(&D_L15_00397578.unk_4C);
         Handle_Init(&D_L15_003975E0);
         Handle_Init(&D_L15_003975E8);
         Handle_Init(&D_L15_003975F0);
@@ -1161,8 +1161,8 @@ void func_L15_14A3B0(int initialize, int priority)
                 object.unk_20 = 16424;
                 object.unk_2C = 8.0f;
                 object.unk_30 = 20.0f;
-                func_L15_14FC18(&object.unk_44);
-                func_L15_14FC18(&object.unk_54);
+                func_L01_1620F0(&object.unk_44);
+                func_L01_1620F0(&object.unk_54);
                 object.unk_74 = 31;
                 object.unk_80 = 92;
                 object.unk_84 = DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(25, -1, 0, 0, 0, 1, 0, 5, 10, 2);
@@ -1216,7 +1216,7 @@ void func_L15_14A3B0(int initialize, int priority)
             .unk_2C = 0x33CCFFFF, .unk_30 = 0x770066FF, .unk_34 = 0x770066FF, .unk_38 = 0x36919224,
             .unk_3C = 0x3F98BF1E, .unk_40 = 0x3D34A867, .unk_44 = 0x386106A5, .unk_48 = 7
         };
-        func_L15_14FBF0(&g_fireWhipEmitDefault.unk_4C);
+        func_L01_1620C8(&g_fireWhipEmitDefault.unk_4C);
         g_spitfireWhipInner = DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(20, 0, 0, 1, 1, 1, 0, 3, 10, 2);
         {
             Handle *element = D_L15_0039B318;

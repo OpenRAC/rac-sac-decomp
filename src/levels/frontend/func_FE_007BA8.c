@@ -6,9 +6,9 @@
  * Unnamed thunk: calls the shared helper with the argument pair (0x10, 0).
  */
 
-extern void func_FE_007810(int a, int b);
+extern void UPDATE_SetGameMode__F14GAME_MODE_LISTUi(int a, int b);
 
 void func_FE_007BA8(void)
 {
-    func_FE_007810(0x10, 0);
+    UPDATE_SetGameMode__F14GAME_MODE_LISTUi(0x10, 0);
 }

@@ -21,8 +21,8 @@ typedef s32 __Long;
 typedef u32 __ULong;
 #define Storeinc(a,b,c) (((u16 *)a)[1] = (u16)b, ((u16 *)a)[0] = (u16)c, a++)
 #define Sign_Extend(a,b)
-extern _Bigint *func_0018F878(struct _reent *, s32);
-extern s32 Dcmp(_Bigint *, _Bigint *);
+extern _Bigint *_Balloc(struct _reent *, s32);
+extern s32 __mcmp(_Bigint *, _Bigint *);
 
 _Bigint *
 func_001901E0(struct _reent *ptr, _Bigint *a, _Bigint *b)
@@ -33,9 +33,9 @@ func_001901E0(struct _reent *ptr, _Bigint *a, _Bigint *b)
     __ULong *xa, *xae, *xb, *xbe, *xc;
     __Long z;
 
-    i = Dcmp(a, b);
+    i = __mcmp(a, b);
     if (!i) {
-        c = func_0018F878(ptr, 0);
+        c = _Balloc(ptr, 0);
         c->_wds = 1;
         c->_x[0] = 0;
         return c;
@@ -48,7 +48,7 @@ func_001901E0(struct _reent *ptr, _Bigint *a, _Bigint *b)
     } else {
         i = 0;
     }
-    c = func_0018F878(ptr, a->_k);
+    c = _Balloc(ptr, a->_k);
     c->_sign = i;
     wa = a->_wds;
     xa = a->_x;

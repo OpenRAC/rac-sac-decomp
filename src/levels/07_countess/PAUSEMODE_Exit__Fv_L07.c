@@ -25,8 +25,8 @@ extern int D_L07_0024C69C;
 
 extern void SCRNQUICKSEL_RefreshNoQuickSelect__FUi(unsigned int mode);
 extern void WEAPON_SetNextWeapon__FP6PLAYERUi(struct PLAYER *player, unsigned int weapon);
-extern void func_L07_097F30(void);
-extern void func_L07_097E78(void);
+extern void func_L01_097F88(void);
+extern void func_FE_037968(void);
 extern void SOUND_PauseAll__Fb(int flag);
 extern void SNDSTREAM_Pause__Fb(int flag);
 extern void PAUSEMODE_UndoControlContextChackery__Fv(void);
@@ -40,8 +40,8 @@ void PAUSEMODE_Exit__Fv(void)
         SCRNQUICKSEL_RefreshNoQuickSelect__FUi(0x14);
     }
     WEAPON_SetNextWeapon__FP6PLAYERUi(g_pActivePlayer, g_GameToPauseData);
-    func_L07_097F30();
-    func_L07_097E78();
+    func_L01_097F88();
+    func_FE_037968();
     SOUND_PauseAll__Fb(0);
     SNDSTREAM_Pause__Fb(0);
     D_L07_0024C69C = 0;

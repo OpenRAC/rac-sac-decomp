@@ -8,15 +8,15 @@
 
 /* newlib malloc: lock, func_0018C860 on the impure reent, unlock. Retail . */
 extern void *D_001CF8E4;
-extern void func_00187BB0(void *reent);
-extern void func_00187C10(void *reent);
+extern void __malloc_lock(void *reent);
+extern void __malloc_unlock(void *reent);
 extern void *func_0018C860(void *reent, unsigned int n);
 
 void *malloc(unsigned int n)
 {
     void *r;
-    func_00187BB0(D_001CF8E4);
+    __malloc_lock(D_001CF8E4);
     r = func_0018C860(D_001CF8E4, n);
-    func_00187C10(D_001CF8E4);
+    __malloc_unlock(D_001CF8E4);
     return r;
 }

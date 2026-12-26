@@ -14,7 +14,7 @@ typedef struct VEC3 {
 
 extern float sqrtf(float x);
 extern float func_0017AE18(float y, float x);   /* atan2f */
-extern float func_0017A9B8(float x);   /* cosf */
+extern float cosf(float x);   /* cosf */
 
 void func_00112C38(VEC3 *out, const VEC3 *in, float t)
 {
@@ -43,7 +43,7 @@ void func_00112C38(VEC3 *out, const VEC3 *in, float t)
     inv = 1.0f / length;
     sideZ = z * inv;
     sideX = x * inv;
-    c = func_0017A9B8(angle);
+    c = cosf(angle);
     s = sqrtf(1.0f - c * c);
     if (angle < 0.0f) {
         s = -s;

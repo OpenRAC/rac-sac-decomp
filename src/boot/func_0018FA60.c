@@ -22,8 +22,8 @@ typedef struct _Bigint {
   unsigned int _x[1];
 } Bigint;
 
-extern Bigint *func_0018F878 (struct _reent *, int);
-extern Bigint *func_0018F958 (struct _reent *, Bigint *, int, int);
+extern Bigint *_Balloc (struct _reent *, int);
+extern Bigint *_multadd (struct _reent *, Bigint *, int, int);
 
 Bigint *
 func_0018FA60 (struct _reent *ptr, const char *s, int nd0, int nd, unsigned int y)
@@ -35,7 +35,7 @@ func_0018FA60 (struct _reent *ptr, const char *s, int nd0, int nd, unsigned int 
   x = (nd + 8) / 9;
   for (k = 0, y9 = 1; x > y9; y9 <<= 1, k++)
     ;
-  b = func_0018F878 (ptr, k);
+  b = _Balloc (ptr, k);
   b->_x[0] = y;
   b->_wds = 1;
   i = 9;
@@ -43,14 +43,14 @@ func_0018FA60 (struct _reent *ptr, const char *s, int nd0, int nd, unsigned int 
     {
       s += 9;
       do
-	b = func_0018F958 (ptr, b, 10, *s++ - '0');
+	b = _multadd (ptr, b, 10, *s++ - '0');
       while (++i < nd0);
       s++;
     }
   else
     s += 10;
   for (; i < nd; i++)
-    b = func_0018F958 (ptr, b, 10, *s++ - '0');
+    b = _multadd (ptr, b, 10, *s++ - '0');
   return b;
 }
 

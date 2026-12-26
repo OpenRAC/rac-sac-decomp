@@ -28,7 +28,7 @@ extern void *func_001006F8(const char *path);
 extern int func_001042D0(int level);
 extern int func_00175D60(struct snDllModule *module, int *pointers);
 extern int func_00186368(const char *format, ...);
-extern void *func_001877D8(unsigned int size);
+extern void *malloc(unsigned int size);
 
 void func_001043C0(void *arg)
 {
@@ -40,7 +40,7 @@ void func_001043C0(void *arg)
         do {
             if (D_001AAE58 == 0) {
                 D_001AAE64 = 0x01FFB000 - (int)D_00297ACC;
-                while ((D_001AAE58 = func_001877D8(D_001AAE64)) == 0)
+                while ((D_001AAE58 = malloc(D_001AAE64)) == 0)
                     D_001AAE64 -= 1024;
                 func_00186368(D_001FB6F8, D_001AAE64);
             }

@@ -13,12 +13,12 @@ struct BootState
     int f64;
 };
 
-extern void func_115858(struct BootState *self, int flag);
+extern void func_00115858(struct BootState *self, int flag);
 
 void func_00103598(struct BootState *self, int flag)
 {
     self->f64 = (int)(long)&g_boot_001FFB570;
     if (flag & 1) {
-        func_115858(self, flag & 1);
+        func_00115858(self, flag & 1);
     }
 }

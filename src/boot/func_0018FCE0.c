@@ -9,7 +9,7 @@
 /* Adapted from public Newlib 1.9.0 mprec.c; retail RAC5 ABI and
  * placement measured independently. Source: https://github.com/mirror/newlib-cygwin/blob/039e8a3c16964d02838b204b72bfdd4b7529107c/newlib/libc/stdlib/mprec.c */
 /* newlib _i2b, (56 bytes):
- * b = func_0018F878(ptr, 1); b->_x[0] = x; b->_wds = 1; return b;
+ * b = _Balloc(ptr, 1); b->_x[0] = x; b->_wds = 1; return b;
  */
 struct _reent;
 struct _Bigint {
@@ -21,10 +21,10 @@ struct _Bigint {
     unsigned int _x[1];
 };
 
-extern struct _Bigint *func_0018F878(struct _reent *ptr, int k);
+extern struct _Bigint *_Balloc(struct _reent *ptr, int k);
 
 struct _Bigint *_i2b(struct _reent *ptr, int x) {
-    struct _Bigint *b = func_0018F878(ptr, 1);
+    struct _Bigint *b = _Balloc(ptr, 1);
     b->_x[0] = x;
     b->_wds = 1;
     return b;

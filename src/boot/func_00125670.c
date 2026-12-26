@@ -80,10 +80,10 @@ extern unsigned char D_00288AD0[];
 extern void *func_00121EB0(unsigned int);
 extern void func_00121F68(void *);
 extern void func_00191658(void *, void *);
-extern int func_00193A50(void *, int);
+extern int sceSifSetDma(void *, int);
 extern int func_00191100(int);
 extern void func_00193B10(void);
-extern int func_00193DC8(int, int);
+extern int sceSifSetCmdBuffer(int, int);
 extern void func_00193DF8(int, void *, void *);
 extern int func_00199C48(int, int, int);
 extern int func_0019A4F0(void);
@@ -167,7 +167,7 @@ int func_00125670(unsigned int buffers, int command, unsigned int iop_memory, un
         dma.addr = D_00288F80;
         dma.size = 7176;
         dma.mode = 0;
-        id = func_00193A50(&dma, 1);
+        id = sceSifSetDma(&dma, 1);
         if (id == 0)
             goto release;
         D_00288BA8 = 0;
@@ -189,7 +189,7 @@ int func_00125670(unsigned int buffers, int command, unsigned int iop_memory, un
             D_00288B9C = 1;
             func_00193B10();
             old = func_0019A4F0();
-            func_00193DC8((int)D_00288AD0, 16);
+            sceSifSetCmdBuffer((int)D_00288AD0, 16);
             D_00288BA0 = 11;
         } else {
             D_00288B9C = 0;

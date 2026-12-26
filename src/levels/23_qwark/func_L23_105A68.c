@@ -15,7 +15,7 @@ extern int DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode1
 extern void EffectsManager_AddEffectType__FP10EffectType(EffectType *type);
 extern const char _vt$10EffectType[];
 extern int SIG_CalcCaseInsensitiveSignature__FPCc(const char *text);
-extern void *func_L23_1067A0(Handle *self);
+extern void *func_L01_1620F0(Handle *self);
 
 typedef struct Config1A0 {
     int unk_00;
@@ -286,10 +286,10 @@ void func_L23_105A68(int initialize, int priority)
                     .unk_00 = 2.0f, .unk_04 = 50.0f, .unk_08 = 1.0f, .unk_0C = 4, .unk_10 = 7.6f, .unk_14 = 4,
                     .unk_18 = 1, .unk_1C = 1, .unk_20 = 16488, .unk_28 = 1, .unk_2C = 15.0f, .unk_30 = 40.0f
                 };
-                func_L23_1067A0(&object.unk_44);
+                func_L01_1620F0(&object.unk_44);
                 object.unk_4C = 0x8D506644;
                 object.unk_50 = 0x3A3DADA1;
-                func_L23_1067A0(&object.unk_54);
+                func_L01_1620F0(&object.unk_54);
                 object.unk_74 = 54;
                 object.unk_80 = 19;
                 object.unk_84 = DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(25, -1, 0, 0, 0, 1, 0, 3, 10, 0);
@@ -328,8 +328,8 @@ void func_L23_105A68(int initialize, int priority)
                     .unk_00 = 2.0f, .unk_04 = 50.0f, .unk_08 = 1.0f, .unk_0C = 4, .unk_10 = 7.6f, .unk_14 = 4,
                     .unk_18 = 1, .unk_1C = 1, .unk_20 = 16488, .unk_28 = 1, .unk_2C = 20.0f, .unk_30 = 40.0f
                 };
-                func_L23_1067A0(&object.unk_44);
-                func_L23_1067A0(&object.unk_54);
+                func_L01_1620F0(&object.unk_44);
+                func_L01_1620F0(&object.unk_54);
                 object.unk_74 = 52;
                 object.unk_80 = 259;
                 object.unk_84 = DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(25, -1, 0, 0, 0, 1, 0, 3, 10, 0);

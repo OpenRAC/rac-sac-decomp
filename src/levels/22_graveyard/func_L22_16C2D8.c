@@ -21,7 +21,7 @@ extern void EffectsManager_AddEffectType__FP10EffectType(EffectType *type);
 extern const char _vt$10EffectType[];
 extern void Create__12ApeArrayBaseUiP12ApeAllocatorb(ApeArrayBase *self, unsigned int count, void *allocator, int flag);
 extern int SIG_CalcCaseInsensitiveSignature__FPCc(const char *text);
-extern void *func_L22_173088(void *self);
+extern void *func_L01_1620C8(void *self);
 
 typedef struct Block18 {
     int unk_00[6];
@@ -757,7 +757,7 @@ void func_L22_16C2D8(int initialize, int priority)
             .unk_28 = 0x3366FFFF, .unk_2C = 0x33CCFFFF, .unk_30 = 0x770066FF, .unk_34 = 0x770066FF,
             .unk_38 = 0x9BC3A26B, .unk_3C = 0x97FF872F, .unk_44 = 0x5514DCB3, .unk_48 = 3
         };
-        func_L22_173088(&D_L22_003BEE28.unk_4C);
+        func_L01_1620C8(&D_L22_003BEE28.unk_4C);
         Handle_Init(&D_L22_003BEE90);
         Handle_Init(&D_L22_003BEE98);
         Handle_Init(&D_L22_003BEEA0);
@@ -1357,7 +1357,7 @@ void func_L22_16C2D8(int initialize, int priority)
             .unk_38 = 0x36919224, .unk_3C = 0x3F98BF1E, .unk_40 = 0x3D34A867, .unk_44 = 0x386106A5,
             .unk_48 = 7
         };
-        func_L22_173088(&g_fireWhipEmitDefault.unk_4C);
+        func_L01_1620C8(&g_fireWhipEmitDefault.unk_4C);
         g_spitfireWhipInner = DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(20, 0, 0, 1, 1, 1, 0, 3, 10, 2);
         Handle_Init(&D_L22_003C2B28);
         Handle_Init(&D_L22_003C2B30);

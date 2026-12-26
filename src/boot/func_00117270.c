@@ -1,4 +1,4 @@
-/* func_00117270 -- 48 bytes.
+/* __uncatch_exception -- 48 bytes.
  *
  * A function of the boot executable at 0x00117270; its placement is
  * listed in config/boot/bodies.tsv.
@@ -13,11 +13,11 @@ struct cp_eh_info {
 };
 
 extern struct cp_eh_info **func_001160A0(void);
-extern void func_00116F80(void) __attribute__((noreturn));
+extern void terminate__Fv(void) __attribute__((noreturn));
 
-void func_00117270(void) {
+void __uncatch_exception(void) {
     struct cp_eh_info *info = *func_001160A0();
     if (info == 0)
-        func_00116F80();
+        terminate__Fv();
     info->handler_active = 0;
 }

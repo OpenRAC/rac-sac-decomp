@@ -3,25 +3,25 @@
  * A function of the boot executable at 0x0013B2C8; its placement is
  * listed in config/boot/bodies.tsv.
  *
- * Same shape as func_0013B240: when the call to func_143A10 returns an error
+ * Same shape as func_0013B240: when the call to func_00143A10 returns an error
  * code, the caller's second argument is cleared if non-null and the code is
- * returned; otherwise func_144158 is called with the local value and that
+ * returned; otherwise func_00144158 is called with the local value and that
  * argument, and its result is returned.
  */
 
-extern int func_143A10(unsigned int packed, int *out);
-extern int func_144158(int value, float *out);
+extern int func_00143A10(unsigned int packed, int *out);
+extern int func_00144158(int value, float *out);
 
 int func_0013B2C8(unsigned int packed, float *a1)
 {
     int local;
     int result;
 
-    result = func_143A10(packed, &local);
+    result = func_00143A10(packed, &local);
     if (result) {
         if (a1)
             *a1 = 0;
         return result;
     }
-    return func_144158(local, a1);
+    return func_00144158(local, a1);
 }

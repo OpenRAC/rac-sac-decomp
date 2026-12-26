@@ -12,7 +12,7 @@
 typedef struct SifServer SifServer;
 typedef struct SifQueue SifQueue;
 
-extern SifServer *func_001950C8(SifQueue *queue);
+extern SifServer *sceSifGetNextRequest(SifQueue *queue);
 extern void func_00195120(SifServer *server);
 extern int func_00190C80(void);
 
@@ -21,7 +21,7 @@ void func_001952E8(SifQueue *queue)
     SifServer *server;
 
     for (;;) {
-        while ((server = func_001950C8(queue)) != 0)
+        while ((server = sceSifGetNextRequest(queue)) != 0)
             func_00195120(server);
         func_00190C80();
     }

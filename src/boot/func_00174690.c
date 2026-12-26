@@ -21,7 +21,7 @@ extern int func_00190C50(void);
 extern int func_00190C60(int thread, ThreadStatus *status);
 extern void func_00190FE0(int mode);
 extern void func_00193B10(void);
-extern void *func_00193DC8(void *buffer, int size);
+extern void *sceSifSetCmdBuffer(void *buffer, int size);
 extern int func_0019A4F0(void);
 extern int func_0019A540(void);
 
@@ -35,9 +35,9 @@ int func_00174690(int size, int initialize)
     }
     func_00190FE0(0);
     func_0019A4F0();
-    previous = func_00193DC8(D_0028ABE0, size);
+    previous = sceSifSetCmdBuffer(D_0028ABE0, size);
     if (previous) {
-        func_00193DC8(previous, size);
+        sceSifSetCmdBuffer(previous, size);
     }
     func_0019A540();
     func_00190C60(func_00190C50(), &status);

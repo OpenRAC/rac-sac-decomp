@@ -22,7 +22,7 @@ typedef union {
     } while (0)
 
 extern float func_0017F5B8(float x, float y, int iy);
-extern float func_0017EB10(float x, float y);
+extern float __kernel_cosf(float x, float y);
 extern int func_0017D668(float x, float *y);
 
 float sinf(float x) {
@@ -42,11 +42,11 @@ float sinf(float x) {
         case 0:
             return func_0017F5B8(y[0], y[1], 1);
         case 1:
-            return func_0017EB10(y[0], y[1]);
+            return __kernel_cosf(y[0], y[1]);
         case 2:
             return -func_0017F5B8(y[0], y[1], 1);
         default:
-            return -func_0017EB10(y[0], y[1]);
+            return -__kernel_cosf(y[0], y[1]);
         }
     }
 }

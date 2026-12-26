@@ -6,9 +6,9 @@
  * Ported from OpenRAC/rac5-sm-decomp src/levels/frontend/FRONTEND_0036D8.c.
  */
 
-void func_FE_08EDA0(void);
+void _$_14ApeAnimChannel(void);
 
 void _$_20ApeAnimChannelMatrix(void)
 {
-    func_FE_08EDA0();
+    _$_14ApeAnimChannel();
 }

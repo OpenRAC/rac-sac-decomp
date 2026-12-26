@@ -26,7 +26,7 @@ extern void func_00182F50(void);
 extern int func_001837D8(int mode);
 extern int func_00190D80(int semaphore);
 extern int func_00190DB0(int semaphore);
-extern int func_00193810(const char *format, ...);
+extern int scePrintf(const char *format, ...);
 extern void func_00194270(int mode);
 extern int func_00194A18(RpcClient *client, unsigned int server, int mode);
 
@@ -37,7 +37,7 @@ int func_00183848(int command)
     func_00182F50();
     if (D_001CDA6C != func_00190DB0(D_001CDA6C)) {
         if (D_001CDA50 > 0) {
-            func_00193810(D_00204670, command, D_001CDA58);
+            scePrintf(D_00204670, command, D_001CDA58);
         }
         return 0;
     }
@@ -53,7 +53,7 @@ int func_00183848(int command)
     for (;;) {
         if (func_00194A18(&D_001CF5C0, 0x80000593, 0) < 0) {
             if (D_001CDA50 > 0) {
-                func_00193810(D_00204698);
+                scePrintf(D_00204698);
             }
             for (spin = 0x100000; spin != -1; spin--) {
             }

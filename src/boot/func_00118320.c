@@ -18,7 +18,7 @@ typedef struct frame_info {
 } frame_info;
 
 extern frame_info *D_00288700;
-extern void func_00187828(void *p);
+extern void free(void *p);
 extern void func_00187680(void) __attribute__((noreturn));
 
 void *func_00118320(void *begin) {
@@ -30,7 +30,7 @@ void *func_00118320(void *begin) {
         if (ob->begin == begin) {
             *p = ob->next;
             if (ob->buffer_owner != 0) {
-                func_00187828(ob->buffer);
+                free(ob->buffer);
             }
             return ob;
         }

@@ -27,7 +27,7 @@ extern void PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_U
     int (*update)(void *data, int count, const PAR_Group *group, const PAR_UpdateAndTesselateContext *context),
     int size, int first, int vertices, void (*init)(PAR_Group *group));
 extern int PAR_RegisterSystem__FPC10PAR_System(const PAR_System *system);
-extern int D_L04_00157100(void *data, int count, const PAR_Group *group, const PAR_UpdateAndTesselateContext *context);
+extern int func_L04_157100(void *data, int count, const PAR_Group *group, const PAR_UpdateAndTesselateContext *context);
 
 int DistortPulse_Register__FUiPC18DistortPulseConfig(unsigned int material, const DistortPulseConfig *config)
 {
@@ -36,6 +36,6 @@ int DistortPulse_Register__FUiPC18DistortPulseConfig(unsigned int material, cons
     material = DRAW_SetMaterialVertFormat__FUi15DRAW_VertFormat(material, 6);
     material = DRAW_SetMaterialPrimType__FUi13DRAW_PrimType(material, 1);
     PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(
-        &system, material, D_L04_00157100, 0x50, 0, config->segments + 2, 0);
+        &system, material, func_L04_157100, 0x50, 0, config->segments + 2, 0);
     return PAR_RegisterSystem__FPC10PAR_System(&system);
 }

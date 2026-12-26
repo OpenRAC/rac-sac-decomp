@@ -5,7 +5,7 @@
  * Adapted from rac-sac-decomp src/levels/shared/VEC_ConstructRotAxisMat4__FP7MATRIX4ffff.c.
  */
 
-extern float func_0017A9B8(float x);   /* cosf */
+extern float cosf(float x);   /* cosf */
 extern float sqrtf(float x);
 
 typedef struct MATRIX4 {
@@ -21,7 +21,7 @@ void func_00106BD8(MATRIX4 *out, float x, float y, float z, float angle)
     float tx, ty, tz;
     float xy, xz, yz;
 
-    c = func_0017A9B8(angle);
+    c = cosf(angle);
     s = sqrtf(1.0f - c * c);
     if (angle < 0.0f) {
         s = -s;

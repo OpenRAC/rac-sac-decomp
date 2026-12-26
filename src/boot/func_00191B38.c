@@ -42,8 +42,8 @@ extern u8 D_0020E0F0[];
 extern char D_00205558[];
 extern int func_00190D60();
 extern int func_00190D70();
-extern int func_00190B60();
-extern int func_00191EA0();
+extern int CreateThread();
+extern int StartThread();
 extern int func_00190C50();
 extern int func_00190BF0();
 extern void func_00191A60();
@@ -69,14 +69,14 @@ int func_00191B38(void)
     tp.f10 = D_0020E0F0;
     tp.f14 = 0;
     tp.f20 = (u32)D_00205558;
-    D_001D0110 = func_00190B60(&tp);
+    D_001D0110 = CreateThread(&tp);
     if (D_001D0110 < 0) {
         func_00190D70(D_0028F450);
         return -1;
     }
     D_0028F458[0] = 0;
     D_0028F458[1] = 0;
-    func_00191EA0(D_001D0110, D_0028F458);
+    StartThread(D_001D0110, D_0028F458);
     func_00190BF0(func_00190C50(), 1);
     return D_001D0110;
 }

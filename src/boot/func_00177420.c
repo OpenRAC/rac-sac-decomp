@@ -20,7 +20,7 @@ typedef void VOID;
 #define NULL ((void *)0)
 
 extern u8 D_00203838[];
-extern s32 func_00193810();
+extern s32 scePrintf();
 s32 sceGsPutDrawEnv(u64 *env) {
     u32 count;
     u32 tag;
@@ -29,7 +29,7 @@ s32 sceGsPutDrawEnv(u64 *env) {
     count = 0;
     while (*(volatile u32 *)0x1000A000 & 0x100) {
         if (count++ > 0x1000000) {
-            func_00193810(D_00203838);
+            scePrintf(D_00203838);
             return -1;
         }
     }

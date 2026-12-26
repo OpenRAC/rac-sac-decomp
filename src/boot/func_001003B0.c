@@ -30,7 +30,7 @@ extern int D_0019EF1C;
 extern Sound D_002223C0;
 extern const char D_001FAC00[];
 
-extern void func_00113F30(void);
+extern void __main(void);
 extern int func_00175CE0(int *result);
 extern int func_00186368(const char *format, ...);
 extern int func_00100A58(void);
@@ -49,7 +49,7 @@ extern void func_00113C28(void **system, void **memory);
 
 int func_001003B0(int argc, char **argv)
 {
-    func_00113F30();
+    __main();
     if (func_00175CE0(0) != 0)
         func_00186368(D_001FAC00);
     func_00100A58();

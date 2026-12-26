@@ -88,7 +88,7 @@ iszero ( fp_number_type *  x)
   return x->class == CLASS_ZERO;
 }
 
-void func_00114D88 (FLO_union_type *, fp_number_type *);
+void __unpack_f (FLO_union_type *, fp_number_type *);
 extern FLO_type __pack_f ( fp_number_type * );
 extern DFtype __make_dp (fp_class_type, unsigned int, int, UDItype frac);
 
@@ -98,7 +98,7 @@ fptoui (FLO_type arg_a)
 {
   fp_number_type a;
 
-  func_00114D88 ((FLO_union_type *) & arg_a, &a);
+  __unpack_f ((FLO_union_type *) & arg_a, &a);
   if (iszero (&a))
     return 0;
   if (isnan (&a))

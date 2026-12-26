@@ -30,7 +30,7 @@ extern int D_FE_0010A900;
 extern MemoryCardDirParam D_FE_00252370;
 extern char D_FE_00252880[];
 extern int D_FE_00253880[];
-extern char D_FE_000D21F8[];
+extern char func_FE_0D21F8[];
 
 extern int PollSema(int);
 extern int SignalSema(int);
@@ -61,7 +61,7 @@ int sceMcChdir(int port, int slot, char *path, int cbarg)
     request->name[0x3FF] = 0;
     sceSifWriteBackDCache(D_FE_00252880, 0x400);
     rpc_result = sceSifCallRpc(&D_FE_002522C0, 0xC, 1, request, 0x414, D_FE_00253880, 4,
-                               D_FE_000D21F8, (void *)cbarg);
+                               func_FE_0D21F8, (void *)cbarg);
     if (rpc_result != 0) {
         SignalSema(D_FE_0010A904[0]);
         return -0x5B;

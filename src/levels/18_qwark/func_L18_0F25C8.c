@@ -1,4 +1,4 @@
-/* func_L18_167598 -- 8 bytes.
+/* func_L18_0F25C8 -- 8 bytes.
  *
  * One source for every placement of this function in the level modules;
  * the placements are listed in config/levels/bodies.tsv.
@@ -9,7 +9,7 @@
  * src/levels/01_pokitaru/LEVEL_01_0270C0.c.
  */
 
-int func_L18_167598(void)
+int func_L18_0F25C8(void)
 {
     return 0;
 }

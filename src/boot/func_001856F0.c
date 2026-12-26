@@ -55,7 +55,7 @@ typedef struct Stream {
 extern int func_00186848(void *cookie, char *dest, int size);
 extern int func_001868B0(void *cookie, const char *src, int size);
 extern long func_00186930(void *cookie, long offset, int mode);
-extern int func_00186998(void *cookie);
+extern int __sclose(void *cookie);
 
 void func_001856F0(Stream *stream, int flags, int file, struct _reent *owner) {
     stream->owner = owner;
@@ -64,7 +64,7 @@ void func_001856F0(Stream *stream, int flags, int file, struct _reent *owner) {
     stream->read = func_00186848;
     stream->write = func_001868B0;
     stream->seek = func_00186930;
-    stream->close = func_00186998;
+    stream->close = __sclose;
     stream->read_count = 0;
     stream->write_count = 0;
     stream->buffer = 0;

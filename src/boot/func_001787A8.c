@@ -29,10 +29,10 @@ typedef union Tag {
 
 extern const TagWords D_002038F8;
 
-extern void func_001785A8(Packet *packet, unsigned int opt1, unsigned int opt2, unsigned int flag);
-extern void func_00178698(Packet *packet, u128 tag);
-extern void func_001786B0(Packet *packet);
-extern void func_00178780(Packet *packet, unsigned int address, unsigned long data);
+extern void sceGifPkCnt(Packet *packet, unsigned int opt1, unsigned int opt2, unsigned int flag);
+extern void sceGifPkOpenGifTag(Packet *packet, u128 tag);
+extern void sceGifPkCloseGifTag(Packet *packet);
+extern void sceGifPkAddGsAD(Packet *packet, unsigned int address, unsigned long data);
 extern void func_00178FC0(Packet *packet, unsigned int *address, unsigned int count, unsigned int opt1,
                           unsigned int opt2, unsigned int flag);
 extern unsigned int *func_00179058(Packet *packet, unsigned int count);
@@ -45,17 +45,17 @@ void func_001787A8(Packet *packet, unsigned short bp, unsigned char psm, unsigne
     unsigned int count;
 
     tag.words = D_002038F8;
-    func_001785A8(packet, 0, 0, 0);
-    func_00178698(packet, tag.all);
-    func_00178780(packet, 0x50, ((unsigned long) bp << 32) | ((unsigned long) bw << 48) | ((unsigned long) psm << 56));
-    func_00178780(packet, 0x51, ((unsigned long) x << 32) | ((unsigned long) y << 48));
-    func_00178780(packet, 0x52, (unsigned long) w | ((unsigned long) h << 32));
-    func_00178780(packet, 0x53, 0);
-    func_001786B0(packet);
+    sceGifPkCnt(packet, 0, 0, 0);
+    sceGifPkOpenGifTag(packet, tag.all);
+    sceGifPkAddGsAD(packet, 0x50, ((unsigned long) bp << 32) | ((unsigned long) bw << 48) | ((unsigned long) psm << 56));
+    sceGifPkAddGsAD(packet, 0x51, ((unsigned long) x << 32) | ((unsigned long) y << 48));
+    sceGifPkAddGsAD(packet, 0x52, (unsigned long) w | ((unsigned long) h << 32));
+    sceGifPkAddGsAD(packet, 0x53, 0);
+    sceGifPkCloseGifTag(packet);
 
     while (size != 0) {
         count = size > 0x7FFF ? 0x7FFF : size;
-        func_001785A8(packet, 0, 0, 0);
+        sceGifPkCnt(packet, 0, 0, 0);
         imageTag = (unsigned long *) func_00179058(packet, 4);
         imageTag[0] = count | (count == size ? 0x0800000000008000UL : 0x0800000000000000UL);
         imageTag[1] = 0;

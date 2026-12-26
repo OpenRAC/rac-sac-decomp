@@ -9,7 +9,7 @@
 /* sceSifRebootIop .. (272 bytes).
  *
  * Retail (SCUS_976.15) disassembly b03/disasm/sceSifRebootIop.txt:
- * length check (len + 11 > 80 -> func_00193810(fmt, img); return 0),
+ * length check (len + 11 > 80 -> scePrintf(fmt, img); return 0),
  * func_00194270(0), func_00194410, prefix+image concat into param[80],
  * then func_0019A210(param, 0).
  * Source: lombyte-upstream src/sdk/rpc/sce_sif_reboot_iop.c, adapted to the
@@ -19,7 +19,7 @@
  */
 extern char D_00205B00[];
 extern char D_00205B10[];
-extern int func_00193810(const char *, ...);
+extern int scePrintf(const char *, ...);
 extern void func_00194270(unsigned int);
 extern void func_00194410(void);
 extern int func_0019A210(const char *, int);
@@ -35,7 +35,7 @@ int sceSifRebootIop(const char *img) {
         p++;
     }
     if ((unsigned int)(p + 11 - img) > 80) {
-        func_00193810(D_00205B10, img);
+        scePrintf(D_00205B10, img);
         return 0;
     }
     func_00194270(0);

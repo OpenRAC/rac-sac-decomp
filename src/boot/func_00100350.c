@@ -25,7 +25,7 @@ struct BootRequest
 };
 
 extern int g_boot_00206300;
-extern int func_190D60(struct BootRequest *request);
+extern int func_00190D60(struct BootRequest *request);
 
 int func_00100350(void)
 {
@@ -34,7 +34,7 @@ int func_00100350(void)
 
     request.f08 = 1;
     request.f04 = 1;
-    result = func_190D60(&request);
+    result = func_00190D60(&request);
     g_boot_00206300 = result;
     return result;
 }

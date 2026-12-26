@@ -38,7 +38,7 @@ typedef struct __sFILE {
 } FILE;
 
 extern void func_00185AD0(void *, const void *, size_t);
-extern int func_001864A0(FILE *);
+extern int __srefill(FILE *);
 
 size_t
 func_00185B00 (void *buf, size_t size, size_t count, FILE *fp)
@@ -58,10 +58,10 @@ func_00185B00 (void *buf, size_t size, size_t count, FILE *fp)
     {
       (void) func_00185AD0 ((void *) p, (void *) fp->_p, (size_t) r);
       fp->_p += r;
-      /* fp->_r = 0 ... done in func_001864A0 */
+      /* fp->_r = 0 ... done in __srefill */
       p += r;
       resid -= r;
-      if (func_001864A0 (fp))
+      if (__srefill (fp))
 	{
 	  /* no more input: return partial result */
 	  return (total - resid) / size;

@@ -4,10 +4,10 @@
  */
 
 extern int g_00288FE0;
-extern int D_0012AA50;
+extern int func_0012AA50;
 
 int *func_0012A8F8(int value)
 {
     g_00288FE0 = value;
-    return &D_0012AA50;
+    return &func_0012AA50;
 }

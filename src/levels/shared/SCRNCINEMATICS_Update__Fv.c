@@ -28,7 +28,7 @@ struct Ent16 {
 
 extern char D_L01_003A9850[];
 extern struct Ent16 D_L01_00265478[];
-extern char D_L01_000A6EA8[];
+extern char func_L01_0A6EA8[];
 
 extern unsigned int CONTROLLER_GetButtonsPressedWithAnalog__FUi(unsigned int mask);
 extern struct Item *PAUSEMENU_GetCurrentItemNode__FP10tPAUSEMENU(void *menu);
@@ -66,7 +66,7 @@ void SCRNCINEMATICS_Update__Fv(void)
     } else if (pad & 0x80) {
         if (ent != 0) {
             HUDSOUND_Play__F9eHUDSOUND(1);
-            VID_MovieRequest__FUiUibPFPv_vPviT2(ent->w4, ent->w8, 0, (MovieCompletion)D_L01_000A6EA8, 0, -1, 0);
+            VID_MovieRequest__FUiUibPFPv_vPviT2(ent->w4, ent->w8, 0, (MovieCompletion)func_L01_0A6EA8, 0, -1, 0);
         } else {
             HUDSOUND_Play__F9eHUDSOUND(0xC);
         }

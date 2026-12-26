@@ -9,7 +9,7 @@ typedef struct MATRIX3 {
     float m[9];
 } MATRIX3;
 
-extern float func_0017A9B8(float x);   /* cosf */
+extern float cosf(float x);   /* cosf */
 extern float sqrtf(float x);
 
 void func_00106F08(MATRIX3 *out, float x, float y, float z, float angle)
@@ -27,7 +27,7 @@ void func_00106F08(MATRIX3 *out, float x, float y, float z, float angle)
     float xz;
     float yz;
 
-    c = func_0017A9B8(angle);
+    c = cosf(angle);
     s = sqrtf(1.0f - c * c);
     if (angle < 0.0f) {
         s = -s;

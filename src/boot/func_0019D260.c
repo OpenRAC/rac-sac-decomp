@@ -1,4 +1,4 @@
-/* func_0019D260 -- 1772 bytes.
+/* __divdi3 -- 1772 bytes.
  *
  * A function of the boot executable at 0x0019D260; its placement is
  * listed in config/boot/bodies.tsv.
@@ -582,7 +582,7 @@ __udivmoddi4 (UDItype n, UDItype d, UDItype *rp)
 UDItype __udivmoddi4 ();
 
 DItype
-func_0019D260 (DItype u, DItype v)
+__divdi3 (DItype u, DItype v)
 {
   word_type c = 0;
   DIunion uu, vv;

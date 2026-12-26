@@ -10,11 +10,11 @@
  * Ported from OpenRAC/rac5-sm-decomp src/levels/frontend/FRONTEND_000330.c.
  */
 
-extern void func_L30_0B4870(int a0, int a1);
+extern void func_L01_0B4AE8(int a0, int a1);
 
 void _GLOBAL_$I$c__dev_projects_SAC_Src_HUD__All_HUD_cpp7dbaaa(void) __asm__("_GLOBAL_$I$c__dev_projects_SAC_Src_HUD__All_HUD.cpp7dbaaa");
 
 void _GLOBAL_$I$c__dev_projects_SAC_Src_HUD__All_HUD_cpp7dbaaa(void)
 {
-    func_L30_0B4870(1, 0xFFFF);
+    func_L01_0B4AE8(1, 0xFFFF);
 }

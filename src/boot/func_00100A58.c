@@ -21,10 +21,10 @@ extern void func_00194270(unsigned int mode);
 extern int func_00183A50(int mode);
 extern void func_00100C80(void);
 extern int func_00195DD0(void);
-extern int func_00183F50(int mode);
-extern int func_0019A3E0(const char *image);
-extern int func_0019A390(void);
-extern int func_00198F60(void);
+extern int sceCdDiskReady(int mode);
+extern int sceSifRebootIop(const char *image);
+extern int sceSifSyncIop(void);
+extern int sceSifInitIopHeap(void);
 extern void func_00100B70(const char *path);
 
 int func_00100A58(void)
@@ -35,18 +35,18 @@ int func_00100A58(void)
     func_00183A50(0);
     func_00100C80();
     func_00195DD0();
-    func_00183F50(0);
+    sceCdDiskReady(0);
     image = D_001FAC30;
     do {
-    } while (func_0019A3E0(image) == 0);
+    } while (sceSifRebootIop(image) == 0);
     do {
-    } while (func_0019A390() == 0);
+    } while (sceSifSyncIop() == 0);
     func_00194270(0);
     func_00183A50(0);
     func_00100C80();
     func_00195DD0();
-    func_00183F50(0);
-    func_00198F60();
+    sceCdDiskReady(0);
+    sceSifInitIopHeap();
     func_00100B70(D_001FAC48);
     func_00100B70(D_001FAC60);
     func_00100B70(D_001FAC78);

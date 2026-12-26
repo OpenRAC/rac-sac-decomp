@@ -1,4 +1,4 @@
-/* func_00190B60 -- 16 bytes.
+/* CreateThread -- 16 bytes.
  *
  * A function of the boot executable at 0x00190B60; its placement is
  * listed in config/boot/bodies.tsv.
@@ -13,7 +13,7 @@ static __inline__ void EeSyscall(int number)
     __asm__ __volatile__("li $3,%0\n\tsyscall" : : "i"(number));
 }
 
-void func_00190B60(void)
+void CreateThread(void)
 {
     EeSyscall(32);
 }

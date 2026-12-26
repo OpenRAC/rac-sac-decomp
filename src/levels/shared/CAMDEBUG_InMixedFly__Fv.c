@@ -10,9 +10,9 @@
 typedef void (*CameraUpdate)(void);
 
 extern CameraUpdate CAMERA_GetSystemUpdate__F14CameraSystemID(int system);
-extern void D_L01_00017AD8(void);
+extern void func_L01_017AD8(void);
 
 int CAMDEBUG_InMixedFly__Fv(void)
 {
-    return CAMERA_GetSystemUpdate__F14CameraSystemID(1) == D_L01_00017AD8;
+    return CAMERA_GetSystemUpdate__F14CameraSystemID(1) == func_L01_017AD8;
 }

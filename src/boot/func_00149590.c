@@ -71,12 +71,12 @@ extern int func_00153550(const char *a, const char *b, int count);
 extern char *func_001535C0(const char *text, int character);
 extern char *func_00153620(char *text, const char *part);
 extern int func_00183528(DiscFile *file, const char *name);
-extern int func_00183738(int mode);
-extern int func_00183F50(int mode);
+extern int sceCdSync(int mode);
+extern int sceCdDiskReady(int mode);
 extern int func_00184410(void);
 extern void *func_001848AC(void *to, int value, unsigned int size);
 extern int func_00186368(const char *format, ...);
-extern int func_00196038(const char *name, int flags, ...);
+extern int sceOpen(const char *name, int flags, ...);
 extern int func_00196440(int descriptor, int offset, int origin);
 
 int func_00149590(const char *name, const char *mode, int argument2, unsigned int *size, File **out)
@@ -122,7 +122,7 @@ int func_00149590(const char *name, const char *mode, int argument2, unsigned in
 
 retry:
         do {
-            status = func_00183F50(1);
+            status = sceCdDiskReady(1);
             if (status != READY) {
                 func_00149E38(WAIT_STEP);
                 waited += WAIT_STEP;
@@ -172,11 +172,11 @@ retry:
             func_00138FD8(D_001B7E50->pool, file, D_00200AD0, 326, 0);
             return error ? 19 : 23;
         }
-        func_00183738(0);
+        sceCdSync(0);
         file->handle.disc = disc;
         file->size = disc->size;
     } else {
-        file->handle.descriptor = func_00196038(path, 1);
+        file->handle.descriptor = sceOpen(path, 1);
         if (file->handle.descriptor < 0) {
             func_00138FD8(D_001B7E50->pool, file, D_00200AD0, 351, 0);
             return 23;

@@ -40,9 +40,9 @@ typedef struct _reent {
 } _reent;
 
 extern u8 D_00204799[];
-extern u64 func_0019E950(u64, u64);
-extern u64 func_0019E380(u64, u64);
-extern u64 func_00116F20(u64, u64);
+extern u64 __umoddi3(u64, u64);
+extern u64 __udivdi3(u64, u64);
+extern u64 __muldi3(u64, u64);
 
 #define _U 01
 #define _L 02
@@ -80,8 +80,8 @@ s64 func_0018DB48(_reent *rptr, const s8 *nptr, s8 **endptr, s32 base)
         base = c == '0' ? 8 : 10;
     }
     cutoff = neg ? (u64)0x8000000000000000ULL : (u64)0x7FFFFFFFFFFFFFFFULL;
-    cutlim = (s32)(func_0019E950(cutoff, (u64)base));
-    cutoff = func_0019E380(cutoff, (u64)base);
+    cutlim = (s32)(__umoddi3(cutoff, (u64)base));
+    cutoff = __udivdi3(cutoff, (u64)base);
     for (acc = 0, any = 0;; c = *s++) {
         if (isdigit(c)) {
             c -= '0';
@@ -97,7 +97,7 @@ s64 func_0018DB48(_reent *rptr, const s8 *nptr, s8 **endptr, s32 base)
             any = -1;
         } else {
             any = 1;
-            acc = func_00116F20(acc, (u64)base);
+            acc = __muldi3(acc, (u64)base);
             acc += (u64)c;
         }
     }

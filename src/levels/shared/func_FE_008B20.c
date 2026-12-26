@@ -6,9 +6,9 @@
  * Ported from OpenRAC/rac5-sm-decomp src/levels/frontend/FRONTEND_0036D8.c.
  */
 
-void func_FE_007E98(void);
+void UPDATE_NormalLoop_Render__Fv(void);
 
 void func_FE_008B20(void)
 {
-    func_FE_007E98();
+    UPDATE_NormalLoop_Render__Fv();
 }

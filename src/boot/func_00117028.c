@@ -1,4 +1,4 @@
-/* func_00117028 -- 56 bytes.
+/* __start_cp_handler -- 56 bytes.
  *
  * A function of the boot executable at 0x00117028; its placement is
  * listed in config/boot/bodies.tsv.
@@ -16,7 +16,7 @@ struct cp_eh_info {
 
 extern struct cp_eh_info **func_001160A0(void);
 
-void *func_00117028(void) {
+void *__start_cp_handler(void) {
     struct cp_eh_info *info = *func_001160A0();
     info->handler_active = 1;
     info->handler_count++;

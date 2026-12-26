@@ -29,7 +29,7 @@ extern int PollSema(int);
 extern int SignalSema(int);
 extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
 extern char *strncpy(char *, const char *, unsigned int);
-extern void D_FE_000D15C8(void);
+extern void func_FE_0D15C8(void);
 
 int sceMcOpen(int port, int slot, char *name, int mode) {
     MemoryCardNameParam *request;
@@ -52,7 +52,7 @@ int sceMcOpen(int port, int slot, char *name, int mode) {
     request->slot = slot;
     request->name[0x3FF] = 0;
     rpc_result = sceSifCallRpc(&D_FE_002522C0, 2, 1, request, 0x414, D_FE_00253880, 4,
-                               (void *)D_FE_000D15C8, 0);
+                               (void *)func_FE_0D15C8, 0);
     if (rpc_result != 0) {
         SignalSema(D_FE_0010A904[0]);
         return -0x5B;

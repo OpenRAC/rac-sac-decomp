@@ -39,10 +39,10 @@ extern int func_00100A18(void);
 extern void func_00104520(void *arg);
 extern void *func_001848AC(void *to, int value, unsigned int size);
 extern int func_00186368(const char *format, ...);
-extern int func_00190B60(ThreadParam *param);
+extern int CreateThread(ThreadParam *param);
 extern int func_00190B70(int thread);
 extern int func_00190BB0(int thread);
-extern int func_00191EA0(int thread, void *arg);
+extern int StartThread(int thread, void *arg);
 
 int func_001041E8(void)
 {
@@ -60,10 +60,10 @@ int func_001041E8(void)
     param.stack_size = 0x8000;
     param.gp = D_0020E0F0;
     param.priority = 45;
-    thread = func_00190B60(&param);
+    thread = CreateThread(&param);
     D_001AAE7C = thread;
     if (thread != 0) {
-        if (func_00191EA0(thread, &D_00206320) == -1) {
+        if (StartThread(thread, &D_00206320) == -1) {
             func_00186368(D_001FB680);
             return 0;
         }

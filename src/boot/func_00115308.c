@@ -131,7 +131,7 @@ iszero (fp_number_type *x)
 }
 
 extern FLO_type func_00114C78 (fp_number_type *);
-extern void func_00114D88 (FLO_union_type *, fp_number_type *);
+extern void __unpack_f (FLO_union_type *, fp_number_type *);
 
 static __inline__ fp_number_type *
 _fpdiv_parts (fp_number_type *a, fp_number_type *b)
@@ -225,8 +225,8 @@ func_00115308 (FLO_type arg_a, FLO_type arg_b)
   fp_number_type b;
   fp_number_type *res;
 
-  func_00114D88 ((FLO_union_type *) & arg_a, &a);
-  func_00114D88 ((FLO_union_type *) & arg_b, &b);
+  __unpack_f ((FLO_union_type *) & arg_a, &a);
+  __unpack_f ((FLO_union_type *) & arg_b, &b);
 
   res = _fpdiv_parts (&a, &b);
 

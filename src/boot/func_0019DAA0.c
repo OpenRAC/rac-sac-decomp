@@ -1,4 +1,4 @@
-/* func_0019DAA0 -- 244 bytes.
+/* __fixunssfdi -- 244 bytes.
  *
  * A function of the boot executable at 0x0019DAA0; its placement is
  * listed in config/boot/bodies.tsv.
@@ -46,35 +46,35 @@ Boston, MA 02111-1307, USA.  */
 
 typedef unsigned long long u64;
 
-extern double func_00115818(float a);
-extern int func_00114978(double a, double b);
-extern double func_00114450(double a, double b);
-extern unsigned int func_00114B18(double a);
-extern double func_0019DB98(u64 a);
-extern double func_00114390(double a, double b);
-extern double func_001143E8(double a, double b);
+extern double fptodp(float a);
+extern int dpcmp(double a, double b);
+extern double dpmul(double a, double b);
+extern unsigned int dptoul(double a);
+extern double __floatdidf(u64 a);
+extern double dpadd(double a, double b);
+extern double dpsub(double a, double b);
 
-u64 func_0019DAA0(float value)
+u64 __fixunssfdi(float value)
 {
-    double a = func_00115818(value);
+    double a = fptodp(value);
     u64 v;
     double b;
     double d;
 
-    if (func_00114978(a, 0.0) < 0)
+    if (dpcmp(a, 0.0) < 0)
         return 0;
-    b = func_00114450(a, 2.3283064365386963e-10);
-    v = (u64)func_00114B18(b) << 32;
+    b = dpmul(a, 2.3283064365386963e-10);
+    v = (u64)dptoul(b) << 32;
     if ((long long)v >= 0) {
-        d = func_0019DB98(v);
+        d = __floatdidf(v);
     } else {
-        d = func_0019DB98((v & 1) | (v >> 1));
-        d = func_00114390(d, d);
+        d = __floatdidf((v & 1) | (v >> 1));
+        d = dpadd(d, d);
     }
-    a = func_001143E8(a, d);
-    if (func_00114978(a, 0.0) < 0)
-        v -= func_00114B18(func_001143E8(0.0, a));
+    a = dpsub(a, d);
+    if (dpcmp(a, 0.0) < 0)
+        v -= dptoul(dpsub(0.0, a));
     else
-        v += func_00114B18(a);
+        v += dptoul(a);
     return v;
 }

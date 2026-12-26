@@ -24,9 +24,9 @@ extern int D_001CDA54;
 extern struct ThreadParam D_0028EC18;
 extern const char D_00204540[];
 extern void func_00182D28(void *argument);
-extern int func_00190B60(struct ThreadParam *param);
+extern int CreateThread(struct ThreadParam *param);
 extern int func_00190BF0(int thread, int priority);
-extern int func_00191EA0(int thread, void *argument);
+extern int StartThread(int thread, void *argument);
 
 int func_00182DF8(int priority, void *stack, int stack_size)
 {
@@ -39,8 +39,8 @@ int func_00182DF8(int priority, void *stack, int stack_size)
         D_0028EC18.stack = stack;
         D_0028EC18.priority = priority;
         D_0028EC18.option = D_00204540;
-        D_001CDA54 = func_00190B60(&D_0028EC18);
-        func_00191EA0(D_001CDA54, 0);
+        D_001CDA54 = CreateThread(&D_0028EC18);
+        StartThread(D_001CDA54, 0);
     } else {
         func_00190BF0(D_001CDA54, priority);
         created = 0;

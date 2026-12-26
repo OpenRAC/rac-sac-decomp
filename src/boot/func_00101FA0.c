@@ -49,12 +49,12 @@ extern Texture D_001AAAD0;
 extern unsigned int D_001AAB10[];
 extern void *D_00206100;
 extern void func_001011F8(void);
-extern void func_00177990(void *channel, unsigned int address);
+extern void sceDmaSend(void *channel, unsigned int address);
 extern void func_00178518(Packet *packet, void *buffer);
 extern void func_00178528(Packet *packet);
-extern unsigned int *func_00178538(Packet *packet);
+extern unsigned int *sceGifPkTerminate(Packet *packet);
 extern unsigned int func_00178590(Packet *packet);
-extern void func_00178620(Packet *packet, unsigned int code0, unsigned int code1, unsigned int option);
+extern void sceGifPkEnd(Packet *packet, unsigned int code0, unsigned int code1, unsigned int option);
 extern void func_00190FE0(int mode);
 extern void func_001787A8(Packet *packet, unsigned short address, unsigned char format, unsigned short width,
                           unsigned int *image, unsigned int size, unsigned int x, unsigned int y,
@@ -105,10 +105,10 @@ void func_00101FA0(void)
     Send(&packet, &D_001AA290, D_001AA2D0, 0x3C00);
     SendTable(&packet, &D_001AAAD0, D_001AAB10, 0x3FF0);
     SetAddress(&D_001AA290, &D_001AAAD0, 0x3C00, 0x3FF0);
-    func_00178620(&packet, 0, 0, 0);
-    func_00178538(&packet);
+    sceGifPkEnd(&packet, 0, 0, 0);
+    sceGifPkTerminate(&packet);
     if (func_00178590(&packet) >= 64) EeBreak();
     func_00190FE0(0);
-    func_00177990(D_00206100, (unsigned int)packet.base & 0x0FFFFFFF);
+    sceDmaSend(D_00206100, (unsigned int)packet.base & 0x0FFFFFFF);
     func_001011F8();
 }

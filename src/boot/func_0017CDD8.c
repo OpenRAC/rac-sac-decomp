@@ -78,9 +78,9 @@ static const float ivln2 = 1.4426950216293335f;
 static const float ivln2_h = 1.44268798828125f;
 static const float ivln2_l = 7.052607543300837e-06f;
 
-extern float func_0017DA48(float x);
+extern float __ieee754_sqrtf(float x);
 extern float func_001801F0(float x);
-extern float func_00180348(float x, int n);
+extern float scalbnf(float x, int n);
 
 float func_0017CDD8(float x, float y)
 {
@@ -130,7 +130,7 @@ float func_0017CDD8(float x, float y)
         return x * x;
     if (hy == 0x3F000000) {
         if (hx >= 0)
-            return func_0017DA48(x);
+            return __ieee754_sqrtf(x);
     }
 
     ax = func_001801F0(x);
@@ -261,7 +261,7 @@ float func_0017CDD8(float x, float y)
     GET_FLOAT_WORD(j, z);
     j += n << 23;
     if ((j >> 23) <= 0)
-        z = func_00180348(z, n);
+        z = scalbnf(z, n);
     else
         SET_FLOAT_WORD(z, j);
     return s * z;

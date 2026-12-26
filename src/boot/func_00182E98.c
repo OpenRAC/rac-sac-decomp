@@ -21,7 +21,7 @@ struct CdReadTail {
 };
 
 extern int D_001CDAA0;
-extern void func_00182C88(int *function);
+extern void _sceCd_cd_callback(int *function);
 
 void func_00182E98(struct CdReadTail *argument)
 {
@@ -42,5 +42,5 @@ void func_00182E98(struct CdReadTail *argument)
         for (i = 0; i < done->tail_size; i++)
             cached[i] = direct[i] = done->tail[i];
     }
-    func_00182C88(&D_001CDAA0);
+    _sceCd_cd_callback(&D_001CDAA0);
 }

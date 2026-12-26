@@ -14,7 +14,7 @@ extern void func_00194270(int);
 extern int func_00194A18(void *, int, int);
 extern void func_001941C0();
 extern int func_00194BF8(void *, int, int, void *, int, void *, int, void *, void *);
-extern void func_00193810();
+extern void scePrintf();
 extern int func_0019A4F0(void);
 extern void func_0019A540(void);
 extern void func_00182F50(void);
@@ -36,7 +36,7 @@ int sceCdDiskReady_old(int arg0) {
     int r;
 
     if (D_001CDA50 > 0) {
-        func_00193810(D_002046E0);
+        scePrintf(D_002046E0);
     }
     ei = func_0019A4F0();
     D_001CDA80 = 1;
@@ -57,7 +57,7 @@ int sceCdDiskReady_old(int arg0) {
             int i;
             if (func_00194A18(&D_0028EE50, 0x8000059A, 0) < 0) {
                 if (D_001CDA50 > 0) {
-                    func_00193810(D_002046F8);
+                    scePrintf(D_002046F8);
                 }
                 i = 0x100000;
                 while (--i != -1) {
@@ -79,7 +79,7 @@ int sceCdDiskReady_old(int arg0) {
         return arg0 != 8 ? 6 : -1;
     }
     if (D_001CDA50 > 0) {
-        func_00193810(D_00204718);
+        scePrintf(D_00204718);
     }
     r = *(int *)((unsigned int)D_001CEC40 | 0x20000000);
     func_00190D80(D_001CDA6C);

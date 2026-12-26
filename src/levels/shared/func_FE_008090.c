@@ -7,9 +7,9 @@
  * the game-mode switch. The routine is unnamed in the retail symbol table.
  */
 
-extern void func_FE_007810(int a, int b);
+extern void UPDATE_SetGameMode__F14GAME_MODE_LISTUi(int a, int b);
 
 void func_FE_008090(void)
 {
-    func_FE_007810(4, 0);
+    UPDATE_SetGameMode__F14GAME_MODE_LISTUi(4, 0);
 }

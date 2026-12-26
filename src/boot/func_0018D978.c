@@ -20,7 +20,7 @@ extern void __malloc_lock(s32);
 extern void __malloc_unlock(s32);
 extern void *func_0018C860(s32, u32);
 extern void func_0018CF90(s32, void *);
-extern u64 func_0019E950(u64, u64);
+extern u64 __umoddi3(u64, u64);
 
 #define REMS(vs, n) (((vs) < (n)) ? -(long)(u32)((n) - (vs)) : (long)(u32)((vs) - (n)))
 #define chunksize(p) ((p)->size & ~3)
@@ -53,7 +53,7 @@ void *func_0018D978(s32 reent_ptr, u32 alignment, u32 bytes) {
     }
     __malloc_lock(reent_ptr);
     p = (mchunkptr)(m - 8);
-    if (func_0019E950((u64)m, alignment) == 0) {
+    if (__umoddi3((u64)m, alignment) == 0) {
     } else {
         brk = (char *)(((u32)(m + alignment - 1)) & -(s32)alignment) - 8;
         if ((long)(brk - (char *)p) < 16) {

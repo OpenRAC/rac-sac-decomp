@@ -55,7 +55,7 @@ extern int D_001D00E0;		/* longest multibyte character of the locale */
 extern const char D_00204798[];	/* character classes, from EOF on */
 
 extern int func_00187870 (struct _reent *, wchar_t *, const char *, size_t, int *);
-extern int func_001864A0 (FILE *);
+extern int __srefill (FILE *);
 extern char *func_001874C8 (char *, char *);
 extern size_t func_00185B00 (void *, size_t, size_t, FILE *);
 extern int func_0018F5F8 (int, FILE *);
@@ -113,7 +113,7 @@ extern double func_00187730 (const char *);
  * vfscanf
  */
 
-#define BufferEmpty (fp->_r <= 0 && func_001864A0(fp))
+#define BufferEmpty (fp->_r <= 0 && __srefill(fp))
 
 int
 func_001869B8 (FILE *fp, const char *fmt0, va_list ap)
@@ -355,7 +355,7 @@ func_001869B8 (FILE *fp, const char *fmt0, va_list ap)
 	      if (--fp->_r > 0)
 		fp->_p++;
 	      else
-	      if (func_001864A0 (fp))
+	      if (__srefill (fp))
 		goto input_failure;
 	    }
 	  /*
@@ -386,7 +386,7 @@ func_001869B8 (FILE *fp, const char *fmt0, va_list ap)
 		      sum += n;
 		      width -= n;
 		      fp->_p += n;
-		      if (func_001864A0 (fp))
+		      if (__srefill (fp))
 			{
 			  if (sum == 0)
 			    goto input_failure;
@@ -609,7 +609,7 @@ func_001869B8 (FILE *fp, const char *fmt0, va_list ap)
 	      if (--fp->_r > 0)
 		fp->_p++;
 	      else
-	      if (func_001864A0 (fp))
+	      if (__srefill (fp))
 		break;		/* EOF */
 	    }
 	  /*
@@ -720,7 +720,7 @@ func_001869B8 (FILE *fp, const char *fmt0, va_list ap)
 	      if (--fp->_r > 0)
 		fp->_p++;
 	      else
-	      if (func_001864A0 (fp))
+	      if (__srefill (fp))
 		break;		/* EOF */
 	    }
 	  /*

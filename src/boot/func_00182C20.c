@@ -11,7 +11,7 @@ typedef void (*DiscCallback)(int command);
 
 extern DiscCallback D_0028EC00;
 extern void *D_0028EC04;
-extern int func_00183738(int mode);
+extern int sceCdSync(int mode);
 extern int func_0019A4F0(void);
 extern int func_0019A540(void);
 
@@ -26,7 +26,7 @@ DiscCallback func_00182C20(DiscCallback callback)
     DiscCallback previous;
     int enabled;
 
-    if (func_00183738(1)) return 0;
+    if (sceCdSync(1)) return 0;
     enabled = func_0019A4F0();
     previous = D_0028EC00;
     D_0028EC00 = callback;

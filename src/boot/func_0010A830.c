@@ -9,15 +9,15 @@
  * Ported from OpenRAC/rac5-sm-decomp src/boot/VEC_MakeMat3x4FromYawPitch__FP7MATRIX4ff.c.
  */
 
-extern float func_0017AAA0(float angle);
-extern float func_0017A9B8(float angle);
+extern float sinf(float angle);
+extern float cosf(float angle);
 
 void func_0010A830(float *matrix, float yaw, float pitch)
 {
-    float sin_yaw = func_0017AAA0(yaw);
-    float cos_yaw = func_0017A9B8(yaw);
-    float sin_pitch = func_0017AAA0(pitch);
-    float cos_pitch = func_0017A9B8(pitch);
+    float sin_yaw = sinf(yaw);
+    float cos_yaw = cosf(yaw);
+    float sin_pitch = sinf(pitch);
+    float cos_pitch = cosf(pitch);
     float *row1 = matrix + 4;
     float *row2 = matrix + 8;
 

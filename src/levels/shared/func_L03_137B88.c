@@ -21,7 +21,7 @@ struct FL03_Res {
 
 extern struct FL03_Res *func_L03_137A68(int source);
 extern void GrindrailGate_GetSwitchState__FPC4MobyPiT1(void *gate, int *a, int *b);
-extern void func_L03_137B80(int a, int b);
+extern void func_L01_122B70(int a, int b);
 
 void func_L03_137B88(struct FL03_Self *self, int source, int enabled)
 {
@@ -41,8 +41,8 @@ void func_L03_137B88(struct FL03_Self *self, int source, int enabled)
     gate = self->gate_D5C;
     if (gate != 0) {
             GrindrailGate_GetSwitchState__FPC4MobyPiT1(gate, &a, &b);
-        func_L03_137B80(a, b);
+        func_L01_122B70(a, b);
     } else {
-        func_L03_137B80(0, 0);
+        func_L01_122B70(0, 0);
     }
 }

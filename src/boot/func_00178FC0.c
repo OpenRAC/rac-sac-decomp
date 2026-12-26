@@ -16,12 +16,12 @@ typedef struct Packet {
     unsigned long *gifTag; /* 0x14 */
 } Packet;
 
-extern unsigned int *func_00178538(Packet *packet);
+extern unsigned int *sceGifPkTerminate(Packet *packet);
 
 void func_00178FC0(Packet *packet, unsigned int *address, unsigned int count, unsigned int opt1, unsigned int opt2,
                    unsigned int flag)
 {
-    func_00178538(packet);
+    sceGifPkTerminate(packet);
     *packet->current++ = flag | 0x30000000 | count;
     *packet->current++ = (unsigned int) address & 0x9FFFFFFF;
     *packet->current++ = opt1;

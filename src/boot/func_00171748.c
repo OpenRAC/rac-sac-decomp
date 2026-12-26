@@ -5,7 +5,7 @@
  *
  * Switches a flag bit of the node according to the sign of field +8 of the
  * second argument: if that field is below -9999 the flag goes from 0x100 to
- * 0x200, otherwise the reverse. Then calls func_172A70(object, argument).
+ * 0x200, otherwise the reverse. Then calls func_00172A70(object, argument).
  */
 
 struct __attribute__((packed)) BootNode
@@ -33,7 +33,7 @@ struct BootArg
     int f8;
 };
 
-extern void func_172A70(struct BootObj *object, struct BootArg *arg);
+extern void func_00172A70(struct BootObj *object, struct BootArg *arg);
 
 void func_00171748(struct BootObj *object, struct BootArg *arg)
 {
@@ -48,5 +48,5 @@ void func_00171748(struct BootObj *object, struct BootArg *arg)
         node->flags &= ~0x200u;
         node->flags |= 0x100u;
     }
-    func_172A70(object, arg);
+    func_00172A70(object, arg);
 }

@@ -26,7 +26,7 @@ typedef struct {
 extern GsGParam *func_00176740(void);
 extern void func_00176C20(int, int *, int *, int *, int *);
 extern int func_00176B80(void);
-extern int func_00193810(const char *format, ...);
+extern int scePrintf(const char *format, ...);
 extern const char D_00203800[];
 
 void func_00176C30(GsDispEnv *disp, short psm, short w, short h, short dx, short dy) {
@@ -103,7 +103,7 @@ void func_00176C30(GsDispEnv *disp, short psm, short w, short h, short dx, short
                          (((unsigned long)(dy + dy1 + 35) & 0xFFF) << 12)) |
                         ((unsigned long)(w * 2 - 1) << 32);
     } else {
-        func_00193810(D_00203800);
+        scePrintf(D_00203800);
     }
     disp->bgcolor = 0;
 }

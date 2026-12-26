@@ -63,7 +63,7 @@ extern s32 func_0018EF48(u8 *, s32, void *);
 extern s32 func_001855E0(void *);
 extern void func_001858A0(u8 *);
 extern void func_00186250(FILE_ *);
-extern s32 func_001864A0(FILE_ *);
+extern s32 __srefill(FILE_ *);
 extern s32 func_00186930();
 extern s32 D_001CF8E4[];
 
@@ -190,7 +190,7 @@ s32 func_00185C18(FILE_ *fp, long offset, s32 whence) {
     fp->flags &= ~0x20;
     n = target - curoff;
     if (n) {
-        if (func_001864A0(fp) || fp->r < n) {
+        if (__srefill(fp) || fp->r < n) {
             goto dumb;
         }
         fp->p += n;

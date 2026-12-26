@@ -137,7 +137,7 @@ extern double __kernel_tan(double, double, int);
 extern int __kernel_rem_pio2(double *, double *, int, int, int, const __int32_t *);
 extern double __kernel_standard(double, double, int);
 
-extern float func_0017DA48(float);
+extern float __ieee754_sqrtf(float);
 extern float __ieee754_acosf(float);
 extern float __ieee754_asinf(float);
 extern float __ieee754_atan2f(float, float);
@@ -224,14 +224,14 @@ qS4 =  7.7038154006e-02;
 	    z = (one+x)*(float)0.5;
 	    p = z*(pS0+z*(pS1+z*(pS2+z*(pS3+z*(pS4+z*pS5)))));
 	    q = one+z*(qS1+z*(qS2+z*(qS3+z*qS4)));
-	    s = func_0017DA48(z);
+	    s = __ieee754_sqrtf(z);
 	    r = p/q;
 	    w = r*s-pio2_lo;
 	    return pi - (float)2.0*(s+w);
 	} else {			/* x > 0.5 */
 	    __int32_t idf;
 	    z = (one-x)*(float)0.5;
-	    s = func_0017DA48(z);
+	    s = __ieee754_sqrtf(z);
 	    df = s;
 	    GET_FLOAT_WORD(idf,df);
 	    SET_FLOAT_WORD(df,idf&0xfffff000);

@@ -11,13 +11,13 @@
  */
 
 extern int func_001826E0(void);
-extern unsigned char func_00182798(void);
+extern unsigned char sceScfGetSummerTime(void);
 extern void func_00182B40(void *rtc, int minutes);
 
 void func_00182BD8(void *rtc)
 {
     int timezone = func_001826E0();
-    int summer = func_00182798() * 60 - 540;
+    int summer = sceScfGetSummerTime() * 60 - 540;
 
     func_00182B40(rtc, timezone + summer);
 }

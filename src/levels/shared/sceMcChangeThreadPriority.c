@@ -18,7 +18,7 @@ extern int D_FE_0010A904[];
 extern int D_FE_0010A900;
 extern int D_FE_00252340[];
 extern int D_FE_00253880[];
-extern char D_FE_000D15C8[];
+extern char func_FE_0D15C8[];
 extern int PollSema(int);
 extern int SignalSema(int);
 extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
@@ -34,7 +34,7 @@ int sceMcChangeThreadPriority(int priority) {
     }
     D_FE_00252340[5] = priority;
     rpc_result = sceSifCallRpc(&D_FE_002522C0, 0x14, 1, D_FE_00252340, 0x30, D_FE_00253880, 4,
-                               (void *)D_FE_000D15C8, 0);
+                               (void *)func_FE_0D15C8, 0);
     if (rpc_result != 0) {
         SignalSema(D_FE_0010A904[0]);
         return -0x5B;

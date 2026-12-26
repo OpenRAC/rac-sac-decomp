@@ -8,10 +8,10 @@
  */
 
 extern const char D_00204770[];
-extern void func_00193810(const char *format, ...);
+extern void scePrintf(const char *format, ...);
 
 int func_00184578(void)
 {
-    func_00193810(D_00204770);
+    scePrintf(D_00204770);
     return 2;
 }

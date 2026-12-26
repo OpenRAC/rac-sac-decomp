@@ -19,7 +19,7 @@ extern int func_00190BB0(int);
 extern int func_00190B70(int);
 extern int func_00190D70(int);
 extern int func_00194FA0(void *, void *);
-extern int func_00195038(void *);
+extern int sceSifRemoveRpcQueue(void *);
 extern int D_0028C2C0[];
 extern int D_0028C2D8[];
 
@@ -31,7 +31,7 @@ int func_001807B8(void) {
             func_00190B70(D_001CD8EC[0]);
             D_001CD8EC[0] = -1;
             func_00194FA0(D_0028C2D8, D_0028C2C0);
-            func_00195038(D_0028C2C0);
+            sceSifRemoveRpcQueue(D_0028C2C0);
         }
         func_00190D70(D_001CD8E4[0]);
         D_001CD8E4[0] = -1;

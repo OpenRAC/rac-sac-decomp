@@ -29,7 +29,7 @@ struct ApeEmitterDefEntry {
 
 extern unsigned int D_FE_00251C20;
 extern struct ApeEmitterDefEntry *D_FE_00251820[];
-extern int D_FE_000B3B08(const void *a, const void *b);
+extern int func_FE_0B3B08(const void *a, const void *b);
 extern void qsort(void *base, unsigned int count, unsigned int size,
                   int (*compare)(const void *a, const void *b));
 
@@ -38,7 +38,7 @@ void RenderQueue__16ApeEmitterDefMgr(void)
     unsigned int i;
 
     if (D_FE_00251C20 != 0) {
-        qsort(D_FE_00251820, D_FE_00251C20, 4, D_FE_000B3B08);
+        qsort(D_FE_00251820, D_FE_00251C20, 4, func_FE_0B3B08);
         for (i = 0; i < D_FE_00251C20; i++) {
             struct ApeEmitterDefEntry *entry = D_FE_00251820[i];
             struct ApeEmitterSub *sub = entry->sub;

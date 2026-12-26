@@ -82,7 +82,7 @@ extern float cosf(float x);
 extern float sqrtf(float x);
 extern unsigned int DRAW_SetMaterialVertFormat__FUi15DRAW_VertFormat(unsigned int material, int format);
 extern unsigned int DRAW_SetMaterialPrimType__FUi13DRAW_PrimType(unsigned int material, int prim);
-extern int D_L01_0014E5D0(DRAW_VertexUVColorPos *vertices, int vertexCount, PAR_Group *group,
+extern int func_L01_14E5D0(DRAW_VertexUVColorPos *vertices, int vertexCount, PAR_Group *group,
     const PAR_UpdateAndTesselateContext *context);
 extern void PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(
     PAR_System *system, unsigned int material, PAR_UpdateAndTesselateFunc *update, int size, int first, int second,
@@ -101,7 +101,7 @@ int InkFall_RegisterParticleSystem__FUi(unsigned int material)
     material = DRAW_SetMaterialVertFormat__FUi15DRAW_VertFormat(material, 10);
     material = DRAW_SetMaterialPrimType__FUi13DRAW_PrimType(material, 0);
     PAR_CreateSystemInternal__FP10PAR_SystemUiPFPviPC9PAR_GroupPC29PAR_UpdateAndTesselateContext_iiiiPFP9PAR_Group_v(
-        &system, material, D_L01_0014E5D0, 0x30, 0, -1, 0);
+        &system, material, func_L01_14E5D0, 0x30, 0, -1, 0);
     return PAR_RegisterSystem__FPC10PAR_System(&system);
 }
 

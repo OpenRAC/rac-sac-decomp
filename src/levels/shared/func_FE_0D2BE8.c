@@ -21,7 +21,7 @@ struct MemoryCardThreadParameters {
     const char *option;
 };
 
-extern void D_FE_000D2B80(void *);
+extern void func_FE_0D2B80(void *);
 extern unsigned char D_FE_002559D0[];
 extern unsigned char _gp[];
 extern const char D_FE_0013EE98[];
@@ -33,7 +33,7 @@ int func_FE_0D2BE8(void)
     struct MemoryCardThreadParameters parameters;
     int thread;
 
-    parameters.entry = D_FE_000D2B80;
+    parameters.entry = func_FE_0D2B80;
     parameters.stack = D_FE_002559D0;
     parameters.stack_size = 0x800;
     parameters.global_pointer = _gp;

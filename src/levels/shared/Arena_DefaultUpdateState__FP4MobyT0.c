@@ -119,7 +119,7 @@ extern void func_L01_040330(unsigned int level, unsigned int challenge);
 extern void func_L01_0402C8(unsigned int level, unsigned int challenge);
 extern void func_L01_040FE0(Moby *self);
 extern void D_L01_0003F628(void *data);
-extern void D_L01_00040F40(void *data);
+extern void func_L01_040F40(void *data);
 extern void Arena_FinishFailCB__FPv(void *data);
 extern ArenaReward *Arena_GetReward__FUi(unsigned int challenge);
 extern void Arena_ScaleReward__FP11ArenaRewardT0Ui(ArenaReward *out, ArenaReward *reward, unsigned int timesWon);
@@ -322,7 +322,7 @@ void Arena_DefaultUpdateState__FP4MobyT0(Moby *self, Moby *controller)
         }
         movie = Arena_GetEnterMovie__Fv();
         if (movie != ARENA_NO_MOVIE && !GLOBAL_GetFlagBitU16__FUiUc((GetPlanet(G_levelId) - 1) * 2, movie)) {
-            VID_MovieRequest__FUibPFPv_vPviT1(movie, 0, D_L01_00040F40, self, 0, 1);
+            VID_MovieRequest__FUibPFPv_vPviT1(movie, 0, func_L01_040F40, self, 0, 1);
             GLOBAL_SetFlagBitU16__FUiUsUc((GetPlanet(G_levelId) - 1) * 2, 0, movie);
             self->mode = 2;
         } else if (pGV->unk_ED8) {

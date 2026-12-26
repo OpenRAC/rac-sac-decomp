@@ -90,7 +90,7 @@ typedef union
 }
 FLO_union_type;
 
-extern void func_00114D88 (FLO_union_type *, fp_number_type *);
+extern void __unpack_f (FLO_union_type *, fp_number_type *);
 extern int func_00115468 (fp_number_type *, fp_number_type *);
 
 SItype
@@ -99,8 +99,8 @@ func_00115580 (FLO_type arg_a, FLO_type arg_b)
   fp_number_type a;
   fp_number_type b;
 
-  func_00114D88 ((FLO_union_type *) & arg_a, &a);
-  func_00114D88 ((FLO_union_type *) & arg_b, &b);
+  __unpack_f ((FLO_union_type *) & arg_a, &a);
+  __unpack_f ((FLO_union_type *) & arg_b, &b);
 
   return func_00115468 (&a, &b);
 }

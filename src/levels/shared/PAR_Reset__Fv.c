@@ -51,8 +51,8 @@ struct ParSlots {
 extern ParHeader D_L14_0034CF0C;
 extern ParSlots D_L14_0034CED0;
 
-extern void func_L14_07DD10(void *p);
-extern void func_L14_07DD70(void *p);
+extern void func_L01_07CB30(void *p);
+extern void func_L01_07CB90(void *p);
 extern void *memset(void *s, int c, unsigned int n);
 
 void PAR_Reset__Fv(void)
@@ -87,8 +87,8 @@ void PAR_Reset__Fv(void)
         }
         p->f04 = 0;
         D_L14_0034CED0.f00 = D_L14_0034CED0.f04;
-        func_L14_07DD10(&D_L14_0034CED0.f0C);
-        func_L14_07DD70(&D_L14_0034CED0.f20);
+        func_L01_07CB30(&D_L14_0034CED0.f0C);
+        func_L01_07CB90(&D_L14_0034CED0.f20);
         memset(D_L14_0034CED0.f34, 0, D_L14_0034CED0.f38);
     }
 }

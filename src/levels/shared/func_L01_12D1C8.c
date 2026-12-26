@@ -48,7 +48,7 @@ typedef struct Fx {
 } Fx;
 
 extern unsigned short D_L01_0032570C;
-extern void D_L01_0012C5B0(Fx *self);
+extern void func_L01_12C5B0(Fx *self);
 extern Fx *PART_EMU_SpawnTypeCInternal__FUi14DRAW_BlendModeUs19PART_EMU_AccessMode23PART_EMU_ResolutionMode(
     unsigned int count, int blend, unsigned short type, int access, int resolution);
 
@@ -79,7 +79,7 @@ void func_L01_12D1C8(Source *source, Params *params)
         fx->start.size = 0.1f;
         fx->end.color = color;
         fx->end.size = 0.1f;
-        fx->update = D_L01_0012C5B0;
+        fx->update = func_L01_12C5B0;
         data->source = source;
         data->life = 1.0f;
         data->lifeRate = params->rate * (1.0f / 30.0f) / params->duration;

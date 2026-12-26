@@ -4,7 +4,7 @@
  * the placements are listed in config/levels/bodies.tsv.
  */
 
-extern void func_L15_09F4C0(unsigned long long handle, int index);
+extern void SetNodeSlotEven__FR15tPAUSEMENU_NODEUi(unsigned long long handle, int index);
 
 extern int D_L15_25126C;
 extern unsigned int D_L15_251248[5];
@@ -28,9 +28,9 @@ void SCRNOPTIONS_SetMenuDataHackery__Fv(void)
     D_L15_251248[2] = (unsigned int)h2;
     D_L15_251248[3] = (unsigned int)h3;
     D_L15_251248[4] = (unsigned int)h4;
-    func_L15_09F4C0((unsigned long long)h0, 0);
-    func_L15_09F4C0((unsigned long long)h1, 1);
-    func_L15_09F4C0((unsigned long long)h2, 2);
-    func_L15_09F4C0((unsigned long long)h3, 3);
-    func_L15_09F4C0((unsigned long long)h4, 4);
+    SetNodeSlotEven__FR15tPAUSEMENU_NODEUi((unsigned long long)h0, 0);
+    SetNodeSlotEven__FR15tPAUSEMENU_NODEUi((unsigned long long)h1, 1);
+    SetNodeSlotEven__FR15tPAUSEMENU_NODEUi((unsigned long long)h2, 2);
+    SetNodeSlotEven__FR15tPAUSEMENU_NODEUi((unsigned long long)h3, 3);
+    SetNodeSlotEven__FR15tPAUSEMENU_NODEUi((unsigned long long)h4, 4);
 }

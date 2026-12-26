@@ -56,7 +56,7 @@ extern void func_001941C0(void *start, int size);
 extern int func_0019A4F0(void);
 extern int func_0019A540(void);
 extern int func_00193FF8(int command, void *packet, int packet_size, void *source, void *dest, int size);
-extern int func_00193A50(SifDmaTransfer *transfer, int count);
+extern int sceSifSetDma(SifDmaTransfer *transfer, int count);
 
 void func_00195120(SifServer *server)
 {
@@ -107,7 +107,7 @@ void func_00195120(SifServer *server)
     transfer[count].attributes = 0;
     count++;
     do {
-        sent = func_00193A50(transfer, count);
+        sent = sceSifSetDma(transfer, count);
         if (sent == 0) {
             for (i = 0x100000; i-- != 0;)
                 ;

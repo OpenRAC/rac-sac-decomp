@@ -8,7 +8,7 @@
  */
 
 extern char D_FE_00140E70[];
-extern char D_FE_0000F3C8[];
+extern char func_FE_00F3C8[];
 extern void qsort(void *base, unsigned int nmemb, unsigned int size, void *compar);
 
 void func_FE_00F3F0(void)
@@ -18,7 +18,7 @@ void func_FE_00F3F0(void)
     char *p;
     char *end;
 
-    qsort(base, *(int *)(self + 0x7C0), 12, D_FE_0000F3C8);
+    qsort(base, *(int *)(self + 0x7C0), 12, func_FE_00F3C8);
 
     p = base;
     end = p + *(int *)(self + 0x7C0) * 12;

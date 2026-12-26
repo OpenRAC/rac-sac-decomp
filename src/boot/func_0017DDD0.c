@@ -132,7 +132,7 @@ typedef int __int32_t;
  */
 
 extern double func_0017FD90(double, int);   /* scalbn */
-extern double func_0017F990(double);         /* floor */
+extern double floor(double);         /* floor */
 extern const int D_00204198[];              /* initial value for jk */
 extern const double D_002041A8[];           /* pi/2 in chunks of 24 bits */
 
@@ -176,7 +176,7 @@ recompute:
 
     /* compute n */
 	z  = func_0017FD90(z,(int)q0);		/* actual value of z */
-	z -= 8.0*func_0017F990(z*0.125);		/* trim off integer >= 8 */
+	z -= 8.0*floor(z*0.125);		/* trim off integer >= 8 */
 	n  = (__int32_t) z;
 	z -= (double)n;
 	ih = 0;

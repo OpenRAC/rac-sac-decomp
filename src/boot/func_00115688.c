@@ -91,7 +91,7 @@ iszero ( fp_number_type *  x)
   return x->class == CLASS_ZERO;
 }
 
-void func_00114D88 (FLO_union_type *, fp_number_type *);
+void __unpack_f (FLO_union_type *, fp_number_type *);
 
 
 SItype
@@ -100,7 +100,7 @@ func_00115688 (FLO_type arg_a)
   fp_number_type a;
   SItype tmp;
 
-  func_00114D88 ((FLO_union_type *) & arg_a, &a);
+  __unpack_f ((FLO_union_type *) & arg_a, &a);
   if (iszero (&a))
     return 0;
   if (isnan (&a))

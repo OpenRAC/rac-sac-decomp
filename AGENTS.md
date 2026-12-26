@@ -281,8 +281,12 @@ After a change to a placement table, regenerate the unit tables with
 <private executable>`, then the report with `python3 tools/gen_progress_report.py`.
 
 The published sources have their own build, which also checks that they are
-pure C and that their objects are the ones the placement table records:
+pure C and that their objects are the ones the placement table records. With the
+objects, one link of each program compares the whole game with the retail; it
+finds a missing source, a wrong name and a wrong address
+(`docs/contributing/gates.md`, section 4):
 
 ```
-python3 tools/build.py --cpp <cpp> --cc1 <cc1> --as <as> --check
+python3 tools/build.py --cpp <cpp> --cc1 <cc1> --as <as> --check --out <objects>
+python3 tools/link_module.py --modules <private dir> --objects <objects> --boot <private boot>
 ```

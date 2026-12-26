@@ -35,8 +35,8 @@ typedef struct ActorGlobal {
 /* the actor table lives at 0x3108E0 in the module (anonymous) */
 extern ActorGlobal D_L13_3108E0;
 
-extern Actor *func_L13_049CA0(Actor *node);
-extern void func_L13_049CC8(Actor *node);
+extern Actor *func_L01_049CA8(Actor *node);
+extern void func_L01_049CD0(Actor *node);
 
 void ACTOR_Update__Fv(void)
 {
@@ -46,10 +46,10 @@ void ACTOR_Update__Fv(void)
     while (node != (Actor *)&g->end) {
         if (node->def->method != 0) {
             node->def->method(node);
-            func_L13_049CC8(node);
+            func_L01_049CD0(node);
         }
         if (node->update == 0)
-            node = func_L13_049CA0(node);
+            node = func_L01_049CA8(node);
         else
             node = node->next;
     }

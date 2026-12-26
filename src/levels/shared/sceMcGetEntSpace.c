@@ -28,7 +28,7 @@ extern int D_FE_0010A904;
 extern int D_FE_0010A900;
 extern MemoryCardNameParam D_FE_00252370;
 extern int D_FE_00253880[];
-extern char D_FE_000D15C8[];
+extern char func_FE_0D15C8[];
 extern int PollSema(int);
 extern int SignalSema(int);
 extern int sceSifCallRpc(void *, int, int, void *, int, void *, int, void *, void *);
@@ -54,7 +54,7 @@ int sceMcGetEntSpace(int port, int slot, char *name) {
     strncpy(request->name, name, 0x3FF);
     request->name[0x3FF] = 0;
     rpc_result = sceSifCallRpc(&D_FE_002522C0, 0x12, 1, request, 0x414, D_FE_00253880, 4,
-                               (void *)D_FE_000D15C8, 0);
+                               (void *)func_FE_0D15C8, 0);
     if (rpc_result != 0) {
         SignalSema(D_FE_0010A904);
         return -0x5B;

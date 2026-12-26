@@ -27,10 +27,10 @@ extern char D_0027E480[];                   /* stack */
 extern void func_001043C0(void *arg);
 extern void *func_001848AC(void *to, int value, unsigned int size);
 extern int func_00186368(const char *format, ...);
-extern int func_00190B60(ThreadParam *param);
+extern int CreateThread(ThreadParam *param);
 extern int func_00190B70(int thread);
 extern int func_00190BB0(int thread);
-extern int func_00191EA0(int thread, void *arg);
+extern int StartThread(int thread, void *arg);
 
 int func_001042F0(void)
 {
@@ -48,10 +48,10 @@ int func_001042F0(void)
         func_00190B70(D_001AAE7C);
         D_001AAE7C = 0;
     }
-    thread = func_00190B60(&param);
+    thread = CreateThread(&param);
     D_001AAE7C = thread;
     if (thread > 0) {
-        if (func_00191EA0(thread, 0) == -1) {
+        if (StartThread(thread, 0) == -1) {
             func_00186368(D_001FB680);
             return 0;
         }

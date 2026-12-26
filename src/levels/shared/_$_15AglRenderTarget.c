@@ -6,9 +6,9 @@
  * Ported from OpenRAC/rac5-sm-decomp src/levels/frontend/FRONTEND_0036D8.c.
  */
 
-void func_FE_07B1D0(void);
+void _$_19AglRenderTargetBase(void);
 
 void _$_15AglRenderTarget(void)
 {
-    func_FE_07B1D0();
+    _$_19AglRenderTargetBase();
 }

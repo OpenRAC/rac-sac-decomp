@@ -6,10 +6,10 @@
  * Calls a helper and returns 0.
  */
 
-extern void func_FE_0096E0(void);
+extern void GLOBALVARS_TransferGameGadgetDataToMemcardData__Fv(void);
 
 int MEMCARDCLIENT_RequestListSave__FiUi(int param1, unsigned int param2)
 {
-    func_FE_0096E0();
+    GLOBALVARS_TransferGameGadgetDataToMemcardData__Fv();
     return 0;
 }

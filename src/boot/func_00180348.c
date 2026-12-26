@@ -33,7 +33,7 @@ do {								\
   (d) = sf_u.value;						\
 } while (0)
 
-extern float func_001804F0(float, float);
+extern float copysignf(float, float);
 
 /* sf_scalbn.c -- float version of s_scalbn.c.
  * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
@@ -86,13 +86,13 @@ tiny   = 1.0e-30;
 	    }
         if (k==0xff) return x+x;		/* NaN or Inf */
         k = k+n;
-        if (k >  0xfe) return huge*func_001804F0(huge,x); /* overflow */
+        if (k >  0xfe) return huge*copysignf(huge,x); /* overflow */
         if (k > 0) 				/* normal result */
 	    {SET_FLOAT_WORD(x,(ix&0x807fffff)|(k<<23)); return x;}
         if (k <= -25)
             if (n > OVERFLOW_INT) 	/* in case integer overflow in n+k */
-		return huge*func_001804F0(huge,x);	/*overflow*/
-	    else return tiny*func_001804F0(tiny,x);	/*underflow*/
+		return huge*copysignf(huge,x);	/*overflow*/
+	    else return tiny*copysignf(tiny,x);	/*underflow*/
         k += 25;				/* subnormal result */
 	SET_FLOAT_WORD(x,(ix&0x807fffff)|(k<<23));
         return x*twom25;

@@ -89,7 +89,7 @@ extern int __fpcmp_parts_d (fp_number_type *, fp_number_type *);
 
 
 SFtype
-func_00114C20 (DFtype arg_a)
+dptofp (DFtype arg_a)
 {
   fp_number_type in;
   USItype sffrac;

@@ -23,7 +23,7 @@ extern volatile St_TTY D_0028F990;
 extern unsigned char D_0028F9C0[];
 extern int func_0019A4F0(void);
 extern int func_0019A540(void);
-extern int func_0019C7F0(int, signed char);
+extern int sceDeci2ReqSend(int, signed char);
 extern void func_0019C820(int);
 
 int func_00192280(signed char *buf, int len)
@@ -57,7 +57,7 @@ int func_00192280(signed char *buf, int len)
     }
     D_0028F990.len = i + 0xC;
     *(unsigned short *)pkt = D_0028F990.len;
-    if (func_0019C7F0(D_0028F990.sock, pkt[7]) < 0) {
+    if (sceDeci2ReqSend(D_0028F990.sock, pkt[7]) < 0) {
         D_0028F990.busy = 0;
         if (r != 0) {
             func_0019A540();

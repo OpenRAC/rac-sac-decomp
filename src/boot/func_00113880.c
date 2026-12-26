@@ -12,7 +12,7 @@ typedef struct VEC2 {
 } VEC2;
 
 extern float func_0017AC18(float x);   /* acosf */
-extern float func_0017A9B8(float x);   /* cosf */
+extern float cosf(float x);   /* cosf */
 extern float sqrtf(float x);
 
 static __inline__ const float *Max(const float *a, const float *b)
@@ -47,7 +47,7 @@ void func_00113880(VEC2 *out, const VEC2 *a, const VEC2 *b, float t)
     if (a->y * b->x - a->x * b->y < 0.0f)
         between = -between;
     angle = between * t;
-    cosine = func_0017A9B8(angle);
+    cosine = cosf(angle);
     sine = sqrtf(1.0f - cosine * cosine);
     if (angle < 0.0f)
         sine = -sine;

@@ -6,9 +6,9 @@
  * Ported from OpenRAC/rac5-sm-decomp src/levels/frontend/FRONTEND_0036D8.c.
  */
 
-void func_FE_0B7088(void);
+void _$_11ApeInstance(void);
 
 void _$_15ApeGeomInstance(void)
 {
-    func_FE_0B7088();
+    _$_11ApeInstance();
 }

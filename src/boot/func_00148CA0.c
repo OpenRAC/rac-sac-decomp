@@ -42,7 +42,7 @@ struct Node_00148D38 {
     unsigned int flag;
 };
 
-extern void func_1494C8(int *base, int index, int delta);
+extern void func_001494C8(int *base, int index, int delta);
 
 int func_00148CA0(Obj_00148CA0 *self, void *arg2)
 {
@@ -51,7 +51,7 @@ int func_00148CA0(Obj_00148CA0 *self, void *arg2)
     int hi;
     int scale;
 
-    func_1494C8((int *)arg2, 14, self->f_0CC);
+    func_001494C8((int *)arg2, 14, self->f_0CC);
     if (self->f_04C) {
         Obj_00148CA0_sub *obj = self->f_010;
         lo = obj->f_508;
@@ -59,7 +59,7 @@ int func_00148CA0(Obj_00148CA0 *self, void *arg2)
         scale = obj->f_518;
         if (lo < hi)
             lo = hi;
-        func_1494C8((int *)arg2, 14, scale * lo * 4 + 0x10);
+        func_001494C8((int *)arg2, 14, scale * lo * 4 + 0x10);
     }
     if (self->f_0E0) {
         result = self->f_0E0((char *)self + 0x1C, arg2);

@@ -1,4 +1,4 @@
-/* func_0019E380 -- 1488 bytes.
+/* __udivdi3 -- 1488 bytes.
  *
  * A function of the boot executable at 0x0019E380; its placement is
  * listed in config/boot/bodies.tsv.
@@ -559,7 +559,7 @@ __udivmoddi4 (UDItype n, UDItype d, UDItype *rp)
 #ifdef L_udivdi3
 UDItype __udivmoddi4 ();
 UDItype
-func_0019E380 (UDItype n, UDItype d)
+__udivdi3 (UDItype n, UDItype d)
 {
   return __udivmoddi4 (n, d, (UDItype *) 0);
 }

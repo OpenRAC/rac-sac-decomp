@@ -89,7 +89,7 @@ extern int func_00114860 (fp_number_type *, fp_number_type *);
 
 
 CMPtype
-func_00114978 (FLO_type arg_a, FLO_type arg_b)
+dpcmp (FLO_type arg_a, FLO_type arg_b)
 {
   fp_number_type a;
   fp_number_type b;

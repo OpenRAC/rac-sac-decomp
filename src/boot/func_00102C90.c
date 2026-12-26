@@ -8,7 +8,7 @@
 
 typedef struct McpLoading McpLoading;
 
-extern float func_0017AB90(float angle);   /* tanf */
+extern float tanf(float angle);   /* tanf */
 
 static __inline__ void SetRow(float *row, float x, float y, float z, float w)
 {
@@ -20,7 +20,7 @@ static __inline__ void SetRow(float *row, float x, float y, float z, float w)
 
 void func_00102C90(McpLoading *self, float (*m)[4], float fov, float aspect, float nearZ, float farZ)
 {
-    float yScale = 1.0f / func_0017AB90(fov * 0.5f);
+    float yScale = 1.0f / tanf(fov * 0.5f);
     float xScale = yScale / aspect;
 
     SetRow(m[0], xScale, 0.0f, 0.0f, 0.0f);

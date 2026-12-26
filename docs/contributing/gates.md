@@ -1,7 +1,7 @@
 # The gates of this project
 
 A gate is a private script that rebuilds something and compares it with the
-retail bytes. There are three of them, and each one proves something the
+retail bytes. There are four of them, and each one proves something the
 others do not. This page says what each gate measures, what it does not
 measure, and how to run it.
 
@@ -130,7 +130,7 @@ is not. `tools/build.py --check` decides which hash goes in the table.
   retail bytes.  This gate is the last step before the full rebuild, not
   the full rebuild.
 
-## 4. The complete-program gate (the code is done, the data is not)
+## 4. The complete-program gate (one link of each program)
 
 This is the gate the evidence standard requires before a body is *promoted*:
 rebuild the complete program, and require its hash to equal the pinned
@@ -156,41 +156,87 @@ modules**, so the gate has to treat both:
    baseline** and writes the proved C bodies over it, and the result is
    byte-identical to the retail module.  No body is without a source any
    more, except the original assembly routines.*
-3. **The disc rebuild.** The boot executable and the 31 modules are put back
+3. **One link.** `tools/link_module.py` gives all the objects of a program to
+   one linker run. The linker lays the functions out in their order, so a
+   function has the address that the link gives to its source. The linked image
+   must equal the retail image, and the relocation table, the imports and the
+   exports of the module must be those of the linked objects.
+4. **The disc rebuild.** The boot executable and the 31 modules are put back
    at their recorded extents, and the rebuilt image must hash to the pinned
    retail hash.
 
-**The run of 26 December 2026.** Section 3 starts its harness once for every
-placement, and there are 329,203 of them. This run used a private driver that
-applies the same rules and compiles each source once.
+```
+python3 tools/build.py --cpp <cpp> --cc1 <cc1> --as <as> --profiles <table> --check --out <objects>
+python3 tools/link_module.py --modules <private dir> --objects <objects> \
+                             --boot <private boot> --image <private image> --out <private dir>
+```
+
+**The run of 26 December 2026.** It passes for the 31 modules, the boot
+executable and the disc image.
 
 | Step | Result |
 |---|---|
-| `tools/build.py --check` | 26,214 sources compile, and every object has the hash of the table |
-| Code interval of the 31 modules, empty at first | 68,672,572 bytes from the sources, 264,256 bytes of original assembly routines, 547,716 zero bytes between functions |
-| SHA-256 of the 31 modules | all equal to the pinned hashes |
-| Boot executable | 3,287 bodies exact at their addresses |
-| Assembly baseline | the code interval of the 31 modules, exact |
-| Disc image with the modules and the boot executable at their extents | equal to the pinned hash |
-| One address for each name over all the sources of a module | yes, but for the 15 names below |
+| `tools/build.py --check` | 26,219 sources compile, and every object has the hash of the table |
+| One link of each program | 329,203 functions in the 31 modules and 3,287 in the boot executable; no problem |
+| SHA-256 of the 31 modules and the boot executable | all equal to the pinned hashes |
+| Disc image with the 32 linked files at their extents | equal to the pinned hash |
+| Assembly baseline (stage 1) | the code interval of the 31 modules, exact |
 
-What the run does not prove:
+Where the bytes of the 32 linked images come from:
 
-- **The data.** Outside the code interval the bytes of the modules are still
-  those of the retail, and so is the whole boot executable around its bodies.
-- **One link.** Each object was compared at its place, with the address of every
-  name it uses; the fields that hold an address were then taken from the retail.
-  No linker has joined all the objects of a module.
-- **15 names.** `func_FE_037A20`, `func_FE_037A28`, `func_FE_066548`,
-  `func_FE_089908`, `func_FE_089A50`, `func_FE_089B98`, `func_FE_089BB8`,
-  `func_FE_099B40`, `func_L01_150818`, `func_L01_150820`, `func_L01_16B090`,
-  `func_L01_16B098`, `func_L01_16BCB8`, `func_L01_16C3D8` and `func_L01_16C450`
-  are right in the module of the name, but in some other modules a caller and
-  the source of that name mean different functions. Eleven have 8 or 28 bytes
-  and exist many times with the same code, so the code does not tell which copy
-  is which. `func_FE_089908` and `func_FE_089A50` are called by such copies.
-  `func_FE_037A20` and `func_FE_037A28` have 8 bytes in the front end and a long
-  body in the levels. One link needs a name for each function first.
+| Origin | Bytes |
+|---|---|
+| Code of the sources | 69,459,844 |
+| Constants of the sources: strings, numbers, jump tables | 790,776 |
+| Original assembly routines, from the disc | 128,292 |
+| Zero bytes between functions | 547,340 |
+| Headers of the modules, from the disc | 3,968 |
+| Other data, from the disc | 56,875,337 |
 
-Until the data and the single link are done, the bodies published in `src/` are
-**proved, not promoted**.
+The gate refuses code that has neither a source nor a row in
+`config/handwritten_asm.tsv`, so a missing source is never filled from the disc
+in silence. Deliberate errors in one module were all refused: a missing source,
+two exchanged sources, one bit of a function, a call to another function, the
+name of other data, a function that is 8 bytes longer, one letter of a string,
+one entry of a jump table.
+
+An earlier run on the same day gave 68,672,572 bytes from the sources of the
+modules and 264,256 bytes of original assembly. That was too little for the
+sources: 188 placements, nearly all of them with strings of their own, were
+compared in a second step, but their bytes stood with the assembly. The right
+numbers for the modules are 68,829,140 and 115,040.
+
+What the link takes from the retail, and so does not prove:
+
+- **The data.** It is the content of the game. This repository does not hold
+  game data (`LEGAL.md`), so a rebuild always takes it from the user's own
+  disc. What the compiler writes for a source is not part of it: strings,
+  constants and jump tables come from the sources. The function pointers in the
+  data follow the link, too.
+- **The addresses of the data.** No source defines them. The gate reads each
+  one where the retail code uses it, and all sources of a program must agree
+  on it. The symbol tables of the modules have 26,899 of these 154,557 names, and
+  312,078 of the 334,398 names of functions: all lie where the link has them.
+- **A second name of a function.** Where a caller uses another name than the
+  source that defines the function, the gate finds the function at the address
+  that the retail code calls, and ties the name to that source. This happens
+  413 times in the 32 programs: one shared caller has a callee with another source
+  in some modules, or a C++ source gives a member function the name of its class.
+- **A few starts.** Where a module leaves more room between two
+  functions than the alignment asks for, the script gives the start of the next
+  one: 127 places in the 32 programs.
+- **17,248 bytes that no code reads.** Some objects have constants or exception
+  tables that their code does not refer to. The gate leaves them out, because
+  nothing says where they belong.
+
+**A name for each function.** Fifteen short functions had one name for several
+copies with the same code, so a caller and a source could mean different
+functions. The code of the callers around them shows which copy is which:
+`config/levels/unit_copies.tsv` holds the 559 placements that follow from it,
+and `tools/function_units.py` reads them.
+
+**What this means for promotion** (`CONTRIBUTING.md`). Every source is linked at
+every placement, and the programs that contain it have their pinned hashes. The
+last condition is about each source on its own: 7.73% of the code uses an
+instruction helper or a statement of the original, and many names and types are
+still provisional. Such a source is **proved, not promoted**.

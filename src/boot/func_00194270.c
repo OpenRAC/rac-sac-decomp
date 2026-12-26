@@ -49,7 +49,7 @@ extern int func_00191170(int reg);
 extern int func_00191160(int reg, int value);
 extern void func_00193DF8(unsigned int id, void *handler, void *data);
 extern long func_00193FF8(int command, void *packet, int packet_size, int source, int destination, int size);
-extern unsigned int func_00193940(int sreg);
+extern unsigned int sceSifGetSreg(int sreg);
 
 extern void func_00194570(void *packet, void *rpc);
 extern void func_00194680(void *packet, void *rpc);
@@ -90,7 +90,7 @@ void func_00194270(int mode)
     packet = &D_0028FFC0[1];
     packet->header[3] = 1;
     func_00193FF8(0x80000002, packet, 16, 0, 0, 0);
-    while (func_00193940(0) == 0) {
+    while (sceSifGetSreg(0) == 0) {
     }
     func_00191160(0x80000002, 1);
 }

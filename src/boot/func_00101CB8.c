@@ -22,7 +22,7 @@ extern void func_00101938(void *self, Vif1Packet *packet);
 extern void func_00101B78(void *self, Vif1Packet *packet);
 extern void func_00102310(void *self, Vif1Packet *packet);
 extern void func_001024D0(void *self, Vif1Packet *packet, void *matrix);
-extern void func_00177990(void *channel, unsigned int address);
+extern void sceDmaSend(void *channel, unsigned int address);
 extern void func_00178968(Vif1Packet *packet, void *buffer);
 extern void func_00178978(Vif1Packet *packet);
 extern unsigned int *func_00178988(Vif1Packet *packet);
@@ -51,6 +51,6 @@ void func_00101CB8(void *self, void *matrix)
     func_00178988(&packet);
     if (func_001789E0(&packet) >= 96) EeBreak();
     func_00190FE0(0);
-    func_00177990(D_00206104, (unsigned int)packet.base & 0x0FFFFFFF);
+    sceDmaSend(D_00206104, (unsigned int)packet.base & 0x0FFFFFFF);
     func_001011F8();
 }

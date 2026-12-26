@@ -46,7 +46,7 @@ extern int func_00194A18(void *client, unsigned int service, int mode);
 extern int func_00194BF8(void *client, int command, int mode, void *request,
                         int request_size, void *reply, int reply_size,
                         void (*completion)(void *), void *argument);
-extern void func_00193810(const char *format, ...);
+extern void scePrintf(const char *format, ...);
 extern int func_00181E88(void);
 
 int func_00180520(void)
@@ -78,7 +78,7 @@ int func_00180520(void)
     func_00194270(0);
     for (;;) {
         if (func_00194A18(&D_0028ACC0, 0x80000400U, 0) < 0) {
-            func_00193810(D_00204438);
+            scePrintf(D_00204438);
             for (;;) {
             }
         }
@@ -88,7 +88,7 @@ int func_00180520(void)
         func_00191DD8(10000);
         if (++attempts >= 512) {
             /* Retail keeps the created semaphores on this timeout. */
-            func_00193810(D_00204450);
+            scePrintf(D_00204450);
             return -91;
         }
     }
@@ -113,7 +113,7 @@ int func_00180520(void)
     }
 
     if (D_0028C280[1] < 0x20A) {
-        func_00193810(D_00204470);
+        scePrintf(D_00204470);
         D_0028ACC0.is_initialized = 0;
         func_00190D70(D_001CD8E4[0]);
         D_001CD8E4[0] = -1;
@@ -122,7 +122,7 @@ int func_00180520(void)
         return -120;
     }
     if (D_0028C280[2] < 0x20E) {
-        func_00193810(D_00204498);
+        scePrintf(D_00204498);
         D_0028ACC0.is_initialized = 0;
         func_00190D70(D_001CD8E4[0]);
         D_001CD8E4[0] = -1;

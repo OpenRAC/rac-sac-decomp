@@ -102,12 +102,12 @@ extern ChannelRef D_00206108;       /* VIF0 */
 extern const char D_001AAC28[];
 
 extern int func_00177688(int mode);
-extern DmaChannel *func_00177660(int id);
+extern DmaChannel *sceDmaGetChan(int id);
 extern void func_001761F0(void);
 extern int func_001781E8(void);
 extern int func_00177D68(void);
 extern void func_00176A48(int mode);
-extern void func_001765B0(short mode, short interlace, short output, short field);
+extern void sceGsResetGraph(short mode, short interlace, short output, short field);
 extern GraphParam *func_00176740(void);
 extern void func_00101058(void);
 extern void func_001017D8(void);
@@ -127,18 +127,18 @@ void func_00102610(Screen *self)
     D_00206320.fade_out = 0;
     self->has_model = D_00206320.level == -1 || D_00206320.level == 0;
     func_00177688(1);
-    D_00206100.channel = func_00177660(2);
+    D_00206100.channel = sceDmaGetChan(2);
     D_00206100.channel->transfer_tag = 0;
-    D_00206108.channel = func_00177660(0);
+    D_00206108.channel = sceDmaGetChan(0);
     D_00206108.channel->transfer_tag = 1;
-    D_00206104.channel = func_00177660(1);
+    D_00206104.channel = sceDmaGetChan(1);
     D_00206104.channel->transfer_tag = 1;
     func_001761F0();
     func_001781E8();
     func_00177D68();
     func_001761F0();
     func_00176A48(0);
-    func_001765B0(1, 1, self->video_mode, 0);
+    sceGsResetGraph(1, 1, self->video_mode, 0);
     func_00176740()->interlace = 1;
     func_00176740()->output_mode = self->video_mode;
     func_00176740()->field_mode = 0;

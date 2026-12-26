@@ -38,8 +38,8 @@ typedef struct Bigint {
     u32 x[1];
 } Bigint;
 
-extern Bigint *func_0018F878(s32, s32);
-extern void func_0018F920(s32, Bigint *);
+extern Bigint *_Balloc(s32, s32);
+extern void Bfree(s32, Bigint *);
 
 Bigint *func_00190020(s32 arg0, Bigint *b, s32 k) {
     s32 i;
@@ -58,7 +58,7 @@ Bigint *func_00190020(s32 arg0, Bigint *b, s32 k) {
     for (i = b->maxwds; n1 > i; i <<= 1) {
         k1++;
     }
-    b1 = func_0018F878(arg0, k1);
+    b1 = _Balloc(arg0, k1);
     x1 = b1->x;
     for (i = 0; i < n; i++) {
         *x1++ = 0;
@@ -81,6 +81,6 @@ Bigint *func_00190020(s32 arg0, Bigint *b, s32 k) {
         } while (x < xe);
     }
     b1->wds = n1 - 1;
-    func_0018F920(arg0, b);
+    Bfree(arg0, b);
     return b1;
 }

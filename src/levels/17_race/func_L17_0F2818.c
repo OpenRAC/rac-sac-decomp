@@ -157,7 +157,7 @@ typedef struct FlareConfig {
     int unk_9C;
 } FlareConfig;
 
-extern Handle *func_L17_0F4258(Handle *handle);
+extern Handle *func_L01_1620F0(Handle *handle);
 
 extern Vec4 D_L17_0032CDA0;
 extern Config40 D_L17_0032CDB0;
@@ -358,10 +358,10 @@ void func_L17_0F2818(int initialize, int priority)
                 config.unk_20 = 0x4028;
                 config.unk_2C = 1.0f;
                 config.unk_30 = 2.0f;
-                func_L17_0F4258(&config.unk_44);
+                func_L01_1620F0(&config.unk_44);
                 config.unk_4C = 0xFD27C2EC;
                 config.unk_50 = 0x5BABDAEF;
-                func_L17_0F4258(&config.unk_54);
+                func_L01_1620F0(&config.unk_54);
                 config.unk_74 = 19;
                 config.unk_80 = 0x128;
                 config.unk_84 = DRAW_SetMaterial__F10DRAW_Layeri15DRAW_ZWriteMode17DRAW_ColorKeyMode17DRAW_AlphaKeyMode16DRAW_TexWrapMode14DRAW_BloomMode14DRAW_BlendMode15DRAW_VertFormat13DRAW_PrimType(25, -1, 0, 0, 0, 1, 0, 5, 10, 2);

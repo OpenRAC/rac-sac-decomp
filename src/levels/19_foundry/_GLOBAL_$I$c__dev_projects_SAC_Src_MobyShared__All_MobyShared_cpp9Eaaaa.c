@@ -10,11 +10,11 @@
  * Ported from OpenRAC/rac5-sm-decomp src/levels/frontend/FRONTEND_000330.c.
  */
 
-extern void func_L19_16FA40(int a0, int a1);
+extern void func_L01_163938(int a0, int a1);
 
 void _GLOBAL_$I$c__dev_projects_SAC_Src_MobyShared__All_MobyShared_cpp9Eaaaa(void) __asm__("_GLOBAL_$I$c__dev_projects_SAC_Src_MobyShared__All_MobyShared.cpp9Eaaaa");
 
 void _GLOBAL_$I$c__dev_projects_SAC_Src_MobyShared__All_MobyShared_cpp9Eaaaa(void)
 {
-    func_L19_16FA40(1, 0xFFFF);
+    func_L01_163938(1, 0xFFFF);
 }

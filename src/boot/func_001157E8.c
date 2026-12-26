@@ -4,10 +4,10 @@
  * listed in config/boot/bodies.tsv.
  *
  * Stores four words (type, sign, exponent, mantissa) in a structure and passes
- * it to func_114C78, whose float result is returned.
+ * it to func_00114C78, whose float result is returned.
  */
 
-extern float func_114C78(void *parts);
+extern float func_00114C78(void *parts);
 
 struct Parts
 {
@@ -25,5 +25,5 @@ float func_001157E8(int type, int sign, int exponent, int mantissa)
     parts.sign = sign;
     parts.exponent = exponent;
     parts.mantissa = mantissa;
-    return func_114C78(&parts);
+    return func_00114C78(&parts);
 }

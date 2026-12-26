@@ -78,7 +78,7 @@ struct BinkIo {
 };
 
 extern int func_00126098(int file);
-extern int func_001269D0(void);
+extern int sceDisplayGetVcount__Fv(void);
 extern int func_00126A70(ReadRequest *request);
 extern unsigned int func_00126F68(void);
 extern int func_0019A4F0(void);
@@ -123,7 +123,7 @@ static __inline__ void StartRead(BinkIo *io)
 {
     int size;
 
-    if (func_001269D0()) {
+    if (sceDisplayGetVcount__Fv()) {
         io->failed = 1;
         return;
     }

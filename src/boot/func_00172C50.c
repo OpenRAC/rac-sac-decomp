@@ -108,8 +108,8 @@ typedef int (*SpeakersFunction)(void *self, float a, float b, float c, float d, 
 #define FUNCTION(type, number) (*(type)self->methods[number].function)
 
 extern float sqrtf(float value);
-extern float func_0017A9B8(float angle);
-extern float func_0017AAA0(float angle);
+extern float cosf(float angle);
+extern float sinf(float angle);
 extern int func_00146198(int mode, float frontLeft, float frontRight, float center, float bass, float backLeft,
                          float backRight, float sideLeft, float sideRight, int channels, int sourceMode,
                          float *levels, int *columns);
@@ -273,8 +273,8 @@ int func_00172C50(Voice *self)
                     break;
                 }
                 turn = place * -0.5f * spread;
-                cosine = func_0017A9B8(turn);
-                sine = func_0017AAA0(turn);
+                cosine = cosf(turn);
+                sine = sinf(turn);
                 sides[channel] = cosine * side - sine * front;
                 fronts[channel] = cosine * front + sine * side;
             }
