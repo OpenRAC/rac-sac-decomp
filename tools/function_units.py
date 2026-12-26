@@ -7,15 +7,19 @@ each function counted once), this tool identifies every function across the
 modules and writes one row per function:
 
 * Every byte of each module's candidate code interval is cut into pieces.
-  An interval that ends with a return gives a **function** ``[start, return
-  + 8)``; nonzero code after that return is a **fragment** of it; an interval
-  without a return is a function without its trailing zero words.  Trailing
+  The relocations, the symbols and the control flow say where the functions
+  begin and end (``tools/level_bounds.py``).  An interval that ends with a
+  return gives a **function** ``[start, return + 8)``, and it goes on after
+  that return when the code before it branches there; other nonzero code after
+  the return is a **fragment**; an interval without a return is a function
+  without its trailing zero words.  A proved body keeps its unit.  Trailing
   zero words are **alignment padding** and are not code (the delay slot of a
   final branch or jump stays code).
 * A function placement is identified across modules by its exported symbol,
   its size and its relocation-masked shape; an anonymous one (or a fragment)
   by its size, its shape and its rank among the copies of that shape in its
-  module.  All placements of one identity are **one function**.
+  module; code that nothing refers to is ranked apart.  All placements of one
+  identity are **one function**.
 * Its canonical placement is the first one, FE.REL first and then the levels
   by number.  It is named after its symbol, or ``func_<tag>_<offset>`` there
   (``func_L13_049CA0``).  It lives in ``src/levels/shared/`` when it is found
@@ -120,15 +124,18 @@ def split_interval(data: bytes, start: int, limit: int, body_end: int | None, na
     return pieces
 
 
-def level_pieces(module: str, data: bytes) -> list[dict]:
-    """Pieces of one SNR2 module's candidate code interval, with their masked shape."""
+def level_pieces(module: str, data: bytes, accepted: list[tuple[int, int]] = ()) -> list[dict]:
+    """Pieces of one SNR2 module's candidate code interval, with their masked shape.
+
+    `accepted` holds the (offset, size) of the proved bodies of the module.
+    """
     from function_inventory import code_end_of, masked_body, module_rows, module_tables
 
     end = code_end_of(data)
     relocs, _calls, _pointers = module_tables(data)
     sites = sorted(relocs)
     out = []
-    for row in module_rows(module, data, end):
+    for row in module_rows(module, data, end, accepted):
         start = row["start"]
         if start >= end:          # exported data symbols follow the code
             continue
@@ -139,7 +146,8 @@ def level_pieces(module: str, data: bytes) -> list[dict]:
             if kind != "padding":
                 masked, _count = masked_body(data[left:right], left, relocs, sites)
             out.append({"module": module, "start": left, "size": right - left, "kind": kind,
-                        "name": name, "masked": masked})
+                        "name": name, "masked": masked,
+                        "unreferenced": row["evidence"] == "unreferenced"})
     return out
 
 
@@ -152,11 +160,13 @@ def identify(rows: list[dict]) -> None:
         elif row["kind"] == "function" and row["name"]:
             row["key"] = f"n|{row['name']}|{row['size']}|{row['masked']}"
         else:
-            anonymous[row["kind"], row["size"], row["masked"]][row["module"]].append(row)
+            # Code that nothing refers to is not a copy of a function that something calls.
+            kind = "unreferenced" if row.get("unreferenced") else row["kind"]
+            anonymous[kind, row["size"], row["masked"]][row["module"]].append(row)
     for (kind, size, masked), modules in anonymous.items():
         for copies in modules.values():
             for rank, row in enumerate(sorted(copies, key=lambda item: item["start"])):
-                row["key"] = f"{kind[0]}|{size}|{masked}|{rank}"
+                row["key"] = f"{kind[:2]}|{size}|{masked}|{rank}"
 
 
 def boot_pieces(path: Path, accepted: list[tuple[int, int]]) -> list[dict]:
@@ -572,8 +582,11 @@ def check() -> int:
 def write(modules: Path, boot: Path, placements: Path | None) -> int:
     rows = []
     level_bytes = 0
+    proved: dict[str, list[tuple[int, int]]] = defaultdict(list)
+    for row in records(BODIES):
+        proved[row["module"]].append((int(row["offset"], 0), int(row["size"])))
     for path in sorted(modules.glob("*.REL"), key=lambda item: module_order(item.name)):
-        pieces = level_pieces(path.name, path.read_bytes())
+        pieces = level_pieces(path.name, path.read_bytes(), proved[path.name])
         level_bytes += sum(row["size"] for row in pieces if row["kind"] != "padding")
         rows.extend(pieces)
     identify(rows)

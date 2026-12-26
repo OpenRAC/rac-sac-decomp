@@ -199132,7 +199132,6 @@ FE.REL	0x01F1A0	284	src/levels/shared/SetMaterial__7DrawObjUi11AgxCullMode_FE.c
 FE.REL	0x01F318	88	src/levels/shared/TEXMGR_GetWidth__FUi_FE.c
 FE.REL	0x01F370	88	src/levels/shared/TEXMGR_GetHeight__FUi_FE.c
 FE.REL	0x0278B0	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY_FE.c
-FE.REL	0x0F0038	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL1.REL	0x04FEA8	384	src/levels/shared/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_FE.c
 LEVEL1.REL	0x0626D0	280	src/levels/shared/RENDEREFFECT_Color__FUi_L01.c
 LEVEL1.REL	0x0627E8	336	src/levels/shared/RENDEREFFECT_Vignette__FUc_L01.c
@@ -199150,7 +199149,6 @@ LEVEL1.REL	0x07D850	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERLA
 LEVEL1.REL	0x0C8C10	124	src/levels/shared/CLANK_MissionFailedScreenColor__Ff_L01.c
 LEVEL1.REL	0x10BB90	320	src/levels/shared/ThermOpticGlasses_ScreenColor__Ff_L01.c
 LEVEL1.REL	0x1836A0	184	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L01.c
-LEVEL1.REL	0x24D0B0	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL2.REL	0x04FD60	376	src/levels/02_timing/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L02.c
 LEVEL2.REL	0x062560	280	src/levels/02_timing/RENDEREFFECT_Color__FUi_L02.c
 LEVEL2.REL	0x062678	332	src/levels/02_timing/RENDEREFFECT_Vignette__FUc_L02.c
@@ -199169,7 +199167,6 @@ LEVEL2.REL	0x07D560	172	src/levels/02_timing/FADEOVERLAYOBJ_Render__FP12tFADEOVE
 LEVEL2.REL	0x0C25B8	124	src/levels/02_timing/CLANK_MissionFailedScreenColor__Ff_L02.c
 LEVEL2.REL	0x0D8148	320	src/levels/02_timing/ThermOpticGlasses_ScreenColor__Ff_L02.c
 LEVEL2.REL	0x12BF38	184	src/levels/02_timing/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L02.c
-LEVEL2.REL	0x1F3900	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL3.REL	0x04FE60	384	src/levels/shared/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L03.c
 LEVEL3.REL	0x0561D8	108	src/levels/shared/FX_GetOneFrameMemory__FUi_L03.c
 LEVEL3.REL	0x056248	200	src/levels/shared/FX_GetTwoFrameMemory__FUi_L03.c
@@ -199188,7 +199185,6 @@ LEVEL3.REL	0x071298	300	src/levels/shared/RenderHackGeoInstance__14DrawObjManage
 LEVEL3.REL	0x071590	284	src/levels/shared/SetMaterial__7DrawObjUi11AgxCullMode_L03.c
 LEVEL3.REL	0x07EA30	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY_L03.c
 LEVEL3.REL	0x1AE320	184	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L03.c
-LEVEL3.REL	0x276620	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL4.REL	0x04FE90	376	src/levels/04_skyscrapers/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L04.c
 LEVEL4.REL	0x062690	280	src/levels/shared/RENDEREFFECT_Color__FUi_L01.c
 LEVEL4.REL	0x0627A8	332	src/levels/04_skyscrapers/RENDEREFFECT_Vignette__FUc_L04.c
@@ -199206,7 +199202,6 @@ LEVEL4.REL	0x07D6C0	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERLA
 LEVEL4.REL	0x0CC550	124	src/levels/shared/CLANK_MissionFailedScreenColor__Ff_L01.c
 LEVEL4.REL	0x123690	320	src/levels/shared/ThermOpticGlasses_ScreenColor__Ff_L01.c
 LEVEL4.REL	0x1A0F38	184	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L01.c
-LEVEL4.REL	0x26AC30	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL5.REL	0x04FDB8	388	src/levels/05_giant/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L05.c
 LEVEL5.REL	0x0625F0	292	src/levels/05_giant/RENDEREFFECT_Color__FUi_L05.c
 LEVEL5.REL	0x062718	336	src/levels/05_giant/RENDEREFFECT_Vignette__FUc_L05.c
@@ -199239,7 +199234,6 @@ LEVEL7.REL	0x07D7D8	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERLA
 LEVEL7.REL	0x0C6FF8	124	src/levels/shared/CLANK_MissionFailedScreenColor__Ff_L01.c
 LEVEL7.REL	0x0FF8B8	320	src/levels/shared/ThermOpticGlasses_ScreenColor__Ff_L01.c
 LEVEL7.REL	0x173C20	184	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L01.c
-LEVEL7.REL	0x23C8C0	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL8.REL	0x04FDA8	384	src/levels/shared/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_FE.c
 LEVEL8.REL	0x0625D0	280	src/levels/shared/RENDEREFFECT_Color__FUi_L01.c
 LEVEL8.REL	0x0626E8	336	src/levels/shared/RENDEREFFECT_Vignette__FUc_L01.c
@@ -199255,7 +199249,6 @@ LEVEL8.REL	0x06FFB8	300	src/levels/shared/RenderHackGeoInstance__14DrawObjManage
 LEVEL8.REL	0x0702B0	284	src/levels/shared/SetMaterial__7DrawObjUi11AgxCullMode_FE.c
 LEVEL8.REL	0x07D750	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY_FE.c
 LEVEL8.REL	0x10C9A0	184	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L01.c
-LEVEL8.REL	0x1D1C88	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL9.REL	0x04FE50	376	src/levels/09_cafeteria/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L09.c
 LEVEL9.REL	0x0561A0	104	src/levels/09_cafeteria/FX_GetOneFrameMemory__FUi_L09.c
 LEVEL9.REL	0x056208	196	src/levels/09_cafeteria/FX_GetTwoFrameMemory__FUi_L09.c
@@ -199274,7 +199267,6 @@ LEVEL9.REL	0x0710F0	300	src/levels/09_cafeteria/RenderHackGeoInstance__14DrawObj
 LEVEL9.REL	0x0713E8	280	src/levels/09_cafeteria/SetMaterial__7DrawObjUi11AgxCullMode_L09.c
 LEVEL9.REL	0x07E870	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY_L03.c
 LEVEL9.REL	0x1AC398	184	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L03.c
-LEVEL9.REL	0x274918	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL10.REL	0x04FEA0	384	src/levels/shared/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_FE.c
 LEVEL10.REL	0x0626C8	280	src/levels/shared/RENDEREFFECT_Color__FUi_L01.c
 LEVEL10.REL	0x0627E0	336	src/levels/shared/RENDEREFFECT_Vignette__FUc_L01.c
@@ -199292,7 +199284,6 @@ LEVEL10.REL	0x07D848	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERL
 LEVEL10.REL	0x0C9468	124	src/levels/shared/CLANK_MissionFailedScreenColor__Ff_L01.c
 LEVEL10.REL	0x10A0A0	320	src/levels/shared/ThermOpticGlasses_ScreenColor__Ff_L01.c
 LEVEL10.REL	0x1843B0	184	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L01.c
-LEVEL10.REL	0x24EB28	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL11.REL	0x04FE90	376	src/levels/shared/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L11.c
 LEVEL11.REL	0x062690	280	src/levels/shared/RENDEREFFECT_Color__FUi_L11.c
 LEVEL11.REL	0x0627A8	332	src/levels/shared/RENDEREFFECT_Vignette__FUc_L11.c
@@ -199310,7 +199301,6 @@ LEVEL11.REL	0x07D6F8	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERL
 LEVEL11.REL	0x0C75D8	124	src/levels/shared/CLANK_MissionFailedScreenColor__Ff_L11.c
 LEVEL11.REL	0x11DC48	320	src/levels/shared/ThermOpticGlasses_ScreenColor__Ff_L11.c
 LEVEL11.REL	0x19C9F0	184	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L11.c
-LEVEL11.REL	0x265B90	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL13.REL	0x04FEA0	384	src/levels/shared/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_FE.c
 LEVEL13.REL	0x0626C8	280	src/levels/shared/RENDEREFFECT_Color__FUi_L01.c
 LEVEL13.REL	0x0627E0	336	src/levels/shared/RENDEREFFECT_Vignette__FUc_L01.c
@@ -199328,7 +199318,6 @@ LEVEL13.REL	0x07D848	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERL
 LEVEL13.REL	0x0CE5A8	124	src/levels/shared/CLANK_MissionFailedScreenColor__Ff_L01.c
 LEVEL13.REL	0x102B88	320	src/levels/shared/ThermOpticGlasses_ScreenColor__Ff_L01.c
 LEVEL13.REL	0x177298	184	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L01.c
-LEVEL13.REL	0x240048	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL14.REL	0x04FE60	384	src/levels/shared/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L03.c
 LEVEL14.REL	0x0561D8	108	src/levels/shared/FX_GetOneFrameMemory__FUi_L03.c
 LEVEL14.REL	0x056248	200	src/levels/shared/FX_GetTwoFrameMemory__FUi_L03.c
@@ -199347,7 +199336,6 @@ LEVEL14.REL	0x071298	300	src/levels/shared/RenderHackGeoInstance__14DrawObjManag
 LEVEL14.REL	0x071590	284	src/levels/shared/SetMaterial__7DrawObjUi11AgxCullMode_L03.c
 LEVEL14.REL	0x07EA30	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY_L03.c
 LEVEL14.REL	0x1ADB10	184	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L03.c
-LEVEL14.REL	0x276810	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL15.REL	0x04FD98	376	src/levels/shared/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L11.c
 LEVEL15.REL	0x062598	280	src/levels/shared/RENDEREFFECT_Color__FUi_L11.c
 LEVEL15.REL	0x0626B0	332	src/levels/shared/RENDEREFFECT_Vignette__FUc_L11.c
@@ -199365,7 +199353,6 @@ LEVEL15.REL	0x07D5E8	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERL
 LEVEL15.REL	0x0CBFB8	124	src/levels/shared/CLANK_MissionFailedScreenColor__Ff_L11.c
 LEVEL15.REL	0x106DA0	320	src/levels/shared/ThermOpticGlasses_ScreenColor__Ff_L11.c
 LEVEL15.REL	0x171178	184	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L11.c
-LEVEL15.REL	0x23AD20	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL16.REL	0x04FEA0	384	src/levels/shared/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_FE.c
 LEVEL16.REL	0x0626C8	280	src/levels/shared/RENDEREFFECT_Color__FUi_L01.c
 LEVEL16.REL	0x0627E0	336	src/levels/shared/RENDEREFFECT_Vignette__FUc_L01.c
@@ -199383,7 +199370,6 @@ LEVEL16.REL	0x07D850	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERL
 LEVEL16.REL	0x0D75E8	124	src/levels/shared/CLANK_MissionFailedScreenColor__Ff_L01.c
 LEVEL16.REL	0x1154F0	320	src/levels/shared/ThermOpticGlasses_ScreenColor__Ff_L01.c
 LEVEL16.REL	0x18E608	184	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L01.c
-LEVEL16.REL	0x257A18	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL17.REL	0x04FD98	376	src/levels/17_race/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L17.c
 LEVEL17.REL	0x062598	280	src/levels/shared/RENDEREFFECT_Color__FUi_L11.c
 LEVEL17.REL	0x0626B0	332	src/levels/17_race/RENDEREFFECT_Vignette__FUc_L17.c
@@ -199399,7 +199385,6 @@ LEVEL17.REL	0x06FE68	300	src/levels/17_race/RenderHackGeoInstance__14DrawObjMana
 LEVEL17.REL	0x070160	280	src/levels/17_race/SetMaterial__7DrawObjUi11AgxCullMode_L17.c
 LEVEL17.REL	0x07D5E8	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY_L11.c
 LEVEL17.REL	0x1157B8	184	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L11.c
-LEVEL17.REL	0x1DBD90	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL18.REL	0x04FDB8	384	src/levels/shared/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_FE.c
 LEVEL18.REL	0x0625E0	280	src/levels/shared/RENDEREFFECT_Color__FUi_L01.c
 LEVEL18.REL	0x0626F8	336	src/levels/shared/RENDEREFFECT_Vignette__FUc_L01.c
@@ -199432,7 +199417,6 @@ LEVEL19.REL	0x07D848	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERL
 LEVEL19.REL	0x0CEED8	124	src/levels/shared/CLANK_MissionFailedScreenColor__Ff_L01.c
 LEVEL19.REL	0x119250	320	src/levels/shared/ThermOpticGlasses_ScreenColor__Ff_L01.c
 LEVEL19.REL	0x18F7A8	184	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L01.c
-LEVEL19.REL	0x258F28	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL20.REL	0x04FDA8	384	src/levels/shared/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_FE.c
 LEVEL20.REL	0x0625D0	280	src/levels/shared/RENDEREFFECT_Color__FUi_L01.c
 LEVEL20.REL	0x0626E8	336	src/levels/shared/RENDEREFFECT_Vignette__FUc_L01.c
@@ -199466,7 +199450,6 @@ LEVEL21.REL	0x071298	300	src/levels/shared/RenderHackGeoInstance__14DrawObjManag
 LEVEL21.REL	0x071590	284	src/levels/shared/SetMaterial__7DrawObjUi11AgxCullMode_L03.c
 LEVEL21.REL	0x07EA30	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY_L03.c
 LEVEL21.REL	0x1A6A88	184	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L03.c
-LEVEL21.REL	0x26EF30	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL22.REL	0x04FEA0	384	src/levels/shared/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_FE.c
 LEVEL22.REL	0x0626C8	280	src/levels/shared/RENDEREFFECT_Color__FUi_L01.c
 LEVEL22.REL	0x0627E0	336	src/levels/shared/RENDEREFFECT_Vignette__FUc_L01.c
@@ -199499,7 +199482,6 @@ LEVEL23.REL	0x06FFB8	300	src/levels/shared/RenderHackGeoInstance__14DrawObjManag
 LEVEL23.REL	0x0702B0	284	src/levels/shared/SetMaterial__7DrawObjUi11AgxCullMode_FE.c
 LEVEL23.REL	0x07D750	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY_FE.c
 LEVEL23.REL	0x127D50	184	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L01.c
-LEVEL23.REL	0x1EE188	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL24.REL	0x04FDB0	388	src/levels/shared/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L24.c
 LEVEL24.REL	0x0625E8	288	src/levels/shared/RENDEREFFECT_Color__FUi_L24.c
 LEVEL24.REL	0x062708	336	src/levels/shared/RENDEREFFECT_Vignette__FUc_L24.c
@@ -199515,7 +199497,6 @@ LEVEL24.REL	0x070030	300	src/levels/shared/RenderHackGeoInstance__14DrawObjManag
 LEVEL24.REL	0x070328	284	src/levels/shared/SetMaterial__7DrawObjUi11AgxCullMode_L24.c
 LEVEL24.REL	0x07D7C8	176	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY_L24.c
 LEVEL24.REL	0x13CF50	188	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L24.c
-LEVEL24.REL	0x2031A0	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL25.REL	0x04FE60	384	src/levels/shared/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L03.c
 LEVEL25.REL	0x0561D8	108	src/levels/shared/FX_GetOneFrameMemory__FUi_L03.c
 LEVEL25.REL	0x056248	200	src/levels/shared/FX_GetTwoFrameMemory__FUi_L03.c
@@ -199534,7 +199515,6 @@ LEVEL25.REL	0x071298	300	src/levels/shared/RenderHackGeoInstance__14DrawObjManag
 LEVEL25.REL	0x071590	284	src/levels/shared/SetMaterial__7DrawObjUi11AgxCullMode_L03.c
 LEVEL25.REL	0x07EA30	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY_L03.c
 LEVEL25.REL	0x1B2310	184	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L03.c
-LEVEL25.REL	0x27B4E8	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL26.REL	0x04FDA8	384	src/levels/shared/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_FE.c
 LEVEL26.REL	0x0625D0	280	src/levels/shared/RENDEREFFECT_Color__FUi_L01.c
 LEVEL26.REL	0x0626E8	336	src/levels/shared/RENDEREFFECT_Vignette__FUc_L01.c
@@ -199550,7 +199530,6 @@ LEVEL26.REL	0x06FFB8	300	src/levels/shared/RenderHackGeoInstance__14DrawObjManag
 LEVEL26.REL	0x0702B0	284	src/levels/shared/SetMaterial__7DrawObjUi11AgxCullMode_FE.c
 LEVEL26.REL	0x07D750	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY_FE.c
 LEVEL26.REL	0x11E950	184	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L01.c
-LEVEL26.REL	0x1E5440	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL27.REL	0x04FDB8	388	src/levels/shared/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_L24.c
 LEVEL27.REL	0x0625F0	288	src/levels/shared/RENDEREFFECT_Color__FUi_L24.c
 LEVEL27.REL	0x062710	336	src/levels/shared/RENDEREFFECT_Vignette__FUc_L24.c
@@ -199566,7 +199545,6 @@ LEVEL27.REL	0x070038	300	src/levels/shared/RenderHackGeoInstance__14DrawObjManag
 LEVEL27.REL	0x070330	284	src/levels/shared/SetMaterial__7DrawObjUi11AgxCullMode_L24.c
 LEVEL27.REL	0x07D7D0	176	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY_L24.c
 LEVEL27.REL	0x124F90	188	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L24.c
-LEVEL27.REL	0x1ED218	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL28.REL	0x04FDA8	384	src/levels/shared/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_FE.c
 LEVEL28.REL	0x0625D0	280	src/levels/shared/RENDEREFFECT_Color__FUi_L01.c
 LEVEL28.REL	0x0626E8	336	src/levels/shared/RENDEREFFECT_Vignette__FUc_L01.c
@@ -199633,7 +199611,6 @@ LEVEL31.REL	0x07D750	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERL
 LEVEL31.REL	0x0C74B0	124	src/levels/shared/CLANK_MissionFailedScreenColor__Ff_L01.c
 LEVEL31.REL	0x0F17E0	320	src/levels/shared/ThermOpticGlasses_ScreenColor__Ff_L01.c
 LEVEL31.REL	0x161550	184	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L01.c
-LEVEL31.REL	0x229D20	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 LEVEL32.REL	0x04FDB0	384	src/levels/shared/_DRAW_AllocateMesh__FiUiPC16DRAW_ExtMaterial_FE.c
 LEVEL32.REL	0x0625D8	280	src/levels/shared/RENDEREFFECT_Color__FUi_L01.c
 LEVEL32.REL	0x0626F0	336	src/levels/shared/RENDEREFFECT_Vignette__FUc_L01.c
@@ -199649,7 +199626,6 @@ LEVEL32.REL	0x06FFC0	300	src/levels/shared/RenderHackGeoInstance__14DrawObjManag
 LEVEL32.REL	0x0702B8	284	src/levels/shared/SetMaterial__7DrawObjUi11AgxCullMode_FE.c
 LEVEL32.REL	0x07D758	172	src/levels/shared/FADEOVERLAYOBJ_Render__FP12tFADEOVERLAY_FE.c
 LEVEL32.REL	0x13A468	184	src/levels/shared/FIRSTPERSON_RenderDamageOverlay__FP6PLAYER_L01.c
-LEVEL32.REL	0x200570	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header_FE.c
 FE.REL	0x00D090	820	src/levels/frontend/HEROSKIN_SwapGeomDef__Fv_FE.c
 FE.REL	0x00D480	88	src/levels/frontend/HEROSKIN_LoadSelectedSpecilaSkin__Fv_FE.c
 LEVEL1.REL	0x03E890	820	src/levels/shared/HEROSKIN_SwapGeomDef__Fv_L01.c
@@ -321626,3 +321602,45 @@ LEVEL29.REL	0x228680	240	src/levels/shared/func_FE_0BE478.c
 LEVEL30.REL	0x2087B0	240	src/levels/shared/func_FE_0BE478.c
 LEVEL31.REL	0x1F3E48	240	src/levels/shared/func_FE_0BE478.c
 LEVEL32.REL	0x1CCD60	240	src/levels/shared/func_FE_0BE478.c
+LEVEL5.REL	0x1E4E10	8	src/levels/shared/SelectShader__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialR22AglSubMeshRenderParams.c
+LEVEL13.REL	0x240080	8	src/levels/shared/SelectShader__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialR22AglSubMeshRenderParams.c
+LEVEL18.REL	0x1F5A08	8	src/levels/shared/SelectShader__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialR22AglSubMeshRenderParams.c
+LEVEL20.REL	0x1E8510	8	src/levels/shared/SelectShader__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialR22AglSubMeshRenderParams.c
+LEVEL22.REL	0x25DB10	8	src/levels/shared/SelectShader__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialR22AglSubMeshRenderParams.c
+LEVEL28.REL	0x1E6888	8	src/levels/shared/SelectShader__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialR22AglSubMeshRenderParams.c
+LEVEL29.REL	0x25F988	8	src/levels/shared/SelectShader__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialR22AglSubMeshRenderParams.c
+LEVEL30.REL	0x23EA88	8	src/levels/shared/SelectShader__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialR22AglSubMeshRenderParams.c
+FE.REL	0x0F0038	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL1.REL	0x24D0B0	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL2.REL	0x1F3900	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL3.REL	0x276620	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL4.REL	0x26AC30	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL7.REL	0x23C8C0	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL8.REL	0x1D1C88	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL9.REL	0x274918	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL10.REL	0x24EB28	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL11.REL	0x265B90	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL13.REL	0x240048	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL14.REL	0x276810	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL15.REL	0x23AD20	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL16.REL	0x257A18	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL17.REL	0x1DBD90	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL19.REL	0x258F28	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL21.REL	0x26EF30	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL23.REL	0x1EE188	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL24.REL	0x2031A0	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL25.REL	0x27B4E8	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL26.REL	0x1E5440	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL27.REL	0x1ED218	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL31.REL	0x229D20	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL32.REL	0x200570	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL5.REL	0x1E4DD8	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL18.REL	0x1F59D0	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL20.REL	0x1E84D8	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL22.REL	0x25DAD8	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL28.REL	0x1E6850	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL29.REL	0x25F950	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL30.REL	0x23EA50	52	src/levels/shared/Serialize__Q219Shader_SAC_Particle29AglShaderProfile_SAC_ParticleP11AglMaterialRQ33IFF8Material6Header.c
+LEVEL4.REL	0x156D50	944	src/levels/shared/EmitParticles__FiPC21DECAL_CSUVRampEmitteriff_L01.c
+LEVEL15.REL	0x1320E0	944	src/levels/shared/EmitParticles__FiPC21DECAL_CSUVRampEmitteriff_L01.c
+LEVEL7.REL	0x141738	356	src/levels/shared/func_L01_150828.c

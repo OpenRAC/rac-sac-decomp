@@ -1,19 +1,19 @@
 {
   "status": "candidate_inventory_only",
   "module_count": 31,
-  "candidate_code_bytes_by_placement": 69483520,
-  "entry_intervals": 372386,
+  "candidate_code_bytes_by_placement": 69484544,
+  "entry_intervals": 372861,
   "boundary_status_counts": {
-    "bounded_candidate": 327309,
-    "no_return": 43608,
-    "nonzero_tail": 185,
-    "pointer_only": 1284
+    "bounded_candidate": 327877,
+    "no_return": 43101,
+    "pointer_only": 1853,
+    "unreferenced": 30
   },
-  "bounded_candidate_body_bytes_by_placement": 68464152,
-  "raw_exact_distinct_candidate_bytes": 60216044,
-  "raw_exact_multi_placement_groups": 8744,
-  "relocation_masked_candidate_bytes": 7245108,
-  "masked_multi_placement_leads": 11267,
+  "bounded_candidate_body_bytes_by_placement": 68294480,
+  "raw_exact_distinct_candidate_bytes": 60046668,
+  "raw_exact_multi_placement_groups": 8743,
+  "relocation_masked_candidate_bytes": 7221820,
+  "masked_multi_placement_leads": 11280,
   "mask_warning": "Masked relocation targets may refer to different code or data; these are leads, not proved shared functions or a progress denominator.",
   "overall_percent": null,
   "bytematch_ready": false,
@@ -21,188 +21,188 @@
     {
       "module": "FE.REL",
       "candidate_code_bytes": 983040,
-      "candidate_intervals": 6372,
-      "bounded_candidates": 5435
+      "candidate_intervals": 6376,
+      "bounded_candidates": 5452
     },
     {
       "module": "LEVEL1.REL",
       "candidate_code_bytes": 2412672,
-      "candidate_intervals": 12812,
-      "bounded_candidates": 11218
+      "candidate_intervals": 12829,
+      "bounded_candidates": 11236
     },
     {
       "module": "LEVEL10.REL",
       "candidate_code_bytes": 2419456,
-      "candidate_intervals": 12942,
-      "bounded_candidates": 11349
+      "candidate_intervals": 12959,
+      "bounded_candidates": 11367
     },
     {
       "module": "LEVEL11.REL",
       "candidate_code_bytes": 2513792,
-      "candidate_intervals": 13042,
-      "bounded_candidates": 11439
+      "candidate_intervals": 13059,
+      "bounded_candidates": 11457
     },
     {
       "module": "LEVEL13.REL",
-      "candidate_code_bytes": 2359296,
-      "candidate_intervals": 12582,
-      "bounded_candidates": 11038
+      "candidate_code_bytes": 2359424,
+      "candidate_intervals": 12599,
+      "bounded_candidates": 11057
     },
     {
       "module": "LEVEL14.REL",
       "candidate_code_bytes": 2582528,
-      "candidate_intervals": 12645,
-      "bounded_candidates": 11069
+      "candidate_intervals": 12662,
+      "bounded_candidates": 11087
     },
     {
       "module": "LEVEL15.REL",
       "candidate_code_bytes": 2338048,
-      "candidate_intervals": 12538,
-      "bounded_candidates": 10991
+      "candidate_intervals": 12558,
+      "bounded_candidates": 11009
     },
     {
       "module": "LEVEL16.REL",
       "candidate_code_bytes": 2456064,
-      "candidate_intervals": 13009,
-      "bounded_candidates": 11400
+      "candidate_intervals": 13027,
+      "bounded_candidates": 11418
     },
     {
       "module": "LEVEL17.REL",
       "candidate_code_bytes": 1949056,
-      "candidate_intervals": 11126,
-      "bounded_candidates": 9848
+      "candidate_intervals": 11138,
+      "bounded_candidates": 9866
     },
     {
       "module": "LEVEL18.REL",
-      "candidate_code_bytes": 2054528,
-      "candidate_intervals": 11667,
-      "bounded_candidates": 10307
+      "candidate_code_bytes": 2054656,
+      "candidate_intervals": 11680,
+      "bounded_candidates": 10326
     },
     {
       "module": "LEVEL19.REL",
       "candidate_code_bytes": 2461440,
-      "candidate_intervals": 13102,
-      "bounded_candidates": 11464
+      "candidate_intervals": 13119,
+      "bounded_candidates": 11482
     },
     {
       "module": "LEVEL2.REL",
       "candidate_code_bytes": 2046208,
-      "candidate_intervals": 11437,
-      "bounded_candidates": 10064
+      "candidate_intervals": 11450,
+      "bounded_candidates": 10082
     },
     {
       "module": "LEVEL20.REL",
-      "candidate_code_bytes": 2000000,
-      "candidate_intervals": 11431,
-      "bounded_candidates": 10109
+      "candidate_code_bytes": 2000128,
+      "candidate_intervals": 11446,
+      "bounded_candidates": 10129
     },
     {
       "module": "LEVEL21.REL",
       "candidate_code_bytes": 2551552,
-      "candidate_intervals": 12615,
-      "bounded_candidates": 11050
+      "candidate_intervals": 12632,
+      "bounded_candidates": 11068
     },
     {
       "module": "LEVEL22.REL",
-      "candidate_code_bytes": 2480768,
-      "candidate_intervals": 13001,
-      "bounded_candidates": 11386
+      "candidate_code_bytes": 2480896,
+      "candidate_intervals": 13018,
+      "bounded_candidates": 11406
     },
     {
       "module": "LEVEL23.REL",
       "candidate_code_bytes": 2023808,
-      "candidate_intervals": 11499,
-      "bounded_candidates": 10162
+      "candidate_intervals": 11512,
+      "bounded_candidates": 10180
     },
     {
       "module": "LEVEL24.REL",
       "candidate_code_bytes": 2109824,
-      "candidate_intervals": 11529,
-      "bounded_candidates": 10271
+      "candidate_intervals": 11541,
+      "bounded_candidates": 10289
     },
     {
       "module": "LEVEL25.REL",
       "candidate_code_bytes": 2602240,
-      "candidate_intervals": 12709,
-      "bounded_candidates": 11124
+      "candidate_intervals": 12726,
+      "bounded_candidates": 11142
     },
     {
       "module": "LEVEL26.REL",
       "candidate_code_bytes": 1987584,
-      "candidate_intervals": 11151,
-      "bounded_candidates": 9868
+      "candidate_intervals": 11163,
+      "bounded_candidates": 9886
     },
     {
       "module": "LEVEL27.REL",
       "candidate_code_bytes": 2019840,
-      "candidate_intervals": 11456,
-      "bounded_candidates": 10114
+      "candidate_intervals": 11469,
+      "bounded_candidates": 10132
     },
     {
       "module": "LEVEL28.REL",
-      "candidate_code_bytes": 1992704,
-      "candidate_intervals": 11492,
-      "bounded_candidates": 10163
+      "candidate_code_bytes": 1992832,
+      "candidate_intervals": 11507,
+      "bounded_candidates": 10182
     },
     {
       "module": "LEVEL29.REL",
-      "candidate_code_bytes": 2488576,
-      "candidate_intervals": 13042,
-      "bounded_candidates": 11410
+      "candidate_code_bytes": 2488704,
+      "candidate_intervals": 13059,
+      "bounded_candidates": 11429
     },
     {
       "module": "LEVEL3.REL",
       "candidate_code_bytes": 2582016,
-      "candidate_intervals": 12665,
-      "bounded_candidates": 11085
+      "candidate_intervals": 12682,
+      "bounded_candidates": 11103
     },
     {
       "module": "LEVEL30.REL",
-      "candidate_code_bytes": 2353664,
-      "candidate_intervals": 12502,
-      "bounded_candidates": 10977
+      "candidate_code_bytes": 2353792,
+      "candidate_intervals": 12521,
+      "bounded_candidates": 10996
     },
     {
       "module": "LEVEL31.REL",
       "candidate_code_bytes": 2268416,
-      "candidate_intervals": 12239,
-      "bounded_candidates": 10738
+      "candidate_intervals": 12256,
+      "bounded_candidates": 10756
     },
     {
       "module": "LEVEL32.REL",
       "candidate_code_bytes": 2098560,
-      "candidate_intervals": 11507,
-      "bounded_candidates": 10251
+      "candidate_intervals": 11519,
+      "bounded_candidates": 10269
     },
     {
       "module": "LEVEL4.REL",
       "candidate_code_bytes": 2534400,
-      "candidate_intervals": 13232,
-      "bounded_candidates": 11601
+      "candidate_intervals": 13252,
+      "bounded_candidates": 11619
     },
     {
       "module": "LEVEL5.REL",
-      "candidate_code_bytes": 1985920,
-      "candidate_intervals": 11103,
-      "bounded_candidates": 9807
+      "candidate_code_bytes": 1986048,
+      "candidate_intervals": 11116,
+      "bounded_candidates": 9827
     },
     {
       "module": "LEVEL7.REL",
       "candidate_code_bytes": 2345088,
-      "candidate_intervals": 12354,
-      "bounded_candidates": 10821
+      "candidate_intervals": 12372,
+      "bounded_candidates": 10839
     },
     {
       "module": "LEVEL8.REL",
       "candidate_code_bytes": 1907840,
-      "candidate_intervals": 10932,
-      "bounded_candidates": 9681
+      "candidate_intervals": 10944,
+      "bounded_candidates": 9699
     },
     {
       "module": "LEVEL9.REL",
       "candidate_code_bytes": 2574592,
-      "candidate_intervals": 12653,
-      "bounded_candidates": 11069
+      "candidate_intervals": 12670,
+      "bounded_candidates": 11087
     }
   ]
 }

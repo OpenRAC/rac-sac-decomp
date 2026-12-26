@@ -2,10 +2,12 @@
 """Audit the SNR2 function-entry candidates of the disc, and bound their bodies.
 
 A **candidate** is a module offset that some evidence makes worth a look: a
-direct call, a code pointer, an exported symbol, or the start of the code
-interval.  The entries of a `switch` jump table are labels, not candidates.  A candidate is **bounded** when a return or a reviewed terminal
-transfer ends its body, including the delay slot, with only zero padding
-before the next candidate.
+direct call, a code pointer, a code address that the code itself builds, an
+exported symbol, code that nothing before it reaches, or the start of the code
+interval.  The control flow says which of them are labels inside a function
+(``tools/level_bounds.py``).  A candidate is **bounded** when a return or
+another unconditional transfer ends its body, including the delay slot, with
+only zero padding before the next candidate.
 
 Nothing here proves that a candidate is a function, and nothing here claims a
 byte match: the rows are a work queue, and the tracked summary never publishes
@@ -18,7 +20,8 @@ Adapted from ``OpenRAC/rac5-sm-decomp`` (GPL-3.0); see
 ``THIRD_PARTY_NOTICES.md``.
 
 Usage:
-    python3 tools/function_inventory.py <image> --out <private dir> [--write]
+    python3 tools/function_inventory.py <image or directory of the modules> \
+                                        --out <private dir> [--write]
 """
 
 from __future__ import annotations
@@ -36,7 +39,7 @@ from rel import HEADER, RELOCATION, SYMBOL, iter_packed_relocations, unpack_relo
 
 ROOT = Path(__file__).resolve().parent.parent
 SUMMARY = ROOT / "config/levels/function_inventory_summary.json"
-TARGET = ROOT / "config/target.json"
+BODIES = ROOT / "config/levels/bodies.tsv"
 WORD = struct.Struct("<I")
 CODE_START = 0x80
 JR_RA = 0x03E00008
@@ -269,34 +272,43 @@ def terminal_end(data: bytes, start: int, limit: int, exports: dict[int, str],
     return end
 
 
-def module_rows(module: str, data: bytes, code_end: int) -> list[dict]:
-    """Return the candidate intervals of one module."""
-    relocs, calls, pointers = module_tables(data)
+def module_rows(module: str, data: bytes, code_end: int,
+                accepted: list[tuple[int, int]] = ()) -> list[dict]:
+    """Return the candidate intervals of one module.
+
+    `accepted` holds the (offset, size) of the proved bodies; they stay whole.
+    """
+    from level_bounds import body_end as end_of
+    from level_bounds import evidence as evidence_of
+    from level_bounds import module_bounds
+
+    relocs, _targets, _pointers = module_tables(data)
     exports = export_names(data)
-    pointers = {target for target in pointers
-                if CODE_START <= target < code_end and target % 4 == 0}
-    boundaries = sorted(address for address in {*calls, *exports}
-                        if CODE_START <= address < code_end)
-    pointers -= switch_labels(data, code_end, relocs, boundaries)
-    returns, edges = control_flow(data, code_end)
-    starts = sorted({CODE_START, *calls, *pointers, *exports})
+    known = evidence_of(data, code_end)
+    code, bounds = module_bounds(data, code_end, known, accepted)
+    _returns, edges = control_flow(data, code_end)
+    # The exported data symbols follow the code: they are rows without a body.
+    starts = sorted({*bounds.starts, *(address for address in exports if address >= code_end)})
     sites = sorted(relocs)
-    ordered_returns = sorted(returns)
+    pools = (("call", known.calls), ("jump", known.jumps), ("pointer", known.pointers),
+             ("address", known.addresses), ("export", exports), ("unreferenced", bounds.found))
     rows: list[dict] = []
     for start, limit in zip(starts, starts[1:] + [code_end]):
-        evidence = "+".join(label for label, pool in
-                            (("call", calls), ("pointer", pointers), ("export", exports))
+        evidence = "+".join(label for label, pool in pools
                             if start in pool) or "interval_start"
-        index = bisect.bisect_right(ordered_returns, limit - 8) - 1
-        body_end = ordered_returns[index] + 8 \
-            if index >= 0 and ordered_returns[index] >= start else None
-        if body_end is None and limit <= code_end:
-            body_end = terminal_end(data, start, limit, exports, relocs)
+        body_end = None
+        if start < code_end:
+            limit = min(limit, code_end)
+            body_end = end_of(code, bounds, start, limit) \
+                or terminal_end(data, start, limit, exports, relocs)
         if body_end is None:
             status = "no_return"
         elif any(data[body_end:limit]):
             status = "nonzero_tail"
-        elif start not in calls and start not in exports:
+        elif start in bounds.found:
+            status = "unreferenced"
+        elif start in known.pointers | known.addresses \
+                and start not in known.calls | known.jumps and start not in exports:
             status = "pointer_only"
         else:
             status = "bounded_candidate"
@@ -321,6 +333,16 @@ def module_rows(module: str, data: bytes, code_end: int) -> list[dict]:
                 and not row["start"] <= source < row["limit"]):
             row["status"] = "external_interior_target"
     return rows
+
+
+def accepted_bodies() -> dict[str, list[tuple[int, int]]]:
+    """(offset, size) of the proved bodies of each module."""
+    found: dict[str, list[tuple[int, int]]] = defaultdict(list)
+    with BODIES.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader((line for line in handle if not line.startswith("#")),
+                                  delimiter="\t"):
+            found[row["module"]].append((int(row["offset"], 0), int(row["size"])))
+    return found
 
 
 def render_rows(rows: list[dict]) -> str:
@@ -375,32 +397,30 @@ def aggregate(all_rows: list[dict], module_sizes: dict[str, int]) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("image", type=Path)
+    parser.add_argument("image", type=Path,
+                        help="the disc image, or a private directory of the extracted modules")
     parser.add_argument("--out", type=Path, required=True,
                         help="private directory for the per-module rows")
     parser.add_argument("--write", action="store_true",
                         help="write the tracked summary instead of checking it")
     args = parser.parse_args()
 
-    from disc import IsoDisc
-    from rel import module_paths
+    from rel import module_files
 
     all_rows: list[dict] = []
     module_sizes: dict[str, int] = {}
+    accepted = accepted_bodies()
     args.out.mkdir(parents=True, exist_ok=True)
-    with IsoDisc(args.image) as disc:
-        for path in module_paths(disc):
-            name = Path(path).name
-            data = disc.file_bytes(path)
-            code_end = code_end_of(data)
-            rows = module_rows(name, data, code_end)
-            (args.out / f"{name.replace('.REL', '')}.tsv").write_text(
-                render_rows(rows), encoding="utf-8", newline="\n")
-            all_rows.extend(rows)
-            module_sizes[name] = code_end - CODE_START
-            bounded = sum(row["status"] == "bounded_candidate" for row in rows)
-            print(f"{name:16s} {len(rows):6d} intervals  {bounded:6d} bounded",
-                  flush=True)
+    for name, data in module_files(args.image):
+        code_end = code_end_of(data)
+        rows = module_rows(name, data, code_end, accepted.get(name, []))
+        (args.out / f"{name.replace('.REL', '')}.tsv").write_text(
+            render_rows(rows), encoding="utf-8", newline="\n")
+        all_rows.extend(rows)
+        module_sizes[name] = code_end - CODE_START
+        bounded = sum(row["status"] == "bounded_candidate" for row in rows)
+        print(f"{name:16s} {len(rows):6d} intervals  {bounded:6d} bounded",
+              flush=True)
 
     summary = aggregate(all_rows, module_sizes)
     content = json.dumps(summary, indent=2) + "\n"

@@ -28,31 +28,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
+from code_intervals import code_end_from_relocations  # noqa: E402
 from r5900_assembly import (ASSEMBLER_SHA256, LINKER_SHA256, check_tool,  # noqa: E402
                             render_assembly, run_tool)
-from rel import HEADER, RELOCATION, iter_packed_relocations, unpack_relocation  # noqa: E402
 
 CATALOGUE = ROOT / "config/levels/assembly_baseline.tsv"
 CODE_START = 0x80
 WORD = struct.Struct("<I")
 FIELDS = ["module", "start", "end_exclusive", "interval_bytes", "sha256",
           "exact", "assembled_bytes"]
-
-
-def code_end_from_relocations(data: bytes) -> int:
-    """End of the candidate code interval, from the jump relocations."""
-    header = HEADER.unpack_from(data)
-    sites: set[int] = set()
-    for index in range(header[2]):
-        site, kind, _symbol, _addend = unpack_relocation(
-            data, header[1] + index * RELOCATION.size)
-        if kind == 4:
-            sites.add(site)
-    sites.update(row.site for row in iter_packed_relocations(data, header[13], header[1])
-                 if row.kind == 2)
-    if not sites:
-        raise ValueError("module has no measured jump relocation site")
-    return (max(sites) + 8 + 0x7F) & ~0x7F
 
 
 def build(module: str, data: bytes, output: Path, assembler: Path,

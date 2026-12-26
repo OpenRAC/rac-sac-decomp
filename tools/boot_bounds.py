@@ -52,6 +52,13 @@ class Bounds:
     found: set[int] = field(default_factory=set)               # unreferenced starts
     accepted_inside: set[int] = field(default_factory=set)     # kept for an accepted body
     unresolved: list[int] = field(default_factory=list)        # computed jumps without a table
+    lows: list[int] = field(default_factory=list)              # the spans of connected code,
+    highs: list[int] = field(default_factory=list)             # without overlaps
+
+    def connected(self, address: int) -> bool:
+        """Whether the control flow ties code before the address to it or to code after it."""
+        index = bisect.bisect_left(self.lows, address) - 1
+        return index >= 0 and address <= self.highs[index]
 
 
 def exported(sections: list[dict], data: bytes, base: int, end: int) -> dict[int, str]:
@@ -239,7 +246,7 @@ def _releases_foreign_frame(code: Code, start: int, limit: int) -> bool:
     return False
 
 
-def _inside(code: Code, address: int, limit: int) -> str:
+def inside(code: Code, address: int, limit: int) -> str:
     """Why the straight-line code before a possible start runs into it, or ''."""
     if code.has_slot(address - 4):
         return "slot"
@@ -274,10 +281,6 @@ def find_bounds(base: int, text: bytes, certain: set[int], possible: set[int],
     spans, unresolved = _connections(code, ordered, read, exceptions)
     lows, highs = _merged(spans)
 
-    def connected(address: int) -> bool:
-        index = bisect.bisect_left(lows, address) - 1
-        return index >= 0 and address <= highs[index]
-
     def next_certain(address: int) -> int:
         index = bisect.bisect_right(ordered, address)
         return ordered[index] if index < len(ordered) else code.end
@@ -285,9 +288,10 @@ def find_bounds(base: int, text: bytes, certain: set[int], possible: set[int],
     accepted = sorted(accepted)
     accepted_starts = {start for start, _size in accepted}
     accepted_ends = {start + size for start, size in accepted}
-    result = Bounds(set(certain), unresolved=unresolved)
+    result = Bounds(set(certain), unresolved=unresolved, lows=lows, highs=highs)
     for address in sorted(possible - certain):
-        reason = "span" if connected(address) else _inside(code, address, next_certain(address))
+        reason = "span" if result.connected(address) \
+            else inside(code, address, next_certain(address))
         if reason and address not in accepted_starts | accepted_ends:
             result.joined[address] = reason
         else:
@@ -308,7 +312,7 @@ def find_bounds(base: int, text: bytes, certain: set[int], possible: set[int],
         while address < limit and code.word(address) == 0:
             address += 4
         if address >= limit or address % FUNCTION_ALIGNMENT or address in result.starts \
-                or connected(address):
+                or result.connected(address):
             continue
         index = bisect.bisect_right(first, address) - 1
         if index >= 0 and first[index] < address < sum(accepted[index]):

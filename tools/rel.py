@@ -212,6 +212,17 @@ def module_paths(disc: IsoDisc) -> list[str]:
     return [f"{MODULE_DIR}/{name}" for name in names]
 
 
+def module_files(source: Path) -> Iterator[tuple[str, bytes]]:
+    """The name and the bytes of every module of a disc image, or of a directory of modules."""
+    if source.is_dir():
+        for path in sorted(source.glob("*.REL"), key=lambda item: item.name):
+            yield path.name, path.read_bytes()
+        return
+    with IsoDisc(source) as disc:
+        for path in module_paths(disc):
+            yield Path(path).name, disc.file_bytes(path)
+
+
 def modules_from_disc(image: Path) -> list[Module]:
     modules: list[Module] = []
     with IsoDisc(image) as disc:

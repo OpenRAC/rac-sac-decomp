@@ -4,7 +4,27 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-26** (193 more level functions, 21 more boot functions,
+Last update: **2026-12-26** (the bounds of the level functions).
+
+The tables report 22,468/22,945 level functions (7,010,304 of 7,501,164 bytes);
+the report gives 93.19% of the code, from 93.14%. No source was added: the
+total is smaller because pieces that were counted several times are now one
+function that several modules share.
+
+`tools/level_bounds.py` applies the rule of the boot executable to the 31
+modules: the relocated calls and jumps, the exported symbols, the pointers, the
+addresses that the code builds, and the control flow say where a function
+begins, and whether it goes on after a return. A proved body keeps its unit;
+some published units still hold more than one function of the game, which is a
+task of its own.
+
+`_dll_text_end` is not a function. It is a symbol of the linker, and its value
+is the size of the code counted from the first function. In 8 modules the last
+functions lie after the last jump, so the code interval was 128 bytes short;
+`tools/code_intervals.py` now uses that symbol too, and the intervals hold
+69,484,544 bytes.
+
+Last update before: **2026-12-26** (193 more level functions, 21 more boot functions,
 and four static initialisers in C++).
 
 The tables report 22,468/22,925 level functions (7,010,304 of 7,505,896 bytes)

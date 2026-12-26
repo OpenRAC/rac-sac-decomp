@@ -92,6 +92,15 @@ class PiecesTest(unittest.TestCase):
         self.assertIn("func_L01_000200", by_name)
         self.assertEqual(by_name["func_L01_000300"]["home"], "01_museum")
 
+    def test_unreferenced_code_is_ranked_apart(self) -> None:
+        # LEVEL1 has a function of the same shape that something calls; FE has not.
+        rows = [piece("LEVEL1.REL", 0x100, 8), piece("LEVEL1.REL", 0x200, 8),
+                piece("FE.REL", 0x300, 8)]
+        rows[1]["unreferenced"] = rows[2]["unreferenced"] = True
+        fu.identify(rows)
+        self.assertEqual(rows[1]["key"], rows[2]["key"])
+        self.assertNotEqual(rows[0]["key"], rows[1]["key"])
+
     def test_one_source_per_function(self) -> None:
         rows = [piece("LEVEL1.REL", 0x100, 8, "A"), piece("LEVEL2.REL", 0x100, 8, "A")]
         fu.identify(rows)

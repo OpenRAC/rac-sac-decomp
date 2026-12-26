@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Derive the candidate code interval of every SNR2 module, and catalogue it.
 
-An SNR2 module carries its code between a fixed start and a boundary that the
-relocation tables locate exactly: the last jump site (a named ``jal`` or a
-packed 26-bit local jump) plus its delay slot, rounded up to the 128-byte
+An SNR2 module carries its code between a fixed start and a boundary that two
+facts of the module locate: the last jump site (a named ``jal`` or a packed
+26-bit local jump) plus its delay slot, and the size of the code that the
+linker leaves in the symbol ``_dll_text_end``, for the functions without a
+call that follow the last jump.  The boundary is rounded up to the 128-byte
 alignment the loader uses.  The interval is the only region of a module that
 can hold instructions; everything past it is data.
 
@@ -14,7 +16,7 @@ Adapted from ``OpenRAC/rac5-sm-decomp`` (GPL-3.0); see
 ``THIRD_PARTY_NOTICES.md``.
 
 Usage:
-    python3 tools/code_intervals.py <image> [--write]
+    python3 tools/code_intervals.py <image or directory of the modules> [--write]
 """
 
 from __future__ import annotations
@@ -24,15 +26,37 @@ import csv
 import hashlib
 from pathlib import Path
 
-from rel import HEADER, MAGIC, RELOCATION, iter_packed_relocations, unpack_relocation
+from rel import HEADER, MAGIC, RELOCATION, SYMBOL, iter_packed_relocations, unpack_relocation
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOGUE = ROOT / "config/levels/code_intervals.tsv"
 CODE_START = 0x80
+FIRST_FUNCTION = 0x100              # the interval starts with 128 zero bytes in every module
+TEXT_SIZE_SYMBOL = "_dll_text_end"  # its value counts from the first function
+JR_RA = 0x03E00008
+
+
+def text_end(data: bytes) -> int | None:
+    """Return the end of the code that the linker recorded, or None without the symbol.
+
+    ``_dll_text_end`` is a symbol of the linker, not of the game's source: its
+    value is the size of the code, so it falls in the middle of a function that
+    lies 0x100 bytes before the real end.  The end it gives must follow a return
+    and its delay slot.
+    """
+    header = HEADER.unpack_from(data)
+    for index in range(header[4]):
+        name_at, value, *_rest = SYMBOL.unpack_from(data, header[3] + index * SYMBOL.size)
+        if data[name_at:data.index(b"\0", name_at)] == TEXT_SIZE_SYMBOL.encode("ascii"):
+            end = FIRST_FUNCTION + value
+            if int.from_bytes(data[end - 8:end - 4], "little") != JR_RA:
+                raise ValueError(f"no return ends the code at 0x{end:X}, the size the linker recorded")
+            return end
+    return None
 
 
 def code_end_from_relocations(data: bytes) -> int:
-    """Return the end of the candidate code interval, from the jump relocations."""
+    """Return the end of the candidate code interval, from the jumps and the linker's symbol."""
     header = HEADER.unpack_from(data)
     sites: set[int] = set()
     for index in range(header[2]):
@@ -44,7 +68,12 @@ def code_end_from_relocations(data: bytes) -> int:
                  if item.kind == 2)
     if not sites:
         raise ValueError("SNR2 module has no measured jump relocation site")
-    return (max(sites) + 8 + 0x7F) & ~0x7F
+    end, linked = max(sites) + 8, text_end(data)
+    if linked is not None:
+        end = max(end, linked)
+        if any(data[linked:(end + 0x7F) & ~0x7F]):
+            raise ValueError(f"nonzero words after the end of the code 0x{linked:X}")
+    return (end + 0x7F) & ~0x7F
 
 
 def trailing_zero_words(data: bytes, end: int) -> int:
@@ -88,17 +117,14 @@ def render(rows: list[tuple]) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("image", type=Path)
+    parser.add_argument("image", type=Path,
+                        help="the disc image, or a private directory of the extracted modules")
     parser.add_argument("--write", action="store_true", help="regenerate the tracked catalogue")
     args = parser.parse_args()
 
-    from disc import IsoDisc
-    from rel import module_paths
+    from rel import module_files
 
-    rows: list[tuple] = []
-    with IsoDisc(args.image) as disc:
-        for path in module_paths(disc):
-            rows.append(module_row(Path(path).name, disc.file_bytes(path)))
+    rows = [module_row(name, data) for name, data in module_files(args.image)]
 
     content = render(rows)
     if args.write:
