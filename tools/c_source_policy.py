@@ -144,6 +144,144 @@ INSTRUCTION_HELPERS = {
                  ('"j"', '"f"', '"0"'), ('"$8"', '"$vf8"')),
 }
 
+# Sequences of the vector unit VU0 that the retail code holds as one statement: Sony's vector
+# library, the engine's product of two placements, and the libraries' save and restore of the
+# unit. name -> (instructions, output constraints, input constraints, clobbers). They hold only
+# instructions of the unit, and the mfc1 or mtc1 that moves a float into or out of it.
+VU0_SEQUENCES = {
+    "EeVu0ApplyMatrix": (
+        "lqc2 $vf4,0(%1)\nlqc2 $vf5,0x10(%1)\nlqc2 $vf6,0x20(%1)\nlqc2 $vf7,0x30(%1)\n"
+        "lqc2 $vf8,0(%2)\nvmulax.xyzw ACC,$vf4,$vf8x\nvmadday.xyzw ACC,$vf5,$vf8y\n"
+        "vmaddaz.xyzw ACC,$vf6,$vf8z\nvmaddw.xyzw $vf9,$vf7,$vf8w\nsqc2 $vf9,0(%0)",
+        (), ("r",) * 3, ("memory",)),
+    "EeVu0OuterProduct": (
+        "lqc2 $vf4,0(%1)\nlqc2 $vf5,0(%2)\nvopmula.xyz ACC,$vf4,$vf5\n"
+        "vopmsub.xyz $vf6,$vf5,$vf4\nvsub.w $vf6,$vf6,$vf6\nsqc2 $vf6,0(%0)",
+        (), ("r",) * 3, ("memory",)),
+    "EeVu0InnerProduct": (
+        "lqc2 $vf4,0(%1)\nlqc2 $vf5,0(%2)\nvmul.xyz $vf5,$vf4,$vf5\nvaddy.x $vf5,$vf5,$vf5y\n"
+        "vaddz.x $vf5,$vf5,$vf5z\nqmfc2.ni $2,$vf5\nmtc1 $2,%0",
+        ("=f",), ("r",) * 2, ("$2",)),
+    "EeVu0Normalize": (
+        "lqc2 $vf4,0(%1)\nvmul.xyz $vf5,$vf4,$vf4\nvaddy.x $vf5,$vf5,$vf5y\n"
+        "vaddz.x $vf5,$vf5,$vf5z\nvsqrt Q,$vf5x\nvwaitq\nvaddq.x $vf5,$vf0,Q\nvnop\nvnop\n"
+        "vdiv Q,$vf0w,$vf5x\nvsub.xyzw $vf6,$vf0,$vf0\nvwaitq\nvmulq.xyz $vf6,$vf4,Q\n"
+        "sqc2 $vf6,0(%0)",
+        (), ("r",) * 2, ("memory",)),
+    "EeVu0DivVector": (
+        "lqc2 $vf4,0(%1)\nmfc1 $8,%2\nqmtc2.ni $8,$vf5\nvdiv Q,$vf0w,$vf5x\nvwaitq\n"
+        "vmulq.xyzw $vf4,$vf4,Q\nsqc2 $vf4,0(%0)",
+        (), ("r", "r", "f"), ("$8", "memory")),
+    "EeVu0DivVectorXYZ": (
+        "lqc2 $vf4,0(%1)\nmfc1 $8,%2\nqmtc2.ni $8,$vf5\nvdiv Q,$vf0w,$vf5x\nvwaitq\n"
+        "vmulq.xyz $vf4,$vf4,Q\nsqc2 $vf4,0(%0)",
+        (), ("r", "r", "f"), ("$8", "memory")),
+    "EeVu0InterVector": (
+        "lqc2 $vf4,0(%1)\nlqc2 $vf5,0(%2)\nmfc1 $8,%3\nqmtc2.ni $8,$vf6\n"
+        "vaddw.x $vf7,$vf0,$vf0w\nvsub.x $vf8,$vf7,$vf6\nvmulax.xyzw ACC,$vf4,$vf6x\n"
+        "vmaddx.xyzw $vf9,$vf5,$vf8x\nsqc2 $vf9,0(%0)",
+        (), ("r", "r", "r", "f"), ("$8", "memory")),
+    "EeVu0InterVectorXYZ": (
+        "lqc2 $vf4,0(%1)\nlqc2 $vf5,0(%2)\nmfc1 $8,%3\nqmtc2.ni $8,$vf6\nvmove.w $vf9,$vf4\n"
+        "vaddw.x $vf7,$vf0,$vf0w\nvsub.x $vf8,$vf7,$vf6\nvmulax.xyz ACC,$vf4,$vf6x\n"
+        "vmaddx.xyz $vf9,$vf5,$vf8x\nsqc2 $vf9,0(%0)",
+        (), ("r", "r", "r", "f"), ("$8", "memory")),
+    "EeVu0AddVector": (
+        "lqc2 $vf4,0(%1)\nlqc2 $vf5,0(%2)\nvadd.xyzw $vf6,$vf4,$vf5\nsqc2 $vf6,0(%0)",
+        (), ("r",) * 3, ("memory",)),
+    "EeVu0SubVector": (
+        "lqc2 $vf4,0(%1)\nlqc2 $vf5,0(%2)\nvsub.xyzw $vf6,$vf4,$vf5\nsqc2 $vf6,0(%0)",
+        (), ("r",) * 3, ("memory",)),
+    "EeVu0MulVector": (
+        "lqc2 $vf4,0(%1)\nlqc2 $vf5,0(%2)\nvmul.xyzw $vf6,$vf4,$vf5\nsqc2 $vf6,0(%0)",
+        (), ("r",) * 3, ("memory",)),
+    "EeVu0ScaleVector": (
+        "lqc2 $vf4,0(%1)\nmfc1 $8,%2\nqmtc2.ni $8,$vf5\nvmulx.xyzw $vf6,$vf4,$vf5x\n"
+        "sqc2 $vf6,0(%0)",
+        (), ("r", "r", "f"), ("$8", "memory")),
+    "EeVu0ScaleVectorXYZ": (
+        "lqc2 $vf4,0(%1)\nmfc1 $8,%2\nqmtc2.ni $8,$vf5\nvmulx.xyz $vf4,$vf4,$vf5x\n"
+        "sqc2 $vf4,0(%0)",
+        (), ("r", "r", "f"), ("$8", "memory")),
+    "EeVu0UnitMatrix": (
+        "vsub.xyzw $vf4,$vf0,$vf0\nvadd.w $vf4,$vf4,$vf0\nvmr32.xyzw $vf5,$vf4\n"
+        "vmr32.xyzw $vf6,$vf5\nvmr32.xyzw $vf7,$vf6\nsqc2 $vf4,0x30(%0)\nsqc2 $vf5,0x20(%0)\n"
+        "sqc2 $vf6,0x10(%0)\nsqc2 $vf7,0(%0)",
+        (), ("r",), ("memory",)),
+    "EeVu0ClampVector": (
+        "mfc1 $8,%2\nmfc1 $9,%3\nlqc2 $vf6,0(%1)\nqmtc2.ni $8,$vf4\nqmtc2.ni $9,$vf5\n"
+        "vmaxx.xyzw $vf6,$vf6,$vf4x\nvminix.xyzw $vf6,$vf6,$vf5x\nsqc2 $vf6,0(%0)",
+        (), ("r", "r", "f", "f"), ("$8", "$9", "memory")),
+    "EeVu0FTOI4Vector": (
+        "lqc2 $vf4,0(%1)\nvftoi4.xyzw $vf5,$vf4\nsqc2 $vf5,0(%0)",
+        (), ("r",) * 2, ("memory",)),
+    "EeVu0FTOI0Vector": (
+        "lqc2 $vf4,0(%1)\nvftoi0.xyzw $vf5,$vf4\nsqc2 $vf5,0(%0)",
+        (), ("r",) * 2, ("memory",)),
+    "EeVu0ITOF4Vector": (
+        "lqc2 $vf4,0(%1)\nvitof4.xyzw $vf5,$vf4\nsqc2 $vf5,0(%0)",
+        (), ("r",) * 2, ("memory",)),
+    "EeVu0ITOF0Vector": (
+        "lqc2 $vf4,0(%1)\nvitof0.xyzw $vf5,$vf4\nsqc2 $vf5,0(%0)",
+        (), ("r",) * 2, ("memory",)),
+    "EeVu0Perspective": (
+        ".set noreorder\nlqc2 $vf4,0(%1)\nlqc2 $vf5,0x10(%1)\nlqc2 $vf6,0x20(%1)\n"
+        "lqc2 $vf7,0x30(%1)\nlqc2 $vf8,0(%2)\nvmulax.xyzw ACC,$vf4,$vf8x\n"
+        "vmadday.xyzw ACC,$vf5,$vf8y\nvmaddaz.xyzw ACC,$vf6,$vf8z\n"
+        "vmaddw.xyzw $vf9,$vf7,$vf8w\nvdiv Q,$vf0w,$vf9w\nvwaitq\nvmulq.xyz $vf9,$vf9,Q\n"
+        "sqc2 $vf9,0(%0)\n.set reorder",
+        (), ("r",) * 3, ("memory",)),
+    "EeVu0PerspectiveFixed": (
+        ".set noreorder\nlqc2 $vf4,0(%1)\nlqc2 $vf5,0x10(%1)\nlqc2 $vf6,0x20(%1)\n"
+        "lqc2 $vf7,0x30(%1)\nlqc2 $vf8,0(%2)\nvmulax.xyzw ACC,$vf4,$vf8x\n"
+        "vmadday.xyzw ACC,$vf5,$vf8y\nvmaddaz.xyzw ACC,$vf6,$vf8z\n"
+        "vmaddw.xyzw $vf9,$vf7,$vf8w\nvdiv Q,$vf0w,$vf9w\nvwaitq\nvmulq.xyz $vf9,$vf9,Q\n"
+        "vftoi4.xyz $vf9,$vf9\nsqc2 $vf9,0(%0)\n.set reorder",
+        (), ("r",) * 3, ("memory",)),
+    "EeVu0MulPlacement": (
+        "lqc2 $vf4,0(%2)\nlqc2 $vf5,0x10(%2)\nlqc2 $vf6,0x20(%2)\nlqc2 $vf7,0x30(%2)\n"
+        "lqc2 $vf8,0(%1)\nlqc2 $vf9,0x10(%1)\nlqc2 $vf10,0x20(%1)\nlqc2 $vf11,0x30(%1)\n"
+        "vmulax.xyz ACC,$vf4,$vf8x\nvmadday.xyz ACC,$vf5,$vf8y\nvmaddz.xyz $vf8,$vf6,$vf8z\n"
+        "vmulax.xyz ACC,$vf4,$vf9x\nvmadday.xyz ACC,$vf5,$vf9y\nvmaddz.xyz $vf9,$vf6,$vf9z\n"
+        "vmulax.xyz ACC,$vf4,$vf10x\nvmadday.xyz ACC,$vf5,$vf10y\n"
+        "vmaddz.xyz $vf10,$vf6,$vf10z\nvmulaw.xyz ACC,$vf7,$vf0w\n"
+        "vmaddax.xyz ACC,$vf4,$vf11x\nvmadday.xyz ACC,$vf5,$vf11y\n"
+        "vmaddz.xyz $vf11,$vf6,$vf11z\nsqc2 $vf8,0(%0)\nsqc2 $vf9,0x10(%0)\n"
+        "sqc2 $vf10,0x20(%0)\nsqc2 $vf11,0x30(%0)",
+        (), ("r",) * 3, ("memory",)),
+}
+VU0_SEQUENCES["EeVu0LoadFloats"] = (
+    "\n".join(f"lqc2 $vf{n},{f'0x{n * 16:X}' if n else 0}(%0)" for n in range(32)),
+    (), ("r",), ())
+# The writes of its control registers, one instruction each.
+VU0_SEQUENCES.update({
+    "EeVu0SetStatus": ("ctc2.ni %0,$vi16", (), ("r",), ()),
+    "EeVu0SetClip": ("ctc2.ni %0,$vi18", (), ("r",), ()),
+    "EeVu0SetR": ("ctc2.ni %0,$vi20", (), ("r",), ()),
+    "EeVu0SetI": ("ctc2.ni %0,$vi21", (), ("r",), ()),
+    "EeVu0SetQ": ("ctc2.ni %0,$vi22", (), ("r",), ()),
+    "EeVu0SetVi0": ("ctc2.ni %0,$vi0", (), ("r",), ()),
+    "EeVu0SetVi1": ("ctc2.ni %0,$vi1", (), ("r",), ()),
+    "EeVu0SetVi2": ("ctc2.ni %0,$vi2", (), ("r",), ()),
+    "EeVu0SetVi3": ("ctc2.ni %0,$vi3", (), ("r",), ()),
+    "EeVu0SetVi4": ("ctc2.ni %0,$vi4", (), ("r",), ()),
+    "EeVu0SetVi5": ("ctc2.ni %0,$vi5", (), ("r",), ()),
+    "EeVu0SetVi6": ("ctc2.ni %0,$vi6", (), ("r",), ()),
+    "EeVu0SetVi7": ("ctc2.ni %0,$vi7", (), ("r",), ()),
+    "EeVu0SetVi8": ("ctc2.ni %0,$vi8", (), ("r",), ()),
+    "EeVu0SetVi9": ("ctc2.ni %0,$vi9", (), ("r",), ()),
+    "EeVu0SetVi10": ("ctc2.ni %0,$vi10", (), ("r",), ()),
+    "EeVu0SetVi11": ("ctc2.ni %0,$vi11", (), ("r",), ()),
+    "EeVu0SetVi12": ("ctc2.ni %0,$vi12", (), ("r",), ()),
+    "EeVu0SetVi13": ("ctc2.ni %0,$vi13", (), ("r",), ()),
+    "EeVu0SetVi14": ("ctc2.ni %0,$vi14", (), ("r",), ()),
+    "EeVu0SetVi15": ("ctc2.ni %0,$vi15", (), ("r",), ()),
+})
+INSTRUCTION_HELPERS.update({
+    name: (True, '"' + text.replace("\n", r"\n\t") + '"',
+           *(tuple(f'"{item}"' for item in items) for items in operands))
+    for name, (text, *operands) in VU0_SEQUENCES.items()})
+
 
 def _operand_end(tokens: list, at: int) -> int | None:
     """Index after the parenthesized C operand that starts at TOKENS[AT]."""
@@ -184,12 +322,15 @@ def _operands_end(tokens: list, at: int, constraints: tuple[str, ...]) -> int | 
 def _fixed_statement(tokens: list, at: int, template: str, outputs: tuple[str, ...],
                      inputs: tuple[str, ...], clobbers: tuple[str, ...] = ()) -> bool:
     """Whether TOKENS[AT] opens an asm statement of exactly this template, constraints, clobbers."""
-    text = [item[0] for item in tokens[at:at + 3]]
-    if text == ["(", template, ")"]:
-        return not outputs and not inputs
-    if text != ["(", template, ":"]:
+    end = at + 1
+    while end < len(tokens) and tokens[end][0].startswith('"'):
+        end += 1    # C joins the parts of a long template
+    text = "".join(item[0][1:-1] for item in tokens[at + 1:end])
+    if end >= len(tokens) or tokens[at][0] != "(" or f'"{text}"' != template:
         return False
-    end = _operands_end(tokens, at + 3, outputs)
+    if tokens[end][0] != ":":
+        return tokens[end][0] == ")" and not outputs and not inputs
+    end = _operands_end(tokens, end + 1, outputs)
     if end is None or end >= len(tokens):
         return False
     if not inputs and not clobbers:

@@ -4,7 +4,25 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-26** (the compiler of the game; 120 more level functions,
+Last update: **2026-12-26** (Sony's vector library and constructors of the engine;
+49 more level functions, 24 more boot functions).
+
+The tables report 22,637/22,945 level functions (7,160,916 of 7,501,164 bytes)
+and 3,247/3,331 boot functions (588,424 of 643,888 bytes); the report gives
+95.14% of the code, from 94.88%, and 88.88% without the sources that use an
+instruction helper.
+
+**Sequences of the vector unit.** Most routines of Sony's VU0 library are one
+assembly statement in a C function. The closed list has these statements now
+(`VU0_SEQUENCES` in `tools/c_source_policy.py`): they hold instructions of the
+vector unit only, with the `mfc1` or `mtc1` that moves a float into or out of
+it, and a test checks that. The routines whose statement also holds ordinary
+instructions (matrix product, rotations, clipping, copies) are not among them.
+
+**Engine code is C++.** `BlendInNode` and `GetConstrainer` stayed a few words
+off in C and were exact at once as C++ classes with their real bases.
+
+Last update before: **2026-12-26** (the compiler of the game; 120 more level functions,
 9 more boot functions).
 
 The tables report 22,588/22,945 level functions (7,142,636 of 7,501,164 bytes)

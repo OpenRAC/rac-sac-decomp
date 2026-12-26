@@ -10,6 +10,7 @@ check the behaviour the tools promise.  Run them with:
 from __future__ import annotations
 
 import json
+import re
 import struct
 import sys
 import tempfile
@@ -29,7 +30,7 @@ import mangle  # noqa: E402
 import versions  # noqa: E402
 import version_check  # noqa: E402
 import gen_progress_report  # noqa: E402
-from c_source_policy import (INSTRUCTION_HELPERS, instruction_helpers,  # noqa: E402
+from c_source_policy import (INSTRUCTION_HELPERS, VU0_SEQUENCES, instruction_helpers,  # noqa: E402
                              policy_errors)
 
 
@@ -333,7 +334,7 @@ class PolicyTest(unittest.TestCase):
     }
 
     def test_instruction_helpers_are_allowed_and_named(self) -> None:
-        self.assertEqual(set(self.HELPERS), set(INSTRUCTION_HELPERS))
+        self.assertEqual(set(self.HELPERS), set(INSTRUCTION_HELPERS) - set(VU0_SEQUENCES))
         for name, statement in self.HELPERS.items():
             with self.subTest(name=name):
                 source = f"float f(float x) {{ float r; {statement} return r; }}"
@@ -341,6 +342,35 @@ class PolicyTest(unittest.TestCase):
                 self.assertEqual(instruction_helpers(source), {name})
         self.assertEqual(instruction_helpers('int f(void) __asm__("g");\n/* asm */\n'), set())
         self.assertEqual(instruction_helpers(self.UMUL_PPMM), set())
+
+    def test_vector_unit_sequences_hold_only_instructions_of_the_unit(self) -> None:
+        for name, (text, _, _, _) in VU0_SEQUENCES.items():
+            with self.subTest(name=name):
+                lines = text.split("\n")
+                if ".set noreorder" in lines:
+                    self.assertEqual((lines[0], lines[-1]), (".set noreorder", ".set reorder"))
+                    lines = lines[1:-1]
+                for at, line in enumerate(lines):
+                    move = re.fullmatch(r"mfc1 (\$\d+),%\d", line)
+                    if move:    # a float on its way into the unit
+                        self.assertTrue(any(re.fullmatch(
+                            rf"qmtc2\.ni \{move[1]},\$vf\d+", later) for later in lines[at:]))
+                    elif line.startswith("mtc1 "):  # a float on its way out
+                        register = re.fullmatch(r"mtc1 (\$\d+),%0", line)[1]
+                        self.assertRegex(lines[at - 1], rf"qmfc2\.ni \{register},\$vf\d+\Z")
+                    else:
+                        self.assertRegex(line, r"(v[a-z0-9]+(\.[xyzw]+)?|lqc2|sqc2|qmtc2\.ni"
+                                               r"|qmfc2\.ni|ctc2\.ni)( |\Z)")
+
+    def test_vector_unit_sequences_are_the_ones_of_the_sources(self) -> None:
+        found: set[str] = set()
+        for folder in ("boot", "levels/shared"):
+            for path in (ROOT / "src" / folder).glob("*.c"):
+                text = path.read_text(encoding="utf-8")
+                if "EeVu0" in text:
+                    self.assertEqual(policy_errors(text), [], path.name)
+                    found |= instruction_helpers(text)
+        self.assertEqual(set(VU0_SEQUENCES) - found, set())
 
     def test_rejects_every_other_form_of_an_instruction_helper(self) -> None:
         absolute = self.HELPERS["EeAbs"]
