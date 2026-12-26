@@ -806,7 +806,7 @@
       },
       "measured_cause": "The general registers are stored with sq in 16-byte slots, $s0 highest, and $ra lowest with sd. Short loops are padded to six instructions by the assembler.",
       "regression_control": "A new route, chosen per source: no accepted body changes. The compiler does not replace the others: with both frames it reproduces 848 of the 1,157 accepted boot sources, against 1,065 with the routes used so far, because the library regions use other frames. With -mboot-frame=none its assembly text equals that of the compiler without boot-frame.patch for all 1,157.",
-      "verdict": "route accepted for the bodies that need it.",
+      "verdict": "route accepted for the bodies that need it. func_00100D08 alone adds -malign-loops=2 (docs/inferred-forms.md, Single cases).",
       "reproduce": "apply docs/toolchains/boot-frame.patch as its header says"
     },
     {

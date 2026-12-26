@@ -30,7 +30,8 @@ import mangle  # noqa: E402
 import versions  # noqa: E402
 import version_check  # noqa: E402
 import gen_progress_report  # noqa: E402
-from c_source_policy import (INSTRUCTION_HELPERS, VU0_SEQUENCES, instruction_helpers,  # noqa: E402
+from c_source_policy import (FIXED_REGISTERS, INSTRUCTION_HELPERS, SAVE_WIDTHS,  # noqa: E402
+                             SYSTEM_BLOCKS, VU0_SEQUENCES, instruction_helpers,  # noqa: E402
                              policy_errors)
 
 
@@ -300,6 +301,9 @@ class PolicyTest(unittest.TestCase):
         "EeSetVectorStart": '__asm__ __volatile__("ctc2.ni %0,$vi27" : : "r"(v));',
         "EeVectorStart": '__asm__ __volatile__("vcallmsr $vi27");',
         "EePlzcw": '__asm__("plzcw %0,%1" : "=r"(r) : "r"(a));',
+        "EeVuTestSphere": ('__asm__ __volatile__(".set noreorder\\n\\tlqc2 $vf1,0(%1)\\n\\t'
+                           'vcallms aglPs2VU0Render_TestSphere\\n\\tcfc2.i %0,$vi1\\n\\t'
+                           '.set reorder" : "=r"(r) : "r"(sphere));'),
         "EePextlw": '__asm__("pextlw %0,%1,%2" : "=r"(r) : "r"(a), "r"(b));',
         "EePpach": '__asm__("ppach %0,$0,%1" : "=r"(r) : "r"(a));',
         "EeCycles": ('__asm__ __volatile__(".set noreorder\\n\\tmfc0 %0,$9\\n\\t.set '
@@ -327,6 +331,8 @@ class PolicyTest(unittest.TestCase):
         "EeVuTransform": ('__asm__("vmulaw.xyz ACC,%5,$vf0w\\n\\tvmaddax.xyz '
             'ACC,%2,%1x\\n\\tvmadday.xyz ACC,%3,%1y\\n\\tvmaddz.xyz %0,%4,%1z" : '
             '"=j"(x) : "j"(x), "j"(x), "j"(x), "j"(x), "j"(x));'),
+        "EePcpyld": '__asm__("pcpyld %0,%1,%2" : "=r"(x) : "r"(x), "r"(x));',
+        "EeSetWired": '__asm__ __volatile__("mtc0 %z0,$6" : : "rJ"(x));',
         "EeVuCross": ('__asm__("vsub.w %0,$vf0,$vf0\\n\\tvopmula.xyz '
             'ACC,%1,%2\\n\\tvopmsub.xyz %0,%2,%1" : "=j"(x) : "j"(x), "j"(x));'),
         "EeVuLerp": ('__asm__ __volatile__("mfc1 $8,%2\\n\\tqmtc2.ni '
@@ -362,7 +368,7 @@ class PolicyTest(unittest.TestCase):
                         self.assertRegex(lines[at - 1], rf"qmfc2\.ni \{register},\$vf\d+\Z")
                     else:
                         self.assertRegex(line, r"(v[a-z0-9]+(\.[xyzw]+)?|lqc2|sqc2|qmtc2\.ni"
-                                               r"|qmfc2\.ni|ctc2\.ni)( |\Z)")
+                                               r"|qmfc2\.ni|ctc2\.ni|cfc2\.ni)( |\Z)")
 
     def test_vector_unit_sequences_are_the_ones_of_the_sources(self) -> None:
         found: set[str] = set()
@@ -370,7 +376,7 @@ class PolicyTest(unittest.TestCase):
             for path in (ROOT / "src" / folder).glob("*.c"):
                 text = path.read_text(encoding="utf-8")
                 if "EeVu0" in text:
-                    self.assertEqual(policy_errors(text), [], path.name)
+                    self.assertEqual(policy_errors(text, path.stem), [], path.name)
                     found |= instruction_helpers(text)
         self.assertEqual(set(VU0_SEQUENCES) - found, set())
 
@@ -401,6 +407,48 @@ class PolicyTest(unittest.TestCase):
             with self.subTest(statement=statement):
                 self.assertTrue(policy_errors(f"float f(float x) {{ {statement} }}"))
         self.assertTrue(policy_errors(absolute))  # outside a function
+
+    def system_sources(self) -> dict[str, str]:
+        units = {unit for units, *_ in SYSTEM_BLOCKS.values() for unit in units}
+        paths = [path for folder in ("boot", "levels/shared", "levels/frontend")
+                 for path in (ROOT / "src" / folder).glob("*.c")
+                 if path.stem in units | set(FIXED_REGISTERS)]
+        return {path.stem: path.read_text(encoding="utf-8") for path in paths}
+
+    def test_system_blocks_are_accepted_only_in_their_routines(self) -> None:
+        sources = self.system_sources()
+        wanted = {unit for units, *_ in SYSTEM_BLOCKS.values() for unit in units}
+        self.assertEqual(set(sources), wanted | set(FIXED_REGISTERS))
+        page = (ROOT / "docs/system-blocks.md").read_text(encoding="utf-8")
+        for unit, text in sources.items():
+            with self.subTest(unit=unit):
+                self.assertEqual(policy_errors(text, unit), [])
+                self.assertTrue(policy_errors(text))
+                self.assertTrue(policy_errors(text, "func_00100000"))
+                self.assertTrue(instruction_helpers(text))
+                self.assertIn(f"`{unit}`", page)
+        for name, (units, *_) in SYSTEM_BLOCKS.items():
+            for unit in units:
+                self.assertIn(name, instruction_helpers(sources[unit]), (name, unit))
+
+    def test_a_bound_variable_stays_refused_in_any_other_text(self) -> None:
+        unit, form = next(iter(FIXED_REGISTERS.items()))
+        declaration = " ".join(form)
+        self.assertEqual(policy_errors(f"int f(void) {{ {declaration} return index; }}", unit), [])
+        for text in (declaration.replace("$25", "$16"), declaration.replace("int", "long"),
+                     declaration.replace("index", "entry")):
+            self.assertTrue(policy_errors(f"int f(void) {{ {text} }}", unit), text)
+        self.assertTrue(policy_errors(declaration, unit))  # outside a function
+
+    def test_a_save_width_stays_refused_in_any_other_text(self) -> None:
+        unit, form = next(iter(SAVE_WIDTHS.items()))
+        text = "int f(int x) __attribute__%s;"
+        self.assertEqual(policy_errors(text % form, unit), [])
+        self.assertTrue(policy_errors(text % form))
+        self.assertTrue(policy_errors(text % form, "func_00100000"))
+        for other in (form.replace("$20", "$16"), form.replace("128", "64"),
+                      "((aligned(4), " + form[2:]):
+            self.assertTrue(policy_errors(text % other, unit), other)
 
 
 class LotTableTest(unittest.TestCase):

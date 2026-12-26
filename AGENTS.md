@@ -156,13 +156,23 @@ checks; cite their rule in the pull request. The rulings they share:
   - A test, a copy or a calculation without effect that the compiler removed,
     known only by an indirect trace such as a saved register or the order of
     two instructions. This is the last resort: at least eight other forms
-    were tried with the compiler of the game. An operation without any trace,
-    or one variable for two values, is not covered.
+    were tried with the compiler of the game. An operation without any trace is
+    not covered.
+- One variable for several values, one after the other, is accepted
+  (maintainer's decision for this repository, 2026-12-26) when the retail code
+  keeps these values in one register, at least eight forms with variables of
+  their own were compiled without a match, the source says so, and
+  `docs/inferred-forms.md` lists the function.
+- Four sources use a form of their own, each accepted for that source only (same
+  date). `docs/inferred-forms.md` names them under "Single cases": `volatile` on
+  a local copy, a constant in a variable of its own, a compiler option for one
+  function, and an attribute for the width of a saved register. Another source
+  with such a form needs a new decision.
 - Declarations of one function may differ across sources when the EE ABI is
   preserved. Each register bank must keep its order, count and widths, and
   the stack arguments, the return contract and the side effects must match.
 - `volatile` stays limited to hardware registers and to memory that another
-  context writes.
+  context writes, except in the one source named under "Single cases".
 - Compiler routes and flags are chosen per source, with the evidence the
   profile rules require (rule 3).
 
@@ -197,6 +207,25 @@ them under these conditions:
   text in the list: it says what the instruction changes.
 - Such a function is a match, but not pure C. The progress report gives the
   pure C percentage apart (category `pure_c`).
+- `sceDevVu0GetCnd` and its boot copy hold their reads of the control registers
+  in the function itself: the retail code gives each kind of register one
+  variable, which a function of its own per read does not.
+
+## System blocks
+
+A closed group of routines of the console's libraries and of the movie library
+holds a statement of ordinary instructions that its authors wrote as assembly.
+These routines are published as C with that statement (maintainer's decision for
+this repository, 2026-12-26).
+
+- `docs/system-blocks.md` lists every routine with its evidence.
+  `SYSTEM_BLOCKS` in `tools/c_source_policy.py` holds the exact texts and accepts
+  each only in the source of the routines it names. A new routine needs a new
+  decision of the maintainer; code of the game does not qualify.
+- One routine, `func_0019CCD0`, binds one variable to a register
+  (`FIXED_REGISTERS`). The rule against register variables stays for every other
+  source.
+- The header of the source says it, and the routine never counts as pure C.
 
 ## Original assembly
 

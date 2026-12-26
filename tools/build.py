@@ -53,7 +53,7 @@ def compile_source(source: Path, name: str, cell: str, profiles: dict[str, dict]
     A .c source whose profile is not in the table takes the pinned tools.  A
     .cc source needs a profile that names a cc1plus.
     """
-    require_c_source(source.read_text(encoding="utf-8"), name)
+    require_c_source(source.read_text(encoding="utf-8"), name, source.stem)
     tools = profiles.get(cell.split(":")[0]) or pinned
     if not tools:
         raise ValueError(f"{name}: no compiler profile for {cell or 'this source'}")
@@ -75,7 +75,7 @@ def compile_source(source: Path, name: str, cell: str, profiles: dict[str, dict]
         if result.returncode:
             raise ValueError(f"{name}: cpp failed")
         require_c_source((work / f"{source.stem}.i").read_text(
-            encoding="utf-8", errors="replace"), f"{name} preprocessed input")
+            encoding="utf-8", errors="replace"), f"{name} preprocessed input", source.stem)
         for command, what in (
                 ([compiler, *flags.split(), f"{source.stem}.i",
                   "-o", f"{source.stem}.s"], "cc1plus" if language else "cc1"),

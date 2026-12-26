@@ -12,6 +12,10 @@
  * The state and the counters of the reader are volatile because the
  * completion handler of the reads changes them at interrupt time.
  *
+ * In SimulateRate, ticks holds the time that the bytes should take first and then
+ * the clock: the retail code has both in $s1, and no form with a variable for each
+ * value matches.
+ *
  * Ported from OpenRAC/rac5-sm-decomp src/boot/func_01EB0DB0.c.
  */
 

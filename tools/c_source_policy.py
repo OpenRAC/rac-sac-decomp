@@ -21,6 +21,9 @@ closed list of small assembly statements, each in one fixed text. A source that
 uses one is a match but not pure C: ``instruction_helpers`` names the helpers of
 a source, and the progress report counts those functions apart.
 
+A system block of AGENTS.md also holds ordinary instructions. It is accepted in its
+fixed text and only in the routines that the list names, and counts in the same way.
+
 Adapted from ``OpenRAC/rac5-sm-decomp`` (GPL-3.0); see
 ``THIRD_PARTY_NOTICES.md``.
 """
@@ -76,6 +79,7 @@ INSTRUCTION_HELPERS = {
                         ('"$2"', '"$3"')),
     "EeDisableInterruptsStatus": (True, r'"di\n\tsync.p\n\tmfc0 %0,$12"', ('"=r"',), ()),
     "EeSetStatus": (True, '"mtc0 %0,$12"', (), ('"r"',)),
+    "EeSetWired": (True, '"mtc0 %z0,$6"', (), ('"rJ"',)),
     "EeSetErrorEpcToReturn": (True, '"mtc0 $31,$30"', (), ()),
     "EeExceptionReturn": (True, r'".set noreorder\n\teret\n\t.set reorder"', (), ()),
     "EeBreak": (True, '"break 0,1"', (), ()),
@@ -110,10 +114,15 @@ INSTRUCTION_HELPERS = {
     "EeSetVectorControl": (True, '"ctc2.ni %0,$vi28"', (), ('"r"',)),
     "EeSetVectorStart": (True, '"ctc2.ni %0,$vi27"', (), ('"r"',)),
     "EeVectorStart": (True, '"vcallmsr $vi27"', (), ()),
+    # A vector program with its argument and its answer: the test of a sphere against the view.
+    "EeVuTestSphere": (True, r'".set noreorder\n\tlqc2 $vf1,0(%1)\n\t'
+                             r'vcallms aglPs2VU0Render_TestSphere\n\tcfc2.i %0,$vi1\n\t'
+                             r'.set reorder"', ('"=r"',), ('"r"',)),
     # Operations of the 128-bit multimedia unit: count of leading sign bits, interleave, pack.
     "EePlzcw": (False, '"plzcw %0,%1"', ('"=r"',), ('"r"',)),
     "EePextlw": (False, '"pextlw %0,%1,%2"', ('"=r"',), ('"r"', '"r"')),
     "EePpach": (False, '"ppach %0,$0,%1"', ('"=r"',), ('"r"',)),
+    "EePcpyld": (False, '"pcpyld %0,%1,%2"', ('"=r"',), ('"r"', '"r"')),
     # One operation of the vector unit VU0 on registers that the compiler chooses, class j of
     # docs/toolchains/linelabels-vu.patch. Loads and stores of vectors are plain C.
     "EeVuAdd": (False, '"vadd.xyzw %0,%1,%2"', ('"=j"',), ('"j"', '"j"')),
@@ -255,6 +264,15 @@ VU0_SEQUENCES = {
 VU0_SEQUENCES["EeVu0LoadFloats"] = (
     "\n".join(f"lqc2 $vf{n},{f'0x{n * 16:X}' if n else 0}(%0)" for n in range(32)),
     (), ("r",), ())
+VU0_SEQUENCES["EeVu0SaveFloats"] = (
+    "\n".join(f"sqc2 $vf{n},{f'0x{n * 16:X}' if n else 0}(%0)" for n in range(32)),
+    (), ("r",), ("memory",))
+# The reads of its control registers, one instruction each: flag words, special
+# registers and integer registers.
+VU0_SEQUENCES.update({
+    f"EeVu0Get{name}": (f"cfc2.ni %0,$vi{number}", ("=r",), (), ())
+    for name, number in (("Status", 16), ("Mac", 17), ("Clip", 18), ("R", 20), ("I", 21),
+                         ("Q", 22), *((f"Vi{n}", n) for n in range(16)))})
 # The writes of its control registers, one instruction each.
 VU0_SEQUENCES.update({
     "EeVu0SetStatus": ("ctc2.ni %0,$vi16", (), ("r",), ()),
@@ -283,6 +301,70 @@ INSTRUCTION_HELPERS.update({
     name: (True, '"' + text.replace("\n", r"\n\t") + '"',
            *(tuple(f'"{item}"' for item in items) for items in operands))
     for name, (text, *operands) in VU0_SEQUENCES.items()})
+
+# System blocks (AGENTS.md, "System blocks"): statements that also hold ordinary
+# instructions, each only in the named routines of the console's libraries and of the
+# movie library, where the retail code shows one unscheduled statement and no form in C
+# matches. docs/system-blocks.md has the evidence of each. Not a list to extend for
+# code of the game.
+_CLEAR = [f"sq $0,{f'0x{n:X}' if n else 0}(%0)" for n in (*range(0, 0x1C0, 16),
+                                                          *range(0x200, 0x280, 16))]
+_WIDEN = [line for n in range(0x1C0, 0x200, 16)
+          for line in (f"lw $8,0x{n:X}(%0)", f"sd $8,0x{n:X}(%0)", f"sd $0,0x{n + 8:X}(%0)")]
+
+
+def _text(*lines: str) -> str:
+    """The template of a statement with these lines, as the source writes it."""
+    return '"' + r"\n\t".join(lines) + '"'
+
+
+_COPY = ("func_001270B0",)
+_UNALIGNED = ("func_001270B0", "func_00120250")
+_FILL = ("func_001278F8", "func_00127B28")
+# name -> (routines, volatile, template, output constraints, input constraints, clobbers)
+SYSTEM_BLOCKS = {
+    "EeCopyVector": (("sceVu0CopyVector", "func_001797A0"), True,
+                     _text("lq $6,0(%1)", "sq $6,0(%0)"), (), ('"r"', '"r"'),
+                     ('"$6"', '"memory"')),
+    "EeCopyMatrix": (("sceVu0CopyMatrix", "func_001797F0"), True,
+                     _text("lq $6,0(%1)", "lq $7,0x10(%1)", "lq $8,0x20(%1)", "lq $9,0x30(%1)",
+                           "sq $6,0(%0)", "sq $7,0x10(%0)", "sq $8,0x20(%0)", "sq $9,0x30(%0)"),
+                     (), ('"r"', '"r"'), ('"$6"', '"$7"', '"$8"', '"$9"', '"memory"')),
+    "EeVu0Reset": (("sceVpu0Reset", "func_0017A738"), True,
+                   _text(".set noreorder", "cfc2.ni $8,$vi28", "ori $8,$8,2",
+                         "ctc2.ni $8,$vi28", "sync.p", ".set reorder"), (), (), ('"$8"',)),
+    "EeVu1Reset": (("sceGsResetPath_FE",), True,
+                   _text(".set noreorder", "sync", "cfc2.ni %0,$vi28", "ori %0,%0,0x200",
+                         "ctc2.ni %0,$vi28", "sync.p", ".set reorder"), (), ('"r"',), ()),
+    "EeClearContext": (("func_00191EA0",), True,
+                       _text(*_CLEAR, "sll $8,%1,0", "sd $8,0x40(%0)", *_WIDEN), (),
+                       ('"r"', '"r"'), ('"$8"', '"memory"')),
+    "EeReadTimer": (("func_0019B6A8",), True,
+                    _text(".set noreorder", "lwu %0,0(%1)", "lw $8,0x10(%1)", "ld $10,%2",
+                          "andi $9,$8,0x800", "beqz $9,1f", "addiu $9,$0,2", "lwu %0,0(%1)",
+                          "daddiu $10,$10,1", "1:", "andi $8,$8,3", "dsll $10,$10,16",
+                          "movz $9,$0,$8", "or %0,%0,$10", "dsllv $9,$9,$8", "dsllv %0,%0,$9",
+                          ".set reorder"), ('"=&r"',), ('"r"', '"m"'),
+                    ('"$8"', '"$9"', '"$10"')),
+    "EeNop": (("func_00176358", "func_00176368", "func_00176378"), True,
+              _text(".set noreorder", "nop", ".set reorder"), (), (), ()),
+    "EeStoreQuad": (_COPY + _FILL, False, '"sq %1,%0"', ('"=m"',), ('"r"',), ()),
+    "EeStoreWordUnaligned": (_FILL, False, _text("swl %1,3(%0)", "swr %1,0(%0)"), (),
+                             ('"r"', '"r"'), ('"memory"',)),
+    "EeLoadLong": (_COPY, False, '"ld %0,%1"', ('"=r"',), ('"m"',), ()),
+    "EeLoadLowLong": (_COPY, False, '"ld %0,%1"', ('"=r"',), ('"m"', '"0"'), ()),
+    "EeLoadWordLeft": (_COPY, False, '"lwl %0,%1"', ('"=r"',), ('"m"',), ()),
+    "EeLoadWordRight": (_COPY, False, '"lwr %0,%1"', ('"=r"',), ('"m"', '"0"'), ()),
+    "EeLoadLongLeft": (_UNALIGNED, False, '"ldl %0,%1"', ('"=r"',), ('"m"',), ()),
+    "EeLoadLongRight": (_UNALIGNED, False, '"ldr %0,%1"', ('"=r"',), ('"m"', '"0"'), ()),
+    "EePrefetch": (_COPY, True, '"pref 0,%0"', (), ('"m"',), ()),
+    "EeNopPair": (_COPY, True, _text("nop", "nop"), (), (), ()),
+}
+# The one variable that a source binds to a register: routine -> its declaration.
+FIXED_REGISTERS = {"func_0019CCD0": ("register", "int", "index", "__asm__", "(", '"$25"', ")", ";")}
+# The one source that names the width in which a register is saved ("Single cases" in
+# docs/inferred-forms.md): routine -> the text behind the word __attribute__.
+SAVE_WIDTHS = {"Render__11ApeInstance": "((register_precision($20,128)))"}
 
 
 def _operand_end(tokens: list, at: int) -> int | None:
@@ -352,6 +434,28 @@ def runtime_primitive(tokens: list, index: int) -> bool:
     return any(_fixed_statement(tokens, index + 1, *form) for form in RUNTIME_PRIMITIVES)
 
 
+def system_block(tokens: list, index: int, unit: str = "") -> str:
+    """The name of the system block that the asm word at TOKENS[INDEX] starts, or "".
+
+    With a UNIT, only when the block belongs to that routine.
+    """
+    volatile = index + 1 < len(tokens) and tokens[index + 1][0] == "__volatile__"
+    for name, (units, is_volatile, *form) in SYSTEM_BLOCKS.items():
+        if ((not unit or unit in units) and volatile == is_volatile
+                and _fixed_statement(tokens, index + 1 + volatile, *form)):
+            return name
+    return ""
+
+
+def fixed_register(tokens: list, index: int, unit: str) -> bool:
+    """Whether TOKENS[INDEX] is a word of the one bound variable that UNIT may declare."""
+    form = FIXED_REGISTERS.get(unit)
+    if not form or tokens[index][0] not in form:
+        return False
+    start = index - form.index(tokens[index][0])
+    return start >= 0 and tuple(item[0] for item in tokens[start:start + len(form)]) == form
+
+
 def instruction_helper(tokens: list, index: int) -> str:
     """The name of the instruction helper that the asm word at TOKENS[INDEX] starts, or ""."""
     volatile = index + 1 < len(tokens) and tokens[index + 1][0] == "__volatile__"
@@ -362,12 +466,13 @@ def instruction_helper(tokens: list, index: int) -> str:
 
 
 def instruction_helpers(source: str) -> set[str]:
-    """The names of the instruction helpers that SOURCE holds; empty for pure C."""
+    """The names of the instruction helpers and system blocks in SOURCE; empty for pure C."""
     if "asm" not in source:
         return set()
     tokens = [m for m in TOKEN.finditer(source) if m.lastgroup != "comment"]
     return {name for index, match in enumerate(tokens) if match[0] in ASM_NAMES
-            for name in [instruction_helper(tokens, index)] if name}
+            for name in [instruction_helper(tokens, index) or system_block(tokens, index)]
+            if name}
 
 
 def plain_attribute(tokens: list, index: int) -> bool:
@@ -389,8 +494,20 @@ def plain_attribute(tokens: list, index: int) -> bool:
     return True
 
 
-def policy_errors(source: str) -> list[str]:
-    """Return source-line diagnostics, ignoring comments and literal contents."""
+def save_width_error(tokens: list, index: int, unit: str) -> bool:
+    """Whether the attribute at TOKENS[INDEX] names a save width that UNIT may not use."""
+    end = index + 1
+    while end < len(tokens) and tokens[end][0] != ";" and tokens[end][0] != "{":
+        end += 1
+    text = "".join(item[0] for item in tokens[index + 1:end])
+    return "register_precision" in text and text != SAVE_WIDTHS.get(unit)
+
+
+def policy_errors(source: str, unit: str = "") -> list[str]:
+    """Return source-line diagnostics, ignoring comments and literal contents.
+
+    UNIT is the routine of the source; without it, no system block is accepted.
+    """
     # C joins escaped newlines before tokenization, including inside identifiers.
     text = re.sub(r'\\\r?\n', '', source)
     # Line markers and includes do not belong to the following declaration.
@@ -419,11 +536,14 @@ def policy_errors(source: str) -> list[str]:
                 and SYMBOL.fullmatch(suffix[1]) is not None
             )
             if not (symbol_label or runtime_primitive(tokens, index)
-                    or (depth and instruction_helper(tokens, index))):
+                    or (depth and instruction_helper(tokens, index))
+                    or (depth and unit and system_block(tokens, index, unit))
+                    or (depth and fixed_register(tokens, index, unit))):
                 line = text.count('\n', 0, match.start()) + 1
                 problems.append(f"line {line}: inline/global assembly or "
                                 "fixed-register binding is not C evidence")
-        if match.lastgroup == "word" and value == "register":
+        if (match.lastgroup == "word" and value == "register"
+                and not (depth and fixed_register(tokens, index, unit))):
             line = text.count('\n', 0, match.start()) + 1
             problems.append(f"line {line}: a register variable is a fixed-register "
                             "binding, not C evidence")
@@ -431,6 +551,9 @@ def policy_errors(source: str) -> list[str]:
             line = text.count('\n', 0, match.start()) + 1
             problems.append(f"line {line}: an attribute string that is not a plain section or "
                             "alias name, or that names the code section, is not C evidence")
+        if value in ("__attribute__", "__attribute") and save_width_error(tokens, index, unit):
+            line = text.count('\n', 0, match.start()) + 1
+            problems.append(f"line {line}: a save width belongs to the source it was accepted for")
         if match.lastgroup != "other":
             continue
         if text[match.start():match.start() + 2] in ("<%", "%>"):
@@ -448,8 +571,8 @@ def policy_errors(source: str) -> list[str]:
     return problems
 
 
-def require_c_source(source: str, label: str) -> None:
-    """Raise when a source holds anything but C and the reviewed statements."""
-    problems = policy_errors(source)
+def require_c_source(source: str, label: str, unit: str = "") -> None:
+    """Raise when the source of UNIT holds anything but C and the reviewed statements."""
+    problems = policy_errors(source, unit)
     if problems:
         raise ValueError(f"{label}: " + "; ".join(problems))

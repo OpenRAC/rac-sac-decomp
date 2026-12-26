@@ -65,6 +65,11 @@ The level bodies `sceGsSetDefClear.c`, `sceGsSetDefDBuff.c`,
 rac5-sm-decomp wrote for these routines. They hold no SDK source, header or
 sample.
 
+The boot sources `src/boot/func_00176358.c`, `src/boot/func_00176368.c` and
+`src/boot/func_00176378.c` follow `src/boot/snNotifyDebugger.c`,
+`src/boot/snAllBreaksOut.c` and `src/boot/snAllBreaksIn.c` of
+`OpenRAC/rac5-sm-decomp` (GPL-3.0), as their headers say.
+
 ## Sources adapted from rac3-decomp and rac4-decomp
 
 The later games of the series link the same Sony, newlib and engine library

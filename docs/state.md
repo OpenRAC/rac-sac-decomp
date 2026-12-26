@@ -4,7 +4,40 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-26** (the last large batch before the hard cases;
+Last update: **2026-12-26** (the hard cases: 18 more level functions, 22 more
+boot functions).
+
+The tables report 22,927/22,946 level functions (7,497,680 of 7,501,376 bytes)
+and 3,287/3,331 boot functions (630,704 of 643,888 bytes); the report gives
+99.79% of the code, from 99.34%, and 92.06% without the sources that use an
+instruction helper. With the original assembly routines 100.00% is finished.
+
+**No function is open.** Each of the 26,277 candidate functions has a C source
+that is exact at every placement, or a row in `config/handwritten_asm.tsv` as
+original assembly (64 rows, 53 of them proven and 11 likely). What is not done:
+the module gate and the complete-program gate (`docs/contributing/gates.md`),
+which link the sources together instead of one by one; better names for
+functions, data and fields; and 7.73% of the code whose sources use at least one
+instruction helper or one statement of the original.
+
+**Statements of the original.** 17 library routines keep one statement of
+ordinary instructions, each tied to its routine by name in
+`tools/c_source_policy.py`. `docs/system-blocks.md` has the evidence. They never
+count as pure C.
+
+**Forms accepted one by one.** One variable for several values is accepted where
+the retail code has them in one register, and four sources use a form that is
+accepted for them alone: `docs/inferred-forms.md`. The attribute in
+`Render__11ApeInstance` is the weakest of them: it reproduces the code, but what
+caused that code is not known. `docs/held-level-bodies.md` is empty now.
+
+**Registers that a removed check explains.** When one value stands in a higher
+register than any plain form gives, a check behind it often explains it: the
+compiler deletes the check only after it has given out the registers, so the
+values of the check still pushed the others up. `docs/inferred-forms.md` has 215
+functions now.
+
+Last update before: **2026-12-26** (the last large batch before the hard cases;
 161 more level functions, 7 more boot functions, a public source for thirteen
 original assembly routines).
 
