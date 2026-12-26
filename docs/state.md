@@ -4,7 +4,22 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-26** (three accepted forms with a public list, a
+Last update: **2026-12-26** (sources with one of the three accepted
+forms; 98 more level functions).
+
+The tables report 22,748/22,945 level functions (7,294,968 of 7,501,164 bytes)
+and 3,258/3,331 boot functions (605,016 of 643,888 bytes); the report gives
+96.99% of the code, from 95.56%, and 89.84% without the sources that use an
+instruction helper. With the original assembly routines 97.18% is finished.
+
+**The frame of the searches in the moving grids.** Many collision functions
+have 4 to 16 bytes in their frame that no instruction uses. They come from an
+object without data whose empty destructor is inline: the search of the two
+grids is a member of it. A new source of that family should start with it.
+
+**Forms known by a trace.** `docs/inferred-forms.md` has 107 functions now.
+
+Last update before: **2026-12-26** (three accepted forms with a public list, a
 table of the original assembly routines; 13 more level functions, 11 more
 boot functions).
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docs/inferred-forms.md lists functions of the repository, each once and with its size.
+"""docs/inferred-forms.md lists functions of the repository, each once per table and with its size.
 
     python3 -m unittest discover -s tests
 """
@@ -26,15 +26,17 @@ def units() -> dict[str, tuple[int, str]]:
 
 class InferredFormsTest(unittest.TestCase):
     def test_every_row_is_a_published_function(self) -> None:
-        known, seen = units(), set()
+        known, table, seen = units(), "", set()
         for line in (ROOT / "docs/inferred-forms.md").read_text(encoding="utf-8").splitlines():
+            if line.startswith("## "):
+                table = line
             match = ROW.match(line)
             if not match:
                 self.assertFalse(line.startswith("| `"), line)
                 continue
             name, size, rest = match[1], int(match[2].replace(",", "")), match[3]
-            self.assertNotIn(name, seen)
-            seen.add(name)
+            self.assertNotIn((table, name), seen)
+            seen.add((table, name))
             self.assertIn(name, known)
             self.assertEqual(known[name][0], size, name)
             self.assertTrue(known[name][1], f"{name} has no source")

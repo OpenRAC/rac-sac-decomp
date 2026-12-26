@@ -46,6 +46,12 @@ function there compiles to the same relocation-masked bytes. The adaptation
 gives each source this game's symbol and local names, and its own proof at
 every placement here. The copyright and licence of that project are retained.
 
+Some level sources hold only a small inline function from an accepted source of
+`OpenRAC/rac5-sm-decomp` (GPL-3.0). Their header names it: it "is adapted from
+OpenRAC/rac5-sm-decomp <path>". The rest of the source was written for this
+repository. The copyright and licence of that project are retained for these
+functions.
+
 The boot sources of the Sony library routines (`sce*`) are the C that
 rac5-sm-decomp, rac2-decomp or rac1-decomp wrote for them by reverse
 engineering. They hold no SDK source, header or sample. One of them,
@@ -245,6 +251,11 @@ freely, subject to the following restrictions:
    misrepresented as being the original software.
 3. This notice may not be removed or altered from any source distribution.
 ```
+
+`src/levels/shared/OpenCurFile__19ApeZipDirectoryNode.c` follows
+`unzOpenCurrentFile` of minizip 1.01e, which comes with zlib 1.2.3. It is an
+altered version, rewritten for the classes of the game. minizip is Copyright
+(C) 1998-2005 Gilles Vollant, under the same conditions as zlib.
 
 ## dlmalloc
 

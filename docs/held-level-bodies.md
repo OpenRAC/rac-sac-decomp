@@ -1,6 +1,6 @@
 # Matching level bodies held back
 
-These 81 functions (94,196 bytes) have a C source that links exactly at every
+These 33 functions (40,884 bytes) have a C source that links exactly at every
 placement, but the source is not in the repository: it needs a form that the
 project does not accept, or not without the maintainer's agreement. The
 functions whose redundant operation is visible in the retail code were added
@@ -35,38 +35,21 @@ notes and is a guide, not a measurement; one function can have several forms.
 | Function | Bytes | Form |
 | --- | ---: | --- |
 | `OperaMothra_Update__FP4Mobyf` | 5,596 | C++; a float as a one-member structure, inferred from the order of the memory accesses |
-| `KudzuEye_ModifyJointsCallback__FP4Moby` | 3,820 | local that only the stack frame shows |
-| `WEAPONLEVELUP_RenderMoby__FP13LevelUpWeapon_L01` | 2,608 | unused matrix that only the stack frame shows |
-| `WEAPONLEVELUP_RenderMoby__FP13LevelUpWeapon_L03` | 2,608 | unused matrix that only the stack frame shows |
-| `WEAPONLEVELUP_RenderMoby__FP13LevelUpWeapon_L05` | 2,608 | unused matrix that only the stack frame shows |
-| `WEAPONLEVELUP_RenderMoby__FP13LevelUpWeapon_L24` | 2,608 | unused matrix that only the stack frame shows |
-| `WEAPONLEVELUP_RenderMoby__FP13LevelUpWeapon_L29` | 2,608 | unused matrix that only the stack frame shows |
-| `WEAPONLEVELUP_RenderMoby__FP13LevelUpWeapon_L02` | 2,604 | unused matrix that only the stack frame shows |
-| `WEAPONLEVELUP_RenderMoby__FP13LevelUpWeapon_L04` | 2,604 | unused matrix that only the stack frame shows |
-| `WEAPONLEVELUP_RenderMoby__FP13LevelUpWeapon_L09` | 2,604 | unused matrix that only the stack frame shows |
-| `WEAPONLEVELUP_RenderMoby__FP13LevelUpWeapon_L11` | 2,604 | unused matrix that only the stack frame shows |
-| `WEAPONLEVELUP_RenderMoby__FP13LevelUpWeapon_L17` | 2,604 | unused matrix that only the stack frame shows |
-| `WEAPONLEVELUP_RenderMoby__FP13LevelUpWeapon_L30` | 2,604 | unused matrix that only the stack frame shows |
 | `Lvl07GearEventCtrl_Update__FP4Mobyf` | 2,292 | C++; a constant in a variable of its own, found by trying forms |
 | `Arena2Controller_Update__FP4Mobyf` | 2,180 | one variable for two numbers: the tubes to turn on, then the pours of acid that are left |
 | `Arena4Controller_Update__FP4Mobyf` | 1,916 | branch with equal bodies that leaves no test in the retail code |
 | `Evaluate__24ApeAnimMergeOperatorNodef` | 1,832 | counter cleared twice; the retail code copies the first cleared value |
 | `GadgetBotScanner_DrawEffect__FPC18DRAW_RenderContextPv` | 1,780 | operation without a retail instruction |
 | `ZillaBotWave_Update__FP4Mobyf` | 1,776 | repeated or always-true test |
-| `WrenchShared_ThrowCycle__FP12WrenchSharedP4MobyT1PC18WrenchSharedParams` | 1,648 | test of the spin against its limit without a retail instruction |
 | `EnemyEliteCar_PostAnimCallback__FP4Moby` | 1,572 | self-copy in a helper, without a retail instruction |
-| `func_FE_0417E8` | 1,544 | counter cleared twice; the retail code copies the first cleared value |
 | `ExplosiveBee_Spawn__FP4MobyT0P4VEC4T2UiUi16ExplosiveBeeType_L03` | 1,536 | self-copy in a helper, without a retail instruction |
 | `Kingpin_DrawDistanceMeter__FPv` | 1,520 | callee declared against its definition |
-| `Evaluate__22ApeAnimAddOperatorNodef` | 1,440 | counter cleared twice; the retail code copies the first cleared value |
 | `ICONHORMENU_CalculateSlotBoxAndColor__FP12tICONHORMENUUiP17HUD_BoundingBox16PUiT2N62` | 1,292 | operation without a retail instruction |
-| `Lvl04GondalaCombatCtrl_SpawnWaveStuff__FP4Moby` | 1,212 | pointer to a member that only orders two loads |
+| `Lvl04GondalaCombatCtrl_SpawnWaveStuff__FP4Moby` | 1,212 | one-element array for a float, inferred from the order of a store and a load; the first of three equal loops written as a test and a do loop |
 | `Update__20ChuuninStealthAppearf` | 1,144 | unset value read, as in the retail code |
 | `WrenchShared_UpdateSpheres__FP12WrenchSharedP4VEC3P4Moby` | 1,092 | unused array element that only the stack frame shows |
-| `CollisionController_HandleObstacles__FP19ColCtrlr_UpdateDataUi` | 1,036 | unused local that only the stack frame shows |
 | `Update__20CasinoGuard_GetClankf` | 1,028 | self-copy in a helper, without a retail instruction |
 | `BoltThiefBomb_Update__FP4Mobyf` | 1,024 | self-copy in a helper, without a retail instruction |
-| `Klunk_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0` | 960 | cut of the damage in a helper, without a retail instruction here; the retail code of `DamLeak_Damage` shows it |
 | `PiggyMeat_EatMeat__FP4MobyP6PLAYER` | 908 | operation without a retail instruction |
 | `PostAnimCallback__9CardShootP4Moby` | 896 | unset value read, as in the retail code |
 | `YetiBoulder_DrawCallback__FP4Moby` | 852 | unset value read, as in the retail code |
@@ -77,43 +60,12 @@ notes and is a guide, not a measurement; one function can have several forms.
 | `AmoeboidSmall_RemoveIntro__FP4Moby_L16` | 768 | read of an unset vector component, as in the retail code |
 | `Amoeboid_RemoveIntro__FP4Moby_L16` | 768 | read of an unset vector component, as in the retail code |
 | `GetDesiredSubState__16StrafeController` | 768 | unset value read, as in the retail code |
-| `MOBYCOLL_CollideOrDamageRayWithGrid__FPfP15CollSurfaceInfoPP4MobyPC4VEC3T3fiiUi` | 768 | C++; unused empty object that only the stack frame shows |
-| `MOBYCOLL_IntersectSphereBulletCollision__FPfP4VEC3P15CollSurfaceInfoPC4VEC3fiiP4Moby` | 764 | C++; unused empty object that only the stack frame shows |
-| `MOBYCOLL_CollideDownRayWithWorldGroupMask__FPfP15CollSurfaceInfoPC4VEC3fiiUi` | 760 | C++; unused empty object that only the stack frame shows |
 | `Lvl04GondolaChaseCtrl_TypePostReset__FP8MobyType` | 748 | local for the next mode, set and stored at once; without it the constant 2 is shared with the comparison of the stage |
-| `Update__16WaitressSurprisef` | 728 | self-copy in a helper, without a retail instruction |
-| `Update__17GemGuard_Surprisef` | 728 | self-copy in a helper, without a retail instruction |
-| `Update__20CasinoGuard_Surprisef` | 728 | self-copy in a helper, without a retail instruction |
 | `Arena3Dodgeball_Update__FP4Mobyf` | 720 | unset value read, as in the retail code |
 | `ShardGunShell_Spawn__FP4MobyPC4VEC3P7MATRIX4_L03` | 708 | start value and a multiplication by one without a retail instruction |
-| `Update__18CasinoGuard_GetHitf` | 692 | self-copy in a helper, without a retail instruction |
-| `Update__21CasinoTouristSurprisef` | 692 | self-copy in a helper, without a retail instruction |
-| `LASERBOLTBASE_ReflectInSphere__FPC4VEC3f` | 688 | self-copy in a helper, without a retail instruction |
 | `Begin__11EnemyPatrol` | 684 | self-copy in a helper, without a retail instruction |
-| `MOBYCOLL_CollideRayWithWorldFilterMoby__FPfP15CollSurfaceInfoPC4VEC3T2fiiP4Moby` | 648 | C++; unused empty object that only the stack frame shows |
-| `MOBYCOLL_CollideDownRayWithWorldFilterMoby__FPfP15CollSurfaceInfoPC4VEC3fiiP4Moby` | 644 | C++; unused empty object that only the stack frame shows |
-| `TieSlider_Update__FP4Mobyf` | 632 | value always replaced before use |
 | `Begin__23SensorDogState_JumpDown` | 492 | unset value read, as in the retail code |
-| `MOBYCOLL_FindMobysInSphereSorted__FP14MobyCollResultiPC4VEC3fiii25MobyFormCollisionCategory` | 492 | C++; unused empty object that only the stack frame shows |
 | `NefariousBomb_Launching__FP4Moby` | 492 | unset value read, as in the retail code |
-| `MOBYCOLL_FindMobysWithSphere__FPP4MobyiPC4VEC3fiii25MobyFormCollisionCategory` | 488 | C++; unused empty object that only the stack frame shows |
-| `MOBYCOLL_FindMobyWithSphere__FPC4VEC3fiii25MobyFormCollisionCategoryUi` | 468 | C++; unused empty object that only the stack frame shows |
-| `MOBYCOLL_FindMobysWithDownRay__FPP4MobyiPC4VEC3fiii25MobyFormCollisionCategory` | 448 | C++; unused empty object that only the stack frame shows |
-| `MobyOffsetGlow_Update__FP8Particle` | 436 | value never read |
-| `MOBYCOLL_FindMobysWithRay__FPP4MobyiPC4VEC3T2fiii25MobyFormCollisionCategory` | 424 | C++; unused empty object that only the stack frame shows |
-| `MOBYCOLL_FindMobyWithRay__FPC4VEC3T0fiii25MobyFormCollisionCategory` | 384 | C++; unused empty object that only the stack frame shows |
-| `MOBYCOLL_FindMobysInAABB_LowerUpper__FPP4MobyiPC4VEC3T2iii` | 372 | C++; unused empty object that only the stack frame shows |
-| `KlunkKingpin_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0` | 360 | cut of the damage in a helper, without a retail instruction here; the retail code of `DamLeak_Damage` shows it |
-| `LoadTableScalesIFFCB__20AglEmitPropertiesMgrRQ23IFF7CReaderPv` | 348 | local that only the stack frame shows |
-| `OpenCurFile__19ApeZipDirectoryNode` | 336 | test of the public minizip 0.15 source (`unzOpenCurrentFile`) without a retail instruction |
-| `JackChaseBomb_Explode__FP4Moby` | 256 | address of a local taken without a trace in the retail code |
-| `OperaShared_InitMoby__FP4MobyP22OperaSharedExposedData` | 204 | two branches with one body that the retail code holds once |
-| `PLAYER_GetBaseMeleeDamage__FP6PLAYER` | 164 | two cases with one body that the retail code holds once |
-| `GetDesiredState__14GadgetBotSwing` | 156 | two branches with one body that the retail code holds once |
-| `HandleDamage__10ArenaEnterf14MobyDamageType18MobyDamageStrengthPC4VEC4T4P4Moby` | 116 | clamp of an unused result in a helper, without a retail instruction; the helper of the Klunk damage functions matches too |
-| `Begin__10NoWalkFall` | 104 | self-copy in a helper, without a retail instruction |
-| `KlunkGadgetbot_Damage__FP4Mobyf14MobyDamageType18MobyDamageStrengthPC4VEC4T4T0` | 100 | cut of the damage in a helper, without a retail instruction here; the retail code of `DamLeak_Damage` shows it |
-| `aglPs2RenderSetMtlState__FP13sceVif1PacketRC15AglPs2BlitState` | 72 | unused local that only the stack frame shows |
 | `LOADER_LoadGdeFile__FP15WAD_FILE_HEADERb_L01` | 28 | helper without evidence in the retail code |
 
 These 6 boot functions (9,100 bytes) are held back as well:
