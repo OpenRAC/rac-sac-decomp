@@ -7,4 +7,4 @@ u32 D_L11_002ABE00[32] = {
 #include "data_inc/D_L11_002ABE00.inc"
 };
 
-u32 D_L11_002EEDD4[11] = {0}; /* D_L11_002EEDD4 */
+u32 D_L11_002EEDD4[SIZE_D_L11_002EEDD4] = {0}; /* D_L11_002EEDD4 */

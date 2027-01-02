@@ -6,9 +6,15 @@ name of data that an accepted source uses, and the place of every constant and s
 that a source holds.  With the symbols of the disc and the pointers of the data these
 addresses are the starts of the blocks.  An object that several modules carry has one label.
 
+The USA release is labelled first and alone.  The European one follows it, program by program:
+an object that both have keeps the USA label, and only what the USA release does not have gets a
+label of its own (`D_PAL_...`).  It needs both dumps.
+
 Usage:
-  python3 tools/data_places.py --objects <dir>     write the tables from the dump and the objects
-                                                   of tools/build.py --out
+  python3 tools/data_places.py --objects <dir> --own-objects <dir>
+                                   write the tables from the dumps and the objects of
+                                   tools/build.py --out and of its --version pal --out
+  python3 tools/data_places.py --objects <dir> --version us      the USA tables alone
   python3 tools/data_places.py --join              apply the reviewed cuts and joins
   python3 tools/data_places.py --check             replay them without writing (no disc needed)
 
@@ -25,6 +31,7 @@ from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
+from functools import lru_cache
 from itertools import pairwise
 from pathlib import Path
 
@@ -33,6 +40,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import link_module as link  # noqa: E402
 import rel  # noqa: E402
+import versions  # noqa: E402
 from level_names import module_order, module_tag  # noqa: E402
 
 CONFIG = ROOT / "config"
@@ -97,6 +105,38 @@ RELEASES = {"us": Release("SCUS_976.23", ROOT / "baserom/us", "", CONFIG, {
     "LEVEL30.REL": (0x23EB00, 0x2C3680),
     "LEVEL31.REL": (0x229D80, 0x2ADC80),
     "LEVEL32.REL": (0x200600, 0x280400),
+}), "pal": Release("SCES_554.96", ROOT / "baserom/pal", "PAL_", CONFIG / "versions/pal", {
+    "FE.REL": (0x0F0880, 0x13FE00),
+    "LEVEL1.REL": (0x24DA00, 0x2D6400),
+    "LEVEL2.REL": (0x1F4200, 0x272780),
+    "LEVEL3.REL": (0x276F80, 0x301180),
+    "LEVEL4.REL": (0x26B580, 0x2F6E80),
+    "LEVEL5.REL": (0x1E5700, 0x260480),
+    "LEVEL7.REL": (0x23D200, 0x2C2E00),
+    "LEVEL8.REL": (0x1D2600, 0x24CF80),
+    "LEVEL9.REL": (0x275280, 0x2FEE00),
+    "LEVEL10.REL": (0x24F480, 0x2D8400),
+    "LEVEL11.REL": (0x266500, 0x2EF780),
+    "LEVEL13.REL": (0x240A00, 0x2C7700),
+    "LEVEL14.REL": (0x277180, 0x300F00),
+    "LEVEL15.REL": (0x23B680, 0x2C2900),
+    "LEVEL16.REL": (0x258400, 0x2E2C80),
+    "LEVEL17.REL": (0x1DC700, 0x258400),
+    "LEVEL18.REL": (0x1F6380, 0x274B80),
+    "LEVEL19.REL": (0x259880, 0x2E4B00),
+    "LEVEL20.REL": (0x1E8E80, 0x265F00),
+    "LEVEL21.REL": (0x26F900, 0x2F8400),
+    "LEVEL22.REL": (0x25E480, 0x2E8480),
+    "LEVEL23.REL": (0x1EEB00, 0x26BC80),
+    "LEVEL24.REL": (0x203D00, 0x284680),
+    "LEVEL25.REL": (0x27BE80, 0x306580),
+    "LEVEL26.REL": (0x1E5E00, 0x261F00),
+    "LEVEL27.REL": (0x1EDB80, 0x26AA80),
+    "LEVEL28.REL": (0x1E7180, 0x264300),
+    "LEVEL29.REL": (0x260300, 0x2EA700),
+    "LEVEL30.REL": (0x23F380, 0x2C4000),
+    "LEVEL31.REL": (0x22A680, 0x2AE680),
+    "LEVEL32.REL": (0x201080, 0x280F80),
 })}
 
 
@@ -468,6 +508,7 @@ class Program:
         self.targets = {}                       # site of a local pointer -> address
         self.imports = {}                       # site of a named pointer -> (name, addend)
         self.code = {}                          # function -> (size, identity)
+        self.known = {}                         # address -> label of the same block in the USA release
 
     def contains(self, at):
         return any(start <= at < end for _, start, end in self.sections)
@@ -486,7 +527,7 @@ class Program:
         """A source names an address, with the type of its declaration if it was understood."""
         if not self.contains(at):
             return
-        self.mark(at, ("source", source, name))
+        self.mark(at, ("source", usa_source(source), name))
         self.links["name", name].add(at)
         if decl:
             kind, size, aggregate = decl
@@ -504,9 +545,10 @@ class Program:
         self.sources, self.users = defaultdict(set), defaultdict(frozenset)
         for (kind, *key), offsets in self.links.items():
             if kind in ("source", "constant"):
+                source = usa_source(key[0])
                 for at in offsets:
-                    self.sources[at].add(key[0])
-                    self.users[at] |= functions.get(key[0], set())
+                    self.sources[at].add(source)
+                    self.users[at] |= functions.get(source, set())
 
     def content(self, start, end):
         return self.data[start - self.base:end - self.base]
@@ -704,14 +746,15 @@ def link_plan(retail, rows, objects, pins):
     """(plan of the link, its rows, sources left out) of one program.
 
     An object whose hash is not the recorded one serves only where its code is that of the
-    program: then its relocations name the same addresses.
+    program: then its relocations name the same addresses.  A row can name a directory of its
+    own; without a recorded hash (another release than the USA one) the code is always compared.
     """
     placed, used, missing = [], [], []
     for row in sorted(rows, key=lambda item: int(item["offset"], 0)):
         source, at = row["source"], int(row["offset"], 0)
-        path = objects / (Path(source).stem + ".o")
+        path = Path(row.get("objects") or objects) / (Path(source).stem + ".o")
         try:
-            item, pinned = checked_object(str(path), int(row["size"]), pins[source])
+            item, pinned = checked_object(str(path), int(row["size"]), pins.get(source))
             if not pinned and not same_code(retail, at, item):
                 raise ValueError("other code")
         except (OSError, ValueError, StopIteration):
@@ -735,6 +778,16 @@ def checked_object(path, size, pin):
     return OBJECTS[path, size]
 
 
+@lru_cache(maxsize=None)
+def usa_source(source):
+    """The USA source that a source of another release is a variant of, or the source itself.
+
+    Both use the same objects under the same names, so they identify them in the same way.
+    """
+    home = re.sub(r"^src/[a-z]+/(?=(?:boot|levels)/)", "src/", source)
+    return home if home != source and (ROOT / home).is_file() else source
+
+
 def declared(source):
     if source not in DECLARATIONS:
         DECLARATIONS[source] = evidence((ROOT / source).read_text(encoding="utf-8"))
@@ -749,7 +802,7 @@ def add_sources(program, plan, rows):
     imported = []
     for (at, source), row in zip(plan.placed, rows, strict=True):
         file = row["source"]
-        program.code[at] = len(source.text), file
+        program.code[at] = len(source.text), usa_source(file)
         names = {reloc.name for reloc in source.relocs if reloc.name}
         for name in sorted(names - plan.defines.keys()):
             if name in plan.measured:
@@ -774,30 +827,41 @@ def add_sources(program, plan, rows):
     return imported
 
 
-def read_boot(version, objects):
+def recorded(data, digest):
+    """Whether a program has the recorded hash, a SHA-256 or a SHA-1."""
+    return digest in (hashlib.sha256(data).hexdigest(), hashlib.sha1(data).hexdigest())
+
+
+def read_boot(version, objects, found):
     """The boot program, with the symbols that it keeps for the modules."""
     from boot_inventory import inventory                        # noqa: PLC0415
 
     release = RELEASES[version]
     path = release.dump / release.boot
     whole = path.read_bytes()
-    digest, = [line.split("\t")[-1] for line in (
-        CONFIG / "versions" / version / "programs.tsv").read_text(encoding="utf-8").splitlines()
-        if line.startswith("boot\t-\t")]
-    if hashlib.sha1(whole).hexdigest() != digest:
+    if not recorded(whole, found.pinned[release.boot]):
         raise ValueError(f"{release.boot}: not the recorded program")
-    rows = link.rows_of(release.config / "boot/bodies.tsv")
-    found = inventory(path, [(int(row["offset"], 0), int(row["size"])) for row in rows])
-    retail = link.read_boot(release.boot, whole, (found["base"], found["base"] + len(found["text"])))
+    code = inventory(path, [(int(row["offset"], 0), int(row["size"])) for row in found.boot])
+    retail = link.read_boot(release.boot, whole, (code["base"], code["base"] + len(code["text"])))
     program = Program(version, release.boot, expected(version)[release.boot], retail.data, retail.base)
     for name, at in boot_symbols(retail, whole):
         program.name(name, at)
-    pins = {row["source"]: row["object_sha256"]
-            for row in link.rows_of(release.config / "boot/body_sources.tsv")}
-    plan, rows, missing = link_plan(retail, rows, objects, pins)
+    plan, rows, missing = link_plan(retail, found.boot, objects, object_pins(version, "boot"))
     add_sources(program, plan, rows)
     add_boot_pointers(program)
     return program, missing, plan.problems
+
+
+def object_pins(version, area):
+    """{source: recorded hash of its object}.
+
+    The hash of a USA object says nothing about its places in another release, where the code
+    must be compared; such a release has none here.
+    """
+    if not versions.get(version).primary:
+        return {}
+    return {row["source"]: row["object_sha256"]
+            for row in link.rows_of(RELEASES[version].config / area / "body_sources.tsv")}
 
 
 def boot_symbols(retail, whole):
@@ -835,17 +899,20 @@ def add_boot_pointers(program):
                 program.mark(target)
 
 
-def read_module(version, name, rows, pins, objects, digest):
-    """One module: (program, names for the boot, sources left out, problems of the plan)."""
+def read_module(version, name, rows, pins, objects, digest, names):
+    """One module: (program, names for the boot, sources left out, problems of the plan).
+
+    `names` gives the USA symbol of a function that has another one in this release.
+    """
     release = RELEASES[version]
     whole = (release.dump / "BIN" / name).read_bytes()
-    if hashlib.sha256(whole).hexdigest() != digest:
+    if not recorded(whole, digest):
         raise ValueError(f"{name}: not the recorded module")
     retail = link.read_module(name, whole)
     start, end = retail.code[1], bss_start(retail)
     program = Program(version, name, [(".data", start, end)], retail.data[:end])
     for symbol, at in retail.exports.items():
-        program.name(symbol, at)
+        program.name(names.get(symbol, symbol), at)
     plan, rows, missing = link_plan(retail, rows, objects, pins)
     imported = add_sources(program, plan, rows)
     functions = sorted(program.code)
@@ -867,23 +934,21 @@ def read_module(version, name, rows, pins, objects, digest):
     return program, imported, missing, plan.problems
 
 
-def read_programs(version, objects, jobs=4):
+def read_programs(version, objects, own_objects=None, jobs=4):
     """Every program of a release, the boot first."""
-    release = RELEASES[version]
-    boot, missing, problems = read_boot(version, objects)
-    bodies = defaultdict(list)
-    for row in link.rows_of(release.config / "levels/bodies.tsv"):
-        bodies[row["module"]].append(row)
-    pins = {row["source"]: row["object_sha256"]
-            for row in link.rows_of(release.config / "levels/body_sources.tsv")}
-    digests = {row["path"].rsplit("/", 1)[-1]: row["sha256"]
-               for row in link.rows_of(release.config / "levels/modules.tsv")}
-    if set(bodies) != set(release.bounds) or set(digests) != set(bodies):
+    release = versions.get(version)
+    found = link.usa_release() if release.primary else link.other_release(release, own_objects)
+    boot, missing, problems = read_boot(version, objects, found)
+    pins, bodies, digests = object_pins(version, "levels"), found.levels, found.pinned
+    if set(bodies) != set(RELEASES[version].bounds) or set(digests) != {*bodies, RELEASES[version].boot}:
         raise ValueError(f"{version}: other modules")
+    usa_names = defaultdict(dict)
+    for name, renamed in found.names.items():
+        usa_names[name] = {there: ours for ours, there in renamed.items()}
     programs, missing, problems = [boot], set(missing), list(problems)
     with ProcessPoolExecutor(jobs) as pool:
         for program, imported, left, found in pool.map(read_module, *zip(*[
-                (version, name, bodies[name], pins, objects, digests[name])
+                (version, name, bodies[name], pins, objects, digests[name], usa_names[name])
                 for name in sorted(bodies, key=order)], strict=True)):
             programs.append(program)
             missing.update(left)
@@ -910,6 +975,7 @@ class Groups:
         self.members = {}
         self.symbols = symbols or {}
         self.owners = owners or {}
+        self.known = {}                 # set -> its label in the USA release, which stays
         self.conflicts = Counter()
         self.rejected = set()
         self.tables = {}
@@ -940,6 +1006,8 @@ class Groups:
         symbols = [self.symbols.pop(key, frozenset()) for key in (a, b)]
         self.symbols[a] = symbols[0] & symbols[1] or symbols[0] | symbols[1]
         self.owners[a] = self.owners.get(a, frozenset()) | self.owners.pop(b, frozenset())
+        if known := self.known.pop(a, None) or self.known.pop(b, None):
+            self.known[a] = known
 
     def differ(self, a, b, reason):
         """Why two sets are different objects, although names or content seem to unite them.
@@ -948,6 +1016,9 @@ class Groups:
         another object.  Equal content is no proof where both places have owners and none owns
         both: two classes can hold the same numbers.  A text is the same for all.
         """
+        x, y = self.known.get(a), self.known.get(b)
+        if x != y and x and y:
+            return "other object"
         if reason in ("symbol", "source"):
             return None
         x, y = self.symbols.get(a), self.symbols.get(b)
@@ -1060,6 +1131,8 @@ def unite(groups, x, y, pairs, reason):
                 pending.members[key] = groups.members.get(key, {key[0]}).copy()
                 pending.symbols[key] = groups.symbols.get(key, frozenset())
                 pending.owners[key] = groups.owners.get(key, frozenset())
+                if key in groups.known:
+                    pending.known[key] = groups.known[key]
         pending.join(a, b, reason)
         if pending.conflicts:
             proposal = reason, left, right
@@ -1074,7 +1147,7 @@ def unite(groups, x, y, pairs, reason):
 
 def carry_cut(section, cut, cuts):
     base = section.points[bisect_right(section.points, cut) - 1]
-    if (cut != base and base + section.p.width(base) <= cut
+    if (cut != base and base not in section.p.known and base + section.p.width(base) <= cut
             and not any(cut-d in section.kinds for d in (1, 2, 3))):
         cuts[section.p].add(cut)
 
@@ -1290,12 +1363,133 @@ def share_votes(programs):
                          if (group := groups.find((program.key, at))) in votes}
 
 
-def identify(programs):
-    """{(program, address): label} of every block."""
+def follow(first, other):
+    """{start of a block: start of the same block in the first release}, for one program.
+
+    Both releases link the same files in the same order.  So a later one has the blocks of the
+    first at a distance that changes only where an object is longer, shorter, new or gone.  What
+    a symbol, a source or a name identifies in both gives the distance.  Between two such places
+    at one distance the blocks are those of the first release, also where the values differ: this
+    replaces the blocks that `split` found there.  Where the distance changes, see `compare`.
+    """
+    found, blocks = {}, set()
+    for (_, start, end), (_, begin, stop) in zip(first.sections, other.sections, strict=True):
+        x, y = Section(first, start, end), Section(other, begin, stop)
+        points = [(start, begin), *(point for point in shared_places(first, other)
+                                    if start < point[0] < end and begin < point[1] < stop), (end, stop)]
+        for (a, b), (c, d) in pairwise(points):
+            if c - a == d - b:
+                i, k = bisect_left(x.points, a), bisect_left(x.points, c)
+                same = {at + b - a: at for at in x.points[i:k]}
+                here = same.keys()
+            else:
+                same, here = compare(x, y, (a, b), (c, d))
+            found |= same
+            blocks |= here
+    other.blocks = {a: b for _, start, end in other.sections for a, b in pairwise(
+        sorted(at for at in blocks if start <= at < end) + [end])}
+    return found
+
+
+def shared_places(first, other):
+    """[(address, address in the other release)] of what both identify, in the order of both."""
+    points = defaultdict(set)
+    for key, here in first.links.items():
+        there = other.links.get(key, ())
+        if len(here) == len(there) == 1:
+            points[next(iter(here))] |= there
+    points = sorted((at, *there) for at, there in points.items()
+                    if len(there) == 1 and at in first.blocks)
+    order = subsequence([at for _, at in points], sorted(at for _, at in points))
+    return [points[i] for i, _ in order]
+
+
+def compare(x, y, left, right):
+    """The same blocks between two places of both releases whose distance differs.
+
+    Returns ({start in the second section: start in the first}, every start in the second).
+    From both ends the blocks with equal content follow the first release; they stop behind a
+    block that is not zero, because zeros are equal anywhere.  The others keep the starts that
+    `split` found, and `same_blocks` compares them.
+    """
+    (a, b), (c, d) = left, right
+    ours = x.points[bisect_left(x.points, a):bisect_left(x.points, c)] + [c]
+    low, high, top = 1, len(ours) - 1, b + 1         # the first block can be shorter here
+    for i in range(1, len(ours) - 1):
+        start, end = ours[i] + b - a, ours[i + 1] + b - a
+        if end > d or x.signature(ours[i], ours[i + 1]) != y.signature(start, end):
+            break
+        if any(x.p.content(ours[i], ours[i + 1])):
+            low, top = i + 1, end
+    for i in range(len(ours) - 2, low - 1, -1):
+        start, end = ours[i] + d - c, ours[i + 1] + d - c
+        if start < top or x.signature(ours[i], ours[i + 1]) != y.signature(start, end):
+            break
+        if any(x.p.content(ours[i], ours[i + 1])):
+            high = i
+    found = {at + b - a: at for at in ours[:low]} | {at + d - c: at for at in ours[high:-1]}
+    bottom = ours[high] + d - c
+    theirs = [at for at in y.points if top <= at < bottom] + [bottom]
+    found |= {theirs[j]: ours[low + i] for i, j in same_blocks(
+        [x.signature(*pair) for pair in pairwise(ours[low:high + 1])],
+        [y.signature(*pair) for pair in pairwise(theirs)])}
+    return found, found.keys() | set(theirs[:-1])
+
+
+def same_blocks(ours, theirs):
+    """Pairs of the same blocks among those between two places of both releases: [(index, index)].
+
+    Equal content in the same order comes first.  Between two such blocks, those of one size with
+    addresses at the same offsets are the same objects if both releases have as many of them.  Then
+    one block that is left at a place in both releases is one object of another length.
+    """
+    def shape(key):
+        raw, sites = key
+        return len(raw), tuple((offset, kind[0]) for offset, kind in sites)
+
+    def common(left, right, key):
+        """The places of the keys that both have equally often."""
+        left, right = [key(item) for item in left], [key(item) for item in right]
+        counts, others = Counter(left), Counter(right)
+        return ([i for i, item in enumerate(left) if counts[item] == others[item]], left,
+                [j for j, item in enumerate(right) if counts[item] == others[item]], right)
+
+    def equal(left, right):
+        x, left, y, right = common(left, right, lambda item: item)
+        return [(x[i], y[j]) for i, j in subsequence([left[i] for i in x], [right[j] for j in y])]
+
+    def alike(left, right):
+        x, left, y, right = common(left, right, shape)
+        return list(zip(x, y)) if [left[i] for i in x] == [right[j] for j in y] else []
+
+    def alone(left, right):
+        return [(0, 0)] if len(left) == len(right) == 1 else []
+
+    found = []
+    for rule in (equal, alike, alone):
+        found += [(a + 1 + i, b + 1 + j) for (a, b), (c, d) in pairwise(
+            [(-1, -1), *sorted(found), (len(ours), len(theirs))])
+            for i, j in rule(ours[a + 1:c], theirs[b + 1:d])]
+    return sorted(found)
+
+
+def identify(programs, taken=()):
+    """{(program, address): label} of every block.
+
+    A block that follows one of the USA release has its label.  `taken` holds the other labels.
+    """
     groups = Groups(*traits(programs))
+    same = defaultdict(list)
+    for program in programs:
+        for at, label in program.known.items():
+            groups.known[program.key, at] = label
+            same[label].append((program.key, at))
+    for places in same.values():
+        for place in places[1:]:
+            groups.join(places[0], place, "symbol")
     join_links(groups, programs, lambda program: program.blocks.keys())
     share(groups, programs)
-    return name_groups(groups, programs), groups.conflicts
+    return name_groups(groups, programs, taken), groups.conflicts
 
 
 def traits(programs):
@@ -1332,9 +1526,9 @@ def traits(programs):
     return dict(symbols), owners
 
 
-def name_groups(groups, programs):
-    """The symbol of the disc, or the first place of the object."""
-    names, symbols, taken = {}, defaultdict(list), set()
+def name_groups(groups, programs, taken=()):
+    """The label of the USA release, the symbol of the disc, or the first place of the object."""
+    names, symbols, taken = {}, defaultdict(list), set(taken)
     releases = list(RELEASES)
     for program in sorted(programs, key=lambda item: (releases.index(item.key[0]),
                                                       order(item.key[1]))):
@@ -1345,6 +1539,9 @@ def name_groups(groups, programs):
             names.setdefault(groups.find((program.key, at)), local_label((program.key, at)))
     labels = {}
     for group, label in names.items():
+        if group in groups.known:
+            labels[group] = groups.known[group]
+            continue
         for _rank, symbol in sorted(set(symbols[group])):
             if symbol not in taken and LABEL.fullmatch(symbol):
                 label = symbol
@@ -1361,10 +1558,10 @@ def name_groups(groups, programs):
 # The tables
 # --------------------------------------------------------------------------
 
-def generate(versions, objects, jobs=4):
+def generate(releases, objects, own_objects=None, jobs=4):
     programs = []
-    for version in versions:
-        found, missing, problems = read_programs(version, objects, jobs)
+    for version in releases:
+        found, missing, problems = read_programs(version, objects, own_objects, jobs)
         programs += found
         for problem in problems[:20]:
             print(problem)
@@ -1373,11 +1570,24 @@ def generate(versions, objects, jobs=4):
 
 
 def label_blocks(programs):
-    """({(program, address): label}, number of refused unions by reason)."""
-    share_votes(programs)
-    for program in programs:
-        program.split()
-    return identify(programs)
+    """({(program, address): label}, number of refused unions by reason).
+
+    The first release is labelled alone.  A later one follows it: it can only add labels.
+    """
+    labels, conflicts, first = {}, Counter(), {}
+    for version in dict.fromkeys(program.key[0] for program in programs):
+        found = [program for program in programs if program.key[0] == version]
+        share_votes(found)
+        for program in found:
+            program.split()
+            # The boot program has another name in each release.
+            if usa := first.get(order(program.key[1])):
+                program.known = {at: labels[usa.key, home] for at, home in follow(usa, program).items()}
+        here, refused = identify(found, set(labels.values()))
+        labels |= here
+        conflicts += refused
+        first = first or {order(program.key[1]): program for program in found}
+    return labels, conflicts
 
 
 def write(programs, labels, conflicts):
@@ -1431,11 +1641,18 @@ def main(argv=None):
     mode.add_argument("--objects", type=Path, help="the directory that tools/build.py --out wrote")
     mode.add_argument("--check", action="store_true", help="check the public tables without the disc")
     mode.add_argument("--join", action="store_true", help="apply cuts and joins to the public tables")
-    parser.add_argument("--version", choices=RELEASES, help="one release (default: every one)")
+    parser.add_argument("--own-objects", type=Path,
+                        help="the objects of tools/build.py --version pal --out")
+    parser.add_argument("--version", choices=RELEASES,
+                        help="up to this release (default: the last one, which needs --own-objects)")
     parser.add_argument("--jobs", type=int, default=4)
     args = parser.parse_args(argv)
     if args.objects:
-        generate([args.version] if args.version else list(RELEASES), args.objects, args.jobs)
+        releases = list(RELEASES)
+        releases = releases[:releases.index(args.version or releases[-1]) + 1]
+        if len(releases) > 1 and not args.own_objects:
+            parser.error("the European release needs --own-objects (or choose --version us)")
+        generate(releases, args.objects, args.own_objects, args.jobs)
         return 0
     for path, text in reviewed_tables().items():
         if args.join:

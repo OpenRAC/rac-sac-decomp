@@ -288,3 +288,12 @@ Each form is accepted for this one source only.
 | `RenderMesh__Q218Shader_SAC_Skinned21AglShader_SAC_SkinnedR22AglSubMeshRenderParams` | 1,260 | the constant address 0x8000 in a variable that is set before the packet starts | the order of the two instructions that load the first two arguments | 313/315 | 75 |
 | `func_00100D08` | 696 | the compiler option `-malign-loops=2` for this function | three empty instructions of the usual alignment are missing | 170/174 | 99000 |
 | `func_00194078` | 328 | `volatile` on the words of a local copy of the packet | the number of the command is loaded twice from the copy on each path, and a branch slot stays empty in front of the second load | 77/82 | 1170 |
+
+## The European release
+
+A source under `src/pal/` keeps the form of the USA source that it comes from, and the tables above
+count for both. One function needs a form that its USA source does not have.
+
+| Function | Bytes | Form | Trace | Without it | Forms |
+| --- | ---: | --- | --- | ---: | ---: |
+| `FlamethrowerPen_Draw__FP4Moby` | 8,260 | the answer of the ground test passes through three small functions, and two of them test it again | the order of six saved values in the frame, in 49 instructions | 2016/2065 | 130 |

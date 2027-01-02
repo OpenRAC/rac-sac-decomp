@@ -31,10 +31,16 @@ image that carries the rebuilt files must have its pinned SHA-256, too.
 The objects are those of ``tools/build.py --out``.  The linker is any GNU ld
 that knows little-endian MIPS (``mips-linux-gnu-ld``).
 
+With ``--version pal`` the programs are those of the European release.  Their bodies
+come from ``tools/carry.py``: the USA sources at their places there, and the sources of
+that release's own table, whose objects are in the directory of ``--own-objects``
+(``tools/build.py --version pal --out``).
+
 Usage:
   python3 tools/link_module.py --modules <private dir> --objects <dir>
           [--boot <private boot>] [--image <private image>] [--linker <ld>]
           [--only FE.REL,LEVEL1.REL] [--jobs 4] [--work <dir>] [--out <private dir>]
+          [--version pal --own-objects <dir>]
 """
 
 from __future__ import annotations
@@ -51,13 +57,15 @@ import sys
 import tempfile
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
+import carry  # noqa: E402
+import versions  # noqa: E402
 from code_intervals import code_end_from_relocations  # noqa: E402
 from disc import IsoDisc  # noqa: E402
 from level_names import module_order  # noqa: E402
@@ -69,6 +77,7 @@ BOOT_BODIES = ROOT / "config/boot/bodies.tsv"
 ASSEMBLY = ROOT / "config/handwritten_asm.tsv"
 TARGET = ROOT / "config/target.json"
 BOOT_NAME = "SCUS_976.23"
+MODULE_SUFFIX = ".REL"
 CODE_START = 0x80
 WORD = struct.Struct("<I")
 ELF_HEADER = struct.Struct("<16sHHIIIIIHHHHHH")
@@ -728,8 +737,12 @@ def check_tables(plan: Plan) -> list[str]:
     lost = [site for site in tables if retail.packed.get(site) != R_32]
     if lost:
         problems.append(f"{retail.name}: {len(lost)} jump table entries are no pointers")
+    defined = set(starts)
     for name, address in retail.exports.items():
-        if plan.defines.get(name, plan.measured.get(name, address)) != address:
+        known = plan.defines.get(name, plan.measured.get(name))
+        if known is None and address in defined:
+            problems.append(f"{retail.name}: no source names the function {name} at 0x{address:X}")
+        elif known is not None and known != address:
             problems.append(f"{retail.name}: {name} is exported at 0x{address:X}")
     return problems
 
@@ -743,15 +756,28 @@ def cached_object(path: str, size: int) -> SourceObject:
     return read_object(Path(path).read_bytes(), size)
 
 
+def renamed(source: SourceObject, names: dict[str, str]) -> SourceObject:
+    """The object with the names that a release gives to the functions it defines."""
+    if not any(name in names for name, _value in source.defines):
+        return source
+    return replace(source, defines=tuple((names.get(name, name), value)
+                                         for name, value in source.defines))
+
+
 def link_program(retail: Retail, rows: list[dict[str, str]], routines: dict[int, set[bytes]],
-                 objects: Path, linker: str, work: Path,
-                 out: Path | None = None) -> tuple[Counter, list[str], str]:
-    """(bytes by origin, problems, SHA-256 of the rebuilt file) of one linker run."""
+                 objects: Path, linker: str, work: Path, out: Path | None = None,
+                 names: dict[str, str] | None = None) -> tuple[Counter, list[str], str]:
+    """(bytes by origin, problems, SHA-256 and SHA-1 of the rebuilt file) of one linker run.
+
+    A row may name its own directory of objects; `names` holds the functions that the
+    release names otherwise than the source.
+    """
     placed, problems = [], []
     for row in sorted(rows, key=lambda item: int(item["offset"], 0)):
-        path = objects / (Path(row["source"]).stem + ".o")
+        path = Path(row.get("objects") or objects) / (Path(row["source"]).stem + ".o")
         try:
-            placed.append((int(row["offset"], 0), cached_object(str(path), int(row["size"]))))
+            placed.append((int(row["offset"], 0),
+                           renamed(cached_object(str(path), int(row["size"])), names or {})))
         except (OSError, ValueError, StopIteration) as error:
             problems.append(f"{retail.name}: {row['source']}: {error}")
     plan = Plan(retail, placed, problems)
@@ -785,26 +811,28 @@ def link_program(retail: Retail, rows: list[dict[str, str]], routines: dict[int,
     if out is not None and not problems:
         out.mkdir(parents=True, exist_ok=True)
         (out / retail.name).write_bytes(whole)
-    return link.counts, problems, hashlib.sha256(whole).hexdigest()
+    return (link.counts, problems,
+            f"{hashlib.sha256(whole).hexdigest()} {hashlib.sha1(whole).hexdigest()}")
 
 
 def read_program(name: str, path: Path, boot_code: tuple[int, int] = (0, 0)) -> Retail:
     whole = path.read_bytes()
-    return read_boot(name, whole, boot_code) if name == BOOT_NAME else read_module(name, whole)
+    return read_module(name, whole) if name.endswith(MODULE_SUFFIX) else read_boot(name, whole, boot_code)
 
 
 def run_one(name: str, path: Path, rows: list[dict[str, str]], routines: dict[int, set[bytes]],
             options: dict):
     retail = read_program(name, path, options["boot_code"])
     return name, *link_program(retail, rows, routines, options["objects"], options["linker"],
-                               options["work"], options["out"])
+                               options["work"], options["out"], options["names"].get(name))
 
 
-def assembly_routines(programs: dict[str, Path], boot_code: tuple[int, int]):
+def assembly_routines(programs: dict[str, Path], boot_code: tuple[int, int],
+                      table: Path = ASSEMBLY, boot_name: str = BOOT_NAME):
     """The patterns of the recorded assembly routines: those of the modules, those of the boot."""
     scopes: dict[str, list[dict[str, str]]] = defaultdict(list)
-    for row in rows_of(ASSEMBLY):
-        scopes[BOOT_NAME if row["scope"] == "boot" else row["scope"]].append(row)
+    for row in rows_of(table):
+        scopes[boot_name if row["scope"] == "boot" else row["scope"]].append(row)
     level: dict[int, set[bytes]] = defaultdict(set)
     boot: dict[int, set[bytes]] = defaultdict(set)
     for scope, rows in scopes.items():
@@ -813,7 +841,7 @@ def assembly_routines(programs: dict[str, Path], boot_code: tuple[int, int]):
         retail = read_program(scope, programs[scope], boot_code)
         for row in rows:
             start, size = int(row["start"], 0), int(row["bytes"])
-            (boot if scope == BOOT_NAME else level)[size].add(retail.pattern(start, start + size))
+            (boot if scope == boot_name else level)[size].add(retail.pattern(start, start + size))
     # The longest first: no routine is taken for the start of another one.
     return ({size: level[size] for size in sorted(level, reverse=True)},
             {size: boot[size] for size in sorted(boot, reverse=True)})
@@ -824,7 +852,7 @@ def disc_hash(image: Path, files: dict[str, bytes]) -> str:
     parts = []
     with IsoDisc(image) as disc:
         for name, data in files.items():
-            entry = disc.find(name if name == BOOT_NAME else f"BIN/{name}")
+            entry = disc.find(f"BIN/{name}" if name.endswith(MODULE_SUFFIX) else name)
             if entry.size != len(data):
                 raise ValueError(f"{name}: not the size of the disc")
             parts.append((entry.extent * 2048, data))
@@ -843,6 +871,48 @@ def disc_hash(image: Path, files: dict[str, bytes]) -> str:
     return digest.hexdigest()
 
 
+@dataclass
+class Release:
+    """What the gate reads about one release."""
+    boot_name: str
+    levels: dict[str, list[dict[str, str]]]
+    boot: list[dict[str, str]]
+    pinned: dict[str, str]                      # SHA-256, or SHA-1 where the table has that
+    iso_sha256: str
+    assembly: Path
+    names: dict[str, dict[str, str]]            # module -> name in the source -> name there
+
+
+def usa_release() -> Release:
+    levels: dict[str, list[dict[str, str]]] = defaultdict(list)
+    for row in rows_of(BODIES):
+        levels[row["module"]].append(row)
+    target = json.loads(TARGET.read_text(encoding="utf-8"))
+    pinned = {row["path"].rsplit("/", 1)[-1]: row["sha256"] for row in rows_of(MODULES)}
+    pinned[BOOT_NAME] = target["boot_sha256"]
+    return Release(BOOT_NAME, levels, rows_of(BOOT_BODIES), pinned, target["iso_sha256"],
+                   ASSEMBLY, {})
+
+
+def other_release(version: versions.Version, own_objects: Path) -> Release:
+    """The bodies of another release: USA sources at their places there, and its own sources."""
+    def rows(boot: bool) -> dict[str, list[dict[str, str]]]:
+        own = carry.own_sources(version, boot)
+        return {name: [{"offset": str(at), "size": str(size), "source": source,
+                        "objects": str(own_objects) if source in own else ""}
+                       for at, size, source, _usa in found]
+                for name, found in carry.bodies(version, boot).items()}
+
+    names: dict[str, dict[str, str]] = defaultdict(dict)
+    for row in rows_of(version.config / "levels/symbols.tsv"):
+        names[row["module"]][row["usa_symbol"]] = row["symbol"]
+    pinned = {program.rsplit("/", 1)[-1]: sha1 for program, section, *_rest, sha1
+              in versions.read_programs(version) if section == "-"}
+    pinned[version.exe] = pinned.pop("boot")
+    return Release(version.exe, rows(False), rows(True)[version.exe], pinned, version.iso_sha256,
+                   version.config / "handwritten_asm.tsv", names)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -858,47 +928,51 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--work", type=Path, default=None)
     parser.add_argument("--out", type=Path, default=None,
                         help="private directory for the rebuilt files")
+    parser.add_argument("--version", default=None, help="the release to link (default: USA)")
+    parser.add_argument("--own-objects", type=Path, default=None,
+                        help="the objects of that release's own table")
     args = parser.parse_args(argv)
     if args.image is not None and args.out is None:
         parser.error("--image needs --out")
+    version = versions.get(args.version)
+    if not version.primary and args.own_objects is None:
+        parser.error(f"--version {version.key} needs --own-objects")
 
-    by_module: dict[str, list[dict[str, str]]] = defaultdict(list)
-    for row in rows_of(BODIES):
-        by_module[row["module"]].append(row)
-    pinned = {row["path"].rsplit("/", 1)[-1]: row["sha256"] for row in rows_of(MODULES)}
-    target = json.loads(TARGET.read_text(encoding="utf-8"))
-    pinned[BOOT_NAME] = target["boot_sha256"]
+    release = usa_release() if version.primary else other_release(version, args.own_objects)
+    by_module, boot_name, pinned = release.levels, release.boot_name, release.pinned
     jobs = [(name, args.modules / name) for name in sorted(by_module, key=module_order)]
     options = {"objects": args.objects, "linker": args.linker, "out": args.out,
-               "work": args.work or Path(tempfile.gettempdir()), "boot_code": (0, 0)}
+               "work": args.work or Path(tempfile.gettempdir()), "boot_code": (0, 0),
+               "names": release.names}
     if args.boot is not None:
         from boot_inventory import inventory                    # noqa: PLC0415
 
-        rows = rows_of(BOOT_BODIES)
+        rows = release.boot
         found = inventory(args.boot, [(int(row["offset"], 0), int(row["size"])) for row in rows])
-        by_module[BOOT_NAME] = rows
+        by_module[boot_name] = rows
         options["boot_code"] = (found["base"], found["base"] + len(found["text"]))
-        jobs.append((BOOT_NAME, args.boot))
-    level_routines, boot_routines = assembly_routines(dict(jobs), options["boot_code"])
+        jobs.append((boot_name, args.boot))
+    level_routines, boot_routines = assembly_routines(dict(jobs), options["boot_code"],
+                                                      release.assembly, boot_name)
     only = set(filter(None, args.only.split(",")))
     jobs = [job for job in jobs if not only or job[0] in only]
     total, problems = Counter(), []
     with ProcessPoolExecutor(args.jobs) as pool:
         futures = [pool.submit(run_one, name, path, by_module[name],
-                               boot_routines if name == BOOT_NAME else level_routines, options)
+                               boot_routines if name == boot_name else level_routines, options)
                    for name, path in jobs]
         for future in futures:
             name, counts, found_problems, digest = future.result()
-            same = digest == pinned[name] and not found_problems
+            same = pinned[name] in digest.split() and not found_problems
             total += counts
             problems += found_problems
             print(f"{name:12s} {len(by_module[name]):6d} functions linked  "
                   f"{'IDENTICAL, the pinned hash' if same else 'NOT IDENTICAL'}", flush=True)
-            if digest != pinned[name] and not found_problems:
+            if not same and not found_problems:
                 problems.append(f"{name}: not the pinned hash")
     if args.image is not None and not problems:
         rebuilt = {name: (options["out"] / name).read_bytes() for name, _path in jobs}
-        same = disc_hash(args.image, rebuilt) == target["iso_sha256"]
+        same = disc_hash(args.image, rebuilt) == release.iso_sha256
         print(f"disc image with {len(rebuilt)} rebuilt files  "
               f"{'IDENTICAL, the pinned hash' if same else 'NOT IDENTICAL'}")
         if not same:

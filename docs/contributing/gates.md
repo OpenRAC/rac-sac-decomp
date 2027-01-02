@@ -237,6 +237,29 @@ functions. The code of the callers around them shows which copy is which:
 `config/levels/unit_copies.tsv` holds the 559 placements that follow from it,
 and `tools/function_units.py` reads them.
 
+### The European release
+
+`tools/link_module.py --version pal` does the same for the 32 programs of the European disc. The
+places of the functions come from `tools/carry.py` and the tables of
+[`config/versions/pal/`](../setup/versions.md#the-european-release): the objects of the USA sources
+where the code is the same, and the objects of that release's own table elsewhere. A search result
+earns nothing by itself: each program must come out of the linker with the hash of the disc, with
+the same relocations, the same imported names and the same exported addresses.
+
+```
+python3 tools/build.py --cpp <cpp> --cc1 <cc1> --as <as> --profiles <table> --version pal \
+                       --check --out <own objects>
+python3 tools/link_module.py --version pal --modules baserom/pal/BIN --boot baserom/pal/SCES_554.96 \
+                             --objects <USA objects> --own-objects <own objects> \
+                             --image baserom/pal/SCES_554.96.iso --out <private dir>
+```
+
+Three things are read from the disc there and not proved by the link, beyond those listed above:
+the symbols of the static constructors (`levels/symbols.tsv`), which the compiler draws by chance;
+the object hash of the sources that the PS2 assembler of the SDK builds, which changes from run to
+run while the code stays the same, so their row has none; and the places of data, which the gate
+reads where the European code uses them.
+
 **What this means for promotion** (`CONTRIBUTING.md`). Every source is linked at
 every placement, and the programs that contain it have their pinned hashes. The
 last condition is about each source on its own: 7.74% of the code uses an

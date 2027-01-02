@@ -3,7 +3,7 @@ u8 sound_is_up[1] = {0}; /* D_L01_00255094 */
 u8 sounds_paused[3] = {0}; /* D_L01_00255095 */
 
 /* By language. */
-TextAddress sound_language_codes[5] = {
+TextAddress sound_language_codes[] = {
 #include "data_inc/D_L01_00255128.inc"
 };
 

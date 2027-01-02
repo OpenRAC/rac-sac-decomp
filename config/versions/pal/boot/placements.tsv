@@ -1,0 +1,4 @@
+module	offset	size	source	usa_offset
+SCES_554.96	0x001004C0	420	src/pal/boot/func_001004C0.c	0x001004C0
+SCES_554.96	0x00100FB8	148	src/pal/boot/func_00100FC0.c	0x00100FC0
+SCES_554.96	0x00102608	944	src/pal/boot/func_00102610.c	0x00102610

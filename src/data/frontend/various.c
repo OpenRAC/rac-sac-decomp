@@ -232,6 +232,6 @@ s32 g_UpdateLoopState[1] = {
 #include "data_inc/g_UpdateLoopState.inc"
 };
 
-u8 s_MovieSkipped[3] = {0}; /* s_MovieSkipped */
+u8 s_MovieSkipped[SIZE_s_MovieSkipped] = {0}; /* s_MovieSkipped */
 
 u8 s_SkipGameUpdate[1] = {0}; /* s_SkipGameUpdate */

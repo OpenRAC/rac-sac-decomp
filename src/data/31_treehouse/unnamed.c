@@ -9,4 +9,4 @@ f32 D_L31_0028418C[1] = {
 #include "data_inc/D_L31_0028418C.inc"
 };
 
-u32 D_L31_002ADC44[15] = {0}; /* D_L31_002ADC44 */
+u32 D_L31_002ADC44[SIZE_D_L31_002ADC44] = {0}; /* D_L31_002ADC44 */

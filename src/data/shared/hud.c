@@ -23,7 +23,7 @@ u32 hud_font_current_color[1] = {0}; /* D_L01_0025C684 */
 u8 hud_font_keep_color[SIZE_hud_font_keep_color] = {0}; /* D_L01_0025C688 */
 
 /* Set when the records of the display data carry extra words. */
-u8 hud_data_has_extra_words[1] = {0}; /* D_L01_0025C68A */
+u8 hud_data_has_extra_words[SIZE_hud_data_has_extra_words] = {0}; /* D_L01_0025C68A */
 
 u8 D_L01_0025C68B[17] = {0}; /* D_L01_0025C68B */
 
@@ -35,7 +35,7 @@ u8 hud_loaded[4] = {
 
 DataAddress hud_widget_data[1] = {0}; /* D_L01_0025C6A4 */
 
-u8 hud_use_encoded_text_color[8] = {
+u8 hud_use_encoded_text_color[] = {
 #include "data_inc/D_L01_0025C6A8.inc"
 };
 

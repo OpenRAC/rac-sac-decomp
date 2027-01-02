@@ -14,6 +14,7 @@ the same binaries.
 Usage (WSL, the chain is a Linux build):
     python3 tools/build.py --cpp <cpp> --cc1 <cc1> --as <as> [--out <dir>]
     python3 tools/build.py --cpp <cpp> --cc1 <cc1> --as <as> --check
+    python3 tools/build.py ... --version pal --out <dir>    # the sources of another release's table
 """
 
 from __future__ import annotations
@@ -25,11 +26,13 @@ import json
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
+import versions  # noqa: E402
 from c_source_policy import require_c_source  # noqa: E402
 from placement_table import cell_flags, compiler_key, is_cxx  # noqa: E402
 
@@ -88,6 +91,26 @@ def compile_source(source: Path, name: str, cell: str, profiles: dict[str, dict]
         return (work / f"{source.stem}.o").read_bytes()
 
 
+def source_rows(version: versions.Version) -> list[dict[str, str]]:
+    """The source tables of a release: every USA source, or those it compiles itself."""
+    if version.primary:
+        return records(SOURCES) + records(BOOT_SOURCES)
+    return [row for scope in ("levels", "boot")
+            for row in records(version.config / scope / "body_sources.tsv")]
+
+
+def build_one(name: str, cell: str, profiles: dict[str, dict],
+              pinned: dict[str, str]) -> tuple[str, bytes, str]:
+    """(source, object, problem)"""
+    source = ROOT / name
+    if not source.is_file():
+        return name, b"", f"{name}: missing"
+    try:
+        return name, compile_source(source, name, cell, profiles, pinned), ""
+    except ValueError as error:
+        return name, b"", str(error)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -101,6 +124,9 @@ def main() -> int:
                              "proved with another chain is built with it")
     parser.add_argument("--check", action="store_true",
                         help="compare the object hashes with the placement table")
+    parser.add_argument("--version", default=None,
+                        help="the release whose source table is built (default: USA)")
+    parser.add_argument("--jobs", type=int, default=1)
     args = parser.parse_args()
 
     profile = json.loads(PROFILE.read_text(encoding="utf-8"))
@@ -108,7 +134,7 @@ def main() -> int:
     profiles: dict[str, dict] = {}
     if args.profiles and args.profiles.is_file():
         profiles = json.loads(args.profiles.read_text(encoding="utf-8"))
-    rows = records(SOURCES) + records(BOOT_SOURCES)
+    rows = source_rows(versions.get(args.version))
     sources: dict[str, str] = {}
     source_profile: dict[str, str] = {}
     for row in rows:
@@ -123,23 +149,21 @@ def main() -> int:
     if output:
         output.mkdir(parents=True, exist_ok=True)
 
-    for name, expected in sorted(sources.items()):
-        source = ROOT / name
-        if not source.is_file():
-            problems.append(f"{name}: missing")
-            continue
-        try:
-            data = compile_source(source, name, source_profile.get(name) or "", profiles, pinned)
-        except ValueError as error:
-            problems.append(str(error))
-            continue
-        digest = hashlib.sha256(data).hexdigest()
-        built += 1
-        if args.check and expected and digest != expected:
-            problems.append(f"{name}: object SHA-256 {digest} differs from "
-                            f"the table ({expected})")
-        if output:
-            (output / f"{source.stem}.o").write_bytes(data)
+    with ProcessPoolExecutor(args.jobs) as pool:
+        names = sorted(sources)
+        results = pool.map(build_one, names, [source_profile.get(name) or "" for name in names],
+                           [profiles] * len(names), [pinned] * len(names), chunksize=8)
+        for name, data, problem in results:
+            if problem:
+                problems.append(problem)
+                continue
+            digest = hashlib.sha256(data).hexdigest()
+            built += 1
+            if args.check and sources[name] and digest != sources[name]:
+                problems.append(f"{name}: object SHA-256 {digest} differs from "
+                                f"the table ({sources[name]})")
+            if output:
+                (output / f"{Path(name).stem}.o").write_bytes(data)
 
     print(f"{built} source(s) compiled with the pinned profile "
           f"({' '.join(flags)})")

@@ -6,4 +6,4 @@ u32 D_L01_00292A00[32] = {
 };
 
 /* Zeros before the uninitialised data. */
-u32 D_L01_002D59A4[23] = {0}; /* D_L01_002D59A4 */
+u32 D_L01_002D59A4[SIZE_D_L01_002D59A4] = {0}; /* D_L01_002D59A4 */

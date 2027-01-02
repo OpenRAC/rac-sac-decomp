@@ -653,6 +653,14 @@ def check() -> int:
     return 0
 
 
+def check_releases() -> int:
+    """The unit tables of the other releases (tools/release_units.py)."""
+    import release_units                                        # noqa: PLC0415
+    import versions                                             # noqa: PLC0415
+
+    return max((release_units.check(version) for version in versions.OTHERS), default=0)
+
+
 def write(modules: Path, boot: Path, placements: Path | None) -> int:
     rows = []
     level_bytes = 0
@@ -716,7 +724,7 @@ def main(argv: list[str] | None = None) -> int:
         status = write(args.modules, args.boot, args.placements)
         if status:
             return status
-    return check()
+    return check() or check_releases()
 
 
 if __name__ == "__main__":

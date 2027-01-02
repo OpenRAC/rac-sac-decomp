@@ -7,4 +7,4 @@ f32 D_L09_002D20DC[1] = {
 #include "data_inc/D_L09_002D20DC.inc"
 };
 
-u32 D_L09_002FE3C4[15] = {0}; /* D_L09_002FE3C4 */
+u32 D_L09_002FE3C4[SIZE_D_L09_002FE3C4] = {0}; /* D_L09_002FE3C4 */

@@ -34,8 +34,9 @@ and in the category of each module.  It has no unit: data has no function to sho
 counts all of its data, because its data is compared whole; code is counted once per function.
 The code figures do not depend on it.
 
-The PAL release has no gate yet: its report keeps the US denominator per
-directory and no matched C.
+The PAL release has unit tables of its own (`tools/release_units.py`): the same USA source
+stands for a function wherever the two releases have the same code, and the functions that
+differ have a source under `src/pal/`.  `tools/link_module.py --version pal` proves both.
 
 Usage:
   python3 tools/gen_progress_report.py            # write progress/report.json and progress/pal/report.json
@@ -119,8 +120,15 @@ def unit(name: str, size: int, fraction: float, is_function: bool, category: str
     return item
 
 
-def boot_units() -> list[dict[str, object]]:
-    rows = read_tsv(BOOT_UNITS)
+def unit_tables(v: versions.Version) -> tuple[Path, Path]:
+    """The level and the boot units of a release."""
+    if v.primary:
+        return LEVEL_UNITS, BOOT_UNITS
+    return v.config / "levels/units.tsv", v.config / "boot/units.tsv"
+
+
+def boot_units(table: Path = BOOT_UNITS) -> list[dict[str, object]]:
+    rows = read_tsv(table)
     # Map tiles need unique names: a library routine linked several times (the
     # copies of one inline destructor) adds its address.
     counts = Counter(row["name"] for row in rows)
@@ -133,9 +141,9 @@ def boot_units() -> list[dict[str, object]]:
     return units
 
 
-def level_units() -> list[dict[str, object]]:
+def level_units(table: Path = LEVEL_UNITS) -> list[dict[str, object]]:
     units = []
-    for row in read_tsv(LEVEL_UNITS):
+    for row in read_tsv(table):
         placements, matched = int(row["placements"]), int(row["matched_placements"])
         source = row["source"] if matched else ""
         units.append(unit(f"levels/{row['home']}/{row['file']}", int(row["size"]),
@@ -184,9 +192,9 @@ def pure_c(units: list[dict[str, object]]) -> list[dict[str, object]]:
     return out
 
 
-def original_units() -> set[str]:
+def original_units(table: Path = LEVEL_UNITS) -> set[str]:
     """Unit names of the retail code that was written as assembly."""
-    homes = {row["file"]: row["home"] for row in read_tsv(LEVEL_UNITS)}
+    homes = {row["file"]: row["home"] for row in read_tsv(table)}
     return {f"boot/{row['name']}" if row["scope"] == "boot"
             else f"levels/{homes[row['name']]}/{row['name']}" for row in original_assembly()}
 
@@ -216,36 +224,17 @@ def directory_titles() -> dict[str, tuple[str, str]]:
 
 
 def generate_report(v: versions.Version) -> dict[str, object]:
-    boot = boot_units()
-    levels = level_units()
+    level_table, boot_table = unit_tables(v)
+    boot, levels = boot_units(boot_table), level_units(level_table)
     titles = directory_titles()
     data = data_in_c.by_program(v.key)
-    if v.key != "us":
-        # The bodies are proved on the USA programs only: the other release keeps the
-        # same denominator per directory and no matched C until it has its own gate.
-        sizes: dict[str, tuple[int, int]] = defaultdict(lambda: (0, 0))
-        for item in levels:
-            home = item["metadata"]["progress_categories"][0]
-            code, functions = sizes[home]
-            sizes[home] = (code + int(item["measures"]["total_code"]),
-                           functions + int(item["measures"].get("total_functions", 0)))
-        boot_total = sum(int(item["measures"]["total_code"]) for item in boot)
-        boot_functions = sum(int(item["measures"].get("total_functions", 0)) for item in boot)
-        boot = [{"name": "boot/executable",
-                 "measures": {"total_code": str(boot_total), "total_functions": boot_functions},
-                 "metadata": {"progress_categories": ["boot"]}}]
-        levels = [{"name": f"levels/{home}",
-                   "measures": {"total_code": str(code), "total_functions": functions},
-                   "metadata": {"progress_categories": [home]}}
-                  for home, (code, functions) in sorted(sizes.items())]
     sources = [category("c_source", "Whole program, functions with a C source", boot + levels),
                category("pure_c", "Whole program, sources without an instruction helper",
                         pure_c(boot + levels))]
-    if v.key == "us":
-        names = original_units()
-        boot, levels = finished(boot, names), finished(levels, names)
-        sources.append(category("original_asm", "Original assembly: finished, without a C source",
-                                [item for item in boot + levels if item["name"] in names]))
+    names = original_units(level_table)
+    boot, levels = finished(boot, names), finished(levels, names)
+    sources.append(category("original_asm", "Original assembly: finished, without a C source",
+                            [item for item in boot + levels if item["name"] in names]))
     categories = [category("boot", f"Boot executable ({v.exe})", boot, data_measures(data, [v.exe])),
                   category("levels", "Level modules (each function counted once)", levels,
                            data_measures(data, MODULE_DIRS)),

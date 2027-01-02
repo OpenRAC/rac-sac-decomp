@@ -1,8 +1,10 @@
 # Versions
 
 This repository covers every release of the game we have. Each one is a version with its own
-disc, its own byte-identical configuration and metadata, and its own function inventory,
-and they share one C source.
+disc, its own byte-identical configuration and metadata, and its own function inventory.
+The USA release is the primary one. The European release uses its sources wherever the two
+games have the same code, and has a source of its own where they differ
+([below](#the-european-release)).
 
 | Key | Report id / Serial | Release | Video Mode | Disc image (`baserom/`, yours, never committed) |
 | --- | --- | --- | --- | --- |
@@ -73,6 +75,50 @@ Statuses reported:
 - `refs`: Identical instruction sequence with shifted branch/relocation target addresses.
 - `differs`: Logic or code structure differs.
 - `absent`: Function or export is not present in target version.
+
+## The European release
+
+Europe runs at 50 pictures per second and adds languages and a screen to choose one. So most
+functions are the same code at another address, and the rest differ in a number, sometimes in
+a test or a call.
+
+| What | Where |
+| --- | --- |
+| The same code: runs of USA bodies and the distance that each run moved | `config/versions/pal/{levels,boot}/runs.tsv` |
+| Other code: one row for each place | `config/versions/pal/{levels,boot}/placements.tsv` |
+| The sources of that code | `src/pal/levels/`, `src/pal/boot/`, with the path and the name of the USA source |
+| Their compiler profiles and hashes | `config/versions/pal/{levels,boot}/body_sources.tsv` |
+| The static constructors, whose names end with letters drawn by chance | `config/versions/pal/levels/symbols.tsv` |
+| The places of the original assembly routines | `config/versions/pal/handwritten_asm.tsv` |
+| The functions, each counted once | `config/versions/pal/{levels,boot}/units.tsv`, `units_summary.json` |
+| The places of the initialised data, with the labels of the USA release | `config/versions/pal/{levels,boot}/data_blocks.tsv` ([data in C](../contributing/data-in-c.md)) |
+
+Rules for a source under `src/pal/`:
+
+- It has the name and the path of the USA source that it stands for, and defines the same name.
+  A function that only Europe has is `func_PAL_<module>_<offset>`, or its symbol.
+- It differs from the USA source only where the European code does. Address names keep their
+  USA meaning: `D_L01_0025CACC` is the same object in both releases, wherever Europe put it.
+  Data that only Europe has is `D_PAL_L01_0025D3FC`.
+- A row of `placements.tsv` can name a USA source. `SAC_EndProfiling` holds the size of the
+  program as numbers, so its code is not the same, but its source is. Europe compiles zlib
+  with `-O2` instead of `-Os`: such a source has a row in the European `body_sources.tsv`.
+- A change that both releases should have goes into both sources.
+
+```bash
+# Where the USA functions stand in the European programs (both dumps in baserom/)
+python3 tools/carry.py --version pal            # or --check
+# The sources of its own table, then one link of each of the 32 programs
+python3 tools/build.py ... --version pal --out <own objects>
+python3 tools/link_module.py --version pal --modules baserom/pal/BIN --boot baserom/pal/SCES_554.96 \
+    --objects <USA objects> --own-objects <own objects>
+# The unit tables and the report
+python3 tools/release_units.py --version pal --write
+python3 tools/gen_progress_report.py
+```
+
+`tools/carry.py` only says where to look. The proof is the link
+([gates.md](../contributing/gates.md#the-european-release)).
 
 ## Setting Up Disc Images Locally
 

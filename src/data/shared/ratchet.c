@@ -12,7 +12,7 @@ u32 ratchet_arena_title[1] = {0}; /* D_L01_0026375C */
 u8 ratchet_arena_galactic_map_disabled[4] = {0}; /* D_L01_00263760 */
 
 /* Menu item whose description is on display. */
-DataAddress ratchet_arena_last_item[1] = {0}; /* D_L01_00263764 */
+DataAddress ratchet_arena_last_item[SIZE_ratchet_arena_last_item] = {0}; /* D_L01_00263764 */
 
 char ratchet_arena_main_menu_text[16] = {
 #include "data_inc/D_L01_00263768.inc"

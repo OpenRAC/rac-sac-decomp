@@ -4,7 +4,35 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2027-01-01** (the initialised data of the NTSC-U release in C).
+Last update: **2027-01-02** (the European release).
+
+The European release (`SCES_554.96`, 50 Hz, twelve languages) is done in the same way as the USA one.
+One link of each of its 32 programs gives the file of the disc, and the disc image with the rebuilt
+files has its pinned hash (`tools/link_module.py --version pal`, `docs/contributing/gates.md`). Its
+report counts 26,294 functions and 8,149,736 bytes.
+
+- **The same code.** 315,501 of the 329,296 places of the modules and 3,287 of the 3,290 functions of
+  the boot executable are the USA code at another address. They use the USA source
+  (`tools/carry.py`, `config/versions/pal/`).
+- **Other code.** 2,722 functions have a source of their own under `src/pal/`. Most differ in numbers
+  only: steps of 1/25 and 1/50 second, waits counted in pictures, numbers of texts, and a drawing
+  manager with room for 50 more flat objects. 43 more use the USA source: 30 hold the size
+  of their program as a number, the 12 of zlib are compiled with `-O2` instead of `-Os`, and one stands in
+  one more level.
+- **Only in Europe.** The screen that chooses the language (`SCRN_CHOOSELANG_...`), with the calls
+  from the menus and the pause, and `HEROSKIN_GetSkinID`. The film request limits the language, and the
+  save date is written with the day first.
+- **Behaviour that is not only the picture rate.** Many springs take the longer step but keep the decay
+  for 30 or 60 pictures, so they move a little differently. The headers of these sources say so.
+
+One European function needs a form that only a trace shows (`docs/inferred-forms.md`).
+
+**The initialised data of the European release.** Every counted byte of its 32 programs has a definition and a label, too: 16,840,892 of 16,840,892 bytes are equal
+(`tools/data_in_c.py verify`), beside the 16,833,468 of the USA release. Both releases share one catalogue of 14,822 definitions: 14,800 objects are in both and keep the USA label, name,
+type and definition, 18 are only in Europe (13 of them have a name, the other five are zeros at the end of a module), and 4 blocks of alignment are only in the USA release.
+The European tables are `config/versions/pal/{levels,boot}/data_blocks.tsv`; the USA tables did not change. `docs/contributing/data-in-c.md` says what differs.
+
+Last update before: **2027-01-01** (the initialised data of the NTSC-U release in C).
 
 Each object of the initialised data has a definition in C under `src/data/`, without its values:
 14,804 definitions for 177,987 places in the 31 modules and the boot executable, and

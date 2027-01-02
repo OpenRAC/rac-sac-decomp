@@ -30,6 +30,50 @@ ThreeActorStates gcsletter_states[1] = {
 #include "data_inc/D_L24_0025D1B0.inc"
 };
 
+/* Numbers before the grid of the language screen. No code reads them. */
+s32 language_screen_numbers[12] = {
+#include "data_inc/D_PAL_L01_0025F218.inc"
+};
+
+/* Language at each place of the language screen, row by row. */
+s32 language_screen_grid[12] = {
+#include "data_inc/D_PAL_L01_0025F248.inc"
+};
+
+/* Color cycle of the selected flag on the language screen. */
+tHUDCYCLEFX language_screen_color_cycle[1] = {
+#include "data_inc/D_PAL_L01_0025F278.inc"
+};
+
+/* Selected column of the language screen. */
+s32 language_screen_column[1] = {0}; /* D_PAL_L01_0025F2A0 */
+
+/* Selected row of the language screen. */
+s32 language_screen_row[1] = {0}; /* D_PAL_L01_0025F2A4 */
+
+/* How far up the window with the name of a gadget moves. */
+s32 quick_select_name_raise[1] = {
+#include "data_inc/D_PAL_L01_00264118.inc"
+};
+
+/* How much taller the window with the name of a gadget is. */
+s32 quick_select_name_extra_height[1] = {
+#include "data_inc/D_PAL_L01_0026411C.inc"
+};
+
+/* How far to the left the window with the name of a gadget moves. */
+s32 quick_select_name_shift_left[1] = {
+#include "data_inc/D_PAL_L01_00264120.inc"
+};
+
+/* How much wider the window with the name of a gadget is. */
+s32 quick_select_name_extra_width[1] = {0}; /* D_PAL_L01_00264124 */
+
+/* Text scale of the name of a gadget in the one language that gets a smaller text. */
+f32 quick_select_name_small_scale[1] = {
+#include "data_inc/D_PAL_L01_00264128.inc"
+};
+
 /* Width and drop of each character of the second page. */
 McpFontGlyph FontTableJapanNormal[256] = {
 #include "data_inc/FontTableJapanNormal.inc"

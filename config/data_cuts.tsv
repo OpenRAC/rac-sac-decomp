@@ -53,3 +53,7 @@ D_L22_0027D008	D_L11_00284DB8	0	D_L22_0027D030	collision of another class
 D_L15_00258ECC	D_L15_00258ED0	0	D_L01_0026B248	the same names of the asset groups
 D_L15_00296EB8	D_L03_002D65A8	0	D_L15_00296EC8	offset of another class
 D_001CD7DC	D_001CD7E0	0	D_FE_0010A7D0	the same constants of the library
+-	D_L01_0025E840	168/216	D_PAL_L01_0025F218	the simple menu then a table of the language screen
+-	D_L01_0026A498	144/192	D_PAL_L01_0025F218	the dialog layouts then a table of the language screen
+D_PAL_L01_0025F278	D_PAL_FE_000FC080	0	D_PAL_L01_0025F2A0	the same column of the language screen
+D_PAL_L01_0025F2A0	D_PAL_FE_000FC084	0	D_PAL_L01_0025F2A4	the same row of the language screen

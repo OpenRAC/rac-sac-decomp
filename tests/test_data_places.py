@@ -44,9 +44,12 @@ class TableTests(unittest.TestCase):
     def test_public_tables_cover_every_program(self):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(dp.main(["--check"]), 0)
-        scopes = [scope for _path, scope in dp.tables("us")]
-        self.assertEqual([len(scope) for scope in scopes], [1, 31])
-        self.assertEqual([name for name, *_ in scopes[0][BOOT]], list(dp.SECTIONS))
+        for version, release in dp.RELEASES.items():
+            paths, scopes = zip(*dp.tables(version), strict=True)
+            with self.subTest(version=version):
+                self.assertEqual([len(scope) for scope in scopes], [1, 31])
+                self.assertEqual([name for name, *_ in scopes[0][release.boot]], list(dp.SECTIONS))
+                self.assertTrue(all(path.is_relative_to(release.config) for path in paths))
 
 
 class ProgramTests(unittest.TestCase):
@@ -379,6 +382,146 @@ class LabelTests(unittest.TestCase):
         labels = label([b, c, a])
         self.assertEqual(labels[b.key, 4], "D_L01_00000004")
         self.assertNotEqual(labels[b.key, 4], labels[c.key, 4])
+
+
+class ReleaseTests(unittest.TestCase):
+    """A later release follows the first one.  `first` and `last` stand in both."""
+    def pair(self, ours, theirs, name="LEVEL1.REL"):
+        """The same program of both releases, from lists of blocks (None: nothing starts there)."""
+        programs = []
+        for version, blocks in (("us", ours), ("pal", theirs)):
+            data = b"".join(data for _name, data in blocks)
+            p = dp.Program(version, name, [(".data", 0, len(data))], data)
+            at = 0
+            for item, block in blocks:
+                if item:
+                    p.declare(at, "a.c", item, None)
+                elif item == "":
+                    p.mark(at)
+                at += len(block)
+            programs.append(p)
+        return programs
+
+    def names(self, programs):
+        """[(label, size)] of each program, in the order of the addresses."""
+        labels, _refused = dp.label_blocks(programs)
+        return [[(labels[p.key, a], b - a) for a, b in p.blocks.items()] for p in programs]
+
+    def test_blocks_at_one_distance_are_the_same_whatever_their_values(self):
+        usa, europe = self.pair([("first", b"head"), ("", b"1234"), ("", b"5678"), ("last", b"tail")],
+                                [("first", b"head"), (None, b"abcd"), (None, b"efgh"), ("last", b"tail")])
+        ours, theirs = self.names([usa, europe])
+        self.assertEqual(theirs, ours)
+        self.assertEqual(ours[1], ("D_L01_00000004", 4))
+
+    def test_new_object_has_a_label_of_its_own_release(self):
+        ours = [("first", b"head"), ("", b"1234"), ("last", b"tail"), ("", b"rest")]
+        new = [("first", b"head"), ("new", b"NEW!"), ("", b"1234"), ("last", b"tail"), ("", b"REST")]
+        alone = self.names(self.pair(ours, new)[:1])[0]
+        usa, europe = self.names(self.pair(ours, new))
+        self.assertEqual(usa, alone)
+        self.assertEqual(europe, [alone[0], ("D_PAL_L01_00000004", 4), *alone[1:]])
+
+    def test_longer_and_shorter_object_keep_the_label(self):
+        usa, europe = self.names(self.pair(
+            [("first", b"head"), ("list", b"1234"), ("", b"text one"), ("", b"text"), ("last", b"tail")],
+            [("first", b"head"), ("list", b"12345678"), ("", b"text one"), ("", b"more"), ("last", b"tail")]))
+        self.assertEqual([label for label, _size in europe], [label for label, _size in usa])
+        self.assertEqual([size for _label, size in europe], [4, 8, 8, 4, 4])
+
+    def test_borders_beside_a_longer_object_follow_the_first_release(self):
+        """Nothing in Europe marks the blocks on the two sides of the list that grew."""
+        rows = [("first", b"head"), ("", b"1234"), ("", b"list"), ("", b"text"), ("", bytes(4)), ("last", b"tail")]
+        other = [(name if name else None, data) for name, data in rows]
+        other[2] = "", b"a list.."
+        usa, europe = self.names(self.pair(rows, other))
+        self.assertEqual([label for label, _size in europe], [label for label, _size in usa])
+        self.assertEqual([size for _label, size in europe], [4, 4, 8, 4, 4, 4])
+
+    def test_zeros_do_not_fix_a_place(self):
+        """The alignment at the end is shorter; the zeros do not go with the end of the section."""
+        rows = [("first", b"head"), ("", b"\1\2\3\4")]
+        usa, europe = self.names(self.pair([*rows, ("", bytes(32))], [*rows, ("", bytes(20))]))
+        self.assertEqual(europe[:2], usa[:2])
+        self.assertEqual(europe[2], (usa[2][0], 20))
+        usa, europe = self.names(self.pair([*rows, ("", bytes(16))], [*rows, ("", bytes(48))]))
+        self.assertEqual(europe[2], (usa[2][0], 48))
+
+    def test_pairs_need_the_same_number_on_both_sides(self):
+        """Blocks of one size with other values: which of them is new cannot be told."""
+        def key(text, *sites):
+            return text, tuple((site, ("data",)) for site in sites)
+
+        a, b, c, d = key(b"aaaa"), key(b"bbbb"), key(b"cccc"), key(b"dddd")
+        self.assertEqual(dp.same_blocks([a, b], [c, d]), [(0, 0), (1, 1)])
+        self.assertEqual(dp.same_blocks([a, b], [c, d, a]), [(0, 2)])
+        self.assertEqual(dp.same_blocks([a, b], [a, c, d]), [(0, 0)])
+        self.assertEqual(dp.same_blocks([a, b], [a, c]), [(0, 0), (1, 1)])
+        self.assertEqual(dp.same_blocks([a, b, c], [a, key(b"bbbbbbbb"), c]), [(0, 0), (1, 1), (2, 2)])
+        self.assertEqual(dp.same_blocks([key(b"aaaa", 0), b], [c, d, key(b"dddd", 0)]), [(0, 2)])
+        self.assertEqual(dp.same_blocks([key(b"aaaa", 0), b], [c, key(b"dddd", 0)]), [])
+
+    def test_one_label_in_every_module_of_the_later_release(self):
+        rows = [("first", b"head"), ("", b"1234"), ("last", b"tail")]
+        new = [("first", b"head"), ("", b"NEW!"), ("", b"1234"), ("last", b"tail")]
+        one, two = self.pair(rows, new), self.pair(rows, new, "LEVEL2.REL")
+        labels, _refused = dp.label_blocks([one[0], two[0], one[1], two[1]])
+        self.assertEqual({labels[p.key, 4] for p in (one[1], two[1])}, {"D_PAL_L01_00000004"})
+        self.assertEqual({labels[p.key, 8] for p in (one[1], two[1])}, {"D_L01_00000004"})
+
+    def test_labels_of_the_first_release_never_unite(self):
+        groups = dp.Groups()
+        groups.known = {("one", 0): "a", ("two", 0): "b"}
+        groups.join(("one", 0), ("three", 0), "source")
+        groups.join(("three", 0), ("two", 0), "symbol")
+        self.assertEqual(groups.conflicts["other object"], 1)
+        self.assertEqual(groups.known[groups.find(("three", 0))], "a")
+        groups.join(("four", 0), ("two", 0), "source")
+        self.assertEqual(groups.known[groups.find(("four", 0))], "b")
+
+    def test_variant_identifies_data_like_the_usa_source(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            (home / "src/levels/shared").mkdir(parents=True)
+            (home / "src/levels/shared/Draw.c").touch()
+            self.enterContext(patch.object(dp, "ROOT", home))
+            dp.usa_source.cache_clear()
+            self.addCleanup(dp.usa_source.cache_clear)
+            self.assertEqual(dp.usa_source("src/pal/levels/shared/Draw.c"), "src/levels/shared/Draw.c")
+            for source in ("src/levels/shared/Draw.c", "src/pal/levels/shared/Choose.c", "Draw.c"):
+                self.assertEqual(dp.usa_source(source), source)
+            p = module(1)
+            p.declare(4, "src/pal/levels/shared/Draw.c", "speed", ("float", 4, False))
+            self.assertEqual(p.links["source", "src/levels/shared/Draw.c", "speed"], {4})
+            self.assertEqual(p.evidence[4], {("speed", "src/pal/levels/shared/Draw.c", "float")})
+
+    def test_object_of_a_row(self):
+        """A row can name its directory, and without a recorded hash the code is compared."""
+        code = bytes(8)
+        seen = []
+
+        def checked(path, _size, pin):
+            seen.append((Path(path).as_posix(), pin))
+            return link.SourceObject(code, (), b"", (), (("f", 0),), (), 0, 4), pin == "hash"
+
+        retail = link.Retail("LEVEL1.REL", bytes(4) + b"\1" + bytes(27), 0, (0, 32), b"", 0)
+        rows = [{"source": "src/a.c", "offset": "8", "size": "8", "objects": ""},
+                {"source": "src/pal/b.c", "offset": "16", "size": "8", "objects": "own"},
+                {"source": "src/c.c", "offset": "0", "size": "8", "objects": ""}]
+        with patch.object(dp, "checked_object", checked):
+            _plan, used, missing = dp.link_plan(retail, rows, Path("usa"), {"src/a.c": "hash"})
+        self.assertEqual(seen, [("usa/c.o", None), ("usa/a.o", "hash"), ("own/b.o", None)])
+        self.assertEqual([row["source"] for row in used], ["src/a.c", "src/pal/b.c"])
+        self.assertEqual(missing, ["src/c.c"])
+
+    def test_european_tables_need_the_objects_of_that_release(self):
+        with contextlib.redirect_stderr(io.StringIO()) as message, self.assertRaises(SystemExit):
+            dp.main(["--objects", "usa"])
+        self.assertIn("--own-objects", message.getvalue())
+        for arguments, releases in ((["--version", "us"], ["us"]), (["--own-objects", "own"], ["us", "pal"])):
+            with patch.object(dp, "generate") as generate:
+                dp.main(["--objects", "usa", *arguments])
+            self.assertEqual(generate.call_args.args[0], releases)
 
 
 class JoinTests(unittest.TestCase):

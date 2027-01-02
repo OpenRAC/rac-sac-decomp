@@ -46,7 +46,7 @@ The report also gives each part alone: `c_source`, `pure_c` and `original_asm`.
 | Release | Region | Boot executable | Code | Notes |
 | --- | --- | --- | --- | --- |
 | v1.00 | NTSC-U | `SCUS_976.23` | [![Code](https://bytematch.dev/OpenRAC/rac-sac-decomp.svg?mode=shield&label=Code&measure=matched_code_percent)](https://bytematch.dev/OpenRAC/rac-sac-decomp) | Primary version |
-| v1.00 | PAL | `SCES_554.96` | [![Code](https://bytematch.dev/OpenRAC/rac-sac-decomp.svg?mode=shield&label=Code&measure=matched_code_percent&version=SCES_554.96)](https://bytematch.dev/OpenRAC/rac-sac-decomp/SCES_554.96) | Shares the US C source |
+| v1.00 | PAL | `SCES_554.96` | [![Code](https://bytematch.dev/OpenRAC/rac-sac-decomp.svg?mode=shield&label=Code&measure=matched_code_percent&version=SCES_554.96)](https://bytematch.dev/OpenRAC/rac-sac-decomp/SCES_554.96) | The USA sources, and [`src/pal/`](docs/setup/versions.md#the-european-release) where the code differs |
 
 Expected SHA-1 of the primary disc image:
 

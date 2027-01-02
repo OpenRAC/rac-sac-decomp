@@ -2,7 +2,7 @@
 s32 sound_config_count[1] = {0}; /* D_L01_0025515C */
 
 /* Sound banks loaded so far. */
-s32 sound_bank_count[2] = {0}; /* D_L01_00255160 */
+s32 sound_bank_count[SIZE_sound_bank_count] = {0}; /* D_L01_00255160 */
 
 /* By level number. */
 u32 level_sound_bank_signatures[31] = {

@@ -17,4 +17,4 @@ f32 D_L10_002AEF4C[1] = {
 #include "data_inc/D_L10_002AEF4C.inc"
 };
 
-u32 D_L10_002D79D4[11] = {0}; /* D_L10_002D79D4 */
+u32 D_L10_002D79D4[SIZE_D_L10_002D79D4] = {0}; /* D_L10_002D79D4 */

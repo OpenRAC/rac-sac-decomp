@@ -4,7 +4,8 @@
 Each label of the ``data_blocks.tsv`` tables (tools/data_places.py) has one array definition
 under ``src/data/``: a name, a type and a comment, and no value.  ``verify`` writes the values
 from the contributor's own disc as include files under ``build/``, compiles every program's
-definitions with the compiler of the game and compares each byte with the disc.
+definitions with the compiler of the game and compares each byte with the disc.  One definition
+serves every program of both releases that has the object.
 
 Adapted from ``OpenRAC/rac5-sm-decomp`` (GPL-3.0); see ``THIRD_PARTY_NOTICES.md`` and
 ``docs/contributing/data-in-c.md``.
@@ -192,9 +193,15 @@ def programs(groups):
     return result
 
 
-def inputs(groups, evidence=False):
+def inputs(groups, evidence=False, partial=False):
+    """The bytes of each block, and what the sources say about it.
+
+    With `partial`, a release without a dump here is left out.
+    """
     data, uses = {}, defaultdict(list)
     for (version, program), places in programs(groups).items():
+        if partial and not program_path(version, program).exists():
+            continue
         data.update((p, raw) for p, _, raw in read_program(version, program, places))
         if evidence:
             path = ROOT / "build/data/places" / version / (program + ".json")
@@ -395,7 +402,7 @@ def validate(blocks, groups, types, data=None):
         if files[block.source] > FILE_LIMIT:
             raise ValueError(f"too many blocks in {block.source}")
         for p in groups[label]:
-            if block.kind not in types or not types[block.kind].fits(p, data[p] if data else None):
+            if block.kind not in types or not types[block.kind].fits(p, data.get(p) if data else None):
                 raise ValueError(f"{label}: {block.kind} does not fit {p}")
 
 
@@ -507,7 +514,7 @@ def write(blocks, groups, types, notes, zeros):
 
 def owner(symbol, function=False):
     """The class or the family that a symbol of the game names, or "" for a name made from an address."""
-    if ADDRESS.fullmatch(symbol) or re.match(r"(?:func|frag)_(?:FE_|L\d\d_)?[0-9A-F]{6,8}", symbol):
+    if ADDRESS.fullmatch(symbol) or re.match(r"(?:func|frag)_(?:PAL_)?(?:FE_|L\d\d_)?[0-9A-F]{6,8}", symbol):
         return ""
     if m := re.match(r"_GLOBAL_\$[ID]\$.*?([A-Za-z_0-9]+)\.?_?cpp", symbol):
         return m[1].split("_")[-1]
@@ -691,7 +698,7 @@ def edit(args, groups, types):
             if args.comment:
                 notes[label] = (notes[label] + "\n/* " + args.comment + " */").strip()
         selected = {k: groups[k] for k in args.labels}
-        data, _ = inputs(selected)
+        data, _ = inputs(selected, partial=True)
         validate({k: blocks[k] for k in selected}, selected, types, data)
     write(blocks, groups, types, notes, zeros)
 

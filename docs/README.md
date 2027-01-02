@@ -25,11 +25,12 @@ Every doc of this repository. New here? Read [state.md](state.md), then [buildin
 | `src/levels/shared/` | Level functions found in several modules: one source each, linked at every placement |
 | `src/levels/<NN_name>/` | Level functions of one module only (`frontend/`, `01_museum/` ... `32_credits/`) |
 | `src/boot/` | Functions of the boot executable, one file per address (`func_<address>.c`) |
+| `src/pal/` | The functions of the European release whose code differs, with the path of their USA source ([versions](setup/versions.md#the-european-release)) |
 | `src/data/` | The initialised data, one definition per object and no value ([data in C](contributing/data-in-c.md)) |
 | `include/data/` | The records of the initialised data |
 | `nonmatching/` | Useful but nonmatching attempts, indexed by function |
 | `config/` | Pinned metadata: target identities, toolchain profile, placement tables |
-| `config/versions/` | Multi-version configurations (`us/`, `pal/`): `programs.tsv`, `modules.tsv`, `target.json` |
+| `config/versions/` | Multi-version configurations (`us/`, `pal/`): `programs.tsv`, `modules.tsv`, `target.json`, and the places, sources and units of the European release |
 | `config/levels/` | Level module catalogues, code intervals, baseline, placement tables and the function units (`units.tsv`) |
 | `config/boot/` | Boot executable inventory, slot surveys, placement tables and the function units (`units.tsv`) |
 | `config/data_in_c.tsv`, `config/*/data_blocks.tsv` | The catalogue of the initialised data and its placements |

@@ -421,12 +421,12 @@ char cd_change_system_error[40] = {
 #include "data_inc/D_L01_002D56C0.inc"
 };
 
-/* Zeros, then the name and version of the disc library. */
-char cd_library_version[48] = {0}; /* D_L02_00223F90 */
+/* Zeros before the name and version of the disc library. */
+u32 D_L02_00223F90[SIZE_D_L02_00223F90] = {0}; /* D_L02_00223F90 */
 
-u32 D_L05_00214470[4] = {0}; /* D_L05_00214470 */
+u32 D_L05_00214470[SIZE_D_L05_00214470] = {0}; /* D_L05_00214470 */
 
-u32 D_L08_00201320[8] = {0}; /* D_L08_00201320 */
+u32 D_L08_00201320[SIZE_D_L08_00201320] = {0}; /* D_L08_00201320 */
 
 s32 SCE_CD_debug[1] = {0}; /* SCE_CD_debug */
 

@@ -20,3 +20,6 @@ char D_L18_0024A4D8[96] = {
 };
 
 u32 D_L18_0024B8F8[2] = {0}; /* D_L18_0024B8F8 */
+
+/* Zeros before the uninitialised data. */
+u32 D_PAL_L18_00274B04[31] = {0}; /* D_PAL_L18_00274B04 */

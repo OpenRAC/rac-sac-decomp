@@ -104,6 +104,9 @@ The rules of `OpenRAC/rac1-decomp`, `OpenRAC/rac2-gc-decomp` and
   The start-up function that the compiler makes for the static objects of a
   file gets it from a label at file scope:
   `static void __static_initialization_and_destruction_0(int initialize, int priority) __asm__("<unit>");`
+- The European release uses the USA source wherever its code is the same. Only a function whose code
+  differs there has a second source, under `src/pal/` with the same path and name
+  (`docs/setup/versions.md`, "The European release").
 - Local address names carry the tag of the module they were read in
   (`func_L13_049CA0`). `docs/contributing/gates.md` explains how the gates
   resolve them at the other placements.

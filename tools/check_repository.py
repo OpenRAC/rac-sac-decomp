@@ -47,6 +47,10 @@ LARGE_TRACKED = {
     "config/levels/bodies.tsv": 32 * 1024 * 1024,
     # One row per placement of a block of initialised data (program, offset, size, label).
     "config/levels/data_blocks.tsv": 16 * 1024 * 1024,
+    # The same tables of the European release.
+    "progress/pal/report.json": 16 * 1024 * 1024,
+    "config/versions/pal/levels/units.tsv": 6 * 1024 * 1024,
+    "config/versions/pal/levels/data_blocks.tsv": 16 * 1024 * 1024,
 }
 # Instruction listings and raw dumps, by name.
 FORBIDDEN_NAMES = {"disasm.txt", "disassembly.txt", "dump.txt", "listing.txt"}

@@ -22,6 +22,6 @@ char save_bolts_format[8] = {
 #include "data_inc/D_L01_002BD288.inc"
 };
 
-char save_short_number_format[16] = {
+char save_short_number_format[] = {
 #include "data_inc/D_L01_002BD290.inc"
 };

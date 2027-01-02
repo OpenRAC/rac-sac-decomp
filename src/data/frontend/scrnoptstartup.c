@@ -38,3 +38,8 @@ u16 startup_options_repeat_delay[2] = {0}; /* D_FE_00107DB4 */
 u32 startup_options_help_text_ids[4] = {
 #include "data_inc/D_FE_00120ED0.inc"
 };
+
+/* Jump table of a switch. */
+u32 switch_scrnoptstartup_core_render[12] = {
+#include "data_inc/D_PAL_FE_001217F0.inc"
+};

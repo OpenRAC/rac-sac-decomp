@@ -15,9 +15,12 @@ ROOT = Path(__file__).resolve().parent.parent
 ROW = re.compile(r"^\| `([^`]+)` \| ([\d,]+) \|(.*)\|$")
 
 
-def units() -> dict[str, tuple[int, str]]:
+EUROPE = "## The European release"
+
+
+def units(config: str = "config") -> dict[str, tuple[int, str]]:
     found = {}
-    for path, name in (("config/levels/units.tsv", "file"), ("config/boot/units.tsv", "name")):
+    for path, name in ((f"{config}/levels/units.tsv", "file"), (f"{config}/boot/units.tsv", "name")):
         with (ROOT / path).open(encoding="utf-8", newline="") as handle:
             for row in csv.DictReader((line for line in handle if not line.startswith("#")), delimiter="\t"):
                 found[row[name]] = (int(row["size"]), row["source"])
@@ -26,10 +29,12 @@ def units() -> dict[str, tuple[int, str]]:
 
 class InferredFormsTest(unittest.TestCase):
     def test_every_row_is_a_published_function(self) -> None:
-        known, table, seen = units(), "", set()
+        usa, europe = units(), units("config/versions/pal")
+        known, table, seen = usa, "", set()
         for line in (ROOT / "docs/inferred-forms.md").read_text(encoding="utf-8").splitlines():
             if line.startswith("## "):
                 table = line
+                known = europe if line == EUROPE else usa
             match = ROW.match(line)
             if not match:
                 self.assertFalse(line.startswith("| `"), line)

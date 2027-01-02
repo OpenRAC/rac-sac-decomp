@@ -8,3 +8,6 @@ u32 D_L22_002A0F80[32] = {
 };
 
 u32 D_L22_002B5F34[1] = {0}; /* D_L22_002B5F34 */
+
+/* Zeros before the uninitialised data. */
+u32 D_PAL_L22_002E8404[31] = {0}; /* D_PAL_L22_002E8404 */

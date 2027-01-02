@@ -8,10 +8,10 @@ TextAddress level_stream_codes[34] = {
 };
 
 /* Its address is what the stream open function returns. */
-s32 stream_open_result[2] = {0}; /* D_L01_00255140 */
+s32 stream_open_result[SIZE_stream_open_result] = {0}; /* D_L01_00255140 */
 
 /* By language. */
-TextAddress stream_language_codes[5] = {
+TextAddress stream_language_codes[] = {
 #include "data_inc/D_L01_00255148.inc"
 };
 
@@ -191,4 +191,12 @@ char stream_missing_message[64] = {
 /* Jump table of a switch. */
 u32 switch_sndstream_play_2[5] = {
 #include "data_inc/D_L01_00298C80.inc"
+};
+
+char stream_language_code_5[8] = {
+#include "data_inc/D_PAL_L01_00299140.inc"
+};
+
+char stream_language_code_6[8] = {
+#include "data_inc/D_PAL_L01_00299148.inc"
 };

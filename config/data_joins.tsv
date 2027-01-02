@@ -259,3 +259,4 @@ D_001CDA08	D_001CDA16	storage of the clock settings
 D_L02_0024B1C0	D_L02_0024B1E0	input list
 D_L02_0024B1E8	D_L02_0024B208	input list
 D_L02_0024B210	D_L02_0024B230	input list
+D_PAL_FE_001217F0	D_PAL_FE_0012181C	switch table and its alignment

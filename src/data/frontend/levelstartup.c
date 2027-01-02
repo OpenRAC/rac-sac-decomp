@@ -5,12 +5,12 @@ DataAddress startup_movie_text[1] = {0}; /* D_FE_0010532C */
 u8 startup_power_locked[8] = {0}; /* D_FE_00105348 */
 
 /* Name of the legal movie by language. */
-DataAddress legal_movie_names[6] = {
+DataAddress legal_movie_names[] = {
 #include "data_inc/D_FE_00105350.inc"
 };
 
 /* Name of the logos movie by language. */
-DataAddress logos_movie_names[5] = {
+DataAddress logos_movie_names[] = {
 #include "data_inc/D_FE_00105368.inc"
 };
 

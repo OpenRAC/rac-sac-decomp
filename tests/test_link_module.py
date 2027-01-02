@@ -186,6 +186,12 @@ class LinkTest(unittest.TestCase):
         self.second = self.second.replace(b"second", b"sixths")
         self.refused("second is exported at 0xA8")
 
+    def test_an_exported_function_has_a_source_of_that_name(self) -> None:
+        plan = self.plan()
+        plan.retail.exports["third"] = 0x80
+        self.assertEqual(lm.check_tables(plan),
+                         ["TEST.REL: no source names the function third at 0x80"])
+
     def test_objects_that_hold_something_else(self) -> None:
         with self.assertRaisesRegex(ValueError, "less code"):
             lm.read_object(self.second, 16)
@@ -209,7 +215,8 @@ class LinkTest(unittest.TestCase):
     def test_the_linked_module_is_the_retail(self) -> None:
         counts, problems, digest = self.link()
         self.assertEqual(problems, [])
-        self.assertEqual(digest, lm.hashlib.sha256(self.image).hexdigest())
+        self.assertEqual(digest.split(), [lm.hashlib.sha256(self.image).hexdigest(),
+                                          lm.hashlib.sha1(self.image).hexdigest()])
         self.assertEqual(counts["disc data"], len(self.image) - 0xB8 - 11)
 
     @unittest.skipUnless(LINKER, "no mips-linux-gnu-ld")

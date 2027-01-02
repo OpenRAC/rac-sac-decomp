@@ -14,4 +14,4 @@ f32 D_L02_00248A54[1] = {
 };
 
 /* Zeros before the uninitialised data. */
-u32 D_L02_00271E04[31] = {0}; /* D_L02_00271E04 */
+u32 D_L02_00271E04[SIZE_D_L02_00271E04] = {0}; /* D_L02_00271E04 */

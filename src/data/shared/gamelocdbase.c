@@ -28,7 +28,7 @@ char undefined_location_name_text[16] = {
 };
 
 /* Jump table of a switch. */
-u32 switch_gamelocdbase_translate_system_to_game_language[6] = {
+u32 switch_gamelocdbase_translate_system_to_game_language[] = {
 #include "data_inc/D_L01_002BD110.inc"
 };
 

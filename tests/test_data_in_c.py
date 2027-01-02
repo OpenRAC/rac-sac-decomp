@@ -19,6 +19,7 @@ import versions  # noqa: E402
 from level_names import LEVEL_NAMES, MODULE_DIRS  # noqa: E402
 
 find_pointers = d.pointers
+inputs = d.inputs
 
 
 class DataTests(unittest.TestCase):
@@ -34,7 +35,7 @@ class DataTests(unittest.TestCase):
         self.groups = {"D_L01_00000080": [self.a, self.b], "D_FE_00000084": [self.c]}
         self.data = {self.a: b"abc\0", self.b: b"letters\0", self.c: bytes(4)}
         self.uses = {"D_L01_00000080": [("text", "Draw__5Titlev.c", "char[]")], "D_FE_00000084": [("ptr", "func_FE_0000A0.c", "void *")]}
-        self.replace("inputs", lambda groups, evidence=False: (self.data, self.uses))
+        self.replace("inputs", lambda groups, evidence=False, partial=False: (self.data, self.uses))
         self.replace("pointers", lambda groups, data: ({}, set()))
         self.replace("TOPIC_LIMIT", 1)
         self.menu = self.home / "src/data/shared/title.c"
@@ -62,6 +63,28 @@ class DataTests(unittest.TestCase):
         self.edit(command="rewrite")
         self.assertEqual(self.menu.read_text(), before.replace("messages[]", "titles[]"))
         d.check(self.groups, self.types)
+
+    def test_one_definition_for_both_releases(self):
+        """An object of both has the name of the USA one; a list can be longer in Europe."""
+        d.split(self.groups, self.types)
+        self.edit(name="count", type="u32", comment="Number of messages.", labels=["D_FE_00000084"])
+        here, longer = d.Place("pal", "LEVEL1.REL", 136, 12), d.Place("pal", "FE.REL", 140, 4)
+        new = d.Place("pal", "FE.REL", 144, 4)
+        self.groups["D_L01_00000080"].append(here)
+        self.groups["D_FE_00000084"].append(longer)
+        self.groups["D_PAL_FE_00000090"] = [new]
+        self.data |= {here: b"long letters"[:11] + b"\0", longer: b"\1\0\0\0", new: struct.pack("<f", 0.5)}
+        self.uses["D_PAL_FE_00000090"] = []
+        d.split(self.groups, self.types)
+        text = (self.home / "src/data/frontend/unnamed.c").read_text()
+        # It is zero in one release only, so the values come from the disc.
+        self.assertIn('/* Number of messages. */\nu32 count[1] = {\n#include "data_inc/D_FE_00000084.inc"', text)
+        self.assertIn('f32 D_PAL_FE_00000090[1] = {\n#include "data_inc/D_PAL_FE_00000090.inc"', text)
+        self.assertIn("char D_L01_00000080[]", self.menu.read_text())
+        self.data[longer] = b"\1\0\0"
+        self.groups["D_FE_00000084"][1] = longer._replace(size=3)
+        with self.assertRaisesRegex(ValueError, "does not fit .*pal"):
+            d.check(self.groups, self.types)
 
     def test_manual_edits_survive_split(self):
         d.split(self.groups, self.types)
@@ -159,6 +182,11 @@ class DataTests(unittest.TestCase):
         for symbol, subject in (("agxVertexBufferSet__FR9AgxBuffer", "agx"), ("getNodeName__FPCc", ""),
                                 ("sceCdInit", "sce"), ("HUD_Update__Fv", "HUD"), ("zcfree", "zcfree")):
             self.assertEqual(d.owner(symbol, True), subject, symbol)
+
+    def test_an_address_gives_no_subject(self):
+        for name in ("func_001000", "func_FE_0A1B2C", "func_L08_0A1B2C", "func_PAL_FE_0A1B2C", "func_PAL_L01_0A1B2C",
+                     "D_PAL_L01_00200000", "D_PAL_00200000"):
+            self.assertEqual(d.owner(name, True), "", name)
 
     def test_neighbours_give_a_subject(self):
         places = [self.a._replace(offset=128 + 4 * i) for i in range(5)]
@@ -286,6 +314,19 @@ class DataTests(unittest.TestCase):
         path.write_bytes(image(8))
         with self.assertRaisesRegex(ValueError, "relocatable"):
             d.compiled(path)
+
+    def test_an_edit_needs_no_dump_of_the_other_release(self):
+        d.save(self.home / "baserom/us/BIN/LEVEL1.REL", "")
+        places = {"one": [self.a], "two": [self.a._replace(version="pal")]}
+        with patch.object(d, "read_program", lambda version, program, places: [(p, ".data", b"here") for p in places]):
+            self.assertEqual(inputs(places, partial=True)[0], {self.a: b"here"})
+            self.assertEqual(len(inputs(places)[0]), 2)
+        block = d.Block("one", "u32", "src/data/01_museum/various.c", "one")
+        groups = {"one": [self.a, self.a._replace(version="pal", size=8)]}
+        d.validate({"one": block}, groups, self.types, {self.a: b"here"})
+        groups["one"][1] = self.a._replace(version="pal", size=6)
+        with self.assertRaisesRegex(ValueError, "does not fit"):
+            d.validate({"one": block}, groups, self.types, {self.a: b"here"})
 
     def test_progress_by_program(self):
         path = self.home / d.PROGRESS

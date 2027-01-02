@@ -1,0 +1,35 @@
+{
+  "rule": "One unit per function: all places of one source are one function; code without a source is identified across the modules by size and relocation-masked shape. Zero alignment padding is not code.",
+  "levels": {
+    "units": 22963,
+    "functions": 22963,
+    "code_bytes": 7505860,
+    "matched_functions": 22947,
+    "matched_bytes": 7502592,
+    "partial_functions": 0,
+    "placements": 330133,
+    "matched_placements": 329638,
+    "shared_functions": 16145,
+    "code_bytes_by_placement": 69014592,
+    "zero_padding_bytes": 541888
+  },
+  "boot": {
+    "units": 3332,
+    "functions": 3331,
+    "code_bytes": 643876,
+    "matched_functions": 3290,
+    "matched_bytes": 631120,
+    "zero_padding_bytes": 7056
+  },
+  "tables": {
+    "config/levels/bodies.tsv": "af8eadf18cbd601db86fefa2c924ae5250617167d1dca5393359fdcb1a0bacba",
+    "config/boot/bodies.tsv": "aa6b5d8e62546df4d9a230a1933309e9ed0a9d66f580cbdbddff9782a32fc2c9",
+    "config/versions/pal/levels/runs.tsv": "4ddf8c24f558520d08c982fb0807b0ff8ad8a30720e1a99dd81ec4a7c0d2128d",
+    "config/versions/pal/levels/placements.tsv": "4ec293dc13c5da49821341e607e8995e84c3820f4699f799db6cd1bd17f70662",
+    "config/versions/pal/boot/runs.tsv": "8ef7ad614af53878a09401856b8dc301fd2d7f6388cb9a39acecadc4f8290989",
+    "config/versions/pal/boot/placements.tsv": "6618391f5cd8d38d4cc622fb852dd458a1236c5e48bc987481c7813f02cffc04",
+    "config/versions/pal/handwritten_asm.tsv": "6eb9d9956548541cf7f7d62f5878152fe8a9b8e89badb2a11b40d9478c37193d",
+    "config/versions/pal/levels/units.tsv": "4bbe81b83a8f78367d5c49592776c36bccdf4ffe305f2747100f0393a14bb64e",
+    "config/versions/pal/boot/units.tsv": "e5129e3202d2565e9eab9a1aed6a8f81c5af97933be8d71a137e83a1672197f6"
+  }
+}
