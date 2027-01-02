@@ -213,7 +213,9 @@ What the link takes from the retail, and so does not prove:
   disc. What the compiler writes for a source is not part of it: strings,
   constants and jump tables come from the sources. The function pointers in the
   data follow the link, too.
-- **The addresses of the data.** No source defines them. The gate reads each
+  The initialised data has definitions of its own, which another tool compiles and compares
+  with the disc ([data-in-c.md](data-in-c.md)); the link does not use them yet.
+- **The addresses of the data.** No source of the code defines them. The gate reads each
   one where the retail code uses it, and all sources of a program must agree
   on it. The symbol tables of the modules have 26,806 of these 154,557 names, and
   312,171 of the 334,494 names of functions: all lie where the link has them.

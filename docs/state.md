@@ -4,7 +4,22 @@
 > milestone. Everything else in the private workspace is disposable; this file
 > is not.
 
-Last update: **2026-12-26** (the headline counts original assembly as finished).
+Last update: **2027-01-01** (the initialised data of the NTSC-U release in C).
+
+Each object of the initialised data has a definition in C under `src/data/`, without its values:
+14,804 definitions for 177,987 places in the 31 modules and the boot executable, and
+680 records in `include/data/`. `tools/data_in_c.py verify` takes the values from your own disc,
+compiles every definition with the compiler of the game and compares the result: all
+16,833,468 bytes are equal. `docs/contributing/data-in-c.md` has the commands and what this proves.
+The report counts data apart from code, so the figures of the code are as before.
+
+2,814 names are symbols of the disc and 11,489 describe what the code does with the object.
+
+**What is not done.** 501 objects have only a label. 380 records have fields whose use is not
+proved. The program gates still take their data from the disc, and the European release has no
+tables of its data.
+
+Last update before: **2026-12-26** (the headline counts original assembly as finished).
 
 The headline of the progress report follows rac1-decomp, rac2-decomp and
 rac3-decomp (the maintainer's decision): it counts the functions with a C source

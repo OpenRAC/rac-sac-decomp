@@ -1077,6 +1077,28 @@
       "regression_control": "No C source uses this profile, and no accepted body changes.  sdk991111-cxx does not reproduce the five sources tried on it.  The proof covers the code with its addresses and the jump tables; the tables of virtual functions of the objects are not compared.",
       "verdict": "route accepted for the .cc sources of the sound library of the boot only.",
       "reproduce": "the private profile table, work/E0/profiles.json"
+    },
+    {
+      "id": "prodg2953-data",
+      "scope": "the initialised data of every program (src/data, tools/data_in_c.py)",
+      "provenance": "The cc1.exe of prodg2953-game, the unmodified compiler of the game's own C sources, between the pinned GNU EE preprocessor and assembler of gnu-ee-20261015: the same three files that rac5-sm-decomp uses for its data. The optional loader is wibo 1.0.0-beta.1, which starts Windows command-line programs on Linux. External binaries: pinned by hash, never committed.",
+      "toolchain": {
+        "cpp_sha256": "2ac3d8d3ca177e6705ac2cbdd1bd9e9a7181ac3e40f6230dea6875c3218ec155",
+        "cc1_sha256": "0393bcd31f91a6b9f0255db97f1cc99eba78ee8fc003e9a04dfabed1ae1d522e",
+        "as_sha256": "c71a15dba889fc273b0b699986de7316d056b94ae2155ad2c2573eaa62b8d902",
+        "windows_runner_sha256": "b230e9024070130fe847450e1328793a3419364ac6001916d72222a8957924d9"
+      },
+      "flags": {
+        "cpp": [],
+        "cc1": [
+          "-quiet",
+          "-O2",
+          "-G0"
+        ],
+        "as": []
+      },
+      "regression_control": "Definitions of data hold no instruction, so this profile serves no function body. The bytes and the size of every object are compared with the disc in every program that holds it.",
+      "reproduce": "docs/contributing/data-in-c.md"
     }
   ],
   "trials": [

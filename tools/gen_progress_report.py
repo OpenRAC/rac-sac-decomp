@@ -28,6 +28,12 @@ of rac1-decomp, rac2-decomp and rac3-decomp do (the maintainer's decision of
     closed lists);
   - "original_asm" holds the units of original assembly alone.
 
+The initialised data of progress/data.tsv (tools/data_in_c.py, docs/contributing/data-in-c.md)
+has its own measures, total_data and matched_data, in the release total, in "boot", in "levels"
+and in the category of each module.  It has no unit: data has no function to show.  Each program
+counts all of its data, because its data is compared whole; code is counted once per function.
+The code figures do not depend on it.
+
 The PAL release has no gate yet: its report keeps the US denominator per
 directory and no matched C.
 
@@ -50,6 +56,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
+import data_in_c  # noqa: E402
 import versions  # noqa: E402
 from c_source_policy import instruction_helpers  # noqa: E402
 from handwritten_asm import read_rows as original_assembly  # noqa: E402
@@ -151,8 +158,17 @@ def totals(units: list[dict[str, object]]) -> dict[str, object]:
     return make_measures(total, matched, fuzzy, functions, matched_functions, len(units))
 
 
-def category(category_id: str, name: str, units: list[dict[str, object]]) -> dict[str, object]:
-    return {"id": category_id, "name": name, "measures": totals(units)}
+def data_measures(programs: dict[str, tuple[int, int]], wanted) -> dict[str, object]:
+    """The data of the wanted programs, or nothing when none of it was compared."""
+    rows = [programs[name] for name in wanted if name in programs]
+    if not rows:
+        return {}
+    return data_in_c.measures(sum(total for total, _ in rows), sum(matched for _, matched in rows))
+
+
+def category(category_id: str, name: str, units: list[dict[str, object]],
+             data: dict[str, object] | None = None) -> dict[str, object]:
+    return {"id": category_id, "name": name, "measures": {**totals(units), **(data or {})}}
 
 
 def pure_c(units: list[dict[str, object]]) -> list[dict[str, object]]:
@@ -203,6 +219,7 @@ def generate_report(v: versions.Version) -> dict[str, object]:
     boot = boot_units()
     levels = level_units()
     titles = directory_titles()
+    data = data_in_c.by_program(v.key)
     if v.key != "us":
         # The bodies are proved on the USA programs only: the other release keeps the
         # same denominator per directory and no matched C until it has its own gate.
@@ -229,20 +246,23 @@ def generate_report(v: versions.Version) -> dict[str, object]:
         boot, levels = finished(boot, names), finished(levels, names)
         sources.append(category("original_asm", "Original assembly: finished, without a C source",
                                 [item for item in boot + levels if item["name"] in names]))
-    categories = [category("boot", f"Boot executable ({v.exe})", boot),
-                  category("levels", "Level modules (each function counted once)", levels),
+    categories = [category("boot", f"Boot executable ({v.exe})", boot, data_measures(data, [v.exe])),
+                  category("levels", "Level modules (each function counted once)", levels,
+                           data_measures(data, MODULE_DIRS)),
                   *sources]
     by_home: dict[str, list[dict[str, object]]] = defaultdict(list)
     for item in levels:
         by_home[item["metadata"]["progress_categories"][0]].append(item)
+    modules = {directory: module for module, directory in MODULE_DIRS.items()}
     for directory, (slug, title) in titles.items():
         categories.append(category(slug, f"{title}: functions of this module only",
-                                   by_home.get(directory, [])))
+                                   by_home.get(directory, []),
+                                   data_measures(data, [modules[directory]])))
     categories.append(category(SHARED, "Level functions shared by several modules",
                                by_home.get(SHARED, [])))
     return {
         "version": 2,
-        "measures": totals(boot + levels),
+        "measures": {**totals(boot + levels), **data_measures(data, data)},
         "units": boot + levels,
         "categories": categories,
     }
@@ -276,7 +296,8 @@ def write_reports() -> None:
         print(f"wrote {path.relative_to(ROOT).as_posix()} ({v.id}): "
               f"{m['matched_code_percent']:.2f}% code ({m['matched_code']}/{m['total_code']} "
               f"bytes), {m['matched_functions']}/{m['total_functions']} functions, "
-              f"{m['total_units']} units")
+              f"{m['total_units']} units"
+              + (f", {m['matched_data']}/{m['total_data']} bytes of data" if "total_data" in m else ""))
     (ROOT / "progress/functional.json").write_text("[]\n", encoding="utf-8", newline="\n")
 
 

@@ -1,0 +1,55 @@
+# previous	fragment	offset	label	reason
+-	D_L01_002711DC	4/60	D_L01_002711E0	the names of the asset groups follow the alignment
+-	D_L01_00279724	4/60	D_L01_00279728	the names of the asset groups follow the alignment
+-	levelExecs	136/192	D_L01_0026A708	the names of the asset groups follow
+-	G_DummyFormList	760/816	D_L01_0026B248	the names of the asset groups follow
+-	D_L01_0027DC10	312/368	D_L01_0027DD48	the names of the asset groups follow
+-	D_L01_0027DEB8	256/312	D_FE_001087B8	the names of the asset groups follow
+-	D_L01_00256888	136/192	D_L01_00256910	the names of the asset groups follow
+-	D_L01_00254D8C	100/172	D_L01_00254DF0	the end of a table then other objects
+-	D_L01_00254DF0	16/72	D_L01_00254E00	the names of the asset groups follow
+-	D_L01_00254E40	136/192	D_L01_00254EC8	the names of the asset groups follow
+-	D_L01_00264F28	32/120	D_L01_00264F48	the skin lists then the places of the preview
+-	D_L01_00264F48	64/88	D_L01_00264F88	the places of the preview then its projection
+-	D_L01_002672E0	40/64	D_L01_00267308	a colour cycle then a projection
+-	D_L01_00267100	40/56	D_L01_00267128	a colour cycle then other numbers
+-	D_L01_0026A558	96/104	D_L01_0026A5B8	the layouts then the last message that another function names
+-	D_L01_0026A5B8	4/8	D_L01_0026A5BC	the last message then its text that another function names
+-	D_L01_0026B4C8	76/80	D_L01_0026B514	the kick settings then the callback that other functions set
+-	D_L01_00292460	24/32	D_L01_00292478	two texts
+-	D_L01_002CAE00	8/16	D_L01_002CAE08	two texts
+-	D_L03_002D9038	24/32	D_L03_002D9050	the sources name this address
+-	D_L03_002D8A58	16/32	D_L03_002D8A68	the sources name this address
+-	D_L11_002C5A90	16/20	D_L11_002C5AA0	a table of four then a constant of another function
+-	D_L15_002968D8	8/72	D_L15_002968E0	the tiling of a globe then the names of screen effects
+-	D_L17_001FA2C8	12/16	D_L17_001FA2D4	the sources name this address
+-	D_L17_001FA368	12/16	D_L17_001FA374	the sources name this address
+-	D_L24_00227478	12/24	D_L24_00227484	an emitter then numbers that no code reads
+-	D_L10_002ADFA4	4/16	D_L10_002ADFA8	the alignment then a table that goes on in the next block
+-	D_L01_002AD3D8	8/48	D_L01_002AD3E0	the sources name this address
+-	D_L01_002AD3E0	24/40	D_L01_002AD3F8	sound settings then the settings of a ribbon
+-	D_00201750	8/16	D_00201758	a text then a method table
+-	D_001CF5F0	8/756	D_001CF5F8	the pointer to the state of the library names this address
+-	D_00205328	16/104	D_00205338	signed zeros then the constants of the logarithm
+-	D_L01_002D51A8	96/152	D_L01_002D5208	constants of another function of the library
+-	D_L01_002D5270	8/40	D_L01_002D5278	constants of another function of the library
+-	D_L01_002D52A8	60/104	D_L01_002D52E4	constants of another function of the library
+-	D_L01_002D52E4	28/44	D_L01_002D5300	constants of another function of the library
+-	D_L01_002D5344	4/12	D_L01_002D5348	the alignment then a constant of another function
+-	__fdlib_version	8/40	D_L01_002D5368	constants of another function of the library
+-	D_L01_002D4908	8/16	D_L01_002D4910	a text then constants of another function of the library
+-	D_L01_002D4888	64/80	D_L01_002D48C8	constants of another function of the library
+-	D_L01_002D4888	72/88	D_L01_002D48C8	constants of another function of the library
+-	D_L01_002D4940	8/16	D_L01_002D4948	constants of another function of the library
+-	D_L01_002D4940	8/120	D_L14_002FF2F0	constants of another function of the library
+-	EngineParts	768/824	D_L01_002711E0	the names of the asset groups follow
+-	D_L25_0029D640	344/400	D_L01_002711E0	the names of the asset groups follow
+-	D_L01_00254148	104/160	D_L01_00254EC8	the names of the asset groups follow
+-	D_L14_002FF268	8/24	D_L01_002D48C8	a text then constants of another function of the library
+D_L15_0029A770	D_L02_0024ADF8	0	D_L15_0029A788	input list of another event
+D_L15_0029A790	D_L02_0024AFF0	0	D_L15_0029A7A8	input list of another event
+D_L22_0027D004	D_L11_00284D90	0	D_L22_0027D008	collision shape of another class
+D_L22_0027D008	D_L11_00284DB8	0	D_L22_0027D030	collision of another class
+D_L15_00258ECC	D_L15_00258ED0	0	D_L01_0026B248	the same names of the asset groups
+D_L15_00296EB8	D_L03_002D65A8	0	D_L15_00296EC8	offset of another class
+D_001CD7DC	D_001CD7E0	0	D_FE_0010A7D0	the same constants of the library

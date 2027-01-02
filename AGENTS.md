@@ -275,13 +275,19 @@ python3 tools/function_units.py --check
 python3 tools/gen_progress_report.py --check
 python3 tools/handwritten_asm.py
 python3 tools/progress.py
+python3 tools/data_places.py --check
+python3 tools/data_in_c.py check
 python3 tools/placement_gate.py --modules <private dir> --bounds <private dir> \
                                 --harness <private harness.py>
 python3 tools/module_gate.py --modules <private dir> --harness <private harness.py>
 ```
 
-The first six need nothing but the repository. The last two need the
+The first eight need nothing but the repository. The last two need the
 private workspace, and they are the only checks that measure a body again.
+`python3 tools/data_in_c.py verify` measures the initialised data again: it
+compiles each definition of `src/data/` with the values of your own disc and
+compares the bytes (`docs/contributing/data-in-c.md`). Run it after a change to
+`src/data/`, `include/data/` or a table of the data.
 After a change to a placement table, regenerate the unit tables with
 `python3 tools/function_units.py --write --modules <private dir> --boot
 <private executable>`, then the report with `python3 tools/gen_progress_report.py`.

@@ -45,6 +45,8 @@ LARGE_TRACKED = {
     # One row per placement: a function linked in 31 modules has 31 rows,
     # about 27 MB once every level function has C.
     "config/levels/bodies.tsv": 32 * 1024 * 1024,
+    # One row per placement of a block of initialised data (program, offset, size, label).
+    "config/levels/data_blocks.tsv": 16 * 1024 * 1024,
 }
 # Instruction listings and raw dumps, by name.
 FORBIDDEN_NAMES = {"disasm.txt", "disassembly.txt", "dump.txt", "listing.txt"}

@@ -37,6 +37,9 @@ job_checks() {
     python3 -m unittest discover -b -q -s tests
     say "Unit tables: one definition per function, counted once"
     python3 tools/function_units.py --check
+    say "Initialised data: placements, declarations and measurements"
+    python3 tools/data_places.py --check
+    python3 tools/data_in_c.py check
 }
 
 # --- progress ---

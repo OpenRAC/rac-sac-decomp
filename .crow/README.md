@@ -9,7 +9,7 @@ progress branch.
 
 | Workflow | Runs on | What it does |
 |---|---|---|
-| `checks` | `queue/main`, by hand | The tests, the unit tables' `--check`, no game data |
+| `checks` | `queue/main`, by hand | The tests, the `--check` of the unit tables and of the data tables, no game data |
 | `progress` | pull requests, `queue/main`, by hand | The committed progress reports are current and pass objdiff |
 | `build` | `queue/main`, by hand | The game built from the agent's discs matches them, and so do the reports |
 | `publish` | push to `main` | `progress`, then the reports go to the `progress` branch |

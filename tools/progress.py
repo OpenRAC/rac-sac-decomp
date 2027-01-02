@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
+from data_in_c import progress as data_progress  # noqa: E402
 from placement_table import join  # noqa: E402
 BODIES = ROOT / "config/levels/bodies.tsv"
 BODY_SOURCES = ROOT / "config/levels/body_sources.tsv"
@@ -76,6 +77,11 @@ def snapshot() -> dict:
 
     units = json.loads(UNITS_SUMMARY.read_text(encoding="utf-8")) \
         if UNITS_SUMMARY.is_file() else {}
+    data: dict[str, dict[str, int]] = {}
+    for (version, _program, _section), (total, matched) in data_progress().items():
+        entry = data.setdefault(version, {"bytes": 0, "matched_bytes": 0})
+        entry["bytes"] += total
+        entry["matched_bytes"] += matched
     return {
         "status": "body_proved_program_gate_pending",
         "functions_counted_once": {scope: {key: units[scope][key] for key in (
@@ -94,6 +100,7 @@ def snapshot() -> dict:
         "bytes_by_source_and_module": bytes_distinct,
         "bytes_by_source": bytes_by_source,
         "per_module": per_module,
+        "initialised_data": data,
         "overall_percent": None,
         "percent_note": ("No percentage is published: the denominator would be "
                          "a provisional candidate count, and the program-level "
@@ -127,6 +134,9 @@ def main() -> int:
         print(f"{scope + ' (counted once)':23s}: {entry['matched_functions']}/{entry['functions']} "
               f"functions, {entry['matched_bytes']}/{entry['code_bytes']} bytes "
               "(tools/function_units.py)")
+    for version, entry in report["initialised_data"].items():
+        print(f"{'data in C (' + version + ')':23s}: {entry['matched_bytes']}/{entry['bytes']} bytes, "
+              "counted in each program (tools/data_in_c.py)")
     for module, entry in sorted(report["per_module"].items()):
         print(f"  {module:16s} {entry['placements']:4d} placement(s), "
               f"{entry['bytes']:6d} byte(s)")

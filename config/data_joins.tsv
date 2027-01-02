@@ -1,0 +1,261 @@
+# label	next label	reason
+_vt$12MCPTransBase	D_001FB574	method table
+_vt$10bad_typeid	D_001FB9EC	method table
+_vt$8bad_cast	D_001FBA04	method table
+_vt$13bad_exception	D_001FBAA4	method table
+_vt$19__pointer_type_info	D_001FBCBC	method table
+D_00201758	D_00201760	method table
+Lvl_TreehouseMissions	D_L01_0024D68C	mission record
+D_L01_0024D68C	D_L01_0024D690	mission record
+D_L01_002541B8	D_L01_002541D8	record written through one address
+D_L01_002541D8	D_L01_002541DC	record written through one address
+D_L01_002541DC	D_L01_002541E0	record written through one address
+D_L01_002541E0	D_L01_002541E4	record written through one address
+D_L01_002541E4	D_L01_002541E8	record written through one address
+D_L01_002541E8	D_L01_002541F4	record written through one address
+D_L01_002541F4	D_L01_002541F8	record written through one address
+D_L01_00254B30	D_L01_00254B7C	one of four equal tables
+D_L01_00254BE0	D_L01_00254C2C	one of four equal tables
+D_L01_00254C90	D_L01_00254CDC	one of four equal tables
+D_L01_00254D40	D_L01_00254D8C	one of four equal tables
+D_L01_00262588	D_L01_00262654	pause menu item
+D_L01_00262654	D_L01_00262658	pause menu item
+D_L01_00262A20	D_L01_00262AEC	pause menu item
+D_L01_00262AEC	D_L01_00262AF0	pause menu item
+D_L01_00262B08	D_L01_00262BD4	pause menu item
+D_L01_00262BD4	D_L01_00262BD8	pause menu item
+D_L01_00262BF0	D_L01_00262CBC	pause menu item
+D_L01_00262CBC	D_L01_00262CC0	pause menu item
+D_L01_00262DC0	D_L01_00262E8C	pause menu item
+D_L01_00262E8C	D_L01_00262E90	pause menu item
+D_L01_00263140	D_L01_0026320C	pause menu item
+D_L01_0026320C	D_L01_00263210	pause menu item
+D_L01_00263228	D_L01_002632F4	pause menu item
+D_L01_002632F4	D_L01_002632F8	pause menu item
+D_L01_00263310	D_L01_00263314	pause menu item
+D_L01_002633F8	D_L01_002633FC	pause menu item
+D_L01_002634E0	D_L01_002634E4	pause menu item
+__DTOR_LIST__	D_L01_00282444	list of destructors
+D_L01_00293FF0	D_L01_00294120	table of sounds
+g_weaponstats_damageInfo	D_L01_002B41B8	table of damage
+D_L01_002B41B8	D_L01_002B4D18	table of damage
+D_L01_002AC9C0	D_L01_002AC9CC	navigation settings
+D_L01_002AC9CC	D_L01_002AC9D8	navigation settings
+D_L01_002AC9D8	D_L01_002AC9DC	navigation settings
+D_L04_002CCCB8	D_L04_002CCCC4	navigation settings
+D_L01_002ACC38	D_L01_002ACC44	navigation settings
+D_L01_002ACC44	D_L01_002ACC50	navigation settings
+D_L01_002ACC50	D_L01_002ACC54	navigation settings
+D_L01_002AD3F8	D_L01_002AD408	settings of a ribbon
+D_L01_002D4868	D_L01_002D4874	table of four floats
+D_L01_002D4878	D_L01_002D4884	table of four floats
+D_L01_002D5478	D_L01_002D547C	one text
+g_l1ts_input_sequences	D_L02_00248990	table of inputs
+D_L02_00248990	D_L02_002489A0	table of inputs
+D_L02_002489A0	D_L02_002489C0	table of inputs
+D_L02_002489C0	D_L02_002489D0	table of inputs
+D_L02_002489D0	D_L02_002489D8	table of inputs
+D_L02_002489D8	D_L02_002489E0	table of inputs
+D_L02_00249C78	D_L02_00249C90	section of a timed event
+D_L02_00249D88	D_L02_00249DA0	section of a timed event
+D_L02_00249E00	D_L02_00249E18	section of a timed event
+D_L02_0024AEC8	D_L02_0024AEF0	input list
+D_L02_0024B030	D_L02_0024B050	input list
+D_L02_0024ADF8	D_L02_0024AE00	input list
+D_L02_0024AE08	D_L02_0024AE10	input list
+D_L02_0024AFF0	D_L02_0024AFF8	input list
+D_L02_0024B000	D_L02_0024B008	input list
+D_L03_002954D8	D_L03_002954E8	settings of an electric arc
+D_L03_002954E8	D_L03_002954EC	settings of an electric arc
+D_L03_00295520	D_L03_00295530	settings of an electric arc
+D_L03_00295530	D_L03_00295534	settings of an electric arc
+g_ratchet_gnd_move_spds	D_L03_00295FB8	table of ground moves
+D_L03_00295FB8	D_L03_00295FBC	table of ground moves
+g_ratchet_gnd_move_spds_water	D_L03_00295FFC	table of ground moves
+D_L03_00295FFC	D_L03_00296000	table of ground moves
+g_ratchet_gnd_move_spds_strafeBack	D_L03_00296034	table of ground moves
+D_L03_00296034	D_L03_00296038	table of ground moves
+D_L03_002D4268	D_L03_002D4298	table of navigation settings
+D_L03_002D4298	D_L03_002D42C8	table of navigation settings
+D_L03_002D42F8	D_L03_002D4300	table of springs
+D_L03_002D4300	D_L03_002D4308	table of springs
+D_L03_002D4908	D_L03_002D4938	table of navigation settings
+D_L03_002D4968	D_L03_002D4970	table of springs
+D_L03_002D49D8	D_L03_002D49DC	table of radii
+D_L03_002D4DD8	D_L03_002D4E08	table of navigation settings
+D_L03_002D4E98	D_L03_002D4EC8	table of navigation settings
+D_L03_002D4F58	D_L03_002D4F60	table of springs
+D_L03_002D5038	D_L03_002D503C	table of radii
+D_L03_002D54F0	D_L03_002D5520	table of navigation settings
+D_L03_002D5550	D_L03_002D5558	table of springs
+D_L03_002D55B0	D_L03_002D55B4	table of radii
+D_L03_002D5A00	D_L03_002D5A30	table of navigation settings
+D_L03_002D5A60	D_L03_002D5A90	table of navigation settings
+D_L03_002D5AC0	D_L03_002D5AC8	table of springs
+D_L03_002D5B40	D_L03_002D5B44	table of radii
+D_L03_002D5BB8	D_L03_002D5BBC	settings of a line
+D_L03_002D5BBC	D_L03_002D5BC0	settings of a line
+D_L03_002D5BD0	D_L03_002D5BD4	settings of a line
+D_L03_002D5BD4	D_L03_002D5BD8	settings of a line
+D_L03_002D5BE8	D_L03_002D5BEC	settings of a line
+D_L03_002D5BEC	D_L03_002D5BF0	settings of a line
+D_L03_002D6010	D_L03_002D6040	table of navigation settings
+D_L03_002D6070	D_L03_002D60A0	table of navigation settings
+D_L03_002D6408	D_L03_002D6434	settings of a burning card
+D_L03_002D8458	D_L03_002D8464	one value for each weapon level
+D_L03_002D8464	D_L03_002D8468	one value for each weapon level
+D_L04_00288EC0	D_L04_00288ECC	navigation settings
+D_L04_0028ABC0	D_L04_0028ABCC	navigation settings
+D_L04_002CCC88	D_L04_002CCCA4	navigation settings
+D_L04_002CCD18	D_L04_002CCD34	navigation settings
+D_L04_002CD108	D_L04_002CD114	navigation settings
+D_L04_002CD138	D_L04_002CD150	settings of an attack
+D_L04_002CD150	D_L04_002CD154	settings of an attack
+D_L04_002CE208	D_L04_002CE214	table of four floats
+D_L04_002CE218	D_L04_002CE224	table of four floats
+D_L04_002CE260	D_L04_002CE264	settings of a smoke effect
+D_L04_002CE264	D_L04_002CE268	settings of a smoke effect
+D_L04_002CE2C8	D_L04_002CE2D0	settings of sight and hearing
+D_L04_002CE2D0	D_L04_002CE2D4	settings of sight and hearing
+D_L04_002CF6D8	D_L04_002CF6DC	settings of a turn
+D_L04_002CF6DC	D_L04_002CF6E0	settings of a turn
+D_L05_00238E38	D_L05_00238E3C	table of heights
+D_L05_00239058	D_L05_00239078	table of help messages
+D_L05_00239078	D_L05_00239088	table of help messages
+D_L05_00239088	D_L05_00239098	table of help messages
+D_L05_00239098	D_L05_002390A8	table of help messages
+D_L05_00239228	D_L05_00239234	navigation settings
+D_L07_00298D18	D_L07_00298D30	section of a dance
+D_L07_00298D60	D_L07_00298D78	section of a dance
+D_L07_00298D98	D_L07_00298DB0	section of a dance
+D_L07_00298E58	D_L07_00298E70	section of a dance
+D_L07_00298F48	D_L07_00298F60	section of a dance
+D_L07_00298F98	D_L07_00298FB0	section of a dance
+D_L07_00299150	D_L07_00299168	section of a dance
+D_L07_00299DC0	D_L07_00299E14	table of points
+D_L10_002B0A50	D_L10_002B0A5C	navigation settings
+D_L10_002ADFB8	D_L10_002ADFC4	one value for each strength
+D_L10_002ADFA8	D_L10_002ADFB4	one value for each strength
+D_L10_002ADF98	D_L10_002ADFA4	floats and their alignment
+D_L16_00275C08	D_L16_00275C20	settings of sight and hearing
+D_L16_00275C20	D_L16_00275C24	settings of sight and hearing
+D_L16_00275C68	D_L16_00275C80	settings of sight and hearing
+D_L16_00275C80	D_L16_00275C84	settings of sight and hearing
+D_L15_00296F28	D_L15_00296F38	settings of a globe
+D_L15_00296F80	D_L15_00296F90	settings of a globe
+D_L15_00296CF8	D_L15_00296D10	section of a timed event
+D_L15_00296D48	D_L15_00296D60	section of a timed event
+D_L15_00296DF8	D_L15_00296E10	section of a timed event
+D_L15_00296E98	D_L15_00296EB0	section of a timed event
+D_L15_00296F08	D_L15_00296F20	section of a timed event
+D_L15_00296F60	D_L15_00296F78	section of a timed event
+D_L15_00296FB8	D_L15_00296FD0	section of a timed event
+D_L15_00296FF0	D_L15_00297008	section of a timed event
+g_hss_input_sequences	D_L15_00296A48	table of inputs
+D_L15_00296A48	D_L15_00296A50	table of inputs
+D_L15_00296A50	D_L15_00296A58	table of inputs
+D_L15_00296A58	D_L15_00296A60	table of inputs
+D_L15_00296A60	D_L15_00296A68	table of inputs
+D_L15_00296A68	D_L15_00296A70	table of inputs
+D_L15_00296A70	D_L15_00296A78	table of inputs
+D_L16_002B77D0	D_L16_002B77EC	navigation settings
+D_L16_002B7800	D_L16_002B7818	navigation settings
+D_L16_002B7818	D_L16_002B781C	navigation settings
+D_L16_002B7830	D_L16_002B783C	navigation settings
+D_L16_002B8AE8	D_L16_002B8B00	navigation settings
+D_L16_002B8B00	D_L16_002B8B04	navigation settings
+D_L16_002B8B18	D_L16_002B8B30	settings of sight and hearing
+D_L16_002B8B30	D_L16_002B8B34	settings of sight and hearing
+D_L18_00213EF0	D_L18_00213EFC	navigation settings
+D_L18_00214000	D_L18_0021400C	navigation settings
+D_L18_0024D958	D_L18_0024D964	navigation settings
+D_L18_0024D988	D_L18_0024D994	navigation settings
+D_L23_00244360	D_L23_0024436C	navigation settings
+D_L18_0024DA40	D_L18_0024DA4C	navigation settings
+D_L18_0024D1D8	D_L18_0024D214	table of points
+g_pLvl07Gear_tangleEffectConf	D_L19_00278758	table of growth settings
+D_L19_002BA528	D_L19_002BA544	navigation settings
+D_L19_002BA558	D_L19_002BA564	navigation settings
+D_L19_002BA7D8	D_L19_002BA7F0	settings of sight and hearing
+D_L19_002BA7F0	D_L19_002BA7F4	settings of sight and hearing
+D_L19_002BC448	D_L19_002BC454	navigation settings
+D_L21_002CC0B8	D_L21_002CC0D4	navigation settings
+D_L21_002CC2A8	D_L21_002CC2AC	table of colours
+D_L22_0027D038	D_L22_0027D03C	form of an object type
+D_L24_002213D0	D_L24_002213D4	muzzle points written through one address
+D_L24_002213D4	D_L24_002213D8	muzzle points written through one address
+D_L24_002213D8	D_L24_002213DC	muzzle points written through one address
+D_L24_002213DC	D_L24_002213E8	muzzle points written through one address
+D_L24_002213E8	D_L24_002213F4	muzzle points written through one address
+g_gcs_waveDefaults	D_L24_00259564	table of waves
+D_L24_00259564	D_L24_00259600	table of waves
+D_L24_00259600	D_L24_0025969C	table of waves
+D_L24_0025969C	D_L24_00259738	table of waves
+D_L24_00259738	D_L24_00259870	table of waves
+D_L24_00259870	D_L24_0025990C	table of waves
+D_L24_0025990C	D_L24_002599A8	table of waves
+D_L24_002599A8	D_L24_00259A44	table of waves
+D_L24_00259A44	D_L24_00259AE0	table of waves
+D_L27_00242628	D_L27_00242644	navigation settings
+D_L31_00248050	D_L31_0024805C	navigation settings
+D_L29_0027F868	D_L29_0027F86C	table of particle systems
+D_FE_001054E8	D_FE_001055BC	pause menu item
+SFX_hud_data	D_FE_000FC920	sound bank
+D_FE_000FC920	D_FE_000FC940	sound bank
+D_FE_000FC940	D_FE_000FCAB0	sound bank
+D_FE_000FCAB0	D_FE_000FCAD0	sound bank
+D_FE_000FCAD0	D_FE_000FCF80	sound bank
+D_FE_000FCF80	D_FE_000FCFA0	sound bank
+D_FE_000FCFA0	D_FE_000FD300	sound bank
+D_FE_000FD300	D_FE_000FD320	sound bank
+D_FE_000FD320	D_FE_000FD880	sound bank
+D_FE_000FD880	D_FE_000FD8A0	sound bank
+D_FE_000FD8A0	D_FE_000FDE20	sound bank
+D_FE_000FDE20	D_FE_000FDE40	sound bank
+D_FE_000FDE40	D_FE_000FDF90	sound bank
+D_FE_000FDF90	D_FE_000FDFB0	sound bank
+D_FE_000FDFB0	D_FE_000FE6F0	sound bank
+D_FE_000FE6F0	D_FE_000FE710	sound bank
+D_FE_000FE710	D_FE_000FEB80	sound bank
+D_FE_000FEB80	D_FE_000FEBA0	sound bank
+D_FE_000FEBA0	D_FE_00101930	sound bank
+D_FE_00101930	D_FE_00101950	sound bank
+D_FE_00101950	D_FE_00102860	sound bank
+D_FE_00102860	D_FE_00102880	sound bank
+fStars1TxrDmaPacket	D_001A60B8	one picture sent as a whole
+D_001A60B8	D_001A60C8	one picture sent as a whole
+D_001A60C8	D_001A61E8	one picture sent as a whole
+D_001A61E8	D_001A61F0	one picture sent as a whole
+D_001A61F0	D_001A78E8	one picture sent as a whole
+D_001A78E8	D_001A7900	one picture sent as a whole
+strans01_data	D_001AAEA8	one sound
+D_001AAEA8	D_001AAEC8	one sound
+D_001B2D70	D_001B2D74	one movie file
+_4FMOD$ps2output	D_001B80A0	record of a sound output
+IOPSideData	D_001FC3D0	one program of the sound processor
+D_001FC3D0	D_001FC3E0	one program of the sound processor
+D_001FC3E0	D_001FD0A8	one program of the sound processor
+D_001FD0A8	D_001FD0B0	one program of the sound processor
+D_001FD0B0	D_001FD188	one program of the sound processor
+D_001FD188	D_001FD190	one program of the sound processor
+D_001FD190	D_001FD218	one program of the sound processor
+D_001FD218	D_001FD220	one program of the sound processor
+D_001FD220	D_001FD298	one program of the sound processor
+D_001FD298	D_001FD2A0	one program of the sound processor
+D_001D09B0	D_001D0D10	one kernel image
+D_001D0D10	D_001D0D18	one kernel image
+D_001D1158	D_001D1170	record of the timers
+D_001D1170	D_001D1174	record of the timers
+D_002052B0	D_002052B4	record of texts and numbers
+D_002043A8	D_002043B4	table of four floats
+D_002043B8	D_002043C4	table of four floats
+_ctype_	D_00204799	table of characters
+D_L01_002D5310	D_L01_002D5344	table and its alignment
+D_L15_0029A750	D_L15_0029A760	input list
+D_L15_0029A770	D_L15_0029A788	input list
+D_L15_0029A790	D_L15_0029A7A8	input list
+D_L01_002805D0	D_L01_002805D4	record written through one address
+D_001CDA08	D_001CDA16	storage of the clock settings
+D_L02_0024B1C0	D_L02_0024B1E0	input list
+D_L02_0024B1E8	D_L02_0024B208	input list
+D_L02_0024B210	D_L02_0024B230	input list
